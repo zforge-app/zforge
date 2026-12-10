@@ -1,12 +1,2 @@
 "Acknowledgments" = "স্বীকৃতি";
-"Allowed Folders" = "অনুমোদিত ফোল্ডার";
-"Archives from Other Apps" = "অন্য অ্যাপ থেকে আর্কাইভ";
-"Ask Each Time" = "প্রতিবার জিজ্ঞাসা করুন";
-"Extract" = "এক্সট্র্যাক্ট করুন";
-"Extract To" = "এখানে নিষ্কাশন করুন";
-"Forget Allowed Folders" = "অনুমোদিত ফোল্ডার ভুলে যান";
-"Next to the Archive" = "আর্কাইভের পাশে";
-"Open in Zforge" = "Zforge-এ খুলুন";
-"Show hidden files" = "লুকানো ফাইল দেখান";
 "Version" = "সংস্করণ";
-"Zforge asks once for each folder it writes into. Turn this on to revoke every folder; Zforge asks again the next time it writes there." = "Zforge যে ফোল্ডারে লেখে, প্রতিটির জন্য একবার অনুমতি চায়। সব ফোল্ডারের অনুমতি বাতিল করতে এটি চালু করুন; পরের বার লেখার সময় Zforge আবার জিজ্ঞাসা করবে।";

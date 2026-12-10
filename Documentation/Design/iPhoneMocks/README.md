@@ -2,7 +2,7 @@
 
 Visual exploration for the iPhone version of Zforge (see "iOS and iPadOS versions" in `Documentation/Requirements/PRODUCT-REQUIREMENTS.md`).
 
-**Current direction (user decision, 2026-12-10):** `archive-centric-iphone-mock.html`, a self-contained interactive mock of the archive-centric model: the system document launch scene branded for Zforge with the system browser embedded, Zforge's actions in the browser's menus, and Zforge's own archive screen. The experimental branch implements its core. The pages below explored a file-manager model that iOS cannot support without showing other apps' folders as “Documents”; keep them for components and styling, not for structure.
+**Current direction (user decision, 2026-12-10):** `archive-centric-iphone-mock.html`, a self-contained interactive mock of the archive-centric model: the system document launch scene branded for Zforge with the system browser embedded, Zforge's actions in the browser's menus, and Zforge's own archive screen. The experimental branch implements its core. `in-app-settings-iphone-mock.html` is the reviewed mock of Zforge's own Settings sheet (2026-12-10). The pages below explored a file-manager model that iOS cannot support without showing other apps' folders as “Documents”; keep them for components and styling, not for structure.
 
 Open the pages in a browser, in this order:
 

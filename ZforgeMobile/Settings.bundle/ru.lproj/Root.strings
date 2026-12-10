@@ -1,12 +1,2 @@
 "Acknowledgments" = "Благодарности";
-"Allowed Folders" = "Разрешенные папки";
-"Archives from Other Apps" = "Архивы из других приложений";
-"Ask Each Time" = "Всегда спрашивать";
-"Extract" = "Распаковать";
-"Extract To" = "Извлекать в";
-"Forget Allowed Folders" = "Забыть разрешенные папки";
-"Next to the Archive" = "Рядом с архивом";
-"Open in Zforge" = "Открыть в Zforge";
-"Show hidden files" = "Показывать скрытые файлы";
 "Version" = "Версия";
-"Zforge asks once for each folder it writes into. Turn this on to revoke every folder; Zforge asks again the next time it writes there." = "Zforge запрашивает доступ один раз для каждой папки, в которую записывает. Включите, чтобы отозвать доступ ко всем папкам; Zforge снова запросит его при следующей записи.";

@@ -1,12 +1,2 @@
 "Acknowledgments" = "Подяки";
-"Allowed Folders" = "Дозволені папки";
-"Archives from Other Apps" = "Архіви з інших програм";
-"Ask Each Time" = "Щоразу питати";
-"Extract" = "Розпакувати";
-"Extract To" = "Видобувати до";
-"Forget Allowed Folders" = "Забути дозволені папки";
-"Next to the Archive" = "Поруч з архівом";
-"Open in Zforge" = "Відкрити в Zforge";
-"Show hidden files" = "Показувати приховані файли";
 "Version" = "Версія";
-"Zforge asks once for each folder it writes into. Turn this on to revoke every folder; Zforge asks again the next time it writes there." = "Zforge один раз запитує дозвіл для кожної папки, у яку записує. Увімкніть, щоб відкликати доступ до всіх папок; Zforge запитає знову, коли наступного разу записуватиме туди.";

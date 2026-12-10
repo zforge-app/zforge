@@ -1,12 +1,2 @@
 "Acknowledgments" = "謝辞";
-"Allowed Folders" = "許可されたフォルダ";
-"Archives from Other Apps" = "他のAppからのアーカイブ";
-"Ask Each Time" = "毎回確認";
-"Extract" = "展開";
-"Extract To" = "展開先";
-"Forget Allowed Folders" = "許可されたフォルダを消去";
-"Next to the Archive" = "アーカイブと同じ場所";
-"Open in Zforge" = "Zforgeで開く";
-"Show hidden files" = "隠しファイルを表示";
 "Version" = "バージョン";
-"Zforge asks once for each folder it writes into. Turn this on to revoke every folder; Zforge asks again the next time it writes there." = "Zforgeは書き込むフォルダごとに一度だけ許可を求めます。オンにするとすべてのフォルダの許可が取り消され、次に書き込むときに再度確認されます。";

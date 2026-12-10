@@ -1,12 +1,2 @@
 "Acknowledgments" = "Remerciements";
-"Allowed Folders" = "Dossiers autorisés";
-"Archives from Other Apps" = "Archives provenant d’autres apps";
-"Ask Each Time" = "Toujours demander";
-"Extract" = "Extraire";
-"Extract To" = "Extraire vers";
-"Forget Allowed Folders" = "Oublier les dossiers autorisés";
-"Next to the Archive" = "À côté de l’archive";
-"Open in Zforge" = "Ouvrir dans Zforge";
-"Show hidden files" = "Afficher les fichiers cachés";
 "Version" = "Version";
-"Zforge asks once for each folder it writes into. Turn this on to revoke every folder; Zforge asks again the next time it writes there." = "Zforge demande une fois l’accès à chaque dossier où il écrit. Activez cette option pour révoquer tous les dossiers ; Zforge redemandera la prochaine fois qu’il y écrira.";

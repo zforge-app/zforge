@@ -1,12 +1,2 @@
 "Acknowledgments" = "Colofon";
-"Allowed Folders" = "Toegestane mappen";
-"Archives from Other Apps" = "Archieven uit andere apps";
-"Ask Each Time" = "Vraag elke keer";
-"Extract" = "Pak uit";
-"Extract To" = "Uitpakken naar";
-"Forget Allowed Folders" = "Toegestane mappen vergeten";
-"Next to the Archive" = "Naast het archief";
-"Open in Zforge" = "Open in Zforge";
-"Show hidden files" = "Toon verborgen bestanden";
 "Version" = "Versie";
-"Zforge asks once for each folder it writes into. Turn this on to revoke every folder; Zforge asks again the next time it writes there." = "Zforge vraagt één keer toestemming voor elke map waarin het schrijft. Schakel dit in om alle mappen in te trekken; Zforge vraagt het opnieuw wanneer het daar weer schrijft.";

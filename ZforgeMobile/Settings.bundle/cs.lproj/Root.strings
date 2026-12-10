@@ -1,12 +1,2 @@
 "Acknowledgments" = "Poděkování";
-"Allowed Folders" = "Povolené složky";
-"Archives from Other Apps" = "Archivy z jiných aplikací";
-"Ask Each Time" = "Pokaždé se zeptat";
-"Extract" = "Rozbalit";
-"Extract To" = "Rozbalit do";
-"Forget Allowed Folders" = "Zapomenout povolené složky";
-"Next to the Archive" = "Vedle archivu";
-"Open in Zforge" = "Otevřít v Zforge";
-"Show hidden files" = "Zobrazovat skryté soubory";
 "Version" = "Verze";
-"Zforge asks once for each folder it writes into. Turn this on to revoke every folder; Zforge asks again the next time it writes there." = "Zforge se na každou složku, do které zapisuje, zeptá jednou. Zapnutím zrušíte všechny složky; Zforge se zeptá znovu, až tam bude příště zapisovat.";

@@ -1,0 +1,1277 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zforge for iPhone: Settings mock</title>
+<style>
+:root { --zf-icon: url("data:image/webp;base64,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"); --zf-folder: url("data:image/webp;base64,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"); }
+html, body { margin: 0; background: transparent; }
+* { box-sizing: border-box; }
+.wrap { padding: 2px; --p-fg: var(--foreground, #1d1d1f); --p-mu: var(--muted-foreground, #6e6e73); --p-bd: var(--border, rgba(128,128,128,.32)); --p-card: var(--card, rgba(128,128,128,.09)); --p-pri: var(--primary, #1d1d1f); --p-prifg: var(--primary-foreground, #fff);
+  display: flex; gap: 18px; align-items: flex-start; justify-content: center; flex-wrap: wrap; font-family: var(--font-sans, -apple-system, system-ui, "Helvetica Neue", Arial, sans-serif); color: var(--p-fg); }
+@media (prefers-color-scheme: dark) { .wrap { padding: 2px; --p-fg: var(--foreground, #f5f5f7); --p-mu: var(--muted-foreground, #a1a1a6); --p-pri: var(--primary, #f5f5f7); --p-prifg: var(--primary-foreground, #1d1d1f); } }
+
+/* ---------- side panel (neutral) ---------- */
+.panel { flex: 1 1 250px; min-width: 250px; max-width: 420px; font-size: 13px; line-height: 1.45; padding-top: 6px; }
+.panel h3 { font-size: 15px; margin: 0; font-weight: 650; }
+.panel .sub { margin: 2px 0 12px; color: var(--p-mu); font-size: 12px; }
+.panel h4 { font-size: 12px; margin: 16px 0 6px; font-weight: 650; text-transform: uppercase; letter-spacing: .04em; color: var(--p-mu); }
+.panel .ctl { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.panel .ctl > span { width: 78px; flex: none; color: var(--p-mu); font-size: 12px; }
+.segp { display: inline-flex; border: 1px solid var(--p-bd); border-radius: 9px; padding: 2px; gap: 2px; background: var(--p-card); }
+.segp button, .pbtn { font: inherit; font-size: 12.5px; color: var(--p-fg); background: none; border: 0; border-radius: 7px; padding: 4px 10px; cursor: pointer; }
+.segp button.on { background: var(--p-pri); color: var(--p-prifg); }
+.pbtn { border: 1px solid var(--p-bd); background: var(--p-card); border-radius: 9px; padding: 5px 12px; }
+.now { border: 1px solid var(--p-bd); background: var(--p-card); border-radius: 10px; padding: 8px 10px; margin-top: 12px; min-height: 58px; }
+.now .who { display: inline-block; font-size: 10.5px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; padding: 1px 6px; border-radius: 5px; border: 1px solid var(--p-bd); margin-bottom: 4px; }
+.now .txt { display: block; color: var(--p-mu); font-size: 12.5px; }
+.now.flash { animation: nowFlash .9s ease; }
+@keyframes nowFlash { 0%, 60% { border-color: var(--p-fg); } }
+.panel ol { margin: 0; padding-left: 18px; color: var(--p-mu); }
+.panel ol li { margin-bottom: 5px; }
+.panel ol b { color: var(--p-fg); font-weight: 600; }
+.panel code { font-family: var(--font-mono, ui-monospace, Menlo, monospace); font-size: 12px; border: 1px solid var(--p-bd); padding: 0 4px; border-radius: 4px; color: var(--p-fg); }
+.panel .small { color: var(--p-mu); font-size: 11.5px; margin: 12px 0 0; }
+
+/* ---------- device ---------- */
+.fit { flex: none; width: 426px; height: 898px; }
+.device { width: 426px; height: 898px; padding: 12px; border-radius: 68px; background: linear-gradient(145deg, #3a3a3d, #151517 40%, #2b2b2e); box-shadow: 0 0 0 1px #56565a inset, 0 0 0 3px #0c0c0d inset, 0 14px 34px rgba(0,0,0,.28); transform-origin: 0 0; }
+.phone { position: relative; width: 402px; height: 874px; border-radius: 56px; overflow: hidden; isolation: isolate; background: var(--bg); color: var(--lb);
+  font: 17px/22px -apple-system, "SF Pro Text", system-ui, "Helvetica Neue", Helvetica, Arial, sans-serif; letter-spacing: -.012em; -webkit-font-smoothing: antialiased; user-select: none; -webkit-user-select: none; text-align: left; }
+.phone.dark { color-scheme: dark; --bg: #000; --bbg: #1c1c1e; --sheetbg: #1c1c1e; --cell: #2c2c2e; --lb: #fff; --l2: rgba(235,235,245,.6); --l3: rgba(235,235,245,.3); --sep: rgba(110,110,118,.5);
+  --fill: rgba(120,120,128,.36); --fill3: rgba(118,118,128,.24); --ac: #0091ff; --red: #ff4245; --green: #30d158; --yellow: #ffd60a;
+  --glass: rgba(58,58,64,.58); --gthick: rgba(38,38,42,.86); --gedge: rgba(255,255,255,.14); --ghi: rgba(255,255,255,.2); --gring: rgba(0,0,0,0); --dim: rgba(0,0,0,.5); --pv: #2c2c2e;
+  --brand-bg: radial-gradient(110% 62% at 50% 22%, rgba(255,122,40,.34), rgba(255,122,40,0) 62%), linear-gradient(180deg, #3d3625 0%, #24343c 52%, #101a20 100%); --brand-fg: #fff; --paper: #1c1c1e; }
+.phone.light { color-scheme: light; --bg: #fff; --bbg: #fff; --sheetbg: #f2f2f7; --cell: #fff; --lb: #000; --l2: rgba(60,60,67,.62); --l3: rgba(60,60,67,.3); --sep: rgba(60,60,67,.22);
+  --fill: rgba(120,120,128,.2); --fill3: rgba(118,118,128,.12); --ac: #0088ff; --red: #ff383c; --green: #34c759; --yellow: #ffcc00;
+  --glass: rgba(255,255,255,.66); --gthick: rgba(248,248,250,.9); --gedge: rgba(255,255,255,.95); --ghi: rgba(255,255,255,1); --gring: rgba(0,0,0,.075); --dim: rgba(0,0,0,.24); --pv: #fff;
+  --brand-bg: radial-gradient(110% 62% at 50% 22%, rgba(255,255,255,.5), rgba(255,255,255,0) 62%), linear-gradient(180deg, #ffecb5 0%, #d9dcc0 48%, #8ea6af 100%); --brand-fg: #12222a; --paper: #f2f2f7; }
+:where(.phone) button { font: inherit; color: inherit; letter-spacing: inherit; background: none; border: 0; padding: 0; margin: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+:where(.phone) input { font: inherit; color: inherit; letter-spacing: inherit; background: none; border: 0; outline: none; padding: 0; margin: 0; min-width: 0; user-select: text; -webkit-user-select: text; }
+:where(.phone) svg { display: block; flex: none; }
+.status { position: absolute; top: 0; left: 0; right: 0; height: 54px; z-index: 200; pointer-events: none; color: var(--lb); }
+.status b { position: absolute; left: 0; width: 138px; text-align: center; top: 19px; font-size: 17px; font-weight: 600; letter-spacing: -.02em; }
+.status span { position: absolute; right: 0; width: 138px; top: 21px; display: flex; gap: 6px; align-items: center; justify-content: center; }
+.island { position: absolute; top: 11px; left: 50%; width: 126px; height: 37px; margin-left: -63px; border-radius: 19px; background: #000; z-index: 201; pointer-events: none; }
+.homeind { position: absolute; bottom: 8px; left: 50%; width: 144px; height: 5px; margin-left: -72px; border-radius: 3px; background: var(--lb); opacity: .9; z-index: 201; pointer-events: none; }
+#apps, #ovs { position: absolute; inset: 0; }
+#ovs { pointer-events: none; z-index: 50; }
+.app { position: absolute; inset: 0; background: var(--bg); opacity: 0; transform: scale(.93); pointer-events: none; visibility: hidden; transition: opacity .3s ease, transform .4s cubic-bezier(.2,.9,.25,1), visibility 0s .4s; border-radius: 56px; overflow: hidden; }
+.app.on { opacity: 1; transform: none; pointer-events: auto; visibility: visible; z-index: 2; transition: opacity .3s ease, transform .4s cubic-bezier(.2,.9,.25,1), visibility 0s; }
+
+/* ---------- Liquid Glass control layer ---------- */
+.g { background: var(--glass); -webkit-backdrop-filter: blur(22px) saturate(1.8); backdrop-filter: blur(22px) saturate(1.8); box-shadow: 0 6px 20px rgba(0,0,0,.13), 0 0 0 .5px var(--gring), inset 0 0 0 .5px var(--gedge), inset 0 1px 0 var(--ghi); }
+.gb { width: 44px; height: 44px; border-radius: 22px; display: inline-flex; align-items: center; justify-content: center; flex: none; transition: transform .2s; }
+.gb.lg { width: 48px; height: 48px; border-radius: 24px; }
+.gb.gf, .tb.gf { background: var(--fill3); }
+.tb { height: 44px; border-radius: 22px; padding: 0 16px; display: inline-flex; align-items: center; justify-content: center; gap: 7px; font-size: 17px; font-weight: 500; flex: none; white-space: nowrap; transition: transform .2s; }
+.tb.lg { height: 48px; border-radius: 24px; padding: 0 18px; }
+.tb.prom, .gb.prom { background: var(--ac); color: #fff; font-weight: 600; box-shadow: 0 4px 14px color-mix(in srgb, var(--ac) 38%, transparent), inset 0 1px 0 rgba(255,255,255,.3); }
+.gg { display: inline-flex; border-radius: 24px; flex: none; }
+.gb:active, .tb:active { transform: scale(.94); }
+.dis { opacity: .36; pointer-events: none; }
+.sp { flex: 1; }
+.tap { cursor: pointer; }
+.pressing { transform: scale(.97); transition: transform .35s; }
+
+/* ---------- slots and transitions ---------- */
+.slot { position: absolute; inset: 0; }
+.slot > .view { position: absolute; inset: 0; }
+.slot.full { pointer-events: none; z-index: 5; }
+.slot.full > .view { pointer-events: auto; }
+.slot.full > .view:empty { pointer-events: none; }
+.view.out { pointer-events: none !important; }
+@keyframes inPush { from { transform: translateX(100%); } }
+@keyframes outPush { to { transform: translateX(-28%); opacity: .35; } }
+@keyframes inPop { from { transform: translateX(-28%); opacity: .35; } }
+@keyframes outPop { to { transform: translateX(100%); } }
+@keyframes fadeIn { from { opacity: 0; } }
+@keyframes fadeOut { to { opacity: 0; } }
+@keyframes zoomIn { from { transform: scale(.1); opacity: 0; border-radius: 120px; } 35% { opacity: 1; } }
+@keyframes zoomOut { to { transform: scale(.1); opacity: 0; border-radius: 120px; } }
+.in-push { animation: inPush .46s cubic-bezier(.2,.9,.25,1); z-index: 2; box-shadow: -12px 0 30px rgba(0,0,0,.16); }
+.out-push { animation: outPush .46s cubic-bezier(.2,.9,.25,1) forwards; }
+.in-pop { animation: inPop .46s cubic-bezier(.2,.9,.25,1); }
+.out-pop { animation: outPop .46s cubic-bezier(.2,.9,.25,1) forwards; z-index: 2; box-shadow: -12px 0 30px rgba(0,0,0,.16); }
+.in-fade { animation: fadeIn .26s ease; }
+.out-fade { animation: fadeOut .2s ease forwards; }
+.in-zoom { animation: zoomIn .5s cubic-bezier(.2,.95,.25,1); transform-origin: var(--ox, 50%) var(--oy, 50%); z-index: 2; overflow: hidden; }
+.out-zoom { animation: fadeOut .5s step-end forwards; }
+.out-unzoom { animation: zoomOut .4s cubic-bezier(.45,0,.7,.4) forwards; transform-origin: var(--ox, 50%) var(--oy, 50%); z-index: 2; overflow: hidden; }
+.scroll { overflow-y: auto; overflow-x: hidden; scrollbar-width: none; overscroll-behavior: contain; }
+.scroll::-webkit-scrollbar { display: none; }
+
+/* ---------- Zforge launch: brand area + embedded system browser ---------- */
+.launch { position: absolute; inset: 0; isolation: isolate; z-index: 1; }
+.brand { position: absolute; left: 0; right: 0; top: 0; height: 380px; background: var(--brand-bg); color: var(--brand-fg); }
+.brand-big { position: absolute; left: 0; right: 0; top: 70px; display: flex; flex-direction: column; align-items: center; transition: opacity .28s ease, transform .5s cubic-bezier(.25,1,.3,1), visibility 0s; }
+.appicon { width: 76px; height: 76px; border-radius: 22.4%; background: var(--zf-icon) center/cover; box-shadow: 0 10px 24px rgba(0,0,0,.3), 0 0 0 .5px rgba(0,0,0,.16); flex: none; display: block; }
+.brand h1 { font-size: 34px; line-height: 41px; font-weight: 700; letter-spacing: .004em; margin: 10px 0 14px; }
+.cta { display: flex; gap: 12px; width: 100%; padding: 0 20px; }
+.cta button { flex: 1; height: 50px; border-radius: 25px; font-size: 17px; font-weight: 600; display: flex; gap: 7px; align-items: center; justify-content: center; transition: transform .2s; }
+.cta button:active { transform: scale(.96); }
+.cta .pri { background: var(--ac); color: #fff; box-shadow: 0 6px 18px color-mix(in srgb, var(--ac) 40%, transparent), inset 0 1px 0 rgba(255,255,255,.3); }
+.brand-bar { position: absolute; left: 16px; right: 16px; top: 56px; height: 44px; display: flex; align-items: center; gap: 10px; opacity: 0; pointer-events: none; visibility: hidden; transform: translateY(10px); transition: opacity .28s ease, transform .5s cubic-bezier(.25,1,.3,1), visibility 0s .3s; }
+.brand-bar .appicon { width: 32px; height: 32px; box-shadow: 0 2px 6px rgba(0,0,0,.25); }
+.brand-bar b { font-size: 20px; font-weight: 700; flex: 1; }
+.launch.compact .brand-big { opacity: 0; transform: translateY(-34px) scale(.86); pointer-events: none; visibility: hidden; transition: opacity .28s ease, transform .5s cubic-bezier(.25,1,.3,1), visibility 0s .3s; }
+.launch.compact .brand-bar { opacity: 1; transform: none; pointer-events: auto; visibility: visible; transition: opacity .28s ease, transform .5s cubic-bezier(.25,1,.3,1), visibility 0s; }
+.bsheet { position: absolute; left: 0; right: 0; bottom: 0; top: 236px; border-radius: 36px 36px 0 0; background: var(--bbg); box-shadow: 0 -8px 30px rgba(0,0,0,.2); overflow: hidden; transition: top .52s cubic-bezier(.25,1,.3,1); }
+.launch.compact .bsheet { top: 106px; }
+.grab { position: absolute; top: 0; left: 50%; width: 80px; height: 20px; margin-left: -40px; z-index: 6; cursor: pointer; }
+.grab::after { content: ""; position: absolute; left: 22px; top: 6px; width: 36px; height: 5px; border-radius: 3px; background: var(--l3); }
+.bsheet .view { background: var(--bbg); }
+.bh { position: absolute; top: 18px; left: 16px; right: 16px; height: 44px; display: flex; align-items: center; gap: 8px; z-index: 4; }
+.bh h2 { font-size: 30px; line-height: 36px; font-weight: 700; margin: 0 0 0 4px; flex: 1; letter-spacing: .005em; }
+.bh .mid { position: absolute; left: 56px; right: 56px; text-align: center; font-size: 17px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none; }
+.bsheet .scroll, .files .scroll { position: absolute; top: 68px; left: 0; right: 0; bottom: 0; padding: 4px 0 124px; }
+.tabbar { position: absolute; left: 20px; right: 20px; bottom: 24px; display: flex; gap: 10px; z-index: 8; }
+.tabs { flex: 1; height: 62px; border-radius: 31px; padding: 4px; display: flex; position: relative; }
+.tab { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; font-size: 10px; line-height: 12px; font-weight: 600; color: var(--lb); z-index: 1; transition: color .2s; }
+.tab.on { color: var(--ac); }
+.tsel { position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc((100% - 8px) / 3); border-radius: 27px; background: var(--fill3); transition: transform .38s cubic-bezier(.3,1.25,.4,1); }
+.tsearch { width: 62px; height: 62px; border-radius: 31px; }
+.fadeb { position: absolute; left: 0; right: 0; bottom: 0; height: 110px; background: linear-gradient(transparent, var(--fb, var(--bbg)) 88%); pointer-events: none; z-index: 3; }
+
+/* ---------- lists, grids, icons (content layer) ---------- */
+.row { display: flex; align-items: center; gap: 12px; min-height: 62px; padding: 0 20px 0 16px; position: relative; }
+.row:active { background: var(--fill3); }
+.row .ri { width: 46px; display: flex; justify-content: center; align-items: center; flex: none; }
+.row .rt { flex: 1; min-width: 0; }
+.row .rt b { display: block; font-weight: 400; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.row .rt i { display: block; font-style: normal; font-size: 14px; line-height: 18px; color: var(--l2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.row::after { content: ""; position: absolute; left: 74px; right: 0; bottom: 0; height: 1px; background: var(--sep); transform: scaleY(.5); transform-origin: bottom; }
+.row:last-child::after { display: none; }
+.row.sel-on { background: color-mix(in srgb, var(--ac) 14%, transparent); }
+.chev { color: var(--l3); flex: none; }
+.ck { width: 24px; height: 24px; border-radius: 12px; box-shadow: inset 0 0 0 1.5px var(--l3); display: inline-flex; align-items: center; justify-content: center; flex: none; color: #fff; transition: background .15s; }
+.ck svg { opacity: 0; }
+.ck.on { background: var(--ac); box-shadow: none; }
+.ck.on svg { opacity: 1; }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px 2px; padding: 8px 12px 0; }
+.cell { text-align: center; min-width: 0; padding: 4px 2px; border-radius: 14px; position: relative; }
+.cell .th { height: 86px; display: flex; align-items: center; justify-content: center; position: relative; }
+.cell b { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-weight: 400; font-size: 13px; line-height: 16px; padding: 0 3px; margin-top: 4px; word-break: break-word; }
+.cell i { display: block; font-style: normal; font-size: 12px; line-height: 15px; color: var(--l2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cell i.ac { color: var(--ac); }
+.cell .ck { position: absolute; right: 16px; bottom: 2px; background: var(--bbg); }
+.cell .ck.on { background: var(--ac); }
+.dimmed { opacity: .38; pointer-events: none; }
+.sysf { position: relative; display: inline-block; width: var(--w); line-height: 0; filter: drop-shadow(0 1px 1.5px rgba(0,0,0,.16)); }
+.sysf svg { width: 100%; height: auto; }
+.sysf .fb { position: absolute; left: 50%; top: 61%; width: 42%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 23%; display: flex; align-items: center; justify-content: center; color: #fff; box-shadow: 0 .5px 2px rgba(0,0,0,.3); }
+.sysf .fb.zf { background: var(--zf-icon) center/cover; }
+.sysf .fg { position: absolute; left: 50%; top: 61%; transform: translate(-50%, -50%); color: rgba(16,84,160,.5); }
+.zfolder { display: inline-block; width: var(--w); aspect-ratio: 264 / 213; background: var(--zf-folder) center/contain no-repeat; flex: none; }
+.thumb { display: inline-block; width: var(--w); aspect-ratio: 4 / 3; border-radius: 4px; overflow: hidden; box-shadow: 0 0 0 .5px rgba(128,128,128,.4), 0 1px 3px rgba(0,0,0,.25); flex: none; }
+.thumb svg { width: 100%; height: 100%; }
+.doc { display: inline-block; width: var(--w); position: relative; line-height: 0; filter: drop-shadow(0 .5px 1.5px rgba(0,0,0,.32)); flex: none; }
+.doc svg { width: 100%; height: auto; }
+.doc .zfi { position: absolute; left: 50%; top: 59%; width: 56%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 22.4%; background: var(--zf-icon) center/cover; }
+.sech { display: flex; align-items: center; padding: 18px 20px 6px; font-size: 22px; line-height: 28px; font-weight: 700; }
+.sech span { flex: 1; }
+.sech svg { color: var(--ac); }
+.loc { display: flex; align-items: center; gap: 14px; min-height: 52px; padding: 0 20px; position: relative; }
+.loc:active { background: var(--fill3); }
+.loc > svg { color: var(--ac); }
+.loc::after { content: ""; position: absolute; left: 62px; right: 0; bottom: 0; height: 1px; background: var(--sep); transform: scaleY(.5); transform-origin: bottom; }
+.loc .appicon { width: 28px; height: 28px; box-shadow: 0 0 0 .5px rgba(0,0,0,.2); }
+.loc .dot { width: 14px; height: 14px; border-radius: 7px; margin: 0 7px; flex: none; }
+.empty { position: absolute; inset: 0 40px 150px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center; color: var(--l2); }
+.empty b { font-size: 22px; line-height: 28px; font-weight: 700; color: var(--lb); margin-top: 8px; }
+.empty p { margin: 0; font-size: 15px; line-height: 20px; }
+.empty .tb { margin-top: 12px; }
+
+/* ---------- Zforge archive screens ---------- */
+.av { position: absolute; inset: 0; background: var(--bg); --fb: var(--bg); }
+.nav { position: absolute; top: 56px; left: 16px; right: 16px; height: 44px; display: flex; align-items: center; gap: 8px; z-index: 6; }
+.nav .mid { position: absolute; left: 60px; right: 60px; text-align: center; font-size: 17px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none; }
+.lt { position: absolute; top: 108px; left: 20px; right: 20px; height: 38px; display: flex; align-items: center; gap: 8px; font-size: 30px; line-height: 38px; font-weight: 700; letter-spacing: .005em; }
+.lt span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lt svg { color: var(--l2); }
+.crumb { position: absolute; top: 148px; left: 20px; right: 20px; font-size: 13px; line-height: 18px; color: var(--l2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; direction: rtl; text-align: left; }
+.crumb span { direction: ltr; unicode-bidi: embed; }
+.crumb b { color: var(--lb); font-weight: 500; }
+.av > .scroll { position: absolute; top: 176px; left: 0; right: 0; bottom: 0; padding: 0 0 124px; }
+.av .cell .ck { background: var(--bg); }
+.av .cell .ck.on { background: var(--ac); }
+.tbar { position: absolute; left: 20px; right: 20px; bottom: 26px; display: flex; align-items: center; gap: 10px; z-index: 8; }
+.gal { padding: 4px 16px 0; }
+.hero { height: 300px; border-radius: 22px; background: var(--paper); display: flex; align-items: center; justify-content: center; overflow: hidden; position: relative; }
+.hero > svg { width: 100%; height: 100%; }
+.hero .page { transform: scale(.62); }
+.gttl { padding: 14px 4px 10px; }
+.gttl b { display: block; font-size: 20px; line-height: 25px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gttl i { font-style: normal; font-size: 15px; color: var(--l2); }
+.strip { position: absolute; left: 0; right: 0; bottom: 90px; height: 72px; align-items: center; display: flex; gap: 8px; padding: 6px 20px; overflow-x: auto; scrollbar-width: none; z-index: 7; }
+.strip::-webkit-scrollbar { display: none; }
+.strip .s { width: 56px; height: 56px; border-radius: 12px; flex: none; display: flex; align-items: center; justify-content: center; background: var(--paper); overflow: hidden; opacity: .6; transition: opacity .2s, box-shadow .2s; }
+.strip .s > svg { width: 100%; height: 100%; }
+.strip .s.on { opacity: 1; box-shadow: 0 0 0 2.5px var(--bg), 0 0 0 5px var(--ac); }
+.card { background: var(--paper); border-radius: 22px; padding: 4px 16px; margin: 0 0 14px; }
+.card h4 { margin: 0; padding: 12px 0 4px; font-size: 13px; font-weight: 600; color: var(--l2); }
+.kv { display: flex; justify-content: space-between; gap: 16px; min-height: 44px; align-items: center; font-size: 16px; position: relative; padding: 6px 0; }
+.kv + .kv::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: var(--sep); transform: scaleY(.5); }
+.kv span:first-child { color: var(--l2); flex: none; }
+.kv span:last-child { text-align: right; min-width: 0; overflow-wrap: anywhere; }
+.kv .mono { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 15px; letter-spacing: 0; }
+
+/* ---------- overlays ---------- */
+.ov { position: absolute; inset: 0; pointer-events: auto; }
+.ov.out { pointer-events: none; }
+.dimr { position: absolute; inset: 0; background: var(--dim); }
+.dimr.clear { background: transparent; }
+.dimr.blur { background: color-mix(in srgb, var(--dim) 60%, transparent); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
+.dimr.none { display: none; }
+.ov.in .dimr { animation: fadeIn .3s ease; }
+.ov.out .dimr { animation: fadeOut .28s ease forwards; }
+.ovc { position: absolute; }
+/* sheets */
+.sheet { background: var(--sheetbg); box-shadow: 0 -10px 40px rgba(0,0,0,.28), inset 0 0 0 .5px var(--gedge); display: flex; flex-direction: column; overflow: hidden; }
+.sheet.lg { left: 0; right: 0; top: 58px; bottom: 0; border-radius: 38px 38px 0 0; }
+.sheet.md { left: 8px; right: 8px; bottom: 8px; border-radius: 38px 38px 48px 48px; max-height: 760px; }
+@keyframes sheetIn { from { transform: translateY(105%); } }
+@keyframes sheetOut { to { transform: translateY(105%); } }
+.ov-sheet.in .ovc { animation: sheetIn .5s cubic-bezier(.2,.95,.25,1); }
+.ov-sheet.out .ovc { animation: sheetOut .3s cubic-bezier(.5,0,.8,.4) forwards; }
+.sgrab { width: 36px; height: 5px; border-radius: 3px; background: var(--l3); margin: 6px auto -11px; flex: none; }
+.shead { min-height: 68px; flex: none; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, auto) minmax(0, 1fr); align-items: center; padding: 0 14px; gap: 8px; }
+.shead > b { text-align: center; font-size: 17px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.shead .l, .shead .r { display: flex; gap: 8px; align-items: center; }
+.shead .r { justify-content: flex-end; }
+.sbody { flex: 1; min-height: 0; position: relative; }
+.sbody.scroll { padding-bottom: 30px; }
+.sheet .slot .scroll { position: absolute; inset: 0; padding: 0 0 40px; }
+.sheet .slot .view { background: var(--sheetbg); }
+.form { background: var(--cell); border-radius: 26px; margin: 0 16px 8px; padding: 0 16px; }
+.fr { min-height: 52px; display: flex; align-items: center; justify-content: space-between; gap: 12px; position: relative; }
+.fr + .fr::before { content: ""; position: absolute; left: 0; right: -16px; top: 0; height: 1px; background: var(--sep); transform: scaleY(.5); }
+.fr > span:first-child { flex: none; }
+.fr input { flex: 1; text-align: right; }
+.fr input.left { text-align: left; }
+.fr .v { color: var(--l2); display: inline-flex; align-items: center; justify-content: flex-end; gap: 4px; white-space: nowrap; min-width: 44px; min-height: 44px; }
+.fr .v.pop { color: var(--ac); }
+.fr .v span { overflow: hidden; text-overflow: ellipsis; }
+.hint { font-size: 13px; line-height: 18px; color: var(--l2); padding: 0 32px 14px; }
+.hint.red { color: var(--red); }
+.fsec { font-size: 13px; font-weight: 600; color: var(--l2); padding: 10px 32px 6px; }
+.sw { width: 51px; height: 31px; border-radius: 16px; background: var(--fill); position: relative; flex: none; transition: background .25s; }
+.sw::after { content: ""; position: absolute; top: 2px; left: 2px; width: 27px; height: 27px; border-radius: 14px; background: #fff; box-shadow: 0 2px 5px rgba(0,0,0,.25); transition: transform .28s cubic-bezier(.3,1.3,.5,1); }
+.sw.on { background: var(--green); }
+.sw.on::after { transform: translateX(20px); }
+.seg { display: inline-flex; background: var(--fill3); border-radius: 100px; padding: 2px; position: relative; }
+.seg button { min-width: 62px; height: 32px; padding: 0 12px; font-size: 15px; font-weight: 500; border-radius: 100px; position: relative; z-index: 1; }
+.seg i { position: absolute; top: 2px; bottom: 2px; left: 2px; width: calc(50% - 2px); border-radius: 100px; background: var(--segth, #fff); box-shadow: 0 1px 4px rgba(0,0,0,.18); transition: transform .3s cubic-bezier(.3,1.2,.5,1); }
+.phone.dark .seg i { --segth: rgba(120,120,128,.6); }
+.ihead { display: flex; align-items: center; gap: 16px; padding: 4px 24px 18px; }
+.ihead .ii { width: 76px; display: flex; justify-content: center; flex: none; }
+.ihead b { display: block; font-size: 20px; line-height: 25px; font-weight: 600; overflow-wrap: anywhere; }
+.ihead i { font-style: normal; font-size: 15px; color: var(--l2); }
+.sheet .card { background: var(--cell); margin: 0 16px 10px; }
+.rtitle { display: flex; align-items: center; gap: 10px; padding: 6px 24px 4px; font-size: 22px; line-height: 28px; font-weight: 700; }
+.rsum { padding: 0 24px 12px; color: var(--l2); font-size: 15px; line-height: 20px; }
+.fail { display: flex; gap: 10px; padding: 12px 0; position: relative; }
+.fail + .fail::before { content: ""; position: absolute; left: 32px; right: 0; top: 0; height: 1px; background: var(--sep); transform: scaleY(.5); }
+.fail svg { color: var(--red); margin-top: 1px; }
+.fail b { display: block; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fail i { display: block; font-style: normal; font-size: 15px; line-height: 20px; color: var(--l2); }
+.fail div { min-width: 0; }
+.sfoot { padding: 6px 16px 22px; flex: none; }
+.sfoot .tb { width: 100%; height: 50px; border-radius: 25px; }
+/* share sheet */
+.shhead { display: flex; align-items: center; gap: 12px; padding: 18px 16px 14px 20px; }
+.shhead .rt { flex: 1; min-width: 0; }
+.shhead b { display: block; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.shhead i { font-style: normal; font-size: 14px; color: var(--l2); }
+.shapps { display: flex; gap: 6px; padding: 6px 14px 16px; overflow-x: auto; scrollbar-width: none; }
+.shapps::-webkit-scrollbar { display: none; }
+.sha { width: 76px; flex: none; text-align: center; font-size: 12px; line-height: 15px; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.sha .ai { width: 60px; height: 60px; border-radius: 22.4%; display: flex; align-items: center; justify-content: center; color: #fff; box-shadow: 0 0 0 .5px rgba(128,128,128,.35); }
+.sha .ai.zf { background: var(--zf-icon) center/cover; }
+.shact { display: flex; align-items: center; justify-content: space-between; min-height: 52px; position: relative; }
+.shact + .shact::before { content: ""; position: absolute; left: 0; right: -16px; top: 0; height: 1px; background: var(--sep); transform: scaleY(.5); }
+.shact .appicon { width: 26px; height: 26px; box-shadow: none; }
+/* alerts */
+.alertw { inset: 0; display: flex; align-items: center; justify-content: center; padding-bottom: 60px; pointer-events: none; }
+.alert { width: 304px; border-radius: 34px; padding: 22px 18px 18px; background: var(--gthick); -webkit-backdrop-filter: blur(30px) saturate(1.8); backdrop-filter: blur(30px) saturate(1.8); box-shadow: 0 16px 50px rgba(0,0,0,.32), inset 0 0 0 .5px var(--gedge), inset 0 1px 0 var(--ghi); pointer-events: auto; }
+.alert h5 { margin: 0 6px 4px; font-size: 17px; line-height: 22px; font-weight: 600; overflow-wrap: anywhere; }
+.alert p { margin: 0 6px 14px; font-size: 15px; line-height: 20px; color: var(--l2); overflow-wrap: anywhere; }
+.alert p.err { color: var(--red); margin-top: -8px; }
+.field { height: 46px; border-radius: 14px; background: var(--fill3); display: flex; align-items: center; padding: 0 14px; margin: 0 0 14px; }
+.field input { flex: 1; width: 100%; }
+.field.err { box-shadow: inset 0 0 0 1.5px var(--red); }
+@keyframes shakeA { 20% { transform: translateX(-9px); } 40% { transform: translateX(8px); } 60% { transform: translateX(-5px); } 80% { transform: translateX(3px); } }
+@keyframes shakeB { 20% { transform: translateX(-9px); } 40% { transform: translateX(8px); } 60% { transform: translateX(-5px); } 80% { transform: translateX(3px); } }
+.shake0 { animation: shakeA .4s; } .shake1 { animation: shakeB .4s; }
+.ab { display: flex; gap: 8px; }
+.ab.st { flex-direction: column-reverse; }
+.ab.st .abtn { flex: none; }
+.abtn { flex: 1; min-height: 48px; border-radius: 24px; background: var(--fill3); display: flex; align-items: center; justify-content: center; font-weight: 500; text-align: center; padding: 0 12px; transition: transform .2s; }
+.abtn:active { transform: scale(.96); }
+.abtn.prom { background: var(--ac); color: #fff; font-weight: 600; }
+.abtn.red { color: var(--red); }
+@keyframes alertIn { from { transform: scale(1.14); opacity: 0; } }
+@keyframes alertOut { to { transform: scale(.94); opacity: 0; } }
+.ov-alert.in .alert, .ov-progress.in .prog { animation: alertIn .32s cubic-bezier(.2,.9,.3,1); }
+.ov-alert.out .alert, .ov-progress.out .prog { animation: alertOut .22s ease forwards; }
+/* progress */
+.prog { width: 304px; border-radius: 34px; padding: 22px 22px 18px; background: var(--gthick); -webkit-backdrop-filter: blur(30px) saturate(1.8); backdrop-filter: blur(30px) saturate(1.8); box-shadow: 0 16px 50px rgba(0,0,0,.32), inset 0 0 0 .5px var(--gedge), inset 0 1px 0 var(--ghi); pointer-events: auto; }
+.prog b { display: block; font-weight: 600; overflow-wrap: anywhere; }
+.prog i { display: block; font-style: normal; font-size: 14px; line-height: 18px; color: var(--l2); min-height: 18px; margin-top: 2px; }
+.barp { height: 6px; border-radius: 3px; background: var(--fill); margin: 14px 0 16px; overflow: hidden; }
+.barp u { display: block; height: 100%; width: 100%; background: var(--ac); border-radius: 3px; transform-origin: 0 50%; animation: barGrow var(--dur, 1.4s) cubic-bezier(.3,.1,.5,1) both; }
+@keyframes barGrow { from { transform: scaleX(0); } }
+/* menus */
+.menuw { inset: 0; pointer-events: none; }
+.pvw { position: absolute; border-radius: 20px; background: var(--pv); box-shadow: 0 12px 40px rgba(0,0,0,.35); overflow: hidden; pointer-events: none; display: flex; flex-direction: column; justify-content: center; }
+.pvw .row::after { display: none; }
+.pvw .row { min-height: 100%; }
+.menu { position: absolute; width: 258px; border-radius: 28px; padding: 8px 0; background: var(--gthick); -webkit-backdrop-filter: blur(30px) saturate(1.8); backdrop-filter: blur(30px) saturate(1.8); box-shadow: 0 16px 50px rgba(0,0,0,.3), inset 0 0 0 .5px var(--gedge), inset 0 1px 0 var(--ghi); pointer-events: auto; max-height: 760px; }
+.mi { width: 100%; height: 46px; display: flex; align-items: center; gap: 12px; padding: 0 18px; font-size: 17px; text-align: left; }
+.mi:active { background: var(--fill3); }
+.mi span { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mi.red { color: var(--red); }
+.mi .mk { width: 18px; flex: none; color: var(--lb); }
+.ms { height: 1px; background: var(--sep); margin: 7px 18px; transform: scaleY(.5); }
+.mh { font-size: 13px; color: var(--l2); padding: 4px 18px 6px; font-weight: 500; }
+@keyframes menuIn { from { transform: scale(.2); opacity: 0; } 50% { opacity: 1; } }
+@keyframes menuOut { to { transform: scale(.4); opacity: 0; } }
+@keyframes pvIn { from { transform: scale(.96); } }
+.ov-menu.in .menu { animation: menuIn .38s cubic-bezier(.2,1.2,.35,1); }
+.ov-menu.out .menu { animation: menuOut .2s ease-in forwards; }
+.ov-menu.in .pvw { animation: pvIn .38s cubic-bezier(.2,1.4,.35,1); }
+.ov-menu.out .pvw { animation: fadeOut .2s ease forwards; }
+/* Quick Look */
+.qlw { inset: 0; }
+.ql { position: absolute; inset: 0; background: var(--bg); }
+.ql .stage { position: absolute; inset: 112px 0 40px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; }
+.ql .photo { width: 100%; aspect-ratio: 4 / 3; }
+.ql .photo svg { width: 100%; height: 100%; }
+.page { width: 318px; height: 420px; background: #fff; color: #1c1c1e; border-radius: 3px; box-shadow: 0 4px 26px rgba(0,0,0,.28); padding: 30px 28px; font-size: 10px; line-height: 15px; letter-spacing: 0; overflow: hidden; flex: none; }
+.page h6 { margin: 0 0 10px; font-size: 16px; line-height: 20px; }
+.page p { margin: 0 0 8px; color: #48484a; }
+.page pre { margin: 0; font: 11px/17px ui-monospace, "SF Mono", Menlo, monospace; white-space: pre-wrap; }
+.page .fig { height: 86px; border-radius: 4px; background: linear-gradient(135deg, #dbe6f4, #c3d3ea); margin: 10px 0; }
+.ql .np b { font-size: 20px; font-weight: 600; max-width: 320px; text-align: center; overflow-wrap: anywhere; }
+.ql .np i { font-style: normal; color: var(--l2); font-size: 15px; }
+.ov-ql.in .ovc { animation: zoomIn .46s cubic-bezier(.2,.95,.25,1); overflow: hidden; }
+.ov-ql.out .ovc { animation: zoomOut .34s cubic-bezier(.45,0,.7,.4) forwards; overflow: hidden; }
+/* toast */
+#toasts { position: absolute; top: 58px; left: 16px; right: 16px; display: flex; justify-content: center; z-index: 150; pointer-events: none; }
+.toast { max-width: 100%; border-radius: 28px; padding: 10px 20px 10px 12px; display: flex; gap: 10px; align-items: center; animation: toastIn .5s cubic-bezier(.2,1.25,.4,1); position: absolute; top: 0; }
+.toast > svg { color: var(--green); }
+.toast.neutral > svg { color: var(--l2); }
+.toast div { min-width: 0; }
+.toast b { display: block; font-size: 15px; line-height: 20px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.toast i { display: block; font-style: normal; font-size: 13px; line-height: 17px; color: var(--l2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.toast.out { animation: toastOut .3s ease-in forwards; }
+@keyframes toastIn { from { transform: translateY(-70px) scale(.8); opacity: 0; } }
+@keyframes toastOut { to { transform: translateY(-50px) scale(.85); opacity: 0; } }
+
+/* ---------- Files and Mail ---------- */
+.files { position: absolute; inset: 0; background: var(--bg); --bbg: var(--bg); }
+.files .bh { top: 56px; }
+.files .scroll { top: 104px; }
+.files .lt { top: 104px; }
+.files .scroll.root { top: 150px; }
+.files .slot .view { background: var(--bg); }
+.mail { position: absolute; inset: 0; background: var(--bg); --fb: var(--bg); }
+.mail .body { position: absolute; top: 108px; left: 0; right: 0; bottom: 0; padding: 4px 20px 130px; }
+.mail h2 { font-size: 26px; line-height: 32px; font-weight: 700; margin: 0 0 14px; }
+.mfrom { display: flex; gap: 12px; align-items: center; padding-bottom: 14px; position: relative; }
+.mfrom::after { content: ""; position: absolute; left: 0; right: -20px; bottom: 0; height: 1px; background: var(--sep); transform: scaleY(.5); }
+.avatar { width: 42px; height: 42px; border-radius: 21px; background: linear-gradient(#a9b0bd, #7b8494); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 600; flex: none; }
+.mfrom .rt { flex: 1; min-width: 0; }
+.mfrom b { display: block; font-weight: 600; }
+.mfrom i { font-style: normal; font-size: 14px; color: var(--l2); }
+.mail .txt { padding: 16px 0; line-height: 24px; }
+.att { display: inline-flex; align-items: center; gap: 12px; padding: 12px 18px 12px 14px; border-radius: 18px; background: var(--paper); max-width: 100%; }
+.att:active { background: var(--fill); }
+.att .rt { min-width: 0; }
+.att b { display: block; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.att i { font-style: normal; font-size: 14px; color: var(--l2); }
+.auth { position: absolute; inset: 0 40px 140px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center; color: var(--l2); }
+.auth b { font-size: 22px; line-height: 28px; font-weight: 700; color: var(--lb); margin-top: 8px; }
+.auth p { margin: 0 0 12px; font-size: 15px; line-height: 20px; }
+@media (prefers-reduced-motion: reduce) { .phone *, .phone *::after { animation-duration: .01s !important; transition-duration: .01s !important; } }
+
+.tabbar.seltb { align-items: center; }
+.tabbar.seltb .sp { flex: 1; }
+.tabbar.seltb .tb { display: flex; gap: 6px; align-items: center; }
+
+
+/* =====================================================================
+   Settings mock: additions on top of the shared kit (kit.css = v2 style.css)
+   ===================================================================== */
+.phone.dark { --tile-hi: .16; --card: #1c1c1e; --bsheet-a: rgba(30,30,32,.97); --bsheet-b: rgba(30,30,32,.9); --bsheet-c: rgba(30,30,32,.5); --orange: #ff9230; --hdr: #fff; }
+.phone.light { --tile-hi: .2; --card: #fff; --bsheet-a: rgba(253,253,253,.98); --bsheet-b: rgba(252,252,252,.92); --bsheet-c: rgba(255,255,255,.5); --orange: #c96a00; --hdr: #000;
+  --brand-bg: linear-gradient(180deg, #ffe9a6 0%, #e6d49a 26%, #a7b093 58%, #5d8794 86%, #4c7888 100%); }
+.phone.dark { --brand-bg: radial-gradient(110% 52% at 50% 12%, rgba(255,122,40,.3), rgba(255,122,40,0) 62%), linear-gradient(180deg, #3d3625 0%, #24343c 52%, #101a20 100%); }
+
+/* ---------- launch scene, as in the real app: card, icon over its edge, embedded browser ---------- */
+.lz { position: absolute; inset: 0; background: var(--brand-bg); overflow: hidden; }
+.lz-card { position: absolute; left: 36px; right: 36px; top: 97px; height: 420px; border-radius: 44px; background: var(--card); box-shadow: 0 10px 40px rgba(0,0,0,.1); }
+.lz-icon { position: absolute; left: 50%; top: 73px; width: 72px; height: 72px; margin-left: -36px; border-radius: 22.4%; background: var(--zf-icon) center/cover; box-shadow: 0 12px 22px rgba(0,0,0,.2), 0 0 0 .5px rgba(0,0,0,.14); }
+.lz-title { position: absolute; left: 0; right: 0; top: 172px; text-align: center; font-size: 58px; line-height: 66px; font-weight: 650; letter-spacing: -.01em; color: var(--lb); margin: 0; }
+.lz-browser { position: absolute; left: 8px; right: 8px; top: 331px; bottom: 8px; border-radius: 40px 40px 50px 50px; overflow: hidden;
+  background: linear-gradient(180deg, var(--bsheet-a) 0%, var(--bsheet-b) 62%, var(--bsheet-c) 100%); -webkit-backdrop-filter: blur(24px) saturate(1.6); backdrop-filter: blur(24px) saturate(1.6);
+  box-shadow: 0 -6px 30px rgba(0,0,0,.12), inset 0 0 0 .5px var(--gedge), inset 0 1px 0 var(--ghi); }
+.lz-bar { position: absolute; top: 12px; left: 8px; right: 12px; height: 44px; display: flex; align-items: center; gap: 8px; }
+.lz-bar .ttl { display: inline-flex; align-items: center; gap: 7px; font-size: 20px; font-weight: 700; margin-left: 6px; }
+.lz-bar .ttl i { width: 17px; height: 17px; border-radius: 9px; background: var(--fill); display: inline-flex; align-items: center; justify-content: center; color: var(--l2); }
+.lz-bar .gb.gf, .lz-bar .gg { background: var(--fill3); }
+.lz-bar .gg .gb { width: 48px; }
+.lz-grid { position: absolute; top: 76px; left: 6px; right: 6px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 34px 0; }
+.lz-grid .cell b { font-size: 15px; line-height: 19px; margin-top: 8px; }
+.lz-grid .cell i { font-size: 13px; line-height: 17px; }
+.lz-grid .cell .th { height: 74px; }
+.lz-tabs { position: absolute; left: 64px; right: 64px; bottom: 14px; height: 56px; border-radius: 28px; padding: 4px; display: flex; }
+.lz-tabs .tab { font-size: 10px; }
+.lz-tabs .tsel { width: calc((100% - 8px) / 3); }
+
+/* ---------- the Settings sheet (Zforge) ---------- */
+.shl { position: absolute; inset: 0; z-index: 20; }
+.shl .dimr { animation: fadeIn .3s ease; }
+.shl .sheet { position: absolute; animation: sheetIn .5s cubic-bezier(.2,.95,.25,1); }
+.shl.out { pointer-events: none; }
+.shl.out .dimr { animation: fadeOut .28s ease forwards; }
+.shl.out .sheet { animation: sheetOut .3s cubic-bezier(.5,0,.8,.4) forwards; }
+.set { position: absolute; inset: 0; }
+.set .pages .scroll { padding: 74px 0 56px; }
+.slot.hd { bottom: auto; height: 68px; z-index: 6; pointer-events: none; }
+.slot.hd::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 84px; background: linear-gradient(var(--sheetbg) 0, var(--sheetbg) 58%, color-mix(in srgb, var(--sheetbg) 0%, transparent)); border-radius: 38px 38px 0 0; }
+.sheet .slot.hd > .view { background: none; pointer-events: none; }
+.slot.hd button { pointer-events: auto; }
+.nb { position: absolute; inset: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, auto) minmax(0, 1fr); align-items: center; padding: 0 14px; gap: 8px; }
+.nb > b { text-align: center; font-size: 17px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nb .nl, .nb .nr { display: flex; gap: 8px; align-items: center; }
+.nb .nr { justify-content: flex-end; }
+.nb .tb { padding: 0 15px; }
+.nb .tb.plain { background: var(--fill3); font-weight: 500; }
+
+/* sections: header, inset group, footer */
+.sec { margin: 0 0 24px; }
+.sh { font-size: 16px; line-height: 21px; font-weight: 650; color: var(--hdr); padding: 0 32px 8px; margin: 0; }
+.ft { font-size: 13px; line-height: 18px; color: var(--l2); padding: 8px 32px 0; margin: 0; }
+.ft + .ft { padding-top: 6px; }
+.ft.red { color: var(--red); }
+.ft.warn { display: flex; gap: 7px; align-items: flex-start; }
+.ft.warn svg { color: var(--orange); margin-top: 1px; }
+.grp { background: var(--cell); border-radius: 26px; margin: 0 16px; overflow: hidden; position: relative; }
+.r { min-height: 52px; width: 100%; display: flex; align-items: center; gap: 12px; padding: 7px 16px; position: relative; text-align: left; background: var(--cell); }
+.r::before { content: ""; position: absolute; left: 16px; right: 0; top: 0; height: 1px; background: var(--sep); transform: scaleY(.5); transform-origin: top; }
+.r.hasTile::before { left: 58px; }
+.grp > :first-child::before, .grp > :first-child > .r::before, .grp > .sld:first-child::before { display: none; }
+button.r:active, .r.tap:active { background: color-mix(in srgb, var(--cell) 100%, transparent); filter: brightness(.94); }
+.phone.dark button.r:active, .phone.dark .r.tap:active { filter: brightness(1.25); }
+.r .t { flex: 1 1 auto; min-width: 0; }
+.r .t > span { display: block; }
+.r .t > i { display: block; font-style: normal; font-size: 13px; line-height: 17px; color: var(--l2); margin-top: 1px; }
+.r .t > i.warn { color: var(--orange); }
+.r .v { flex: 0 1 auto; min-width: 0; color: var(--l2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: right; display: inline-flex; align-items: center; gap: 6px; justify-content: flex-end; }
+.r .v > span { overflow: hidden; text-overflow: ellipsis; }
+.r .v.wrap { white-space: normal; flex: 0 1 62%; font-size: 15px; line-height: 20px; display: block; }
+.r .v.link { color: var(--ac); }
+.r .chev, .r .ext { color: var(--l3); flex: none; }
+.r .ck2 { color: var(--ac); flex: none; width: 20px; display: inline-flex; justify-content: center; }
+.r.btn { color: var(--ac); }
+.r.btn.red { color: var(--red); }
+.r.off, .r.btn.off, .r.btn.red.off { color: var(--l3); pointer-events: none; }
+.r.off .t > i, .r.off .v { color: var(--l3); }
+.r.muted { color: var(--l2); }
+.r input { flex: 1; min-width: 0; text-align: right; height: 38px; }
+.r input.left { text-align: left; }
+.r input::placeholder { color: var(--l3); }
+.r .unit { color: var(--l2); flex: none; margin-left: -6px; }
+.tile { width: 30px; height: 30px; border-radius: 8px; flex: none; display: inline-flex; align-items: center; justify-content: center; color: #fff; background: linear-gradient(180deg, color-mix(in srgb, var(--tc) 82%, #fff), var(--tc)); box-shadow: inset 0 0 0 .5px rgba(255,255,255,var(--tile-hi)); }
+.badge { display: inline-block; vertical-align: 1px; margin-left: 7px; font-size: 12px; line-height: 16px; font-weight: 600; color: var(--ac); background: color-mix(in srgb, var(--ac) 16%, transparent); border-radius: 9px; padding: 1px 8px; }
+.sw { cursor: pointer; }
+.sw.dis { opacity: .45; }
+@keyframes rowIn { from { opacity: 0; transform: translateY(-8px); } }
+.r.rin, .sld.rin { animation: rowIn .28s ease; }
+
+/* swipe to delete, Edit mode */
+.swr { position: relative; overflow: hidden; background: var(--cell); }
+.swr::before { content: ""; position: absolute; left: 16px; right: 0; top: 0; height: 1px; background: var(--sep); transform: scaleY(.5); transform-origin: top; z-index: 2; }
+.swr.hasIcon::before { left: 62px; }
+.swr > .r::before { display: none; }
+.swa { position: absolute; right: 0; top: 0; bottom: 0; width: 170px; padding-left: 74px; color: #fff; font-weight: 500; display: flex; align-items: center; justify-content: center; background: var(--red); visibility: hidden; transition: visibility 0s .3s; }
+.swr.open .swa, .swr.drag .swa { visibility: visible; transition: none; }
+.swr > .r { transition: transform .3s cubic-bezier(.25,1,.3,1); touch-action: pan-y; }
+.swr.open > .r { transform: translateX(-96px); }
+.swr.rm { animation: rowOut .3s ease forwards; }
+@keyframes rowOut { from { max-height: 64px; opacity: 1; } to { max-height: 0; opacity: 0; } }
+.em { width: 0; overflow: hidden; flex: none; display: inline-flex; align-items: center; color: var(--red); transition: width .3s cubic-bezier(.25,1,.3,1), margin .3s cubic-bezier(.25,1,.3,1); margin-right: -12px; height: 38px; }
+.editing .em { width: 26px; margin-right: 0; }
+.fic { width: 34px; flex: none; display: inline-flex; justify-content: center; }
+
+/* size slider: logarithmic track with a tick and a label per doubling, as on the Mac */
+.sld { padding: 11px 16px 10px; position: relative; background: var(--cell); }
+.sld::before { content: ""; position: absolute; left: 16px; right: 0; top: 0; height: 1px; background: var(--sep); transform: scaleY(.5); transform-origin: top; }
+.sld .top { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+.sld .top span:last-child { color: var(--l2); font-variant-numeric: tabular-nums; }
+.sl { position: relative; height: 38px; margin: 4px 19px 0; touch-action: none; cursor: pointer; outline: none; }
+.sl .trk { position: absolute; left: -19px; right: -19px; top: 16px; height: 6px; border-radius: 3px; background: var(--fill); overflow: hidden; }
+.sl .trk u { position: absolute; left: 0; top: 0; bottom: 0; background: var(--ac); width: calc(19px + (100% - 38px) * var(--p)); }
+.sl .kn { position: absolute; top: 7px; left: calc(100% * var(--p)); width: 38px; height: 24px; margin-left: -19px; border-radius: 12px; background: #fff; box-shadow: 0 .5px 4px rgba(0,0,0,.14), 0 4px 10px rgba(0,0,0,.14), 0 0 0 .5px rgba(0,0,0,.05); transition: transform .2s; }
+.sl.drag .kn { transform: scale(1.12); }
+.sl:focus-visible .kn { box-shadow: 0 0 0 3px color-mix(in srgb, var(--ac) 55%, transparent), 0 4px 10px rgba(0,0,0,.14); }
+.tks { position: relative; height: 22px; margin: 0 19px; }
+.tks i { position: absolute; top: 0; width: 2px; height: 2px; margin-left: -1px; border-radius: 1px; background: var(--l3); }
+.tks i.maj { background: var(--l2); }
+.tks b { position: absolute; top: 6px; transform: translateX(-50%); font-size: 10.5px; line-height: 14px; font-weight: 500; color: var(--l2); white-space: nowrap; letter-spacing: 0; }
+.tks b.first { transform: translateX(-19px); }
+.tks b.last { transform: translateX(calc(-100% + 19px)); }
+
+
+/* ---------- simulated system app (iPhone Settings) ---------- */
+.sys { position: absolute; inset: 0; background: var(--sheetbg); }
+.phone.dark .sys { background: #000; }
+.crumb2 { position: absolute; top: 37px; left: 30px; z-index: 210; display: inline-flex; align-items: center; gap: 3px; font-size: 12px; line-height: 16px; font-weight: 600; color: var(--lb); }
+.sys .nav .mid { font-size: 17px; }
+.sys .scroll { position: absolute; top: 108px; left: 0; right: 0; bottom: 0; padding: 8px 0 150px; }
+.sys .hero2 { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 4px 0 22px; }
+.sys .hero2 .appicon { width: 64px; height: 64px; box-shadow: 0 4px 12px rgba(0,0,0,.2); }
+.sys .hero2 b { font-size: 22px; font-weight: 700; }
+.simcap { position: absolute; left: 20px; right: 20px; bottom: 30px; border-radius: 24px; padding: 12px 16px; font-size: 13px; line-height: 18px; text-align: center; z-index: 9; }
+.simcap b { display: block; font-size: 14px; font-weight: 600; }
+.simcap span { color: var(--l2); }
+.alert .ab.st .abtn { min-height: 48px; }
+
+.phone.crumbed .status b { top: 13px; }
+.r .v > svg { flex: none; color: var(--l2); }
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="fit"><div class="device">
+    <div class="phone dark" id="phone">
+      <div id="screen">
+        <div id="apps"></div>
+        <div id="ovs"></div>
+        <div id="toasts"></div>
+      </div>
+      <div class="status"><b>9:41</b><span id="status-icons"></span></div>
+      <div class="island"></div>
+      <div class="homeind"></div>
+    </div>
+  </div></div>
+  <aside class="panel">
+    <h3>Zforge for iPhone: Settings</h3>
+    <p class="sub">Interactive mock · iOS 26 · iPhone 17 Pro (402 × 874 pt)</p>
+    <div class="ctl"><span>Appearance</span><div class="segp" id="themeseg"><button data-theme="dark">Dark</button><button data-theme="light">Light</button></div></div>
+    <div class="ctl"><span>State</span><button class="pbtn" id="reset">Reset</button></div>
+    <div class="now" id="now"><span class="who"></span><span class="txt"></span></div>
+    <h4>Things to try</h4>
+    <ol>
+      <li>Tap the <b>gear</b> next to ⋯ in the browser’s bar. Settings opens as a sheet; <b>Done</b> closes it.</li>
+      <li>On the first page, choose what happens to <b>archives from other apps</b> and where <b>Extract</b> writes.</li>
+      <li><b>View Options</b>: change the default view, drag the preview size sliders (arrow keys work too) and turn on previews on removable drives.</li>
+      <li><b>Compression › Add Profile</b>: rename it, set <b>Archive format</b> to 7z and <b>Compression level</b> to Ultra, open <b>Dictionary size</b> to see the iPhone cap, turn on <b>Protect with password</b>. Then make it the <b>Default compression profile</b>, duplicate it and delete it.</li>
+      <li><b>Allowed Folders</b>: drag a row to the left, or use <b>Edit</b>, to remove one folder. <b>Forget All Allowed Folders</b> asks first.</li>
+      <li><b>Background &amp; Notifications</b>: turn off background work to see what depends on it.</li>
+      <li>Further down the first page: the <b>Spotlight and Siri</b> and <b>Files</b> switches, and <b>System Options</b>, which jumps to the iPhone Settings app (Language, Version, Acknowledgments). Tap <b>◀ Zforge</b> to return.</li>
+    </ol>
+    <p class="small">Profiles, previews, the Files location, background work, Live Activities and notifications are planned for iPhone, not implemented. The dictionary limit and memory figures are placeholders. The note above says what each screen is.</p>
+  </aside>
+</div>
+<script>
+(() => {
+'use strict';
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+let uid = 0;
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* ================= SF Symbols (inline approximations, 24 pt grid) ================= */
+const dot = (x, y, r = 1.25) => `<circle cx="${x}" cy="${y}" r="${r}" fill="currentColor" stroke="none"/>`;
+const kdot = (x, y, r = 1.25) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#000" stroke="none"/>`;
+const FOLDER_D = 'M2.6 7.1a2.6 2.6 0 0 1 2.6-2.6h3.9c.7 0 1.4.3 1.9.8l1.3 1.4h6.5a2.6 2.6 0 0 1 2.6 2.6v7.6a2.6 2.6 0 0 1-2.6 2.6H5.2a2.6 2.6 0 0 1-2.6-2.6z';
+const BOX = '<rect x="2.8" y="4" width="18.4" height="4.8" rx="1.5"/><path d="M4.2 8.8v8.6A2.6 2.6 0 0 0 6.8 20h10.4a2.6 2.6 0 0 0 2.6-2.6V8.8"/>';
+const DOC_D = 'M7 2.8h6.6L19 8.2v10.6a2.4 2.4 0 0 1-2.4 2.4H7a2.4 2.4 0 0 1-2.4-2.4V5.2A2.4 2.4 0 0 1 7 2.8z';
+const DOC_FOLD = '<path d="M13.4 3v3.2a2.2 2.2 0 0 0 2.2 2.2h3.2"/>';
+const SEAL = (() => {
+  const n = 8, p = (a, r) => `${(12 + r * Math.cos(a)).toFixed(2)} ${(12 + r * Math.sin(a)).toFixed(2)}`;
+  let d = '';
+  for (let i = 0; i < n; i++) {
+    const a0 = (i / n) * 2 * Math.PI - Math.PI / 2, a1 = ((i + .5) / n) * 2 * Math.PI - Math.PI / 2, a2 = ((i + 1) / n) * 2 * Math.PI - Math.PI / 2;
+    if (i === 0) d += `M${p(a0, 8.6)}`;
+    d += `Q${p(a1, 11.6)} ${p(a2, 8.6)}`;
+  }
+  return `<path d="${d}z"/>`;
+})();
+const SYM = {
+  'chevron.left': '<path d="M14.6 4.8L7.4 12l7.2 7.2"/>',
+  'chevron.right': '<path d="M9.4 4.8l7.2 7.2-7.2 7.2"/>',
+  'chevron.down': '<path d="M4.8 9l7.2 7.2L19.2 9"/>',
+  'chevron.updown': '<path d="M7.8 9.2L12 5l4.2 4.2M7.8 14.8L12 19l4.2-4.2"/>',
+  'ellipsis': dot(5, 12, 1.8) + dot(12, 12, 1.8) + dot(19, 12, 1.8),
+  'magnifyingglass': '<circle cx="10.4" cy="10.4" r="6.6"/><path d="M15.3 15.3l5.2 5.2"/>',
+  'clock.fill': { f: '<circle cx="12" cy="12" r="9.6"/>', k: '<path d="M12 6.6V12l3.7 2.3"/>', kw: 1.9 },
+  'folder.fill': { f: `<path d="${FOLDER_D}"/>`, k: '' },
+  'folder': `<path d="${FOLDER_D}"/>`,
+  'folder.person': { f: `<path d="${FOLDER_D}"/>`, k: kdot(12, 11.4, 1.9) + '<path d="M8.5 17.2c.3-2 1.6-3 3.5-3s3.200 1 3.500 3z" fill="#000" stroke="none"/>' },
+  'share': '<path d="M12 14.6V3.2M8.2 6.9L12 3.1l3.800 3.800"/><path d="M8.3 9.800H7a2.400 2.400 0 0 0-2.400 2.400v6.400A2.400 2.400 0 0 0 7 21h10a2.400 2.400 0 0 0 2.400-2.400v-6.400A2.400 2.400 0 0 0 17 9.800h-1.300"/>',
+  'plus': '<path d="M12 4.6v14.800M4.6 12h14.800"/>',
+  'xmark': '<path d="M5.8 5.8l12.400 12.400M18.200 5.800L5.800 18.200"/>',
+  'checkmark': '<path d="M4.6 12.900l4.900 4.900L19.400 6.400"/>',
+  'info.circle': '<circle cx="12" cy="12" r="9"/><path d="M12 11v5.600"/>' + dot(12, 7.6, 1.15),
+  'checkmark.seal': SEAL + '<path d="M8.400 12.200l2.500 2.500 4.700-5.100"/>',
+  'archivebox': BOX + '<path d="M9.600 12.600h4.800"/>',
+  'extract': BOX + '<path d="M12 17.100v-5.500M9.600 13.800l2.400-2.400 2.400 2.400"/>',
+  'compress': BOX + '<path d="M12 11.500V17M9.600 14.800l2.400 2.400 2.400-2.400"/>',
+  'doc.zipper': `<path d="${DOC_D}"/>${DOC_FOLD}<path d="M10.400 6.300h1.800M12.200 8.500h-1.800M10.400 10.700h1.800" stroke-width="1.5"/><rect x="9.900" y="12.900" width="2.800" height="4.300" rx="1" stroke-width="1.5"/>`,
+  'doc': `<path d="${DOC_D}"/>${DOC_FOLD}`,
+  'list.bullet': '<path d="M9 6.500h11.200M9 12h11.200M9 17.500h11.200"/>' + dot(4.3, 6.5, 1.3) + dot(4.3, 12, 1.3) + dot(4.3, 17.5, 1.3),
+  'square.grid.2x2': '<rect x="3.800" y="3.800" width="6.900" height="6.900" rx="1.800"/><rect x="13.300" y="3.800" width="6.900" height="6.900" rx="1.800"/><rect x="3.800" y="13.300" width="6.900" height="6.900" rx="1.800"/><rect x="13.300" y="13.300" width="6.900" height="6.900" rx="1.800"/>',
+  'gallery': '<rect x="3" y="3.800" width="18" height="10.600" rx="2.600"/><rect x="3" y="17.200" width="4.200" height="3.400" rx="1"/><rect x="9.900" y="17.200" width="4.200" height="3.400" rx="1"/><rect x="16.800" y="17.200" width="4.200" height="3.400" rx="1"/>',
+  'trash': '<path d="M4.400 6.600h15.200M9.400 6.600V5.200a1.700 1.700 0 0 1 1.700-1.700h1.800a1.700 1.700 0 0 1 1.700 1.700v1.400"/><path d="M6.200 6.800l.8 11.800a2.200 2.200 0 0 0 2.200 2h5.600a2.200 2.200 0 0 0 2.200-2l.8-11.800M10 10.600v6M14 10.600v6"/>',
+  'pencil': '<path d="M4 20l1.100-4.500L16.400 4.200a2.200 2.200 0 0 1 3.100 3.100L8.500 18.900z"/><path d="M14.600 6l3.200 3.200"/>',
+  'duplicate': '<rect x="8.200" y="8.200" width="12.300" height="12.300" rx="2.800"/><path d="M15.800 8V6.300a2.800 2.800 0 0 0-2.800-2.800H6.300a2.800 2.800 0 0 0-2.800 2.800V13a2.800 2.800 0 0 0 2.800 2.800H8M14.350 11.600v5.500M11.600 14.350h5.500"/>',
+  'copy': '<rect x="8.400" y="7.400" width="11" height="13.600" rx="2.400"/><path d="M15.600 7.200V5.400A2.400 2.400 0 0 0 13.200 3H7a2.400 2.400 0 0 0-2.400 2.400v8.800A2.400 2.400 0 0 0 7 16.600h1.200"/>',
+  'paste': '<rect x="5" y="4.600" width="14" height="16.400" rx="2.600"/><rect x="8.800" y="2.800" width="6.400" height="3.800" rx="1.400"/>',
+  'tag': '<path d="M3.800 5.600a1.800 1.800 0 0 1 1.800-1.800h5.700c.5 0 1 .2 1.300.5l7.300 7.300a1.800 1.800 0 0 1 0 2.600l-5.700 5.700a1.800 1.800 0 0 1-2.600 0l-7.300-7.300a1.800 1.800 0 0 1-.5-1.300z"/>' + dot(8.2, 8.2, 1.3),
+  'eye': '<path d="M2.400 12S5.900 5.600 12 5.600 21.600 12 21.600 12 18.100 18.400 12 18.400 2.400 12 2.400 12z"/><circle cx="12" cy="12" r="3.100"/>',
+  'lock.fill': { f: '<rect x="5.200" y="10.400" width="13.600" height="10.400" rx="2.600"/>', k: '', s: '<path d="M8.300 10.600V8a3.700 3.700 0 0 1 7.400 0v2.600" stroke-width="2.100"/>' },
+  'icloud': '<path d="M7.200 18.600a4.300 4.300 0 0 1-.8-8.500 5.900 5.900 0 0 1 11.400 1.200 3.700 3.700 0 0 1-.4 7.300z"/>',
+  'iphone': '<rect x="6.600" y="2.600" width="10.800" height="18.800" rx="2.800"/><path d="M10.600 5.400h2.800"/>',
+  'externaldrive': '<rect x="2.800" y="12.600" width="18.400" height="6.600" rx="2.200"/><path d="M4.600 12.800l2.200-6.200a1.800 1.800 0 0 1 1.700-1.200h7a1.800 1.800 0 0 1 1.700 1.200l2.200 6.200"/>' + dot(17.2, 15.9, 1),
+  'arrow.down.circle': '<circle cx="12" cy="12" r="9"/><path d="M12 7.600v8.600M8.600 13l3.400 3.400 3.400-3.400"/>',
+  'warn.fill': { f: '<path d="M10.200 3.900a2.100 2.100 0 0 1 3.600 0l7.900 13.700a2.100 2.100 0 0 1-1.800 3.100H4.100a2.100 2.100 0 0 1-1.800-3.100z"/>', k: '<path d="M12 9v5"/>' + kdot(12, 17.3, 1.2), kw: 2 },
+  'xmark.octagon.fill': { f: '<path d="M8.600 2.600h6.800a1.600 1.600 0 0 1 1.100.5l4.400 4.400a1.600 1.600 0 0 1 .5 1.100v6.800a1.600 1.600 0 0 1-.5 1.100l-4.400 4.400a1.600 1.600 0 0 1-1.100.5H8.600a1.600 1.600 0 0 1-1.100-.5l-4.400-4.400a1.600 1.600 0 0 1-.5-1.100V8.600a1.600 1.600 0 0 1 .5-1.100l4.400-4.400a1.600 1.600 0 0 1 1.100-.5z"/>', k: '<path d="M8.800 8.800l6.400 6.400M15.200 8.800l-6.400 6.400"/>', kw: 2 },
+  'checkmark.circle.fill': { f: '<circle cx="12" cy="12" r="9.800"/>', k: '<path d="M7.600 12.400l3 3 5.800-6.400"/>', kw: 2.1 },
+  'paperclip': '<path d="M19.400 11.200l-7.300 7.300a4.600 4.600 0 0 1-6.500-6.500l7.900-7.900a3.100 3.100 0 0 1 4.400 4.400l-7.700 7.700a1.600 1.600 0 0 1-2.300-2.300l6.900-6.900"/>',
+  'reply': '<path d="M9.600 5.200L3.400 11l6.200 5.800v-3.500c5.200-.2 8.600 1.400 10.800 5.200-.5-6.200-4.200-10-10.800-10.400z"/>',
+  'compose': '<path d="M11.400 4.600H7a2.600 2.600 0 0 0-2.600 2.600V17A2.600 2.600 0 0 0 7 19.600h9.800a2.600 2.600 0 0 0 2.600-2.600v-4.400"/><path d="M10 14l.7-3.200 8-8a1.800 1.800 0 0 1 2.500 2.500l-8 8z"/>',
+  'airdrop': dot(12, 13.4, 1.7) + '<path d="M8.400 16.400a5.200 5.200 0 1 1 7.200 0M5.600 19a9 9 0 1 1 12.800 0"/>',
+  'message.fill': { f: '<path d="M12 3.800c5 0 9 3.300 9 7.500s-4 7.500-9 7.500c-.9 0-1.800-.1-2.600-.3-1.300 1-2.900 1.600-4.700 1.700.9-.9 1.500-2 1.700-3.200C4.300 15.600 3 13.600 3 11.300c0-4.200 4-7.500 9-7.500z"/>', k: '' },
+  'envelope.fill': { f: '<rect x="2.600" y="5" width="18.800" height="14" rx="2.800"/>', k: '<path d="M3.400 7.400l8.600 6.400 8.600-6.400"/>', kw: 1.6 },
+  'note': '<path d="M6 9.500h12M6 13.500h12M6 17.500h7"/>',
+  'chart': '<path d="M6 19v-7M12 19V5M18 19v-4.500" stroke-width="3.200"/>',
+  'display': '<rect x="3" y="4.500" width="18" height="11.500" rx="2"/><path d="M12 16v3.500M8 19.500h8"/>',
+  'owl': '<circle cx="8.300" cy="11" r="3.300"/><circle cx="15.700" cy="11" r="3.300"/><path d="M10.800 16.500l1.200 1.700 1.200-1.700"/>',
+  'photo': '<rect x="3" y="5" width="18" height="14" rx="2.800"/><path d="M4 16.500l4.500-4.500 3.500 3.500 2.500-2.500 5.500 5.500"/>' + dot(15.5, 9.3, 1.3),
+};
+function sym(name, size = 22, o = {}) {
+  const d = SYM[name];
+  let body;
+  if (typeof d === 'string') body = d;
+  else {
+    const id = 'm' + (++uid);
+    body = `<defs><mask id="${id}" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect width="24" height="24" fill="#fff"/><g fill="none" stroke="#000" stroke-width="${d.kw || 2}" stroke-linecap="round" stroke-linejoin="round">${d.k}</g></mask></defs><g mask="url(#${id})" fill="currentColor" stroke="none">${d.f}</g>${d.s || ''}`;
+  }
+  return `<svg class="sf" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${o.w || 1.9}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"${o.c ? ` style="color:${o.c}"` : ''}>${body}</svg>`;
+}
+const STATUS = `<svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="7.500" width="3" height="4.500" rx=".8"/><rect x="5" y="5" width="3" height="7" rx=".8"/><rect x="10" y="2.500" width="3" height="9.500" rx=".8"/><rect x="15" y="0" width="3" height="12" rx=".8"/></svg>
+<svg width="17" height="12" viewBox="0 0 17 12" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M1.200 4.300a10.400 10.400 0 0 1 14.600 0" stroke-width="2"/><path d="M3.900 7a6.600 6.600 0 0 1 9.200 0" stroke-width="2"/><circle cx="8.500" cy="10.100" r="1.500" fill="currentColor" stroke="none"/></svg>
+<svg width="27" height="13" viewBox="0 0 27 13" fill="none"><rect x=".5" y=".5" width="23" height="12" rx="3.800" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="20" height="9" rx="2.400" fill="currentColor"/><path d="M25 4.500v4c.8-.3 1.500-1.100 1.500-2s-.7-1.700-1.500-2z" fill="currentColor" opacity=".45"/></svg>`;
+
+const setOf = n => n;
+function docSvg(kind) {
+  const page = '<path d="M4.500 0H27l13 13v33.500a4.500 4.500 0 0 1-4.500 4.500h-31A4.500 4.500 0 0 1 0 46.500v-42A4.500 4.500 0 0 1 4.500 0z" fill="#fff"/><path d="M27 0l13 13h-8.500A4.500 4.500 0 0 1 27 8.500z" fill="#d4d4da"/>';
+  const line = (y, w = 26) => `<rect x="7" y="${y}" width="${w}" height="1.800" rx=".9" fill="#c3c3ca"/>`;
+  let c = '';
+  if (kind === 'zip') {
+    for (let i = 0; i < 6; i++) c += `<rect x="${i % 2 ? 20 : 16}" y="${4 + i * 4}" width="4" height="2.400" rx=".6" fill="#8e8e93"/>`;
+    c += '<rect x="15.500" y="29" width="9" height="11" rx="2.500" fill="none" stroke="#8e8e93" stroke-width="1.800"/><rect x="18.200" y="32.500" width="3.600" height="4.500" rx="1" fill="#8e8e93"/>';
+  } else if (kind === 'pdf') {
+    c = '<rect x="7" y="17" width="15" height="3" rx="1" fill="#8e8e93"/><rect x="7" y="24" width="11" height="9" rx="1.500" fill="#cfdcee"/>' + [24, 28, 32].map(y => `<rect x="21" y="${y}" width="12" height="1.800" rx=".9" fill="#c3c3ca"/>`).join('') + line(37) + line(41, 18);
+  } else if (kind === 'text') {
+    c = [18, 22.5, 27, 31.5, 36, 40.5].map((y, i) => line(y, i === 5 ? 15 : 26)).join('');
+  } else if (kind === 'sheet') {
+    c = '<rect x="7" y="18" width="26" height="4.500" rx="1" fill="#34c759"/>' + [25, 29.5, 34, 38.5].map(y => `<rect x="7" y="${y}" width="7.500" height="2.800" fill="#d5d5db"/><rect x="16.200" y="${y}" width="7.500" height="2.800" fill="#e3e3e8"/><rect x="25.500" y="${y}" width="7.500" height="2.800" fill="#e3e3e8"/>`).join('');
+  } else if (kind === 'font') {
+    c = '<text x="20" y="38" text-anchor="middle" font-size="15" font-weight="700" fill="#48484a" font-family="Georgia,serif">Aa</text>';
+  } else if (kind === 'code') {
+    c = '<text x="20" y="37" text-anchor="middle" font-size="13" font-weight="600" fill="#8e8e93" font-family="ui-monospace,Menlo,monospace">{ }</text>';
+  }
+  return `<svg viewBox="0 0 40 51">${page}${c}</svg>`;
+}
+function ftype(n) {
+  if (n.type === 'archive') return /\.zip$/i.test(setOf(n).name) ? 'zip' : 'zfdoc';
+  const ext = (n.name.split('.').pop() || '').toLowerCase();
+  return ({ pdf: 'pdf', txt: 'text', md: 'text', csv: 'sheet', numbers: 'sheet', json: 'code', otf: 'font' })[ext] || 'text';
+}
+function sysFolder(n, w) {
+  const id = 'fg' + (++uid);
+  let badge = '';
+  if (n.app) badge = n.app.zf ? '<i class="fb zf"></i>' : `<i class="fb" style="background:${n.app.color}">${sym(n.app.glyph, Math.max(9, Math.round(w * .27)), { w: 2.3 })}</i>`;
+  else if (n.glyph) badge = `<i class="fg">${sym(n.glyph, Math.round(w * .36), { w: 2.1 })}</i>`;
+  return `<span class="sysf" style="--w:${w}px"><svg viewBox="0 0 64 52"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#73c6ff"/><stop offset="1" stop-color="#3b9df6"/></linearGradient></defs><path d="M3 9a6 6 0 0 1 6-6h14.200c1.700 0 3.300.7 4.400 2l2.400 2.800H55a6 6 0 0 1 6 6V22H3z" fill="#2c8de8"/><rect x="3" y="12.500" width="58" height="36.500" rx="6.500" fill="url(#${id})"/></svg>${badge}</span>`;
+}
+/* ctx 'zf' = inside an archive (Zforge draws the stamped folder); otherwise the system draws the icon */
+function icon(n, w, ctx) {
+  if (n.type === 'folder') return ctx === 'zf' ? `<span class="zfolder" style="--w:${w}px"></span>` : sysFolder(n, w);
+  if (n.g != null) return `<span class="thumb" style="--w:${w}px">${scene(n.g)}</span>`;
+  const k = ftype(n), dw = Math.round(w * .72);
+  return `<span class="doc" style="--w:${dw}px">${docSvg(k === 'zfdoc' ? '' : k)}${k === 'zfdoc' ? '<i class="zfi"></i>' : ''}</span>`;
+}
+/* ================= handlers, morphing renderer, slots ================= */
+const screenEl = $('#screen');
+let handlers = [];
+const H = fn => { handlers.push(fn); return handlers.length - 1; };
+const on = fn => `data-h="${H(fn)}"`;
+const lp = (fn, menu) => `data-h="${H(fn)}" data-lp="${H(menu)}"`;
+
+function morph(a, b) {
+  if (a.nodeType !== b.nodeType || a.nodeName !== b.nodeName) { a.replaceWith(b); return; }
+  if (a.nodeType === 3) { if (a.data !== b.data) a.data = b.data; return; }
+  if (a.nodeType !== 1) return;
+  for (const at of [...a.attributes]) if (!b.hasAttribute(at.name) && at.name !== 'style') a.removeAttribute(at.name);
+  for (const at of [...b.attributes]) if (a.getAttribute(at.name) !== at.value) a.setAttribute(at.name, at.value);
+  if (!b.hasAttribute('style') && a.hasAttribute('style') && !a.classList.contains('slot')) a.removeAttribute('style');
+  if (a.classList.contains('slot')) { setSlot(a, b.dataset.key, b.innerHTML, b.dataset.anim); return; }
+  if (a.tagName === 'INPUT') { const v = b.getAttribute('value') || ''; if (a.value !== v && document.activeElement !== a) a.value = v; return; }
+  if (a.namespaceURI !== 'http://www.w3.org/1999/xhtml') { if (a.innerHTML !== b.innerHTML) a.innerHTML = b.innerHTML; return; }
+  morphKids(a, b);
+}
+function morphKids(a, b) {
+  const oc = [...a.childNodes], nc = [...b.childNodes], n = Math.min(oc.length, nc.length);
+  for (let i = 0; i < n; i++) morph(oc[i], nc[i]);
+  for (let i = n; i < oc.length; i++) oc[i].remove();
+  for (let i = n; i < nc.length; i++) a.appendChild(nc[i]);
+}
+function morphInto(el, html) {
+  const t = document.createElement('template');
+  t.innerHTML = html;
+  morphKids(el, t.content);
+  initSlots(el);
+}
+function initSlots(root) {
+  root.querySelectorAll('.slot').forEach(s => {
+    if (s._cur) return;
+    const v = document.createElement('div');
+    v.className = 'view';
+    v.append(...s.childNodes);
+    s.appendChild(v);
+    s._cur = v; s._key = s.dataset.key;
+  });
+}
+function setSlot(slot, key, html, anim) {
+  const cur = slot._cur;
+  if (cur && slot._key === key) { morphInto(cur, html); return; }
+  const v = document.createElement('div');
+  v.className = 'view';
+  v.innerHTML = html;
+  initSlots(v);
+  slot._key = key; slot._cur = v;
+  if (S.origin) { slot.style.setProperty('--ox', S.origin.x + 'px'); slot.style.setProperty('--oy', S.origin.y + 'px'); }
+  slot.appendChild(v);
+  if (!cur) return;
+  if (!anim || anim === 'none' || reduceMotion) { cur.remove(); return; }
+  cur.classList.add('out', 'out-' + anim);
+  v.classList.add('in-' + anim);
+  setTimeout(() => { cur.remove(); v.classList.remove('in-' + anim); }, 540);
+}
+const slot = (name, key, html, cls = '') => `<div class="slot ${cls}" data-slot="${name}" data-key="${esc(key)}" data-anim="${S.anim || 'fade'}">${html}</div>`;
+function relRect(el) {
+  const s = screenEl.getBoundingClientRect(), r = el.getBoundingClientRect(), k = screenEl.offsetWidth / s.width;
+  return { x: (r.left - s.left) * k, y: (r.top - s.top) * k, w: r.width * k, h: r.height * k };
+}
+const centerOf = el => { if (!el || !el.isConnected) return null; const r = relRect(el); return { x: r.x + r.w / 2, y: r.y + r.h / 2 }; };
+/* run a state change with a transition hint for the slots whose key changes */
+function go(anim, fn, el) { S.anim = anim; if (el) S.origin = centerOf(el) || S.origin; fn(); render(); }
+
+/* =====================================================================
+   Zforge for iPhone: in-app Settings (interactive mock).
+   kit.js (shared with the main iPhone mock) is concatenated before this file:
+   $, esc, plural, uid, SYM/sym, STATUS, docSvg/icon/sysFolder, the morphing
+   renderer, slots and go().
+   ===================================================================== */
+function scene() { return ''; }
+const APP_VERSION = '0.1.0 (28)';
+
+/* ---------- extra SF Symbol approximations ---------- */
+const GEAR = (() => {
+  const n = 8, ro = 9.9, ri = 8.1, step = 2 * Math.PI / n;
+  const p = (a, r) => `${(12 + r * Math.cos(a)).toFixed(2)} ${(12 + r * Math.sin(a)).toFixed(2)}`;
+  let d = '';
+  for (let i = 0; i < n; i++) {
+    const c = i * step - Math.PI / 2;
+    d += `${i ? 'L' : 'M'}${p(c - step * .29, ri)}L${p(c - step * .17, ro)}L${p(c + step * .17, ro)}L${p(c + step * .29, ri)}A${ri} ${ri} 0 0 1 ${p(c + step * .71, ri)}`;
+  }
+  const spokes = [-90, 30, 150].map(g => { const a = g * Math.PI / 180; return `M${p(a, 1.6)}L${p(a, 5.5)}`; }).join('');
+  return `<path d="${d}z" stroke-width="1.45"/><circle cx="12" cy="12" r="5.5" stroke-width="1.45"/><circle cx="12" cy="12" r="1.6" stroke-width="1.4"/><path d="${spokes}" stroke-width="1.4"/>`;
+})();
+Object.assign(SYM, {
+  'gear': GEAR,
+  'eye.fill': { f: '<path d="M1.6 12S5.5 5.2 12 5.2 22.4 12 22.4 12 18.5 18.8 12 18.8 1.6 12 1.6 12z"/>', k: '<circle cx="12" cy="12" r="3.5"/>', kw: 1.8 },
+  'key': '<circle cx="8.200" cy="8.400" r="4.300"/><path d="M11.300 11.500l8.500 8.500M16.300 16.500l2.300-2.300M18.900 19.100l1.500-1.500"/>',
+  'bell.fill': { f: '<path d="M12 2.600a6.200 6.200 0 0 0-6.200 6.200v3.400c0 1-.4 2-1.100 2.800l-.9 1c-.8.900-.2 2.300 1 2.300h14.400c1.200 0 1.800-1.400 1-2.300l-.9-1a4.200 4.200 0 0 1-1.100-2.800V8.800A6.200 6.200 0 0 0 12 2.600z"/><path d="M9.200 20a2.900 2.900 0 0 0 5.600 0z"/>', k: '' },
+  'arrow.up.forward': '<path d="M7 17L17 7M8.800 7H17v8.200"/>',
+  'minus.circle.fill': { f: '<circle cx="12" cy="12" r="10"/>', k: '<path d="M7.400 12h9.200"/>', kw: 2.3 },
+  'globe': '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-3.400 2.800-3.400 15.200 0 18M12 3c3.400 2.800 3.400 15.200 0 18"/>',
+  'backtri': '<path d="M16.500 5v14L6 12z" fill="currentColor" stroke-width="2"/>',
+});
+const TILE = { gray: '#8e8e93', blue: '#0a7aff', orange: '#ff9500', green: '#34c759', teal: '#30b0c7', indigo: '#5e5ce6', red: '#ff3b30' };
+const tile = (name, color, o = {}) => `<i class="tile" style="--tc:${TILE[color]}">${sym(name, o.s || 19, { w: o.w || 1.9 })}</i>`;
+const chev = () => `<span class="chev">${sym('chevron.right', 14, { w: 2.6 })}</span>`;
+const ext = () => `<span class="ext">${sym('arrow.up.forward', 15, { w: 2.4 })}</span>`;
+
+/* ---------- compression options, mirroring CompressionOptions.swift ---------- */
+const FORMATS = [['7z', '7z'], ['zip', 'ZIP'], ['tar', 'TAR'], ['xz', 'XZ'], ['bzip2', 'BZIP2'], ['gzip', 'GZIP'], ['wim', 'WIM']];
+const LEVELS = [[0, 'Store'], [1, 'Fastest'], [3, 'Fast'], [5, 'Normal'], [7, 'Maximum'], [9, 'Ultra']];
+const METHODS = { automatic: 'Automatic', lzma2: 'LZMA2', lzma: 'LZMA', deflate: 'Deflate', deflate64: 'Deflate64', bzip2: 'BZip2', copy: 'Store' };
+const DICTS = [1, 2, 4, 8, 16, 32, 64, 128, 256], FASTS = [32, 64, 128, 273], THREADS = [1, 2, 4, 8, 16, 32];
+const VOLUMES = [[10e6, '10 MB'], [100e6, '100 MB'], [700e6, '700 MB – CD'], [4e9, '4 GB – FAT32'], [4.7e9, '4.7 GB – DVD']];
+const ZIPENC = { aes256: 'AES-256', zipCrypto: 'ZipCrypto' };
+const fmtTitle = f => FORMATS.find(x => x[0] === f)[1];
+const levelTitle = l => (LEVELS.find(x => x[0] === l) || LEVELS[3])[1];
+const methodsOf = o => o.format === '7z' ? ['automatic', 'lzma2', 'lzma', 'bzip2', 'copy'] : o.format === 'zip' ? ['automatic', 'deflate', 'deflate64', 'bzip2', 'copy'] : ['automatic'];
+const SUP = {
+  level: o => o.format !== 'tar' && o.format !== 'wim',
+  dict: o => o.format === 'xz' || (o.format === '7z' && ['automatic', 'lzma', 'lzma2'].includes(o.method)),
+  fast: o => (o.format === '7z' && ['automatic', 'lzma', 'lzma2'].includes(o.method)) || (o.format === 'zip' && ['automatic', 'deflate', 'deflate64'].includes(o.method)),
+  threads: o => ['7z', 'zip', 'xz'].includes(o.format),
+  password: o => o.format === '7z' || o.format === 'zip',
+  volumes: o => o.format === '7z' || o.format === 'zip',
+};
+const newOptions = (x = {}) => ({ format: 'zip', level: 5, method: 'automatic', dictionaryMB: null, fastBytes: null, solid: true, threads: null, requiresPassword: false, encryptFileNames: true, zipEncryption: 'aes256', volumeSize: null, volCustom: false, ...x });
+function normalize(o) {
+  if (!methodsOf(o).includes(o.method)) o.method = 'automatic';
+  if (!SUP.dict(o)) o.dictionaryMB = null;
+  if (!SUP.fast(o)) o.fastBytes = null;
+  if (!SUP.threads(o)) o.threads = null;
+  if (!SUP.password(o)) { o.requiresPassword = false; o.encryptFileNames = false; }
+  if (!SUP.volumes(o)) { o.volumeSize = null; o.volCustom = false; }
+  return o;
+}
+function bytes(b) {
+  if (b >= 1e9) return `${+(b / 1e9).toFixed(2)} GB`;
+  const m = b / 1e6;
+  return `${Number.isInteger(m) ? m : +m.toFixed(1)} MB`;
+}
+/* “7z · Normal · LZMA2 · Solid · Password · Volumes of 700 MB”, as CompressionOptions.summary */
+function summary(o) {
+  const parts = [fmtTitle(o.format)];
+  if (SUP.level(o)) parts.push(levelTitle(o.level));
+  if (methodsOf(o).length > 1 && o.method !== 'automatic') parts.push(METHODS[o.method]);
+  if (o.format === '7z' && o.solid) parts.push('Solid');
+  if (o.requiresPassword) parts.push('Password');
+  if (o.volumeSize) parts.push(`Volumes of ${bytes(o.volumeSize)}`);
+  return parts.join(' · ');
+}
+const volumeLabel = o => !o.volumeSize ? 'Don’t split' : o.volCustom ? 'Custom Size' : (VOLUMES.find(v => v[0] === o.volumeSize) || [0, 'Custom Size'])[1];
+/* Placeholder memory model (no measured iPhone limit yet): LZMA needs roughly 11.5 × the dictionary to compress. */
+const DICT_CAP = 64, DICT_CAUTION = 32;
+const autoDict = level => ({ 0: 0, 1: 1, 3: 4, 5: 16, 7: 32, 9: 64 })[level] ?? 16;
+const effDict = o => SUP.dict(o) ? Math.min(o.dictionaryMB ?? autoDict(o.level), DICT_CAP) : 0;
+const memFor = (mb, level) => Math.round((mb * (level >= 5 ? 11.5 : 7.5) + 6) / 10) * 10;
+
+/* ---------- state ---------- */
+let S, theme = 'dark';
+function reset() {
+  clearTimeout(reset.t);
+  S = {
+    app: 'zforge', sheet: null, nav: [], ov: [], anim: null, origin: null, flash: null,
+    prefs: { openFrom: 'open', extractTo: 'next', view: 'list', hidden: false, iconPreviews: true,
+      previewLimit: 512e6, thumbLimit: 8e6, solid: true, removable: false, removableLimit: 32e6, network: false, networkLimit: 32e6,
+      spotlight: true, filesLocation: true, background: true, liveActivity: true, notify: false },
+    profiles: [{ id: 'p1', name: 'Auto', o: newOptions() }, { id: 'p2', name: 'Smallest 7z', o: newOptions({ format: '7z', level: 9, method: 'lzma2' }) }],
+    defaultProfile: 'p1', session: {},
+    folders: [{ id: 'f1', name: 'Downloads', where: 'On My iPhone' }, { id: 'f2', name: 'Work', where: 'iCloud Drive' }, { id: 'f3', name: 'Archive', where: 'Backup Drive' }],
+    editing: false, swiped: null, removing: null, dragKey: null,
+  };
+  $('#toasts').innerHTML = '';
+  render();
+}
+const cur = () => S.nav[S.nav.length - 1];
+const profile = id => S.profiles.find(p => p.id === id);
+const sess = id => (S.session[id] = S.session[id] || { pw: '', pw2: '' });
+function uniqueProfileName(base) {
+  let name = base, i = 2;
+  while (S.profiles.some(p => p.name.toLowerCase() === name.toLowerCase())) name = `${base} ${i++}`;
+  return name;
+}
+
+/* ---------- navigation inside the sheet ---------- */
+const scrollEl = () => { const s = $('.set .pages'); return s && s._cur ? s._cur.querySelector('.scroll') : null; };
+function push(entry) { const s = scrollEl(); if (s) cur().scroll = s.scrollTop; S.swiped = null; go('push', () => S.nav.push({ ...entry, uid: ++uid })); }
+function pop() {
+  if (S.nav.length < 2) return;
+  S.swiped = null; S.editing = false;
+  go('pop', () => S.nav.pop());
+  const s = scrollEl(); if (s) s.scrollTop = cur().scroll || 0;
+}
+function openSettings() { clearTimeout(reset.t); S.sheet = 'open'; S.nav = [{ page: 'root', uid: ++uid }]; S.editing = false; S.swiped = null; render(); }
+function closeSettings() {
+  if (S.sheet !== 'open') return;
+  S.sheet = 'closing'; render();
+  reset.t = setTimeout(() => { S.sheet = null; S.nav = []; render(); }, reduceMotion ? 0 : 300);
+}
+function jump() { S.app = 'sys'; S.flash = null; render(); }
+
+/* ---------- row and section builders ---------- */
+const footHTML = f => !f ? '' : (Array.isArray(f) ? f : [f]).filter(Boolean).map(x => typeof x === 'string' ? `<p class="ft">${esc(x)}</p>` : `<p class="ft ${x.cls}">${x.cls === 'warn' ? sym('warn.fill', 15) : ''}<span>${esc(x.t)}</span></p>`).join('');
+const sec = (body, o = {}) => `<section class="sec">${o.h ? `<h4 class="sh">${esc(o.h)}</h4>` : ''}<div class="grp ${o.cls || ''}">${body}</div>${footHTML(o.f)}</section>`;
+const navRow = (title, o = {}) => `<button class="r tap ${o.tile ? 'hasTile' : ''}" ${on(o.fn)}>${o.tile || ''}<span class="t"><span>${esc(title)}</span>${o.sub ? `<i class="${o.subCls || ''}">${esc(o.sub)}</i>` : ''}</span>${o.value != null ? `<span class="v">${o.vIcon || ''}<span>${esc(o.value)}</span></span>` : ''}${o.ext ? ext() : chev()}</button>`;
+const toggleRow = (title, value, fn, o = {}) => `<div class="r ${o.cls || ''}"><span class="t"><span>${esc(title)}</span></span><button class="sw ${value ? 'on' : ''} ${o.dis ? 'dis' : ''}" role="switch" aria-label="${esc(title)}" aria-checked="${!!value}" ${o.dis ? 'aria-disabled="true"' : on(fn)}></button></div>`;
+const checkRow = (title, selected, fn, o = {}) => `<button class="r tap ${o.off ? 'off' : ''}" role="radio" aria-checked="${!!selected}" ${o.off ? 'aria-disabled="true"' : on(fn)}>${o.icon ? `<span class="fic" style="width:24px;color:var(--l2)">${sym(o.icon, 21)}</span>` : ''}<span class="t"><span>${esc(title)}</span>${o.sub ? `<i class="${o.subCls || ''}">${esc(o.sub)}</i>` : ''}</span><span class="ck2">${selected ? sym('checkmark', 18, { w: 2.6 }) : ''}</span></button>`;
+const valueRow = (title, value, cls = '') => `<div class="r"><span class="t"><span>${esc(title)}</span></span><span class="v ${cls}">${esc(value)}</span></div>`;
+const btnRow = (title, fn, cls = '') => `<button class="r btn ${cls}" ${on(fn)}><span class="t"><span>${esc(title)}</span></span></button>`;
+const set = (key, v) => () => { S.prefs[key] = v; render(); };
+const flip = key => () => { S.prefs[key] = !S.prefs[key]; render(); };
+
+/* ---------- size sliders (ArchiveSizeLimitSliderScale): equal track per doubling, steps of 1/32 ---------- */
+const SCALES = { preview: [32, 64, 128, 256, 512, 1000, 2000].map(x => x * 1e6), thumb: [4, 8, 16, 32, 64].map(x => x * 1e6) };
+function slPos(d, v) {
+  v = Math.min(Math.max(v, d[0]), d[d.length - 1]);
+  let i = d.length - 2; while (i > 0 && d[i] > v) i--;
+  return (i + Math.log(v / d[i]) / Math.log(d[i + 1] / d[i])) / (d.length - 1);
+}
+function slVal(d, pos) {
+  pos = Math.min(Math.max(pos, 0), 1);
+  const rounds = d.flatMap((x, i) => i < d.length - 1 ? [x, x * 1.5] : [x]);
+  const hold = rounds.find(x => Math.abs(slPos(d, x) - pos) < .017);   /* round values hold the knob */
+  if (hold) return hold;
+  const scaled = pos * (d.length - 1), i = Math.min(Math.floor(scaled), d.length - 2);
+  const raw = d[i] * Math.pow(d[i + 1] / d[i], scaled - i), step = d[i] / 32;
+  return Math.min(d[i] + Math.round((raw - d[i]) / step) * step, d[i + 1]);
+}
+function slStep(d, v, dir) {
+  if (dir > 0) { if (v >= d[d.length - 1]) return v; let i = d.length - 2; while (i > 0 && d[i] > v) i--; const st = d[i] / 32; return Math.min(d[i] + (Math.floor((v - d[i]) / st + 1e-9) + 1) * st, d[i + 1]); }
+  if (v <= d[0]) return v;
+  let i = d.length - 2; while (i > 0 && d[i] >= v) i--;
+  const st = d[i] / 32; return d[i] + (Math.ceil((v - d[i]) / st - 1e-9) - 1) * st;
+}
+function sliderRow(title, key, scale, rin) {
+  const d = SCALES[scale], v = S.prefs[key], n = d.length - 1;
+  let ticks = '';
+  d.forEach((x, i) => {
+    const p = i / n * 100;
+    ticks += `<i class="maj" style="left:${p}%"></i><b class="${i === 0 ? 'first' : i === n ? 'last' : ''}" style="left:${p}%">${bytes(x)}</b>`;
+    if (i < n) ticks += `<i style="left:${(slPos(d, x * 1.5) * 100).toFixed(2)}%"></i>`;
+  });
+  return `<div class="sld ${rin ? 'rin' : ''}"><div class="top"><span>${esc(title)}</span><span>${bytes(v)}</span></div>
+    <div class="sl ${S.dragKey === key ? 'drag' : ''}" role="slider" tabindex="0" aria-label="${esc(title)}" aria-valuetext="${bytes(v)}" aria-valuemin="${d[0]}" aria-valuemax="${d[n]}" aria-valuenow="${v}" data-sl="${key}" data-scale="${scale}" style="--p:${slPos(d, v).toFixed(4)}"><div class="trk"><u></u></div><div class="kn"></div></div>
+    <div class="tks" aria-hidden="true">${ticks}</div></div>`;
+}
+
+/* ---------- pages ---------- */
+const VIEWS = [['icons', 'Icons', 'square.grid.2x2'], ['list', 'List', 'list.bullet'], ['gallery', 'Gallery', 'gallery']];
+const OPEN_FROM = [['ask', 'Ask Each Time'], ['open', 'Open in Zforge'], ['extract', 'Extract']];
+const EXTRACT_TO = [['next', 'Next to the Archive'], ['ask', 'Ask Each Time']];
+const folderCount = n => plural(n, 'folder', 'folders');
+
+const PAGES = {
+  root() {
+    const p = S.prefs, def = profile(S.defaultProfile);
+    return { title: 'Settings', right: `<button class="tb prom" ${on(closeSettings)}>Done</button>`, body:
+      sec(navRow('View Options', { tile: tile('eye.fill', 'blue', { s: 20 }), fn: () => push({ page: 'view' }) })
+        + navRow('Compression', { tile: tile('doc.zipper', 'orange'), value: def.name, fn: () => push({ page: 'compression' }) })
+        + navRow('Allowed Folders', { tile: tile('key', 'teal'), value: String(S.folders.length), fn: () => push({ page: 'folders' }) })
+        + navRow('Background & Notifications', { tile: tile('bell.fill', 'red', { s: 20 }), fn: () => push({ page: 'background' }) }))
+      + sec(toggleRow('Share archive names with Spotlight and Siri', p.spotlight, flip('spotlight')), { f: 'Archive names directly inside allowed folders are shared with Spotlight and Siri. Siri availability depends on iOS.' })
+      + sec(toggleRow('Show “Zforge Archives” in Files', p.filesLocation, flip('filesLocation')), { f: 'Adds the Zforge Archives location to the Files app. Archives you open in Zforge appear there as folders, and copying an item out of one extracts it.' })
+      + sec(OPEN_FROM.map(([v, t]) => checkRow(t, p.openFrom === v, set('openFrom', v))).join(''), { h: 'Archives from Other Apps', cls: 'radio',
+        f: 'When you open an archive in Zforge from Files, Mail or another app, Zforge asks, opens it, or extracts it into a folder named after it, next to it, showing only the progress.' })
+      + sec(EXTRACT_TO.map(([v, t]) => checkRow(t, p.extractTo === v, set('extractTo', v))).join(''), { h: 'Extract To', cls: 'radio',
+        f: 'Extract Here writes next to the archive. Ask Each Time opens the folder picker for every extraction.' })
+      + sec(`<button class="r btn" ${on(jump)}><span class="t"><span>System Options</span></span>${ext()}</button>`,
+        { f: 'Language, Version and Acknowledgments are in Zforge’s page of the iPhone Settings app.' }) };
+  },
+  view() {
+    const p = S.prefs, v = VIEWS.find(x => x[0] === p.view);
+    return { title: 'View Options', body:
+      sec(navRow('Default View', { value: v[1], vIcon: sym(v[2], 17), fn: () => push({ page: 'pick', key: 'view' }) })
+        + toggleRow('Show hidden files', p.hidden, flip('hidden'))
+        + toggleRow('Show previews in icon view', p.iconPreviews, flip('iconPreviews')),
+        { f: 'These options apply inside archives. Outside archives, the browser is the system’s and keeps its own view options.' })
+      + sec(sliderRow('Preview size limit', 'previewLimit', 'preview'), { h: 'Previews in Archives', f: 'Larger items inside archives show their icon until you load the preview.' })
+      + sec(sliderRow('Thumbnail size limit', 'thumbLimit', 'thumb'), { f: 'Applies to thumbnails of items inside archives in the icon view and in multiple selections.' })
+      + sec(toggleRow('Preview solid archives', p.solid, flip('solid')), { f: ['7z, RAR, CAB, WIM/ESD, tar.gz/tgz, tar.bz2/tbz, tar.xz/txz, tar.zst/tzst, gz, bz2, xz, zst, lzma', 'An item in a solid block is measured by the compressed size of its block.'] })
+      + sec(toggleRow('Preview on removable drives', p.removable, flip('removable'))
+        + (p.removable ? sliderRow('Size limit on removable drives', 'removableLimit', 'preview', true) : '')
+        + toggleRow('Preview on network volumes', p.network, flip('network'))
+        + (p.network ? sliderRow('Size limit on network volumes', 'networkLimit', 'preview', true) : '')) };
+  },
+  compression() {
+    const def = profile(S.defaultProfile), many = S.profiles.length > 1;
+    const rows = S.profiles.map(p => {
+      const open = S.swiped === p.id;
+      return `<div class="swr ${open ? 'open' : ''} ${S.removing === p.id ? 'rm' : ''}">${many ? `<button class="swa" aria-label="Delete ${esc(p.name)}" ${on(() => confirmDeleteProfile(p.id))}>Delete</button>` : ''}
+        <button class="r tap" ${many ? `data-sw="${p.id}"` : ''} ${on(() => push({ page: 'profile', id: p.id }))}><span class="t"><span>${esc(p.name)}${p.id === S.defaultProfile ? '<em class="badge" style="font-style:normal">Default</em>' : ''}</span><i>${esc(summary(p.o))}</i></span>${chev()}</button></div>`;
+    }).join('');
+    return { title: 'Compression', body:
+      sec(navRow('Default compression profile', { value: def.name, fn: () => push({ page: 'pick', key: 'defProfile' }) }))
+      + sec(rows + btnRow('Add Profile', () => {
+        const p = { id: 'p' + (++uid), name: uniqueProfileName('New Profile'), o: newOptions() };
+        S.profiles.push(p); push({ page: 'profile', id: p.id });
+      }), { h: 'Profiles', f: 'Profiles used to create archives.' }) };
+  },
+  profile(e) {
+    const p = profile(e.id);
+    if (!p) return { title: '', body: '' };
+    const o = p.o, s = sess(p.id), pick = (title, key, value) => navRow(title, { value, fn: () => push({ page: 'pick', key, id: p.id }) });
+    const upd = fn => () => { fn(); normalize(o); render(); };
+    let rows = pick('Archive format', 'format', fmtTitle(o.format));
+    if (SUP.level(o)) rows += pick('Compression level', 'level', levelTitle(o.level));
+    if (methodsOf(o).length > 1) rows += pick('Compression method', 'method', METHODS[o.method]);
+    if (SUP.dict(o)) rows += pick('Dictionary size', 'dict', o.dictionaryMB ? `${o.dictionaryMB} MB` : 'Automatic');
+    if (SUP.fast(o)) rows += pick('Fast bytes', 'fast', o.fastBytes ? String(o.fastBytes) : 'Automatic');
+    if (o.format === '7z') rows += toggleRow('Solid archive', o.solid, upd(() => { o.solid = !o.solid; }));
+    if (SUP.threads(o)) rows += pick('CPU threads', 'threads', o.threads ? String(o.threads) : 'Automatic');
+    if (SUP.volumes(o)) {
+      rows += pick('Split into volumes', 'volume', volumeLabel(o));
+      if (o.volCustom) rows += `<div class="r"><span class="t"><span>Volume size in MB</span></span><input inputmode="numeric" aria-label="Volume size in MB" autocomplete="off" value="${Math.round(o.volumeSize / 1e6)}" data-i="${H(v => { o.volumeSize = Math.max(parseInt(v, 10) || 1, 1) * 1e6; })}"><span class="unit">MB</span></div>`;
+    }
+    if (SUP.password(o)) {
+      rows += toggleRow('Protect with password', o.requiresPassword, upd(() => { o.requiresPassword = !o.requiresPassword; }));
+      if (o.requiresPassword) rows += o.format === '7z' ? toggleRow('Encrypt file names', o.encryptFileNames, upd(() => { o.encryptFileNames = !o.encryptFileNames; })) : pick('ZIP encryption', 'zipenc', ZIPENC[o.zipEncryption]);
+    }
+    const foot = [];
+    if (o.requiresPassword && o.format === 'zip' && o.zipEncryption === 'zipCrypto') foot.push('ZipCrypto offers weaker protection than AES-256.');
+    const dict = effDict(o);
+    if (dict >= DICT_CAUTION) foot.push({ cls: 'warn', t: `Compressing with a ${dict} MB dictionary needs about ${memFor(dict, o.level)} MB of memory. iOS may stop Zforge if memory runs low while it works in the background.` });
+    const pwFoot = [];
+    if (s.pw && s.pw !== s.pw2) pwFoot.push({ cls: 'red', t: 'Passwords do not match.' });
+    pwFoot.push('Passwords stay in memory for this session and are never saved in profiles.');
+    const pwField = (label, k) => `<div class="r"><input class="left" type="password" placeholder="${label}" aria-label="${label}" autocomplete="off" value="${esc(s[k])}" data-i="${H(v => { s[k] = v; })}"></div>`;
+    return { title: p.name, body:
+      sec(`<div class="r"><span class="t" style="flex:none"><span>Profile name</span></span><input aria-label="Profile name" autocomplete="off" spellcheck="false" value="${esc(p.name)}" data-i="${H(v => { if (v.trim()) p.name = v.trim(); })}"></div>`)
+      + sec(rows, { f: foot })
+      + (o.requiresPassword && SUP.password(o) ? sec(pwField('Password', 'pw') + pwField('Confirm password', 'pw2'), { f: pwFoot }) : '')
+      + sec(btnRow('Duplicate Profile', () => {
+        const c = { id: 'p' + (++uid), name: uniqueProfileName(p.name), o: { ...o } };
+        S.profiles.push(c); S.session[c.id] = { ...s };
+        go('fade', () => { S.nav[S.nav.length - 1] = { page: 'profile', id: c.id, uid: ++uid }; });
+      }) + btnRow('Delete Profile', () => confirmDeleteProfile(p.id, true), 'red' + (S.profiles.length < 2 ? ' off' : ''))) };
+  },
+  folders() {
+    const n = S.folders.length;
+    const rows = n ? S.folders.map(f => `<div class="swr hasIcon ${S.swiped === f.id ? 'open' : ''} ${S.removing === f.id ? 'rm' : ''}"><button class="swa" aria-label="Remove ${esc(f.name)}" ${on(() => removeFolder(f.id))}>Remove</button>
+        <div class="r" data-sw="${f.id}"><button class="em" aria-label="Remove ${esc(f.name)}…" ${S.editing ? '' : 'tabindex="-1"'} ${on(() => { S.swiped = S.swiped === f.id ? null : f.id; render(); })}>${sym('minus.circle.fill', 23)}</button><span class="fic">${sysFolder({}, 32)}</span><span class="t"><span>${esc(f.name)}</span><i>${esc(f.where)}</i></span></div></div>`).join('')
+      : `<div class="r muted"><span class="t"><span>No folders allowed</span></span></div>`;
+    return { title: 'Allowed Folders', right: n ? `<button class="tb plain" ${on(() => { S.editing = !S.editing; S.swiped = null; render(); })}>${S.editing ? 'Done' : 'Edit'}</button>` : '', body:
+      sec(rows, { h: n ? folderCount(n) : '', cls: S.editing ? 'editing' : '', f: 'Zforge asks once for each folder it writes into. Remove a folder to revoke it; Zforge asks again the next time it writes there.' })
+      + sec(btnRow('Forget All Allowed Folders', () => alertOv({ title: 'Forget All Allowed Folders?', text: `Zforge will ask again before it writes into ${n === 1 ? 'this folder' : `these ${n} folders`}.`, ok: 'Forget All', destructive: true, then: () => { S.folders = []; S.editing = false; S.swiped = null; render(); } }), 'red' + (n ? '' : ' off'))) };
+  },
+  background() {
+    const p = S.prefs, off = !p.background;
+    return { title: 'Background & Notifications', body:
+      sec(toggleRow('Keep working in the background', p.background, flip('background')), { f: 'Zforge goes on extracting and compressing after you leave the app. When this is off, operations pause until you return.' })
+      + sec(toggleRow('Show progress as a Live Activity', p.liveActivity && !off, flip('liveActivity'), { dis: off, cls: off ? 'off' : '' })
+        + toggleRow('Notify when an operation finishes', p.notify && !off, flip('notify'), { dis: off, cls: off ? 'off' : '' }),
+        { f: 'Progress appears on the Lock Screen and in the Dynamic Island. Notifications and Live Activities must also be allowed for Zforge in the iPhone Settings app.' }) };
+  },
+  pick(e) {
+    const P = PICKERS[e.key](e), value = P.get();
+    const choose = v => () => { P.set(v); render(); clearTimeout(PAGES.pick.t); PAGES.pick.t = setTimeout(() => { if (cur() === e) pop(); }, 240); };
+    return { title: P.title, body: sec(P.options.map(x => checkRow(x.t, x.v === value, choose(x.v), x)).join(''), { cls: 'radio', f: P.footer }) };
+  },
+};
+const profOpt = (e, key, after) => ({ get: () => profile(e.id).o[key], set: v => { const o = profile(e.id).o; o[key] = v; if (after) after(o); normalize(o); } });
+const PICKERS = {
+  view: () => ({ title: 'Default View', options: VIEWS.map(([v, t, icon]) => ({ v, t, icon })), get: () => S.prefs.view, set: v => { S.prefs.view = v; } }),
+  defProfile: () => ({ title: 'Default compression profile', options: S.profiles.map(p => ({ v: p.id, t: p.name, sub: summary(p.o) })), get: () => S.defaultProfile, set: v => { S.defaultProfile = v; } }),
+  format: e => ({ title: 'Archive format', options: FORMATS.map(([v, t]) => ({ v, t })), ...profOpt(e, 'format') }),
+  level: e => ({ title: 'Compression level', options: LEVELS.map(([v, t]) => ({ v, t })), ...profOpt(e, 'level') }),
+  method: e => ({ title: 'Compression method', options: methodsOf(profile(e.id).o).map(v => ({ v, t: METHODS[v] })), ...profOpt(e, 'method') }),
+  dict: e => {
+    const o = profile(e.id).o;
+    return { title: 'Dictionary size', ...profOpt(e, 'dictionaryMB'),
+      options: [{ v: null, t: 'Automatic' }, ...DICTS.map(mb => mb > DICT_CAP ? { v: mb, t: `${mb} MB`, sub: 'Not available on this iPhone', off: true }
+        : { v: mb, t: `${mb} MB`, sub: mb >= DICT_CAUTION ? `Needs about ${memFor(mb, o.level)} MB of memory` : '', subCls: 'warn' })],
+      footer: `A larger dictionary can make archives smaller, but compressing needs about 11 times its size in memory. This iPhone allows dictionaries up to ${DICT_CAP} MB; Automatic stays within that limit.` };
+  },
+  fast: e => ({ title: 'Fast bytes', options: [{ v: null, t: 'Automatic' }, ...FASTS.map(v => ({ v, t: String(v) }))], ...profOpt(e, 'fastBytes') }),
+  threads: e => ({ title: 'CPU threads', options: [{ v: null, t: 'Automatic' }, ...THREADS.map(v => ({ v, t: String(v) }))], ...profOpt(e, 'threads') }),
+  zipenc: e => ({ title: 'ZIP encryption', options: Object.entries(ZIPENC).map(([v, t]) => ({ v, t })), ...profOpt(e, 'zipEncryption'), footer: 'ZipCrypto offers weaker protection than AES-256.' }),
+  volume: e => {
+    const o = profile(e.id).o;
+    return { title: 'Split into volumes', options: [{ v: 'whole', t: 'Don’t split' }, ...VOLUMES.map(([v, t]) => ({ v, t })), { v: 'custom', t: 'Custom Size' }],
+      get: () => !o.volumeSize ? 'whole' : o.volCustom ? 'custom' : o.volumeSize,
+      set: v => {
+        if (v === 'whole') { o.volumeSize = null; o.volCustom = false; }
+        else if (v === 'custom') { /* Custom starts from the size shown, or 50 MB (as on the Mac) */
+          if (!o.volCustom) o.volumeSize = o.volumeSize ? o.volumeSize + 1e6 : 50e6;
+          o.volCustom = true;
+        } else { o.volumeSize = v; o.volCustom = false; }
+      } };
+  },
+};
+function confirmDeleteProfile(id, fromEditor) {
+  const p = profile(id);
+  alertOv({ title: `Delete “${p.name}”?`, text: 'Archives created with this profile are not affected.', ok: 'Delete Profile', destructive: true, then: () => {
+    const remove = () => { S.profiles = S.profiles.filter(x => x.id !== id); delete S.session[id]; if (S.defaultProfile === id) S.defaultProfile = S.profiles[0].id; S.removing = null; S.swiped = null; };
+    if (fromEditor) { remove(); pop(); return; }
+    S.removing = id; render(); setTimeout(() => { remove(); render(); }, reduceMotion ? 0 : 280);
+  } });
+}
+function removeFolder(id) {
+  S.removing = id; render();
+  setTimeout(() => { S.folders = S.folders.filter(f => f.id !== id); S.removing = null; S.swiped = null; if (!S.folders.length) S.editing = false; render(); }, reduceMotion ? 0 : 280);
+}
+
+/* ---------- screens ---------- */
+const keyOf = e => `${e.page}:${e.key || ''}:${e.id || ''}:${e.uid}`;
+function sheetHTML() {
+  const e = cur(), pg = PAGES[e.page](e), k = keyOf(e);
+  const back = S.nav.length > 1 ? `<button class="gb gf" aria-label="Back" ${on(pop)}>${sym('chevron.left', 21, { w: 2.2 })}</button>` : '';
+  return `<div class="shl ${S.sheet === 'closing' ? 'out' : ''}"><div class="dimr"></div><div class="sheet lg" role="dialog" aria-label="Settings"><div class="set">
+    ${slot('pages', k, `<div class="scroll">${pg.body}</div>`, 'pages')}
+    <div class="slot hd" data-slot="hd" data-key="${esc(k)}" data-anim="fade"><div class="nb"><span class="nl">${back}</span><b>${esc(pg.title)}</b><span class="nr">${pg.right || ''}</span></div></div>
+  </div></div></div>`;
+}
+const LAUNCH_ITEMS = [
+  [{ type: 'archive', name: 'Projects.zip' }, '10:31', '3.8 MB'], [{ type: 'archive', name: 'Contracts 2026.7z' }, 'Yesterday', '1.8 MB'], [{ type: 'archive', name: 'Trip to Recife.zip' }, '12/8/26', '16 MB'],
+  [{ type: 'archive', name: 'Backup.7z.001' }, '12/2/26', '8 MB'], [{ type: 'file', name: 'Notes.txt' }, '12/5/26', '2 KB'], [{ type: 'folder', name: 'Samples', children: [] }, '2 items', ''],
+];
+function launchHTML() {
+  const sysB = what => on(() => sysNote(`${what} belongs to the system document browser. This mock covers Settings; the browser and the archive screen are in the main iPhone mock.`));
+  const cells = LAUNCH_ITEMS.map(([n, a, b]) => `<div class="cell tap" ${sysB('Opening items')}><div class="th">${icon(n, 74)}</div><b>${esc(n.name)}</b><i>${a}</i>${b ? `<i>${b}</i>` : ''}</div>`).join('');
+  return `<div class="lz"><div class="lz-card"></div><i class="lz-icon"></i><h1 class="lz-title">Zforge</h1>
+    <div class="lz-browser">
+      <div class="lz-bar"><button class="gb gf" aria-label="Back" ${sysB('Navigation')}>${sym('chevron.left', 22, { w: 2.2 })}</button><span class="ttl">Zforge<i>${sym('chevron.down', 10, { w: 3.4 })}</i></span><span class="sp"></span>
+        <span class="gg"><button class="gb" aria-label="Settings" ${on(openSettings)}>${sym('gear', 25)}</button><button class="gb" aria-label="More" ${sysB('The ⋯ menu')}>${sym('ellipsis', 22)}</button></span>
+        <button class="gb gf" aria-label="Search" ${sysB('Search')}>${sym('magnifyingglass', 22, { w: 2.1 })}</button></div>
+      <div class="lz-grid">${cells}</div>
+      <div class="lz-tabs g"><i class="tsel" style="transform:translateX(200%)"></i><button class="tab" ${sysB('Recents')}>${sym('clock.fill', 25)}Recents</button><button class="tab" ${sysB('Shared')}>${sym('folder.person', 25)}Shared</button><button class="tab on">${sym('folder.fill', 25)}Browse</button></div>
+    </div></div>`;
+}
+function sysHTML() {
+  const back = `<button class="crumb2" aria-label="Back to Zforge" ${on(() => { S.app = 'zforge'; render(); })}>${sym('backtri', 11)}<span>Zforge</span></button>`;
+  const inert = on(() => sysNote('This is the iPhone Settings app. Only the jump is simulated here.'));
+  return `<div class="sys">${back}<div class="nav"><button class="gb g" aria-label="Apps" ${inert}>${sym('chevron.left', 22, { w: 2.2 })}</button></div>
+    <div class="scroll"><div class="hero2"><i class="appicon"></i><b>Zforge</b></div>
+      ${sec(`<button class="r tap hasTile" ${inert}>${tile('globe', 'blue')}<span class="t"><span>Language</span></span><span class="v"><span>English</span></span>${chev()}</button>`, { h: 'Preferred Language' })}
+      ${sec(`<div class="r tap" ${inert}><span class="t"><span>Version</span></span><span class="v">${APP_VERSION}</span></div><button class="r tap" ${inert}><span class="t"><span>Acknowledgments</span></span>${chev()}</button>`)}
+    </div>
+    <div class="simcap g"><b>iPhone Settings app (simulated)</b><span>System Options opens Zforge’s page in the system Settings app, which holds Language, Version and Acknowledgments. Tap ◀ Zforge to return.</span></div></div>`;
+}
+function render() {
+  handlers = [];
+  morphInto($('#apps'), `<div class="app app-zforge ${S.app === 'zforge' ? 'on' : ''}">${launchHTML()}${S.sheet ? sheetHTML() : ''}</div><div class="app app-sys ${S.app === 'sys' ? 'on' : ''}">${sysHTML()}</div>`);
+  renderOverlays();
+  S.anim = null;
+  $('#phone').classList.toggle('crumbed', S.app === 'sys');
+  document.querySelectorAll('#themeseg button').forEach(b => b.classList.toggle('on', b.dataset.theme === theme));
+  const [who, txt] = describe();
+  $('#now .who').textContent = who; $('#now .txt').textContent = txt;
+}
+function sysNote(text) {
+  S.flash = text; render();
+  const n = $('#now'); n.classList.remove('flash'); void n.offsetWidth; n.classList.add('flash');
+  clearTimeout(sysNote.t); sysNote.t = setTimeout(() => { S.flash = null; render(); }, 4200);
+}
+const NOTES = {
+  root: 'Zforge’s own Settings, a sheet over the launch scene. The pages and the two switches that share with the system come first; then the two choices of the Mac’s General pane; System Options leaves for the iPhone Settings app.',
+  view: 'The Mac’s View Options and Previews in Archives panes on one page, with the same sliders (a tick per doubling, steps of 1/32) and captions. List Columns is left out on iPhone. The limits are the Mac’s; iPhone values are not measured yet.',
+  compression: 'The Mac’s Compression pane: default profile, the profile list with its Default badge and summary, Add Profile. Swipe a profile left to delete it. “Smallest 7z” is sample data.',
+  profile: 'The Mac’s profile page, option for option. Changes are saved as they are made. Passwords are never saved in a profile. The memory warning is a placeholder: no measured iPhone limit exists yet.',
+  folders: 'The folders Zforge may write into. Swipe a row left (drag with the mouse) or use Edit to revoke one. This list cannot live in the iPhone Settings app, whose page only holds fixed rows.',
+  background: 'Planned. Live Activity and notifications depend on background work, so they dim when it is off. iOS also has its own switches for both in the Settings app.',
+  pick: 'A picker page: tap an option to choose it; the page then returns by itself, as a navigation-link picker does.',
+};
+function describe() {
+  if (S.flash) return ['Note', S.flash];
+  if (S.app === 'sys') return ['System', 'Simulated jump: the iPhone Settings app on Zforge’s page, which holds Language, Version and Acknowledgments. In the real app the row calls UIApplication.openSettingsURLString.'];
+  if (S.ov.length) return ['Zforge', 'A confirmation before a destructive action.'];
+  if (S.sheet && cur()) {
+    const e = cur();
+    if (e.page === 'pick' && e.key === 'dict') return ['Zforge', 'Placeholder: the 64 MB cap, the caution from 32 MB and the memory figures (about 11.5 × the dictionary) are assumptions until the limit is measured on devices.'];
+    return ['Zforge', NOTES[e.page]];
+  }
+  return ['Zforge + System', 'Document launch scene, as in the real app: Zforge’s card and icon over the system document browser. The gear next to ⋯ opens Settings.'];
+}
+
+/* ---------- alerts ---------- */
+function alertOv(o) { o.id = ++uid; S.swiped = null; S.ov.push(o); render(); }
+function closeOv(o) { S.ov = S.ov.filter(x => x !== o); render(); }
+function renderOverlays() {
+  const layer = $('#ovs'), live = new Set(S.ov.map(o => 'o' + o.id));
+  [...layer.children].forEach(el => { if (!live.has(el.id) && !el.classList.contains('out')) { el.classList.remove('in'); el.classList.add('out'); setTimeout(() => el.remove(), reduceMotion ? 0 : 300); } });
+  S.ov.forEach((o, i) => {
+    let el = document.getElementById('o' + o.id);
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'o' + o.id; el.className = 'ov in ov-alert';
+      el.innerHTML = '<div class="dimr"></div><div class="ovc alertw"></div>';
+      layer.appendChild(el);
+      setTimeout(() => el.classList.remove('in'), 400);
+    }
+    el.style.zIndex = 10 + i;
+    morphInto(el.lastElementChild, `<div class="alert" role="alertdialog" aria-label="${esc(o.title)}"><h5>${esc(o.title)}</h5><p>${esc(o.text)}</p><div class="ab ${o.ok.length > 9 ? 'st' : ''}"><button class="abtn" ${on(() => closeOv(o))}>Cancel</button><button class="abtn ${o.destructive ? 'red' : 'prom'}" ${on(() => { S.ov = S.ov.filter(x => x !== o); o.then(); render(); })}>${esc(o.ok)}</button></div></div>`);
+  });
+}
+
+/* ---------- input: tap, typing, slider drag, swipe to delete ---------- */
+let swipe = null, swallowClick = false, drag = null;
+screenEl.addEventListener('click', e => {
+  if (swallowClick) { swallowClick = false; return; }
+  if (S.swiped && !e.target.closest('.swa, .em')) { S.swiped = null; render(); return; }
+  const el = e.target.closest('[data-h]');
+  if (!el || el.closest('.out')) return;
+  const fn = handlers[+el.dataset.h]; fn && fn(el, e);
+});
+screenEl.addEventListener('input', e => {
+  const i = e.target.dataset && e.target.dataset.i;
+  if (i == null) return;
+  const fn = handlers[+i]; if (fn) { fn(e.target.value, e.target); render(); }
+});
+screenEl.addEventListener('focusout', e => { if (e.target.dataset && e.target.dataset.i != null) setTimeout(render, 0); });
+screenEl.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && e.target.tagName === 'INPUT') { e.target.blur(); return; }
+  const sl = e.target.closest && e.target.closest('.sl');
+  if (!sl) return;
+  const dir = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key];
+  if (!dir) return;
+  e.preventDefault();
+  const d = SCALES[sl.dataset.scale];
+  S.prefs[sl.dataset.sl] = slStep(d, S.prefs[sl.dataset.sl], dir); render();
+});
+screenEl.addEventListener('pointerdown', e => {
+  const sl = e.target.closest('.sl');
+  if (sl) {
+    drag = { el: sl, key: sl.dataset.sl, d: SCALES[sl.dataset.scale] };
+    try { sl.setPointerCapture(e.pointerId); } catch (_) {}
+    S.dragKey = drag.key; moveSlider(e); e.preventDefault();
+    return;
+  }
+  const row = e.target.closest('[data-sw]');
+  if (row && !S.editing && !e.target.closest('.em')) swipe = { el: row, id: row.dataset.sw, x: e.clientX, y: e.clientY, base: S.swiped === row.dataset.sw ? -96 : 0, on: false, k: screenEl.offsetWidth / screenEl.getBoundingClientRect().width };
+});
+function moveSlider(e) {
+  const r = drag.el.getBoundingClientRect();
+  S.prefs[drag.key] = slVal(drag.d, (e.clientX - r.left) / r.width); render();
+}
+addEventListener('pointermove', e => {
+  if (drag) { moveSlider(e); return; }
+  if (!swipe) return;
+  const dx = (e.clientX - swipe.x) * swipe.k, dy = (e.clientY - swipe.y) * swipe.k;
+  if (!swipe.on) { if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(dy)) return; swipe.on = true; swipe.el.style.transition = 'none'; swipe.el.parentElement.classList.add('drag'); }
+  swipe.dx = Math.max(-150, Math.min(0, swipe.base + dx));
+  swipe.el.style.transform = `translateX(${swipe.dx}px)`;
+});
+addEventListener('pointerup', () => {
+  if (drag) { drag = null; S.dragKey = null; render(); return; }
+  if (!swipe) return;
+  const s = swipe; swipe = null;
+  if (!s.on) return;
+  swallowClick = true; setTimeout(() => { swallowClick = false; }, 50);
+  s.el.style.transition = ''; s.el.style.transform = '';
+  S.swiped = s.dx < -44 ? s.id : null; render();
+});
+addEventListener('pointercancel', () => { if (drag) { drag = null; S.dragKey = null; render(); } if (swipe && swipe.on) { swipe.el.style.transition = ''; swipe.el.style.transform = ''; } swipe = null; });
+
+/* ---------- side panel ---------- */
+$('#themeseg').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; theme = b.dataset.theme; $('#phone').className = 'phone ' + theme; render(); });
+$('#reset').addEventListener('click', reset);
+function fit() {
+  const wrap = $('.wrap'), f = $('.fit'), d = $('.device');
+  const s = Math.min(1, wrap.clientWidth / 426);
+  d.style.transform = s < 1 ? `scale(${s})` : '';
+  f.style.width = 426 * s + 'px'; f.style.height = 898 * s + 'px';
+}
+addEventListener('resize', fit);
+$('#status-icons').innerHTML = STATUS;
+fit();
+reset();
+window.__mock = { get state() { return S; }, reset, openSettings };
+
+})();
+</script>
+</body>
+</html>

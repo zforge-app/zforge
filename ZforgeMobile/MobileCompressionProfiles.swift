@@ -1,0 +1,103 @@
+import Foundation
+import Observation
+
+/// The compression profiles of the iPhone and iPad app, as on the Mac (Settings ▸ Compression):
+/// named `CompressionOptions`, one of them the default that Compress uses. A profile never holds
+/// a password; Compress asks for one when the profile requires it.
+///
+/// The Mac keeps its profiles in `FileBrowserPreferences`, which also holds AppKit-only
+/// preferences; until the shared package extraction (ZF-97) this store repeats its rules: an
+/// “Auto” profile first, unique names, at least one profile, options normalized on save.
+@MainActor
+@Observable
+final class MobileCompressionProfiles {
+    private static let profilesKey = "mobile.compressionProfiles"
+    private static let defaultKey = "mobile.defaultCompressionProfileID"
+
+    private(set) var profiles: [CompressionProfile]
+    var defaultID: UUID {
+        didSet { defaults.set(defaultID.uuidString, forKey: Self.defaultKey) }
+    }
+    @ObservationIgnored private let defaults: UserDefaults
+
+    /// The largest dictionary offered on iOS, in MB. A placeholder until memory is measured on
+    /// iPhone and iPad (ZF-96): 7-Zip needs about eleven times the dictionary to compress.
+    static let maximumDictionaryMB = 64
+
+    init(defaults: UserDefaults = ZforgeDefaults.application) {
+        self.defaults = defaults
+        let stored = defaults.data(forKey: Self.profilesKey)
+            .flatMap { try? JSONDecoder().decode([CompressionProfile].self, from: $0) } ?? []
+        let initial = stored.isEmpty
+            ? [CompressionProfile(name: AppLocalization.string("Auto"), options: CompressionOptions())]
+            : stored.map { CompressionProfile(id: $0.id, name: $0.name, options: Self.fitted($0.options)) }
+        profiles = initial
+        let storedID = UUID(uuidString: defaults.string(forKey: Self.defaultKey) ?? "")
+        defaultID = initial.contains { $0.id == storedID } ? storedID! : initial[0].id
+    }
+
+    var defaultProfile: CompressionProfile {
+        profiles.first { $0.id == defaultID } ?? profiles[0]
+    }
+
+    func profile(_ id: UUID) -> CompressionProfile? {
+        profiles.first { $0.id == id }
+    }
+
+    /// Settings ▸ Compression ▸ Add Profile: the standard options, named “New Profile” (made unique).
+    @discardableResult
+    func add() -> UUID {
+        create(name: AppLocalization.string("New Profile"), options: CompressionOptions())
+    }
+
+    /// A copy named after the profile (“Name 2”).
+    @discardableResult
+    func duplicate(_ id: UUID) -> UUID? {
+        guard let profile = profile(id) else { return nil }
+        return create(name: profile.name, options: profile.options)
+    }
+
+    func update(_ id: UUID, name: String? = nil, options: CompressionOptions? = nil) {
+        guard let index = profiles.firstIndex(where: { $0.id == id }) else { return }
+        if let name {
+            let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
+            if !trimmed.isEmpty { profiles[index].name = trimmed }
+        }
+        if let options { profiles[index].options = Self.fitted(options) }
+        save()
+    }
+
+    /// The last profile cannot be deleted; deleting the default makes the first one the default.
+    func delete(_ id: UUID) {
+        guard profiles.count > 1 else { return }
+        profiles.removeAll { $0.id == id }
+        if defaultID == id { defaultID = profiles[0].id }
+        save()
+    }
+
+    var canDelete: Bool { profiles.count > 1 }
+
+    /// The Mac's normalization, then the iOS dictionary limit.
+    static func fitted(_ options: CompressionOptions) -> CompressionOptions {
+        var result = options.normalized()
+        if let dictionary = result.dictionaryMB, dictionary > maximumDictionaryMB { result.dictionaryMB = nil }
+        return result
+    }
+
+    private func create(name: String, options: CompressionOptions) -> UUID {
+        var unique = name
+        var suffix = 2
+        while profiles.contains(where: { $0.name.localizedCaseInsensitiveCompare(unique) == .orderedSame }) {
+            unique = "\(name) \(suffix)"
+            suffix += 1
+        }
+        let profile = CompressionProfile(name: unique, options: Self.fitted(options))
+        profiles.append(profile)
+        save()
+        return profile.id
+    }
+
+    private func save() {
+        if let data = try? JSONEncoder().encode(profiles) { defaults.set(data, forKey: Self.profilesKey) }
+    }
+}

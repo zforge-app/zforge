@@ -1,12 +1,2 @@
 "Acknowledgments" = "Danksagungen";
-"Allowed Folders" = "Erlaubte Ordner";
-"Archives from Other Apps" = "Archive aus anderen Apps";
-"Ask Each Time" = "Jedes Mal fragen";
-"Extract" = "Entpacken";
-"Extract To" = "Entpacken nach";
-"Forget Allowed Folders" = "Erlaubte Ordner vergessen";
-"Next to the Archive" = "Neben das Archiv";
-"Open in Zforge" = "In Zforge öffnen";
-"Show hidden files" = "Versteckte Dateien anzeigen";
 "Version" = "Version";
-"Zforge asks once for each folder it writes into. Turn this on to revoke every folder; Zforge asks again the next time it writes there." = "Zforge fragt für jeden Ordner, in den es schreibt, einmal nach. Aktiviere dies, um alle Ordner zu widerrufen; Zforge fragt erneut, wenn es das nächste Mal dorthin schreibt.";

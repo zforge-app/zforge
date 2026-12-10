@@ -60,12 +60,10 @@ final class ArchiveDocumentViewController: UIDocumentViewController, UIDocumentB
         browser.allowsDocumentCreation = false
         browser.allowsPickingMultipleItems = false
         browser.customActions = MobileBrowserActions.make(model: model)
-        // Zforge's settings live in its page of the system Settings app; the gear opens it.
+        // The gear opens Zforge's Settings (the browser's ⋯ menu takes no app items).
         let settings = UIBarButtonItem(
             image: UIImage(systemName: "gear"),
-            primaryAction: UIAction { _ in
-                if let url = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(url) }
-            })
+            primaryAction: UIAction { [model] _ in model.presenter.showSettings(model: model) })
         settings.accessibilityLabel = AppLocalization.string("Settings")
         browser.additionalTrailingNavigationBarButtonItems = [settings]
         launchOptions.browserViewController = browser

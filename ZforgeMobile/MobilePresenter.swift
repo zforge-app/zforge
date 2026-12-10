@@ -149,22 +149,31 @@ final class MobilePresenter: NSObject {
         }
     }
 
-    func compressionChoice(suggestedName: String) async -> MobileCompressionChoice? {
+    /// Compress Custom…: a profile to start from, its options for this archive, a password.
+    func compressionChoice(suggestedName: String, profiles: MobileCompressionProfiles) async -> MobileCompressionChoice? {
         await withCheckedContinuation { continuation in
             var controller: UIViewController?
-            let view = MobileCompressOptionsView(suggestedName: suggestedName) { choice in
+            let view = MobileCompressOptionsView(suggestedName: suggestedName, profiles: profiles) { choice in
                 controller?.dismiss(animated: true)
                 continuation.resume(returning: choice)
             }
             let host = UIHostingController(rootView: view)
             host.isModalInPresentation = true
             if let sheet = host.sheetPresentationController {
-                sheet.detents = [.medium(), .large()]
-                sheet.prefersGrabberVisible = true
+                sheet.detents = [.large()]
             }
             controller = host
             present(host)
         }
+    }
+
+    /// Zforge's Settings, as a sheet over whatever the window shows.
+    func showSettings(model: MobileAppModel) {
+        var controller: UIViewController?
+        let view = MobileSettingsView { controller?.dismiss(animated: true) }.environment(model)
+        let host = UIHostingController(rootView: view)
+        controller = host
+        present(host)
     }
 
     // MARK: - Progress and results
@@ -323,45 +332,49 @@ private struct MobileToast: View {
     }
 }
 
-/// Compress Custom…: the archive's name, format and password.
+/// Compress Custom…: the archive's name, a profile to start from and its options, which apply
+/// to this archive only, and the password when the options require one (never saved).
 private struct MobileCompressOptionsView: View {
     let suggestedName: String
+    let profiles: MobileCompressionProfiles
     let finish: (MobileCompressionChoice?) -> Void
 
     @State private var name = ""
-    @State private var format: ArchiveCompressionFormat = .zip
-    @State private var protect = false
+    @State private var profileID: UUID?
+    @State private var options = CompressionOptions()
     @State private var password = ""
     @State private var confirmation = ""
-    @State private var encryptNames = true
 
-    private var mismatch: Bool { protect && !confirmation.isEmpty && password != confirmation }
+    private var mismatch: Bool { options.requiresPassword && !confirmation.isEmpty && password != confirmation }
     private var canCompress: Bool {
-        !name.trimmingCharacters(in: .whitespaces).isEmpty && (!protect || (!password.isEmpty && password == confirmation))
+        !name.trimmingCharacters(in: .whitespaces).isEmpty
+            && (!options.requiresPassword || (!password.isEmpty && password == confirmation))
     }
 
     var body: some View {
         NavigationStack {
             Form {
                 Section {
-                    TextField(String(localized: "Save As"), text: $name)
-                    Picker("Archive format", selection: $format) {
-                        Text(verbatim: "ZIP").tag(ArchiveCompressionFormat.zip)
-                        Text(verbatim: "7z").tag(ArchiveCompressionFormat.sevenZip)
+                    LabeledContent("Save As") {
+                        TextField("Save As", text: $name)
+                            .multilineTextAlignment(.trailing)
                     }
-                    .pickerStyle(.segmented)
-                }
-                Section {
-                    Toggle("Protect with password", isOn: $protect.animation())
-                    if protect {
-                        SecureField(String(localized: "Password"), text: $password)
-                        SecureField(String(localized: "Confirm password"), text: $confirmation)
-                        if format == .sevenZip {
-                            Toggle("Encrypt file names", isOn: $encryptNames)
+                    Picker("Compression profile", selection: $profileID) {
+                        ForEach(profiles.profiles) { profile in
+                            Text(verbatim: profile.name).tag(UUID?.some(profile.id))
                         }
                     }
                 } footer: {
-                    if mismatch { Text("Passwords do not match.").foregroundStyle(.red) }
+                    Text("Changes apply to this archive only.")
+                }
+                MobileCompressionFields(options: $options)
+                if options.requiresPassword {
+                    Section {
+                        SecureField(String(localized: "Password"), text: $password)
+                        SecureField(String(localized: "Confirm password"), text: $confirmation)
+                    } footer: {
+                        if mismatch { Text("Passwords do not match.").foregroundStyle(.red) }
+                    }
                 }
             }
             .navigationTitle("Compress Custom…")
@@ -372,18 +385,22 @@ private struct MobileCompressOptionsView: View {
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Compress", role: .confirm) {
-                        var options = CompressionOptions(format: format)
-                        options.requiresPassword = protect
-                        options.encryptFileNames = encryptNames
                         finish(MobileCompressionChoice(
                             name: name.trimmingCharacters(in: .whitespaces),
-                            options: options,
-                            password: protect ? password : nil))
+                            options: MobileCompressionProfiles.fitted(options),
+                            password: options.requiresPassword ? password : nil))
                     }
                     .disabled(!canCompress)
                 }
             }
+            .onChange(of: profileID) { _, id in
+                if let id, let profile = profiles.profile(id) { options = profile.options }
+            }
         }
-        .onAppear { name = suggestedName }
+        .onAppear {
+            name = suggestedName
+            profileID = profiles.defaultID
+            options = profiles.defaultProfile.options
+        }
     }
 }

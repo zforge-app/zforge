@@ -27,24 +27,10 @@ COMPONENTS = [
     ("7-Zip", ["7-Zip-License.txt", "7-Zip-LGPL.txt", "7-Zip-unRAR.txt"]),
 ]
 
-FORGET_FOOTER = ("Zforge asks once for each folder it writes into. Turn this on to revoke every folder; "
-                 "Zforge asks again the next time it writes there.")
-
-
 def root_specifiers():
+    # Only About lives here (user decision, 2026-12-10): the settings are in the app's own
+    # Settings page, which the gear in the browser opens; the system adds the Language row.
     return [
-        {"Type": "PSGroupSpecifier"},
-        {"Type": "PSMultiValueSpecifier", "Title": "Archives from Other Apps", "Key": "mobile.openFromOtherApps",
-         "DefaultValue": "open", "Values": ["ask", "open", "extract"],
-         "Titles": ["Ask Each Time", "Open in Zforge", "Extract"]},
-        {"Type": "PSMultiValueSpecifier", "Title": "Extract To", "Key": "mobile.extractTo",
-         "DefaultValue": "nextToArchive", "Values": ["nextToArchive", "ask"],
-         "Titles": ["Next to the Archive", "Ask Each Time"]},
-        {"Type": "PSToggleSwitchSpecifier", "Title": "Show hidden files", "Key": "mobile.showHiddenFiles",
-         "DefaultValue": False},
-        {"Type": "PSGroupSpecifier", "Title": "Allowed Folders", "FooterText": FORGET_FOOTER},
-        {"Type": "PSToggleSwitchSpecifier", "Title": "Forget Allowed Folders", "Key": "mobile.forgetAllowedFolders",
-         "DefaultValue": False},
         {"Type": "PSGroupSpecifier"},
         {"Type": "PSTitleValueSpecifier", "Title": "Version", "Key": "mobile.version", "DefaultValue": ""},
         {"Type": "PSChildPaneSpecifier", "Title": "Acknowledgments", "File": "Acknowledgments"},

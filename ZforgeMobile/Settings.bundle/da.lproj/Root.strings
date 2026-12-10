@@ -1,12 +1,2 @@
 "Acknowledgments" = "Tak til";
-"Allowed Folders" = "Tilladte mapper";
-"Archives from Other Apps" = "Arkiver fra andre apps";
-"Ask Each Time" = "Spørg hver gang";
-"Extract" = "Pak ud";
-"Extract To" = "Udpak til";
-"Forget Allowed Folders" = "Glem tilladte mapper";
-"Next to the Archive" = "Ved siden af arkivet";
-"Open in Zforge" = "Åbn i Zforge";
-"Show hidden files" = "Vis skjulte arkiver";
 "Version" = "Version";
-"Zforge asks once for each folder it writes into. Turn this on to revoke every folder; Zforge asks again the next time it writes there." = "Zforge spørger én gang for hver mappe, den skriver i. Slå dette til for at tilbagekalde alle mapper; Zforge spørger igen, næste gang den skriver der.";

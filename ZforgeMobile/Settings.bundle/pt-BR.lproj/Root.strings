@@ -1,12 +1,2 @@
 "Acknowledgments" = "Reconhecimentos";
-"Allowed Folders" = "Pastas permitidas";
-"Archives from Other Apps" = "Arquivos compactados de outros apps";
-"Ask Each Time" = "Perguntar sempre";
-"Extract" = "Extrair";
-"Extract To" = "Extrair para";
-"Forget Allowed Folders" = "Esquecer pastas permitidas";
-"Next to the Archive" = "Ao lado do arquivo compactado";
-"Open in Zforge" = "Abrir no Zforge";
-"Show hidden files" = "Mostrar arquivos ocultos";
 "Version" = "Versão";
-"Zforge asks once for each folder it writes into. Turn this on to revoke every folder; Zforge asks again the next time it writes there." = "O Zforge pede permissão uma vez para cada pasta em que grava. Ative para revogar todas as pastas; o Zforge pedirá de novo na próxima vez que gravar nelas.";

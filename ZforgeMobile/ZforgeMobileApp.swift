@@ -33,11 +33,6 @@ final class ZforgeSceneDelegate: UIResponder, UIWindowSceneDelegate {
         if let url = options.urlContexts.first?.url { controller.openExternal(url) }
     }
 
-    /// Settings › Forget Allowed Folders takes effect when the user comes back to Zforge.
-    func sceneDidBecomeActive(_ scene: UIScene) {
-        if MobileSettings.takeForgetAllowedFolders() { model?.forgetAllowedFolders() }
-    }
-
     /// An archive opened from Files or another app ("Open in Zforge").
     func scene(_ scene: UIScene, openURLContexts URLContexts: Set<UIOpenURLContext>) {
         if let url = URLContexts.first?.url { documentController?.openExternal(url) }

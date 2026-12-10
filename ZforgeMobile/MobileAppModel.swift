@@ -9,7 +9,8 @@ import Observation
 final class MobileAppModel {
     let engine = NativeSevenZipArchiveEngine()
     @ObservationIgnored let presenter: MobilePresenter
-    @ObservationIgnored private let folders = MobileFolderAccess()
+    let folders = MobileFolderAccess()
+    let profiles = MobileCompressionProfiles()
     /// Closes the window's document, which shows the launch scene again.
     @ObservationIgnored var closeDocument: () -> Void = {}
 
@@ -208,24 +209,25 @@ final class MobileAppModel {
                         detail: urls.count == 1 ? urls[0].lastPathComponent : nil)
     }
 
-    /// Compresses items into a new archive next to them: a ZIP named after the item, or the
-    /// options the user picks.
+    /// Compresses items into a new archive next to them, named after the item: with the default
+    /// profile (Compress), or with a profile and options the user adjusts (Compress Custom…, and
+    /// Compress when the default profile requires a password).
     func compress(_ urls: [URL], custom: Bool) async {
         guard let first = urls.first else { return }
         let scoped = urls.map { $0.startAccessingSecurityScopedResource() }
         defer { for (url, didStart) in zip(urls, scoped) where didStart { url.stopAccessingSecurityScopedResource() } }
         let suggested = urls.count == 1 ? ArchiveNaming.baseName(first.lastPathComponent) : "Archive"
-        var options = CompressionOptions(format: .zip)
+        var options = profiles.defaultProfile.options
         var password: String?
         var name = suggested
-        if custom {
-            guard let choice = await presenter.compressionChoice(suggestedName: suggested) else { return }
+        if custom || options.requiresPassword {
+            guard let choice = await presenter.compressionChoice(suggestedName: suggested, profiles: profiles) else { return }
             options = choice.options
             password = choice.password
             name = choice.name
         }
         guard let folder = await writableFolder(first.deletingLastPathComponent()) else { return }
-        let output = Self.availableURL(in: folder, base: name, extension: options.format == .sevenZip ? "7z" : "zip")
+        let output = Self.availableURL(in: folder, base: name, extension: options.format.fileExtension)
         let done = await perform(AppLocalization.string("Compressing selected items…")) { model, progress in
             try await model.engine.createArchive(from: urls, outputURL: output, options: options, password: password, progress: progress)
         }
@@ -236,9 +238,6 @@ final class MobileAppModel {
 
     // MARK: - Writing
 
-    /// The folder to write into. iOS gives Zforge only the items the user picked, so the first
-    /// write into a folder asks for it once in the system folder picker, already on that folder;
-    /// the permission is remembered. Picking another folder writes there instead.
     /// Where an extraction writes: next to the archive, or the folder the user picks each time
     /// (Settings › Extract To).
     private func extractionFolder(next archive: URL) async -> URL? {
@@ -249,17 +248,20 @@ final class MobileAppModel {
         return picked
     }
 
-    /// Settings › Forget Allowed Folders.
-    func forgetAllowedFolders() {
-        folders.forgetAll()
-    }
-
+    /// The folder to write into. iOS gives Zforge only the items the user picked, so the first
+    /// write into a folder asks for it once in the system folder picker, already on that folder;
+    /// the permission is remembered. Picking another folder writes there instead.
     private func writableFolder(_ folder: URL) async -> URL? {
         if folders.covers(folder) { return folder }
         guard await presenter.askFolderAccess(),
               let picked = await presenter.pickFolder(startingAt: folder) else { return nil }
         folders.add(picked)
         return MobileFolderAccess.isInside(folder, picked) ? folder : picked
+    }
+
+    /// A setting that changes listings (Show hidden files) reloads the visible ones.
+    func settingsChanged() {
+        revision += 1
     }
 
     // MARK: - Running
@@ -345,47 +347,60 @@ final class MobileAppModel {
     }
 }
 
-/// The folders the user allowed Zforge to write into, kept as bookmarks.
+/// The folders the user allowed Zforge to write into, kept as bookmarks (Settings ▸ Allowed
+/// Folders lists them and revokes them).
 @MainActor
+@Observable
 final class MobileFolderAccess {
+    struct Folder: Identifiable {
+        let id = UUID()
+        let url: URL
+        let bookmark: Data
+    }
+
     private static let defaultsKey = "mobileAllowedFolders"
-    private let defaults: UserDefaults
-    private var bookmarks: [Data]
-    private var folders: [URL] = []
+    @ObservationIgnored private let defaults: UserDefaults
+    /// The app's own folder (On My iPhone/iPad › Zforge), always writable and never listed.
+    @ObservationIgnored private let ownFolder = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
+    private(set) var folders: [Folder] = []
 
     init(defaults: UserDefaults = ZforgeDefaults.application) {
         self.defaults = defaults
-        bookmarks = defaults.array(forKey: Self.defaultsKey) as? [Data] ?? []
-        // The app's own folder (On My iPhone/iPad › Zforge) is always writable.
-        folders = [FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]]
-        for bookmark in bookmarks {
+        for bookmark in defaults.array(forKey: Self.defaultsKey) as? [Data] ?? [] {
             var stale = false
             if let url = try? URL(resolvingBookmarkData: bookmark, bookmarkDataIsStale: &stale) {
                 _ = url.startAccessingSecurityScopedResource()
-                folders.append(url)
+                folders.append(Folder(url: url, bookmark: bookmark))
             }
         }
     }
 
     func covers(_ folder: URL) -> Bool {
-        folders.contains { Self.isInside(folder, $0) }
+        Self.isInside(folder, ownFolder) || folders.contains { Self.isInside(folder, $0.url) }
+    }
+
+    func add(_ url: URL) {
+        guard let bookmark = try? url.bookmarkData() else { return }
+        _ = url.startAccessingSecurityScopedResource()
+        folders.append(Folder(url: url, bookmark: bookmark))
+        save()
+    }
+
+    func remove(_ id: Folder.ID) {
+        guard let index = folders.firstIndex(where: { $0.id == id }) else { return }
+        folders.remove(at: index).url.stopAccessingSecurityScopedResource()
+        save()
     }
 
     /// Revokes every folder the user allowed; the app's own folder stays writable.
     func forgetAll() {
-        for folder in folders.dropFirst() { folder.stopAccessingSecurityScopedResource() }
-        folders = Array(folders.prefix(1))
-        bookmarks = []
-        defaults.removeObject(forKey: Self.defaultsKey)
+        for folder in folders { folder.url.stopAccessingSecurityScopedResource() }
+        folders = []
+        save()
     }
 
-    func add(_ url: URL) {
-        _ = url.startAccessingSecurityScopedResource()
-        folders.append(url)
-        if let bookmark = try? url.bookmarkData() {
-            bookmarks.append(bookmark)
-            defaults.set(bookmarks, forKey: Self.defaultsKey)
-        }
+    private func save() {
+        defaults.set(folders.map(\.bookmark), forKey: Self.defaultsKey)
     }
 
     /// Whether `folder` is `root` or inside it, compared by path components.

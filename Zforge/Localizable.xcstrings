@@ -1,6 +1,1709 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "Settings" : {
+      "comment" : "iPhone/iPad: title of Zforge's Settings sheet and the gear's accessibility label.",
+      "localizations" : {
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "সেটিংস"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nastavení"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Indstillinger"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einstellungen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Settings"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajustes"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Réglages"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सेटिंग्स"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impostazioni"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "設定"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "설정"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Instellingen"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ustawienia"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajustes"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Настройки"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inställningar"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "การตั้งค่า"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ayarlar"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Параметри"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "设置"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "設定"
+          }
+        }
+      }
+    },
+    "System Options" : {
+      "comment" : "iPhone/iPad Settings: row that opens Zforge's page in the system Settings app.",
+      "localizations" : {
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "সিস্টেম বিকল্প"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Systémové volby"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Systemindstillinger"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Systemoptionen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "System Options"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opciones del sistema"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Options système"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सिस्टम विकल्प"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opzioni di sistema"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "システムオプション"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "시스템 옵션"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Systeemopties"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opcje systemowe"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opções do sistema"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Системные параметры"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Systemalternativ"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ตัวเลือกระบบ"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sistem Seçenekleri"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Системні параметри"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "系统选项"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "系統選項"
+          }
+        }
+      }
+    },
+    "When you open an archive in Zforge from Files, Mail or another app, Zforge asks, opens it, or extracts it into a folder named after it, next to it." : {
+      "comment" : "iPhone/iPad Settings: footer of Archives from Other Apps.",
+      "localizations" : {
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Files, Mail বা অন্য অ্যাপ থেকে Zforge-এ কোনো আর্কাইভ খুললে Zforge জিজ্ঞাসা করে, সেটি খোলে, অথবা তার পাশে তার নামের একটি ফোল্ডারে নিষ্কাশন করে।"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Když v Zforgu otevřete archiv z aplikace Soubory, Mail nebo jiné aplikace, Zforge se zeptá, otevře ho, nebo ho rozbalí do složky se stejným názvem vedle něj."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Når du åbner et arkiv i Zforge fra Arkiver, Mail eller en anden app, spørger Zforge, åbner det eller udpakker det til en mappe med samme navn ved siden af det."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wenn du ein Archiv aus Dateien, Mail oder einer anderen App in Zforge öffnest, fragt Zforge nach, öffnet es oder entpackt es in einen gleichnamigen Ordner daneben."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "When you open an archive in Zforge from Files, Mail or another app, Zforge asks, opens it, or extracts it into a folder named after it, next to it."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cuando abres un archivo en Zforge desde Archivos, Mail u otra app, Zforge pregunta, lo abre o lo extrae en una carpeta con su nombre, junto a él."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lorsque vous ouvrez une archive dans Zforge depuis Fichiers, Mail ou une autre app, Zforge demande, l’ouvre ou l’extrait dans un dossier portant son nom, à côté d’elle."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "जब आप Files, Mail या किसी अन्य ऐप से Zforge में कोई आर्काइव खोलते हैं, तो Zforge पूछता है, उसे खोलता है, या उसके पास उसी नाम के फ़ोल्डर में निकालता है।"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quando apri un archivio in Zforge da File, Mail o un’altra app, Zforge chiede, lo apre o lo estrae in una cartella con il suo nome, accanto a esso."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "「ファイル」、メール、または他のAppからZforgeでアーカイブを開くと、Zforgeは確認するか、開くか、同じ場所に同じ名前のフォルダへ展開します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "파일, Mail 또는 다른 앱에서 Zforge로 아카이브를 열면 Zforge가 묻거나, 열거나, 그 옆에 같은 이름의 폴더로 압축을 풉니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Als je een archief vanuit Bestanden, Mail of een andere app in Zforge opent, vraagt Zforge het, opent het of pakt het uit in een map met dezelfde naam ernaast."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gdy otworzysz archiwum w Zforge z aplikacji Pliki, Mail lub innej, Zforge zapyta, otworzy je albo wypakuje do folderu o tej samej nazwie obok niego."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quando você abre um arquivo compactado no Zforge a partir do Arquivos, do Mail ou de outro app, o Zforge pergunta, abre ou extrai numa pasta com o nome dele, ao lado dele."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Когда вы открываете архив в Zforge из «Файлов», Mail или другого приложения, Zforge спрашивает, открывает его или извлекает в папку с тем же именем рядом с ним."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "När du öppnar ett arkiv i Zforge från Filer, Mail eller en annan app frågar Zforge, öppnar det eller packar upp det i en mapp med samma namn bredvid det."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "เมื่อคุณเปิดไฟล์บีบอัดใน Zforge จากแอปไฟล์ Mail หรือแอปอื่น Zforge จะถาม เปิดไฟล์ หรือแตกไฟล์ไปยังโฟลเดอร์ชื่อเดียวกันข้างไฟล์นั้น"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dosyalar, Mail veya başka bir uygulamadan Zforge’da bir arşiv açtığınızda Zforge sorar, arşivi açar veya yanındaki aynı adlı bir klasöre çıkarır."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Коли ви відкриваєте архів у Zforge з «Файлів», Mail чи іншої програми, Zforge запитує, відкриває його або видобуває в папку з тією ж назвою поруч із ним."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "从“文件”、邮件或其他 App 在 Zforge 中打开归档时，Zforge 会询问、打开它，或将其解压到旁边同名的文件夹中。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "從「檔案」、郵件或其他 App 在 Zforge 中打開封存檔時，Zforge 會詢問、打開它，或將其解壓縮到旁邊同名的檔案夾中。"
+          }
+        }
+      }
+    },
+    "Extract Here writes next to the archive. Ask Each Time opens the folder picker for every extraction." : {
+      "comment" : "iPhone/iPad Settings: footer of Extract To.",
+      "localizations" : {
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Extract Here আর্কাইভের পাশে লেখে। প্রতিবার জিজ্ঞাসা করুন প্রতিটি নিষ্কাশনের জন্য ফোল্ডার নির্বাচক খোলে।"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rozbalit sem zapisuje vedle archivu. Volba Vždy se zeptat otevře výběr složky při každém rozbalení."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Udpak her skriver ved siden af arkivet. Spørg hver gang åbner mappevælgeren ved hver udpakning."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "„Hier entpacken“ schreibt neben das Archiv. „Jedes Mal fragen“ öffnet bei jedem Entpacken die Ordnerauswahl."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Extract Here writes next to the archive. Ask Each Time opens the folder picker for every extraction."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Extraer aquí escribe junto al archivo. Preguntar siempre abre el selector de carpetas en cada extracción."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Extraire ici écrit à côté de l’archive. Toujours demander ouvre le sélecteur de dossier à chaque extraction."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "यहाँ निकालें आर्काइव के पास लिखता है। हर बार पूछें हर निष्कर्षण के लिए फ़ोल्डर चयनकर्ता खोलता है।"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estrai qui scrive accanto all’archivio. Chiedi ogni volta apre la scelta della cartella a ogni estrazione."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "「ここに展開」はアーカイブと同じ場所に書き込みます。「毎回確認」は展開のたびにフォルダの選択を開きます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "여기에 압축 풀기는 아카이브 옆에 씁니다. 매번 묻기는 압축을 풀 때마다 폴더 선택기를 엽니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hier uitpakken schrijft naast het archief. Altijd vragen opent bij elke uitpakactie de mapkiezer."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wypakuj tutaj zapisuje obok archiwum. Pytaj za każdym razem otwiera wybór folderu przy każdym wypakowaniu."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Extrair aqui grava ao lado do arquivo compactado. Perguntar sempre abre o seletor de pastas a cada extração."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "«Извлечь сюда» записывает рядом с архивом. «Спрашивать каждый раз» открывает выбор папки при каждом извлечении."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Packa upp här skriver bredvid arkivet. Fråga varje gång öppnar mappväljaren vid varje uppackning."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "แตกไฟล์ที่นี่จะเขียนข้างไฟล์บีบอัด ถามทุกครั้งจะเปิดตัวเลือกโฟลเดอร์ทุกครั้งที่แตกไฟล์"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buraya Çıkar arşivin yanına yazar. Her Seferinde Sor her çıkarma işleminde klasör seçiciyi açar."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "«Видобути сюди» записує поруч з архівом. «Щоразу запитувати» відкриває вибір папки під час кожного видобування."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“在此处解压”会写入归档旁边。“每次询问”会在每次解压时打开文件夹选择器。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "「在此解壓縮」會寫入封存檔旁邊。「每次詢問」會在每次解壓縮時打開檔案夾選擇器。"
+          }
+        }
+      }
+    },
+    "Language, Version and Acknowledgments are in Zforge’s page of the Settings app." : {
+      "comment" : "iPhone/iPad Settings: footer of System Options.",
+      "localizations" : {
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ভাষা, সংস্করণ ও কৃতজ্ঞতা সেটিংস অ্যাপের Zforge পৃষ্ঠায় রয়েছে।"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jazyk, verze a poděkování jsou na stránce Zforge v aplikaci Nastavení."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sprog, version og anerkendelser findes på Zforges side i appen Indstillinger."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sprache, Version und Danksagungen findest du auf der Zforge-Seite der App „Einstellungen“."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Language, Version and Acknowledgments are in Zforge’s page of the Settings app."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El idioma, la versión y los agradecimientos están en la página de Zforge de la app Ajustes."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La langue, la version et les remerciements se trouvent dans la page de Zforge de l’app Réglages."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "भाषा, संस्करण और आभार सेटिंग्स ऐप के Zforge पेज में हैं।"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lingua, versione e ringraziamenti si trovano nella pagina di Zforge dell’app Impostazioni."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "言語、バージョン、謝辞は「設定」AppのZforgeのページにあります。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "언어, 버전 및 감사의 글은 설정 앱의 Zforge 페이지에 있습니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Taal, versie en dankbetuigingen staan op de Zforge-pagina van de app Instellingen."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Język, wersja i podziękowania znajdują się na stronie Zforge w aplikacji Ustawienia."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Idioma, versão e reconhecimentos ficam na página do Zforge no app Ajustes."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Язык, версия и благодарности находятся на странице Zforge в приложении «Настройки»."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Språk, version och tack finns på Zforges sida i appen Inställningar."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ภาษา เวอร์ชัน และกิตติกรรมประกาศอยู่ในหน้า Zforge ของแอปการตั้งค่า"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dil, sürüm ve teşekkürler Ayarlar uygulamasındaki Zforge sayfasındadır."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Мова, версія та подяки містяться на сторінці Zforge у програмі «Параметри»."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "语言、版本和致谢位于“设置” App 的 Zforge 页面中。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "語言、版本和致謝位於「設定」App 的 Zforge 頁面中。"
+          }
+        }
+      }
+    },
+    "These options apply inside archives. Outside archives, the browser is the system’s and keeps its own view options." : {
+      "comment" : "iPhone/iPad Settings: footer of View Options.",
+      "localizations" : {
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "এই বিকল্পগুলো আর্কাইভের ভিতরে প্রযোজ্য। আর্কাইভের বাইরে ব্রাউজারটি সিস্টেমের এবং তার নিজস্ব দেখার বিকল্প রাখে।"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tyto volby platí uvnitř archivů. Mimo archivy je prohlížeč systémový a má vlastní volby zobrazení."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disse indstillinger gælder inde i arkiver. Uden for arkiver er browseren systemets og har sine egne visningsindstillinger."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diese Optionen gelten in Archiven. Außerhalb von Archiven ist der Browser der des Systems und hat eigene Darstellungsoptionen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "These options apply inside archives. Outside archives, the browser is the system’s and keeps its own view options."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estas opciones se aplican dentro de los archivos. Fuera de ellos, el explorador es el del sistema y mantiene sus propias opciones de visualización."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ces options s’appliquent à l’intérieur des archives. En dehors, le navigateur est celui du système et garde ses propres options d’affichage."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ये विकल्प आर्काइव के अंदर लागू होते हैं। आर्काइव के बाहर ब्राउज़र सिस्टम का है और अपने ही दृश्य विकल्प रखता है।"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Queste opzioni valgono all’interno degli archivi. Fuori dagli archivi, il browser è quello del sistema e mantiene le proprie opzioni di visualizzazione."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "これらのオプションはアーカイブ内に適用されます。アーカイブの外では、ブラウザはシステムのもので、独自の表示オプションを使います。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 옵션은 아카이브 내부에 적용됩니다. 아카이브 외부에서는 브라우저가 시스템의 것이며 자체 보기 옵션을 사용합니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deze opties gelden binnen archieven. Buiten archieven is de browser die van het systeem, met eigen weergaveopties."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Te opcje dotyczą wnętrza archiwów. Poza archiwami przeglądarka należy do systemu i ma własne opcje widoku."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estas opções valem dentro dos arquivos compactados. Fora deles, o navegador é o do sistema e mantém as próprias opções de visualização."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Эти параметры действуют внутри архивов. Вне архивов используется браузер системы с собственными параметрами вида."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dessa alternativ gäller inuti arkiv. Utanför arkiv är bläddraren systemets och har egna visningsalternativ."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ตัวเลือกเหล่านี้ใช้ภายในไฟล์บีบอัด นอกไฟล์บีบอัด เบราว์เซอร์เป็นของระบบและใช้ตัวเลือกการแสดงผลของตัวเอง"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu seçenekler arşivlerin içinde geçerlidir. Arşivlerin dışında tarayıcı sistemindir ve kendi görünüm seçeneklerini kullanır."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ці параметри діють усередині архівів. Поза архівами браузер системний і має власні параметри перегляду."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "这些选项适用于归档内部。在归档之外，浏览器属于系统，并保留其自己的显示选项。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "這些選項適用於封存檔內部。在封存檔之外，瀏覽器屬於系統，並保留其自己的顯示選項。"
+          }
+        }
+      }
+    },
+    "Zforge asks once for each folder it writes into. Remove a folder to revoke it; Zforge asks again the next time it writes there." : {
+      "comment" : "iPhone/iPad Settings: footer of Allowed Folders.",
+      "localizations" : {
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zforge যে ফোল্ডারে লেখে, প্রতিটির জন্য একবার অনুমতি চায়। অনুমতি বাতিল করতে একটি ফোল্ডার সরান; পরের বার সেখানে লেখার সময় Zforge আবার জিজ্ঞাসা করবে।"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zforge se na každou složku, do které zapisuje, zeptá jednou. Odebráním složky přístup zrušíte; Zforge se zeptá znovu, až tam bude příště zapisovat."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zforge spørger én gang for hver mappe, den skriver i. Fjern en mappe for at tilbagekalde den; Zforge spørger igen, næste gang den skriver der."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zforge fragt für jeden Ordner, in den es schreibt, einmal nach. Entferne einen Ordner, um den Zugriff zu widerrufen; Zforge fragt erneut, wenn es das nächste Mal dorthin schreibt."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zforge asks once for each folder it writes into. Remove a folder to revoke it; Zforge asks again the next time it writes there."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zforge pide permiso una vez por cada carpeta en la que escribe. Elimina una carpeta para revocarlo; Zforge volverá a pedirlo la próxima vez que escriba en ella."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zforge demande une fois l’accès à chaque dossier où il écrit. Supprimez un dossier pour révoquer l’accès ; Zforge redemandera la prochaine fois qu’il y écrira."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zforge जिस फ़ोल्डर में लिखता है, उसके लिए एक बार अनुमति माँगता है। अनुमति रद्द करने के लिए कोई फ़ोल्डर हटाएँ; अगली बार वहाँ लिखते समय Zforge फिर से पूछेगा।"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zforge chiede l’accesso una volta per ogni cartella in cui scrive. Rimuovi una cartella per revocarlo; Zforge lo chiederà di nuovo la prossima volta che vi scriverà."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zforgeは書き込むフォルダごとに一度だけ許可を求めます。フォルダを削除すると許可が取り消され、次に書き込むときに再度確認されます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zforge는 쓰기 작업을 하는 폴더마다 한 번 허용을 요청합니다. 폴더를 제거하면 허용이 취소되고, 다음에 해당 폴더에 쓸 때 다시 요청합니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zforge vraagt één keer toestemming voor elke map waarin het schrijft. Verwijder een map om de toestemming in te trekken; Zforge vraagt het opnieuw wanneer het daar weer schrijft."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zforge pyta raz o każdy folder, do którego zapisuje. Usuń folder, aby cofnąć dostęp; Zforge zapyta ponownie przy następnym zapisie."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Zforge pede permissão uma vez para cada pasta em que grava. Remova uma pasta para revogar; o Zforge pedirá de novo na próxima vez que gravar nela."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zforge запрашивает доступ один раз для каждой папки, в которую записывает. Удалите папку, чтобы отозвать доступ; Zforge снова запросит его при следующей записи."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zforge frågar en gång för varje mapp som den skriver i. Ta bort en mapp för att återkalla den; Zforge frågar igen nästa gång den skriver där."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zforge จะขออนุญาตหนึ่งครั้งสำหรับแต่ละโฟลเดอร์ที่เขียนข้อมูล ลบโฟลเดอร์เพื่อเพิกถอนสิทธิ์ แล้ว Zforge จะขออีกครั้งเมื่อเขียนข้อมูลที่นั่นครั้งถัดไป"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zforge, yazdığı her klasör için bir kez izin ister. İzni geri almak için bir klasörü kaldırın; Zforge oraya bir sonraki yazışında yeniden sorar."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zforge один раз запитує дозвіл для кожної папки, у яку записує. Вилучіть папку, щоб відкликати доступ; Zforge запитає знову, коли наступного разу записуватиме туди."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zforge 对每个要写入的文件夹只请求一次许可。移除文件夹即可撤销许可；Zforge 下次写入该文件夹时会再次请求。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zforge 對每個要寫入的檔案夾只請求一次許可。移除檔案夾即可撤銷許可；Zforge 下次寫入該檔案夾時會再次請求。"
+          }
+        }
+      }
+    },
+    "Forget All Allowed Folders" : {
+      "comment" : "iPhone/iPad Settings: button that revokes every allowed folder.",
+      "localizations" : {
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "সব অনুমোদিত ফোল্ডার ভুলে যান"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zapomenout všechny povolené složky"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Glem alle tilladte mapper"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alle erlaubten Ordner vergessen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Forget All Allowed Folders"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Olvidar todas las carpetas permitidas"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oublier tous les dossiers autorisés"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सभी अनुमत फ़ोल्डर भूलें"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dimentica tutte le cartelle consentite"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "許可されたフォルダをすべて消去"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "허용된 폴더 모두 지우기"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alle toegestane mappen vergeten"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zapomnij wszystkie dozwolone foldery"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esquecer todas as pastas permitidas"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Забыть все разрешенные папки"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Glöm alla tillåtna mappar"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ล้างโฟลเดอร์ที่อนุญาตทั้งหมด"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tüm İzin Verilen Klasörleri Unut"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Забути всі дозволені папки"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "忘记所有允许的文件夹"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "忘記所有允許的檔案夾"
+          }
+        }
+      }
+    },
+    "Forget All Allowed Folders?" : {
+      "comment" : "iPhone/iPad Settings: confirmation title before revoking every allowed folder.",
+      "localizations" : {
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "সব অনুমোদিত ফোল্ডার ভুলে যাবেন?"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zapomenout všechny povolené složky?"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Glem alle tilladte mapper?"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alle erlaubten Ordner vergessen?"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Forget All Allowed Folders?"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Olvidar todas las carpetas permitidas?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oublier tous les dossiers autorisés ?"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सभी अनुमत फ़ोल्डर भूलें?"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dimenticare tutte le cartelle consentite?"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "許可されたフォルダをすべて消去しますか？"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "허용된 폴더를 모두 지우시겠습니까?"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alle toegestane mappen vergeten?"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zapomnieć wszystkie dozwolone foldery?"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esquecer todas as pastas permitidas?"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Забыть все разрешенные папки?"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Glömma alla tillåtna mappar?"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ล้างโฟลเดอร์ที่อนุญาตทั้งหมดใช่ไหม"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tüm izin verilen klasörler unutulsun mu?"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Забути всі дозволені папки?"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "要忘记所有允许的文件夹吗？"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "要忘記所有允許的檔案夾嗎？"
+          }
+        }
+      }
+    },
+    "Forget All" : {
+      "comment" : "iPhone/iPad Settings: confirmation button that revokes every allowed folder.",
+      "localizations" : {
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "সব ভুলে যান"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zapomenout vše"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Glem alle"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alle vergessen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Forget All"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Olvidar todas"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tout oublier"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सभी भूलें"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dimentica tutte"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "すべて消去"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "모두 지우기"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alles vergeten"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zapomnij wszystkie"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esquecer todas"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Забыть все"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Glöm alla"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ล้างทั้งหมด"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tümünü Unut"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Забути всі"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "全部忘记"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "全部忘記"
+          }
+        }
+      }
+    },
+    "Zforge will ask again before it writes into these folders." : {
+      "comment" : "iPhone/iPad Settings: message of the confirmation that revokes every allowed folder.",
+      "localizations" : {
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "এই ফোল্ডারগুলোতে লেখার আগে Zforge আবার জিজ্ঞাসা করবে।"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zforge se znovu zeptá, než do těchto složek zapíše."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zforge spørger igen, før den skriver i disse mapper."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zforge fragt erneut, bevor es in diese Ordner schreibt."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zforge will ask again before it writes into these folders."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zforge volverá a pedir permiso antes de escribir en estas carpetas."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zforge redemandera avant d’écrire dans ces dossiers."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "इन फ़ोल्डरों में लिखने से पहले Zforge फिर से पूछेगा।"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zforge chiederà di nuovo prima di scrivere in queste cartelle."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zforgeはこれらのフォルダに書き込む前に再度確認します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zforge는 이 폴더에 쓰기 전에 다시 묻습니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zforge vraagt het opnieuw voordat het in deze mappen schrijft."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zforge zapyta ponownie przed zapisem w tych folderach."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Zforge pedirá de novo antes de gravar nessas pastas."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zforge снова спросит перед записью в эти папки."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zforge frågar igen innan den skriver i de här mapparna."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zforge จะถามอีกครั้งก่อนเขียนข้อมูลลงในโฟลเดอร์เหล่านี้"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zforge bu klasörlere yazmadan önce yeniden soracak."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zforge знову запитає, перш ніж записувати в ці папки."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zforge 在写入这些文件夹前会再次询问。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zforge 在寫入這些檔案夾前會再次詢問。"
+          }
+        }
+      }
+    },
+    "On My iPhone" : {
+      "comment" : "iPhone: the app's own folder, as the Files app names it.",
+      "localizations" : {
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "আমার iPhone-এ"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "V mém iPhonu"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "På min iPhone"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auf meinem iPhone"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "On My iPhone"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En mi iPhone"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sur mon iPhone"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "मेरे iPhone पर"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Su iPhone"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このiPhone内"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "나의 iPhone"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Op mijn iPhone"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Na moim iPhonie"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No Meu iPhone"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "На iPhone"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "På min iPhone"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ใน iPhone ของฉัน"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iPhone'umda"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "На iPhone"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "我的 iPhone"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "我的 iPhone"
+          }
+        }
+      }
+    },
+    "On My iPad" : {
+      "comment" : "iPad: the app's own folder, as the Files app names it.",
+      "localizations" : {
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "আমার iPad-এ"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "V mém iPadu"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "På min iPad"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auf meinem iPad"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "On My iPad"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En mi iPad"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sur mon iPad"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "मेरे iPad पर"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Su iPad"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このiPad内"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "나의 iPad"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Op mijn iPad"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Na moim iPadzie"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No Meu iPad"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "На iPad"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "På min iPad"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ใน iPad ของฉัน"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iPad'imde"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "На iPad"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "我的 iPad"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "我的 iPad"
+          }
+        }
+      }
+    },
     "Archives from Other Apps" : {
       "comment" : "iPhone/iPad Settings app: what happens to an archive opened in Zforge from Files, Mail or another app.",
       "localizations" : {
@@ -521,268 +2224,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "允許的檔案夾"
-          }
-        }
-      }
-    },
-    "Forget Allowed Folders" : {
-      "comment" : "iPhone/iPad Settings app: switch that revokes every folder permission the next time Zforge becomes active.",
-      "localizations" : {
-        "bn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "অনুমোদিত ফোল্ডার ভুলে যান"
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zapomenout povolené složky"
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Glem tilladte mapper"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Erlaubte Ordner vergessen"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Forget Allowed Folders"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Olvidar carpetas permitidas"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Oublier les dossiers autorisés"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "अनुमत फ़ोल्डर भूलें"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dimentica cartelle consentite"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "許可されたフォルダを消去"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "허용된 폴더 지우기"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Toegestane mappen vergeten"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zapomnij dozwolone foldery"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Esquecer pastas permitidas"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Забыть разрешенные папки"
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Glöm tillåtna mappar"
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ล้างโฟลเดอร์ที่อนุญาต"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "İzin Verilen Klasörleri Unut"
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Забути дозволені папки"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "忘记允许的文件夹"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "忘記允許的檔案夾"
-          }
-        }
-      }
-    },
-    "Zforge asks once for each folder it writes into. Turn this on to revoke every folder; Zforge asks again the next time it writes there." : {
-      "comment" : "iPhone/iPad Settings app: footer of Allowed Folders.",
-      "localizations" : {
-        "bn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zforge যে ফোল্ডারে লেখে, প্রতিটির জন্য একবার অনুমতি চায়। সব ফোল্ডারের অনুমতি বাতিল করতে এটি চালু করুন; পরের বার লেখার সময় Zforge আবার জিজ্ঞাসা করবে।"
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zforge se na každou složku, do které zapisuje, zeptá jednou. Zapnutím zrušíte všechny složky; Zforge se zeptá znovu, až tam bude příště zapisovat."
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zforge spørger én gang for hver mappe, den skriver i. Slå dette til for at tilbagekalde alle mapper; Zforge spørger igen, næste gang den skriver der."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zforge fragt für jeden Ordner, in den es schreibt, einmal nach. Aktiviere dies, um alle Ordner zu widerrufen; Zforge fragt erneut, wenn es das nächste Mal dorthin schreibt."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zforge asks once for each folder it writes into. Turn this on to revoke every folder; Zforge asks again the next time it writes there."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zforge pide permiso una vez por cada carpeta en la que escribe. Activa esta opción para revocar todas las carpetas; Zforge volverá a pedirlo la próxima vez que escriba en ellas."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zforge demande une fois l’accès à chaque dossier où il écrit. Activez cette option pour révoquer tous les dossiers ; Zforge redemandera la prochaine fois qu’il y écrira."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zforge जिस फ़ोल्डर में लिखता है, उसके लिए एक बार अनुमति माँगता है। सभी फ़ोल्डर की अनुमति रद्द करने के लिए इसे चालू करें; अगली बार वहाँ लिखते समय Zforge फिर से पूछेगा।"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zforge chiede l’accesso una volta per ogni cartella in cui scrive. Attiva questa opzione per revocare tutte le cartelle; Zforge lo chiederà di nuovo la prossima volta che vi scriverà."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zforgeは書き込むフォルダごとに一度だけ許可を求めます。オンにするとすべてのフォルダの許可が取り消され、次に書き込むときに再度確認されます。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zforge는 쓰기 작업을 하는 폴더마다 한 번 허용을 요청합니다. 켜면 모든 폴더의 허용이 취소되고, 다음에 해당 폴더에 쓸 때 다시 요청합니다."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zforge vraagt één keer toestemming voor elke map waarin het schrijft. Schakel dit in om alle mappen in te trekken; Zforge vraagt het opnieuw wanneer het daar weer schrijft."
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zforge pyta raz o każdy folder, do którego zapisuje. Włącz, aby cofnąć dostęp do wszystkich folderów; Zforge zapyta ponownie przy następnym zapisie."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "O Zforge pede permissão uma vez para cada pasta em que grava. Ative para revogar todas as pastas; o Zforge pedirá de novo na próxima vez que gravar nelas."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zforge запрашивает доступ один раз для каждой папки, в которую записывает. Включите, чтобы отозвать доступ ко всем папкам; Zforge снова запросит его при следующей записи."
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zforge frågar en gång för varje mapp som den skriver i. Slå på detta för att återkalla alla mappar; Zforge frågar igen nästa gång den skriver där."
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zforge จะขออนุญาตหนึ่งครั้งสำหรับแต่ละโฟลเดอร์ที่เขียนข้อมูล เปิดตัวเลือกนี้เพื่อเพิกถอนทุกโฟลเดอร์ แล้ว Zforge จะขออีกครั้งเมื่อเขียนข้อมูลที่นั่นครั้งถัดไป"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zforge, yazdığı her klasör için bir kez izin ister. Tüm klasörlerin iznini geri almak için bunu açın; Zforge oraya bir sonraki yazışında yeniden sorar."
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zforge один раз запитує дозвіл для кожної папки, у яку записує. Увімкніть, щоб відкликати доступ до всіх папок; Zforge запитає знову, коли наступного разу записуватиме туди."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zforge 对每个要写入的文件夹只请求一次许可。打开此项可撤销所有文件夹的许可；Zforge 下次写入时会再次请求。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zforge 對每個要寫入的檔案夾只請求一次許可。開啟此項可撤銷所有檔案夾的許可；Zforge 下次寫入時會再次請求。"
           }
         }
       }
