@@ -226,6 +226,8 @@ final class MobileAppModel {
             password = choice.password
             name = choice.name
         }
+        // The device's threads, fewer threads or a smaller dictionary when memory is short.
+        options = MobileCompressionMemory.fitting(options)
         guard let folder = await writableFolder(first.deletingLastPathComponent()) else { return }
         let output = Self.availableURL(in: folder, base: name, extension: options.format.fileExtension)
         let done = await perform(AppLocalization.string("Compressing selected items…")) { model, progress in

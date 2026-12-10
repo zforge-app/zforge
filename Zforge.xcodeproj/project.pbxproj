@@ -125,6 +125,7 @@
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				ArchiveFailureReasonTests.swift,
+				MobileCompressionMemoryTests.swift,
 				NativeSevenZipTests.swift,
 				Support/TestFixtures.swift,
 			);

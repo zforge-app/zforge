@@ -167,7 +167,11 @@ private struct MobileCompressionPage: View {
             }
             Section {
                 ForEach(profiles.profiles) { profile in
-                    NavigationLink(value: profile.id) {
+                    // A destination link: a value link for UUID would compete with the
+                    // `navigationDestination(item:)` that Add Profile uses, and not open.
+                    NavigationLink {
+                        MobileProfileEditorPage(id: profile.id)
+                    } label: {
                         VStack(alignment: .leading, spacing: 2) {
                             Text(verbatim: profile.name)
                             Text(verbatim: profile.options.summary(locale: AppLocalization.currentLocale))
@@ -191,9 +195,6 @@ private struct MobileCompressionPage: View {
             }
         }
         .navigationTitle("Compression")
-        .navigationDestination(for: UUID.self) { id in
-            MobileProfileEditorPage(id: id)
-        }
         .navigationDestination(item: $editing) { id in
             MobileProfileEditorPage(id: id)
         }
@@ -298,7 +299,7 @@ struct MobileCompressionFields: View {
             if current.supportsDictionary {
                 Picker("Dictionary size", selection: field(\.dictionaryMB)) {
                     Text("Automatic").tag(Int?.none)
-                    ForEach(CompressionOptions.dictionaryChoices.filter { $0 <= MobileCompressionProfiles.maximumDictionaryMB }, id: \.self) { size in
+                    ForEach(allowedDictionaries(current), id: \.self) { size in
                         Text("\(size) MB").tag(Int?.some(size))
                     }
                 }
@@ -314,13 +315,9 @@ struct MobileCompressionFields: View {
             if current.format == .sevenZip {
                 Toggle("Solid archive", isOn: field(\.solid))
             }
-            if current.supportsThreads {
-                Picker("CPU threads", selection: field(\.threads)) {
-                    Text("Automatic").tag(Int?.none)
-                    ForEach(1...min(32, ProcessInfo.processInfo.activeProcessorCount), id: \.self) { count in
-                        Text(verbatim: "\(count)").tag(Int?.some(count))
-                    }
-                }
+        } footer: {
+            if current.supportsDictionary || current.supportsThreads {
+                memoryFooter(current)
             }
         }
         if current.supportsVolumes {
@@ -360,6 +357,28 @@ struct MobileCompressionFields: View {
                 }
             }
         }
+    }
+
+    /// The dictionaries this device can compress with (one thread within the memory budget).
+    private func allowedDictionaries(_ current: CompressionOptions) -> [Int] {
+        let budget = MobileCompressionMemory.budget()
+        return CompressionOptions.dictionaryChoices.filter {
+            MobileCompressionMemory.allows(dictionaryMB: $0, in: current, budget: budget)
+        }
+    }
+
+    /// What Compress will use: 7-Zip's memory estimate for the options as they are fitted to
+    /// this device, and a note when fitting them took threads or dictionary away.
+    private func memoryFooter(_ current: CompressionOptions) -> some View {
+        let used = MobileCompressionMemory.fitting(current)
+        let reduced = (used.threads ?? MobileCompressionMemory.maximumThreads) < MobileCompressionMemory.maximumThreads
+            || MobileCompressionMemory.dictionary(of: used) < MobileCompressionMemory.dictionary(of: current)
+        let size = AppLocalization.byteCount(Int64(MobileCompressionMemory.estimate(used)), locale: locale)
+        var text = AppLocalization.string("Compressing uses up to \(size) of memory.")
+        if reduced {
+            text += " " + AppLocalization.string("Zforge uses fewer threads or a smaller dictionary to stay within the memory available on this device.")
+        }
+        return Text(verbatim: text)
     }
 
     /// A binding to one option that saves the whole set normalized, as the Mac does.

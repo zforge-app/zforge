@@ -20,10 +20,6 @@ final class MobileCompressionProfiles {
     }
     @ObservationIgnored private let defaults: UserDefaults
 
-    /// The largest dictionary offered on iOS, in MB. A placeholder until memory is measured on
-    /// iPhone and iPad (ZF-96): 7-Zip needs about eleven times the dictionary to compress.
-    static let maximumDictionaryMB = 64
-
     init(defaults: UserDefaults = ZforgeDefaults.application) {
         self.defaults = defaults
         let stored = defaults.data(forKey: Self.profilesKey)
@@ -77,10 +73,20 @@ final class MobileCompressionProfiles {
 
     var canDelete: Bool { profiles.count > 1 }
 
-    /// The Mac's normalization, then the iOS dictionary limit.
+    /// The Mac's normalization, then iOS's rules: no thread count (Compress uses the device's,
+    /// `MobileCompressionMemory`), and a dictionary that fits this device's memory with one
+    /// thread, or the largest that does.
     static func fitted(_ options: CompressionOptions) -> CompressionOptions {
         var result = options.normalized()
-        if let dictionary = result.dictionaryMB, dictionary > maximumDictionaryMB { result.dictionaryMB = nil }
+        result.threads = nil
+        if let dictionary = result.dictionaryMB {
+            let budget = MobileCompressionMemory.budget()
+            if !MobileCompressionMemory.allows(dictionaryMB: dictionary, in: result, budget: budget) {
+                result.dictionaryMB = CompressionOptions.dictionaryChoices.last {
+                    $0 < dictionary && MobileCompressionMemory.allows(dictionaryMB: $0, in: result, budget: budget)
+                }
+            }
+        }
         return result
     }
 

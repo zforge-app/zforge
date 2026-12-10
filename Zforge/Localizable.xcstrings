@@ -1,6 +1,268 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "Compressing uses up to %@ of memory." : {
+      "comment" : "iPhone/iPad compression profile editor: footer with 7-Zip's memory estimate for the options; %@ is a size such as “1.3 GB”.",
+      "localizations" : {
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "সংকোচনে সর্বোচ্চ %@ মেমরি লাগে।"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Komprimace využije až %@ paměti."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Komprimering bruger op til %@ hukommelse."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Komprimieren belegt bis zu %@ Arbeitsspeicher."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compressing uses up to %@ of memory."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La compresión usa hasta %@ de memoria."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La compression utilise jusqu’à %@ de mémoire."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "संपीड़न में अधिकतम %@ मेमोरी लगती है।"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La compressione usa fino a %@ di memoria."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "圧縮には最大 %@ のメモリを使用します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "압축에 최대 %@의 메모리를 사용합니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comprimeren gebruikt maximaal %@ geheugen."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kompresja zużywa do %@ pamięci."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A compactação usa até %@ de memória."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сжатие использует до %@ памяти."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Komprimeringen använder upp till %@ minne."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "การบีบอัดใช้หน่วยความจำสูงสุด %@"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sıkıştırma en fazla %@ bellek kullanır."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Стиснення використовує до %@ пам’яті."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "压缩最多使用 %@ 内存。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "壓縮最多使用 %@ 記憶體。"
+          }
+        }
+      }
+    },
+    "Zforge uses fewer threads or a smaller dictionary to stay within the memory available on this device." : {
+      "comment" : "iPhone/iPad compression profile editor: footer note when the options need more memory than the device has available.",
+      "localizations" : {
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "এই ডিভাইসে উপলব্ধ মেমরির মধ্যে থাকতে Zforge কম থ্রেড বা ছোট ডিকশনারি ব্যবহার করে।"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aby se Zforge vešel do paměti dostupné v tomto zařízení, použije méně vláken nebo menší slovník."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zforge bruger færre tråde eller en mindre ordbog for at holde sig inden for den hukommelse, der er tilgængelig på denne enhed."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zforge verwendet weniger Threads oder ein kleineres Wörterbuch, um im verfügbaren Arbeitsspeicher dieses Geräts zu bleiben."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zforge uses fewer threads or a smaller dictionary to stay within the memory available on this device."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zforge usa menos hilos o un diccionario más pequeño para no superar la memoria disponible en este dispositivo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zforge utilise moins de fils d’exécution ou un dictionnaire plus petit pour rester dans la mémoire disponible sur cet appareil."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "इस डिवाइस पर उपलब्ध मेमोरी के भीतर रहने के लिए Zforge कम थ्रेड या छोटी डिक्शनरी का उपयोग करता है।"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zforge usa meno thread o un dizionario più piccolo per restare nella memoria disponibile su questo dispositivo."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zforgeは、このデバイスで使用できるメモリに収まるよう、スレッドを減らすか辞書を小さくします。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zforge는 이 기기에서 사용할 수 있는 메모리를 넘지 않도록 스레드를 줄이거나 더 작은 사전을 사용합니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zforge gebruikt minder threads of een kleiner woordenboek om binnen het beschikbare geheugen van dit apparaat te blijven."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zforge używa mniej wątków lub mniejszego słownika, aby zmieścić się w pamięci dostępnej na tym urządzeniu."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Zforge usa menos threads ou um dicionário menor para ficar dentro da memória disponível neste dispositivo."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zforge использует меньше потоков или меньший словарь, чтобы уложиться в память, доступную на этом устройстве."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zforge använder färre trådar eller en mindre ordlista för att hålla sig inom minnet som finns tillgängligt på den här enheten."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zforge จะใช้เธรดน้อยลงหรือพจนานุกรมที่เล็กลงเพื่อให้อยู่ในหน่วยความจำที่ใช้ได้บนอุปกรณ์นี้"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zforge, bu aygıttaki kullanılabilir bellek içinde kalmak için daha az iş parçacığı veya daha küçük bir sözlük kullanır."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zforge використовує менше потоків або менший словник, щоб не перевищити пам’ять, доступну на цьому пристрої."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zforge 会使用更少的线程或更小的字典，以免超出此设备的可用内存。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zforge 會使用較少的執行緒或較小的字典，以免超出此裝置的可用記憶體。"
+          }
+        }
+      }
+    },
     "Settings" : {
       "comment" : "iPhone/iPad: title of Zforge's Settings sheet and the gear's accessibility label.",
       "localizations" : {
