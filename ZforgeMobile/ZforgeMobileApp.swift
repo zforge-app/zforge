@@ -17,17 +17,25 @@ final class ZforgeAppDelegate: UIResponder, UIApplicationDelegate {
 final class ZforgeSceneDelegate: UIResponder, UIWindowSceneDelegate {
     var window: UIWindow?
     private var documentController: ArchiveDocumentViewController?
+    private var model: MobileAppModel?
 
     func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options: UIScene.ConnectionOptions) {
         guard let windowScene = scene as? UIWindowScene else { return }
         let window = UIWindow(windowScene: windowScene)
         let model = MobileAppModel(presenter: MobilePresenter(window: window))
+        self.model = model
+        MobileSettings.publishVersion()
         let controller = ArchiveDocumentViewController(model: model)
         window.rootViewController = controller
         window.makeKeyAndVisible()
         self.window = window
         documentController = controller
         if let url = options.urlContexts.first?.url { controller.openExternal(url) }
+    }
+
+    /// Settings › Forget Allowed Folders takes effect when the user comes back to Zforge.
+    func sceneDidBecomeActive(_ scene: UIScene) {
+        if MobileSettings.takeForgetAllowedFolders() { model?.forgetAllowedFolders() }
     }
 
     /// An archive opened from Files or another app ("Open in Zforge").

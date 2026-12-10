@@ -1,0 +1,12 @@
+"Acknowledgments" = "Teşekkürler";
+"Allowed Folders" = "İzin Verilen Klasörler";
+"Archives from Other Apps" = "Diğer Uygulamalardan Arşivler";
+"Ask Each Time" = "Her Seferinde Sor";
+"Extract" = "Arşivden Çıkar";
+"Extract To" = "Şuraya Çıkar";
+"Forget Allowed Folders" = "İzin Verilen Klasörleri Unut";
+"Next to the Archive" = "Arşivin Yanına";
+"Open in Zforge" = "Zforge’da Aç";
+"Show hidden files" = "Gizli dosyaları göster";
+"Version" = "Sürüm";
+"Zforge asks once for each folder it writes into. Turn this on to revoke every folder; Zforge asks again the next time it writes there." = "Zforge, yazdığı her klasör için bir kez izin ister. Tüm klasörlerin iznini geri almak için bunu açın; Zforge oraya bir sonraki yazışında yeniden sorar.";

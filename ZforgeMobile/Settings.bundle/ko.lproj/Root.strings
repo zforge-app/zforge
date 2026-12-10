@@ -1,0 +1,12 @@
+"Acknowledgments" = "감사의 글";
+"Allowed Folders" = "허용된 폴더";
+"Archives from Other Apps" = "다른 앱에서 연 아카이브";
+"Ask Each Time" = "매번 묻기";
+"Extract" = "압축 풀기";
+"Extract To" = "압축 해제 위치";
+"Forget Allowed Folders" = "허용된 폴더 지우기";
+"Next to the Archive" = "아카이브 옆";
+"Open in Zforge" = "Zforge에서 열기";
+"Show hidden files" = "숨겨진 파일 보기";
+"Version" = "버전";
+"Zforge asks once for each folder it writes into. Turn this on to revoke every folder; Zforge asks again the next time it writes there." = "Zforge는 쓰기 작업을 하는 폴더마다 한 번 허용을 요청합니다. 켜면 모든 폴더의 허용이 취소되고, 다음에 해당 폴더에 쓸 때 다시 요청합니다.";

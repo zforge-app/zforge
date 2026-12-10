@@ -1,0 +1,12 @@
+"Acknowledgments" = "กิตติกรรมประกาศ";
+"Allowed Folders" = "โฟลเดอร์ที่อนุญาต";
+"Archives from Other Apps" = "ไฟล์บีบอัดจากแอปอื่น";
+"Ask Each Time" = "ถามทุกครั้ง";
+"Extract" = "คลายไฟล์";
+"Extract To" = "แตกไฟล์ไปที่";
+"Forget Allowed Folders" = "ล้างโฟลเดอร์ที่อนุญาต";
+"Next to the Archive" = "ข้างไฟล์บีบอัด";
+"Open in Zforge" = "เปิดใน Zforge";
+"Show hidden files" = "แสดงไฟล์ที่ซ่อนอยู่";
+"Version" = "เวอร์ชั่น";
+"Zforge asks once for each folder it writes into. Turn this on to revoke every folder; Zforge asks again the next time it writes there." = "Zforge จะขออนุญาตหนึ่งครั้งสำหรับแต่ละโฟลเดอร์ที่เขียนข้อมูล เปิดตัวเลือกนี้เพื่อเพิกถอนทุกโฟลเดอร์ แล้ว Zforge จะขออีกครั้งเมื่อเขียนข้อมูลที่นั่นครั้งถัดไป";

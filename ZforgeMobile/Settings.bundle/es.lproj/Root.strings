@@ -1,0 +1,12 @@
+"Acknowledgments" = "Reconocimientos";
+"Allowed Folders" = "Carpetas permitidas";
+"Archives from Other Apps" = "Archivos de otras apps";
+"Ask Each Time" = "Preguntar siempre";
+"Extract" = "Extraer";
+"Extract To" = "Extraer en";
+"Forget Allowed Folders" = "Olvidar carpetas permitidas";
+"Next to the Archive" = "Junto al archivo";
+"Open in Zforge" = "Abrir en Zforge";
+"Show hidden files" = "Mostrar archivos ocultos";
+"Version" = "Versión";
+"Zforge asks once for each folder it writes into. Turn this on to revoke every folder; Zforge asks again the next time it writes there." = "Zforge pide permiso una vez por cada carpeta en la que escribe. Activa esta opción para revocar todas las carpetas; Zforge volverá a pedirlo la próxima vez que escriba en ellas.";

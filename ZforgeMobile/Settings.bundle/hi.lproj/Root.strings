@@ -1,0 +1,12 @@
+"Acknowledgments" = "अभिस्वीकृतियाँ";
+"Allowed Folders" = "अनुमत फ़ोल्डर";
+"Archives from Other Apps" = "अन्य ऐप्स से आर्काइव";
+"Ask Each Time" = "हर बार पूछें";
+"Extract" = "एक्सट्रैक्ट करें";
+"Extract To" = "यहाँ निकालें";
+"Forget Allowed Folders" = "अनुमत फ़ोल्डर भूलें";
+"Next to the Archive" = "आर्काइव के पास";
+"Open in Zforge" = "Zforge में खोलें";
+"Show hidden files" = "छिपी हुई फ़ाइलें दिखाएँ";
+"Version" = "संस्करण";
+"Zforge asks once for each folder it writes into. Turn this on to revoke every folder; Zforge asks again the next time it writes there." = "Zforge जिस फ़ोल्डर में लिखता है, उसके लिए एक बार अनुमति माँगता है। सभी फ़ोल्डर की अनुमति रद्द करने के लिए इसे चालू करें; अगली बार वहाँ लिखते समय Zforge फिर से पूछेगा।";

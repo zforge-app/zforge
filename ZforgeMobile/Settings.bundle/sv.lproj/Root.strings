@@ -1,0 +1,12 @@
+"Acknowledgments" = "Tillkännagivanden";
+"Allowed Folders" = "Tillåtna mappar";
+"Archives from Other Apps" = "Arkiv från andra appar";
+"Ask Each Time" = "Fråga varje gång";
+"Extract" = "Packa upp";
+"Extract To" = "Packa upp till";
+"Forget Allowed Folders" = "Glöm tillåtna mappar";
+"Next to the Archive" = "Bredvid arkivet";
+"Open in Zforge" = "Öppna i Zforge";
+"Show hidden files" = "Visa gömda filer";
+"Version" = "Version";
+"Zforge asks once for each folder it writes into. Turn this on to revoke every folder; Zforge asks again the next time it writes there." = "Zforge frågar en gång för varje mapp som den skriver i. Slå på detta för att återkalla alla mappar; Zforge frågar igen nästa gång den skriver där.";

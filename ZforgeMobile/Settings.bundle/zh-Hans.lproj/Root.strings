@@ -1,0 +1,12 @@
+"Acknowledgments" = "版权声明";
+"Allowed Folders" = "允许的文件夹";
+"Archives from Other Apps" = "来自其他 App 的归档";
+"Ask Each Time" = "每次询问";
+"Extract" = "解压";
+"Extract To" = "解压到";
+"Forget Allowed Folders" = "忘记允许的文件夹";
+"Next to the Archive" = "归档旁边";
+"Open in Zforge" = "在 Zforge 中打开";
+"Show hidden files" = "显示隐藏文件";
+"Version" = "版本";
+"Zforge asks once for each folder it writes into. Turn this on to revoke every folder; Zforge asks again the next time it writes there." = "Zforge 对每个要写入的文件夹只请求一次许可。打开此项可撤销所有文件夹的许可；Zforge 下次写入时会再次请求。";

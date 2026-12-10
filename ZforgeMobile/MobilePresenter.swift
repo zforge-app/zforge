@@ -111,6 +111,23 @@ final class MobilePresenter: NSObject {
         }
     }
 
+    /// Settings › Archives from Other Apps › Ask Each Time; `.ask` means cancelled.
+    func askOpenOrExtract(_ archiveName: String) async -> MobileSettings.OpenFromOtherApps {
+        await withCheckedContinuation { continuation in
+            let alert = UIAlertController(title: archiveName, message: nil, preferredStyle: .alert)
+            alert.addAction(UIAlertAction(title: AppLocalization.string("Open in Zforge"), style: .default) { _ in
+                continuation.resume(returning: .open)
+            })
+            alert.addAction(UIAlertAction(title: AppLocalization.string("Extract"), style: .default) { _ in
+                continuation.resume(returning: .extract)
+            })
+            alert.addAction(UIAlertAction(title: AppLocalization.string("Cancel"), style: .cancel) { _ in
+                continuation.resume(returning: .ask)
+            })
+            present(alert)
+        }
+    }
+
     func showMessage(_ title: String) {
         let alert = UIAlertController(title: title, message: nil, preferredStyle: .alert)
         alert.addAction(UIAlertAction(title: AppLocalization.string("OK"), style: .default))

@@ -83,7 +83,8 @@ final class MobileAppModel {
 
     func items(at location: BrowserLocation) async throws -> [BrowserItem] {
         guard case let .archive(address) = location else { return [] }
-        return BrowserSort().sorted(try await engine.items(at: address))
+        let items = try await engine.items(at: address)
+        return BrowserSort().sorted(MobileSettings.showHiddenFiles ? items : items.filter { !$0.isHidden })
     }
 
     func activate(_ item: BrowserItem) async {
@@ -153,7 +154,7 @@ final class MobileAppModel {
     /// Extracts items of the open archive next to the archive on disk.
     func extract(_ items: [BrowserItem]) async {
         guard let archive = archiveURL,
-              let folder = await writableFolder(archive.deletingLastPathComponent()) else { return }
+              let folder = await extractionFolder(next: archive) else { return }
         let done = await perform(AppLocalization.string("Extracting selected items…")) { model, progress in
             try await model.engine.extractItems(
                 items, to: folder, password: nil,
@@ -173,7 +174,7 @@ final class MobileAppModel {
         for url in urls {
             let scoped = url.startAccessingSecurityScopedResource()
             defer { if scoped { url.stopAccessingSecurityScopedResource() } }
-            guard let folder = await writableFolder(url.deletingLastPathComponent()) else { return }
+            guard let folder = await extractionFolder(next: url) else { return }
             let name = ArchiveNaming.extractionDirectoryName(for: url.lastPathComponent, fallback: url.lastPathComponent)
             let destination = Self.availableURL(in: folder, base: name, extension: nil)
             let done = await perform(AppLocalization.string("Extracting “\(url.lastPathComponent)”…")) { model, progress in
@@ -238,6 +239,21 @@ final class MobileAppModel {
     /// The folder to write into. iOS gives Zforge only the items the user picked, so the first
     /// write into a folder asks for it once in the system folder picker, already on that folder;
     /// the permission is remembered. Picking another folder writes there instead.
+    /// Where an extraction writes: next to the archive, or the folder the user picks each time
+    /// (Settings › Extract To).
+    private func extractionFolder(next archive: URL) async -> URL? {
+        let folder = archive.deletingLastPathComponent()
+        guard MobileSettings.extractTo == .ask else { return await writableFolder(folder) }
+        guard let picked = await presenter.pickFolder(startingAt: folder) else { return nil }
+        if !folders.covers(picked) { folders.add(picked) }
+        return picked
+    }
+
+    /// Settings › Forget Allowed Folders.
+    func forgetAllowedFolders() {
+        folders.forgetAll()
+    }
+
     private func writableFolder(_ folder: URL) async -> URL? {
         if folders.covers(folder) { return folder }
         guard await presenter.askFolderAccess(),
@@ -353,6 +369,14 @@ final class MobileFolderAccess {
 
     func covers(_ folder: URL) -> Bool {
         folders.contains { Self.isInside(folder, $0) }
+    }
+
+    /// Revokes every folder the user allowed; the app's own folder stays writable.
+    func forgetAll() {
+        for folder in folders.dropFirst() { folder.stopAccessingSecurityScopedResource() }
+        folders = Array(folders.prefix(1))
+        bookmarks = []
+        defaults.removeObject(forKey: Self.defaultsKey)
     }
 
     func add(_ url: URL) {

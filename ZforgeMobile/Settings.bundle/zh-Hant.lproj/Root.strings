@@ -1,0 +1,12 @@
+"Acknowledgments" = "版權宣告";
+"Allowed Folders" = "允許的檔案夾";
+"Archives from Other Apps" = "來自其他 App 的封存檔";
+"Ask Each Time" = "每次詢問";
+"Extract" = "解壓縮";
+"Extract To" = "解壓縮到";
+"Forget Allowed Folders" = "忘記允許的檔案夾";
+"Next to the Archive" = "封存檔旁邊";
+"Open in Zforge" = "在 Zforge 中打開";
+"Show hidden files" = "顯示隱藏檔案";
+"Version" = "版本";
+"Zforge asks once for each folder it writes into. Turn this on to revoke every folder; Zforge asks again the next time it writes there." = "Zforge 對每個要寫入的檔案夾只請求一次許可。開啟此項可撤銷所有檔案夾的許可；Zforge 下次寫入時會再次請求。";

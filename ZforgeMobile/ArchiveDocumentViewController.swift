@@ -60,6 +60,14 @@ final class ArchiveDocumentViewController: UIDocumentViewController, UIDocumentB
         browser.allowsDocumentCreation = false
         browser.allowsPickingMultipleItems = false
         browser.customActions = MobileBrowserActions.make(model: model)
+        // Zforge's settings live in its page of the system Settings app; the gear opens it.
+        let settings = UIBarButtonItem(
+            image: UIImage(systemName: "gear"),
+            primaryAction: UIAction { _ in
+                if let url = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(url) }
+            })
+        settings.accessibilityLabel = AppLocalization.string("Settings")
+        browser.additionalTrailingNavigationBarButtonItems = [settings]
         launchOptions.browserViewController = browser
         launchOptions.title = "Zforge"
         launchOptions.foregroundAccessoryView = BrandMarkView()
@@ -94,9 +102,20 @@ final class ArchiveDocumentViewController: UIDocumentViewController, UIDocumentB
     }
 
     /// An archive handed over by Files or another app: shown in the browser, then opened.
+    /// What happens to it follows Settings › Archives from Other Apps.
     func openExternal(_ url: URL) {
         browser.revealDocument(at: url, importIfNeeded: true) { [weak self] revealed, _ in
-            self?.openArchive(at: revealed ?? url)
+            guard let self else { return }
+            let target = revealed ?? url
+            Task {
+                var choice = MobileSettings.openFromOtherApps
+                if choice == .ask { choice = await self.model.presenter.askOpenOrExtract(target.lastPathComponent) }
+                switch choice {
+                case .open: self.openArchive(at: target)
+                case .extract: await self.model.extractHere([target])
+                case .ask: break
+                }
+            }
         }
     }
 
