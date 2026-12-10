@@ -659,6 +659,7 @@ User request (2026-12-08, in Portuguese): create the tasks for the iPhone/iPad p
 - [ ] Answer the mockups' open questions (iPad: windows instead of tabs, sidebar style, in-app vs system Settings, file extensions, delete wording; iPhone/Duo: point sizes, drag between two windows in Split View, Standing pose).
 - [ ] Questions raised by the full mockups (2026-12-08): ~~one interface language for both sets~~ (resolved 2026-12-09: the apps ship in the Mac's 21 languages; docs and mockups use English, and the iPad pages were translated); the compact-width root (tab bar Recents/Browse on iPhone vs sidebar as stack root, already aligned to the tab bar on iPad's mock 5); Delete without confirmation only with Undo, and whether it goes to Files' Recently Deleted; extraction conflict as a small sheet with “Apply to all” vs an alert with Replace All/Keep All; tags on items inside archives (does the Mac offer it?); disabled Edit Tags state where writing fails; remaining iPhone/iPad differences (sort menu, cancellation notice, selection bar actions); the official website URL for About; about ten new strings to add in 21 languages and the catalog's inconsistent terms (Etiquetas/tags, Comprimir/Compactação, Apagar/Excluir).
 - [ ] Approve the final mockups ([iPhone/Duo](Documentation/Design/iPhoneMocks/README.md), [iPad](Documentation/Design/iPadMocks/README.md)) as the interface reference and record them in UI-UX-GUIDE.
+- [x] Interface model (user decision, 2026-12-10): **archive-centric**, not a file manager. iOS gives other apps' folders only the name “Documents” and no app name (verified on the user's iPhone: resource values, bookmark data and `NSFileProviderManager`), so Zforge browses with the system document browser embedded in a branded document launch scene and adds its actions to the browser's menus; its own UI is the archive screen. The user also asked to drop Open Archive and Compress buttons from the launch area: the embedded browser does both. Interactive mock: [archive-centric-iphone-mock.html](Documentation/Design/iPhoneMocks/archive-centric-iphone-mock.html). The earlier file-manager mockups are superseded for this model.
 
 #### ZF-95 — 7-Zip engine for iOS
 Feasibility shown 2026-12-09 on the branch `experimental-mobile-port`; evidence in REGRESSION-COVERAGE “iOS engine feasibility — ZF-95”.
@@ -693,18 +694,20 @@ Staging step on `experimental-mobile-port` (2026-12-09): instead of a package, t
 - [ ] Universal purchase with the Mac app in App Store Connect.
 
 #### ZF-100 — File access on iOS
-- [ ] “Add Location…” through the system document picker; persistent security-scoped bookmarks; stale bookmark and disconnected drive states. Implemented 2026-12-09 (`MobileLocationStore`), not yet exercised with a picked folder, a disconnected drive or a stale bookmark.
-- [ ] External drives and SMB shares that Files connected, reached through the picker; no volume enumeration, mount or eject.
-- [ ] Opening archives from Files (“Open in Zforge”, document types) and from other apps. Document types, open-in-place and `onOpenURL` are in place (2026-12-09); not yet exercised from Files.
-- [ ] Recents built from what Zforge opened (no global Spotlight query). Implemented 2026-12-09 (`MobileRecentsStore`); reviewed only empty.
+2026-12-10: the archive-centric model replaces the locations list (`MobileLocationStore`, removed). Browsing, recents, locations, drives and servers are the system document browser's, embedded in the launch scene (`ArchiveDocumentViewController`, a `UIDocumentViewController` whose `launchOptions.browserViewController` opens every item type). Writing next to a picked item needs its folder: the first write asks (“Allow Zforge to Access This Folder”) and opens the system folder picker on that folder; the grant is kept as a bookmark (`MobileFolderAccess`). The app's own folder needs no grant.
+- [ ] Folder grants exercised on a device outside the app's folder (iCloud Drive, On My iPhone folders, a drive), including a stale bookmark.
+- [ ] External drives and SMB shares that Files connected, through the embedded browser.
+- [x] Opening archives from Files (“Open in Zforge”): `openURLContexts` reveals the URL in the browser and opens it (implemented 2026-12-10; not yet exercised from Files).
+- [x] Recents: the system browser's own Recents tab (2026-12-10).
 
 #### ZF-101 — Browser on iPhone and iPad
-- [ ] The four modes (Icons, List, Columns, Gallery), entering archives and nested archives as folders, path display. 2026-12-09: List only; entering folders, archives, encrypted archives, split sets and nested archives works on the Simulator; no path display.
-- [ ] Preview with Quick Look, Get Info, search, context menus, empty states. 2026-12-09: Quick Look (files and items inside archives), context menus and empty states; no Get Info or search.
+2026-12-10: the browser is the system's; Zforge's browser is the archive screen (`MobileArchiveView`): List with folders and nested archives, Quick Look, context menu (Extract, Quick Look, Share), Edit selection with Extract, a bottom bar with Extract All and a menu (Validate, Share), Close back to the launch scene.
+- [ ] Icons and Gallery inside archives, Get Info, search inside an archive.
+- [x] Zforge actions in the system browser's menus: Extract Here and Validate on archives, Compress and Compress Custom… on any item, single or multiple (`UIDocumentBrowserAction`; verified on the iOS 26.5 Simulator, 2026-12-10).
 - [ ] Touch selection mode and pointer selection on iPad.
 
 #### ZF-102 — Archive operations on iOS
-2026-12-09, experimental branch: Extract Here (folder named after the archive), Extract of items inside an archive (next to the archive), Validate, Compress to ZIP, password prompt with retry, conflict prompt (Replace/Keep/Cancel, one item at a time), progress with Cancel. Not yet: destination choice, custom compression and profiles, split volumes, adding to archives, write-back, background execution.
+2026-12-09/10, experimental branch: Extract Here (folder named after the archive), Extract of items inside an archive (next to the archive), Validate, Compress to ZIP, Compress Custom… (name, ZIP/7z, password with confirmation, encrypted names for 7z), password prompt with retry, conflict prompt (Replace/Keep/Cancel, one item at a time), progress with Cancel, a confirmation toast naming the result. Not yet: profiles, split volumes, adding to archives, write-back, background execution.
 - [ ] Extract (destination, conflicts, errors, cancellation), compress with profiles and split volumes, add items with confirmation, write-back of nested archives, Validate and its report, password sheet.
 - [ ] Long operations continue in the background with the iOS background APIs; progress as a Live Activity.
 - [ ] Original replaced only by a validated result, as on the Mac.

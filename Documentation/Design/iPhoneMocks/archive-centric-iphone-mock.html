@@ -1,0 +1,1412 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zforge for iPhone: interactive mock v2</title>
+<style>
+:root { --zf-icon: url("data:image/webp;base64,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"); --zf-folder: url("data:image/webp;base64,UklGRl4hAABXRUJQVlA4WAoAAAAwAAAABwEA1AAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZBTFBIzwsAAA3wdG3bIkmSbN23WHhCMTMzMzMzT2vGVf+Jmbmaipk5oZiZuSoi3FTugYqKioqKivrqUURMAHN97jXe/D3e+x1e5zWecMhwYBxHHoaQGjQ75CCHBoBDDx4aBillfPyfv/293/q9f316YM8Pr/e2H/Exb/w/T58+fTwwgBQOehglcSTjwcYcjODBQ4ONKaXPvezN3uXdXuM3fuJVf/d8u+3lH/Ax7/bfj4+HAxQamWYYJATIcRIKgcR0Ir70rT7uw5//uZ/7i8ed9uaf8V4vPB4OxEwhBJK5gUwHQgJhnNTX/uCPe/H//ObTPea7f8HweDgk82NRoRPTxqR0JIBv8PHv+Ys/9nR/+QGf/e+HA9AZ6zdmvuzDPvlPvv7p7nrHz/nPw0hcv2FTPPcuX/An39LOeoPP/5fDGJtozPRNvvjHfmlfPfnE130cYyNtBrzNF33dn+4p3+2Dnx5ik5/7kI/96r/fUa/xYc8fRrYwz5KXf9zr/tB/7Kc3+aDDwa4twc4C3/RT/+znX9xLD+/+kgPXbyw8vNvH/+qvP91JTz7u6RZc8MmHf+z/+9VxH73mBz62Zbz0Qz7/h3943EVvMxy2jZe811f+8Vf9YzvoPV88YFvG8CZf8Qn/+7v+7BHaNLu6d3oamz+80xd+5F+/6s/+6YWDQoBAATo0UQkoCGTVqAPUkVIMMo4OJgjRIYYHgRF0DKlhYAwb0UEOQQpYoYf//s/n/+t/no6z3uopt/DhzT/sfd/6dV46MNkEAjFKiBgQECQqVqBHhTLGMFRAgTjIOEIOFEroGEoCBYNQgiHFMLz4b3/26j/68394ccYb3AaE4clggUCAHAdIIJNxLAFKLBsGcixQHEsyHQJIFgI6QoiSL339N33393ytv33lb/7R44nnHm8DAjHtxEptmUmbuLAQ08ZsxZe95Ye8V6/+X/88hd2Gfapv/MEfNH79n02B3WvY8Oaf/C7f8qoA454XXusTPuI7fy0Yojvu+OUf9X7f9ScAeecxfMob/uC/80zwNT7vj3/l8CxA3vEDfuyfgMC7DobP+ItXGM8C3+jDfhgEuvf4rJ/hmWC+1Rthp/Jug+HDyRPJ3S69O6fT7qzwBPiWMzBWbbfPLiR0IWPOG80wttA2zuaYXULi8jaD18gTq89lcuNyhiN4iQC81PyB3Z5s6wC5zzZ3IPn/CrNnBdizgWeK9kwgnhV61+UZSd6g8PbZvATyjLwBu1NjSbsBdvvCWRxLZ9xGu3mQM3A0udtzxjByt0s0Jdj9BgYSQLnnAq8LIQzg8LDnNlOioWyPBU7kBkwOI+sPd4AZwmhug9j6pB2AcWxsZEO0up1ul2L3SyvJS+W15F5YbXLpcbiSzH1ll9LR6wDCPRM4b4XDyHUKxD1ZXskdelW2a6R1aXk1ezYM15XZHWKsOmQcih2YW4Nh6znW2IEZbgwSK7ZkN+bGrL/cC3bDDLn68BLhSozbP5zKK9nVeRFPZF6HdAlpV1y4E2bXsZVCN8DOyTM6EgsXCW/BjbZZOHHZvFfOzVO2jHF35iLOwWaFE0j3BnlWIotLU3excTLwnHtWOgto6s4OFxDprghXALmAowbSVLjvINewcIJxLxrrzKOcyiOQOC3tOyzXYEcnM4+SezJZZc46jnszsYsZ5KkQOIT3xRUm96nQCgQCDGxCuzNWGjLTgJjI+yqZL8FEcuebE9idhz0kGPe10DnQ0TNCs2cBDSOz824j59n9Ng7z7vp8RmAsHW5M7pvRyGWki+W6bN/INdu69u7DMF7RfelR3kPhZWoI8g7CLiU7P1yJcSFAaMdt5mjGrpe2IJN4Ftjg6DOAxHHIleSeCa8qYWS9tmekqzo2gQAvdrvtVC535YlAktzsXMFc2yggAZLbbSvIU9eal0qAuHszLzQ9w5bI3ZDXkqzQjpAAiQWTmxyel3kdmSvAsMEAY1G7VG7Tksk1C10KY9pY2C5kNyEE7DqEWDSch2FyG3M9dgYkhFdxQTsD6Gas2s7ZYkc8a2Q351LhFSyaQbh9dm3SUuvNObmARxC4cVcbTp1tp6Q1BDIzWW63JoBA5+Spq5TsLCYE2iPJRibYDDBO54SAxD5NttK4vMluTY5tDeFlLmsTu9YmsBVYXs1Jc7+sW7qeQJAbm1t1caHlDJDJwBtxpeHVXdggDRLyRuR6wolkjQJdDQYdTYY3YcceGce5V6TLhZuAHd1GW5+xzvC6YtI2LyeM1Ru30XE4mrQts4nZgavY/AABwlPXnpdZMNnmXNvpkmOBrsxWJm1S5gKBFzFuvLSKXJexdiHCm3Zxm6AJ14J0Vggducjp0XYLNjEdOCtcasHk8glJuwWbMo4DT601mWvLHevofskp7AjIE9JZHXlGAtKE2VIJyY5NVi1BzoOQSQkIXCAByv0QOM+mDGkqlwOBZiWQE5BcVHazTRAud3ZyHE6QSxnAgO2JcDFsAnItZ6a0FAZotheMZQ1CNlFoicks9wK2TICE12Jz5gcSCDYBkLsAoQUuH7hA6FR2FOCsxACSyTyyDcgNONsWkWYFsmTSiWUDOZ2nkk207VnWmJ0sbNgljMnk9MiutQVWKwF5JHQOHo3IHEdttyxpi9gC0waELBqy24U40wDjoknaecnpNMzlAveFsaBAXNw4O2RuDA223N6U2PQ9kRdaNFyDEXhGLnCci9lNsanAU3bKljBWaUzbVMiC4ziwuMSGB56zsDRhzA8ECLwcdiRx0U7leVcdQniJCybkKTCQONNIVpuAcTKXISTAcENO5gWEFlqrkUe2gpUqscESYGyi0AIIIcQKpfPsvIENN7sWm7WJQvNM6AxtRm5HyFXn1pwpBWhzUssT2xpejcRtNYDMTuWGYNdiyIhblafSJjBgHIqZuRVGXstxkusQWldCeATYxKScmRuBxJI5J7zAigPXBSGTxmlj0omOttQWyMATlxVayZWHR8lxMm0bs3yeChcDbJNyHhhASs3ANs/Y7FzJ/JA8mhzJE9jWYUirypUkMwNcKmedPQ516hZKrDrzQnmUHAeGrN8AjRtt0qWSywZmIFcpnZg0nGG3BOOCTQh2icnkOENoaD3hiQRI5uftWGkALpRHJw1AMrAlAjyyCWNmiPOSuXnLpCkgc5kzUyBAiAtKBjI653iwUyGQJ2x7AtcCdiJZWqBT6w0QS258rmamtNSxnbC1nEzObhy2KFxszTZ1HC6FQFw88JxzJWSmQBuxuECLhPNC1i3QRZLLSoDDOBEgGOHVpS1zduAE5KyTtppLhwA2K+cYkyc21iC8mNmJM6WjM/NqktMCTUgnJE5KgGGQm2CAtFQ4hTFpNutkziKvZdrAADsCIcA4DkkmJcA24eJ2YqZxSTsivA4DCYxjjwIwCGT6xSd4dEONldqRxLFxrUJcNCce/+11mZ1rCfBaVmxMGpJBeAXrlP7lL97KOcmulAyQAAPCzTGO//bV726eSADbqlwdGOfnxhjH/flvvccTO7FmydaWXL+BbYoEBP7qH7zGW3KmrQKM9ee1pbGlQpx8/lf/+RUf44kEia0WujYDu4Jwodm94jVf/OGPfh2cQIhdmAsBxhVKK/iOJ4dX/NdHMm1cYbhFdk7g1EbbK/5O/u7nP+F1p64yuQtf+NbXgBd+8X8+Ra/mXvx/I8Cf/dj7v8/gtQjdAtu28Q9/zqPxZ3/1M9/p4VpuprRhh7/4npcy+fR///lnve2wbzb98Jff/5qcfP57/uqT32e408bf/YHXZOZ/fe8r3uVz3gjwfmrqX374N17C7Bd+/qf/8VM/9rUMN8N2DhD/8aM/8gZyZn/7Sz/6Tx/5Se/4oBcLXAV2Rp6XVxZeVT3+0Y/93Js+x4JP/+7VP/5zvfd7vPVrPZEO43MPh1EceBwfRMGswwF9sDGxUFIfPDwq44iKgwzD4yMOw9CBw2GUB1WCGh6Gx8eikYcHRx4MG4XBGg844HPDYbTDGIoOxohC5RMPVQ9DCMNwaKAxh8Khgx7GeHhgDBh8fPRhGPJhPBzqxX/5hz/4reGlA3MBAFZQOCCYEwAAkFwAnQEqCAHVAD4xGIpDIiGhE4oFSCADBLK3L1+m7eg4J5gp9HcIqnXmN9Ls7pfxL/JX0vVQfE6Nt2vfp/ta+cn+0+2b5a+YR+mH+x9M/14/th6i/2N/63+797j0T/6D1AP7b/nOs/9AD+Af430y//L/rfhX/uf/W/bf2ZP+jdsemD99e4egd/KvwV+94l/jh/YeoR+N/0//Dfl1xwoBPz3+wf6Xjb8QDhHqAH5+9EjQm9Qewj/L/7h/1Ox/+5ns7AX5KX/hBvZrIwrK0nkWMr4MENd5jsDRtX8QLTsSUO5HcjuFChpg7pvLYa1qbCTOjR3DqElxL0v61Lnqk8e8TeqGlziLXmuwBWtDe+iOm8bdXyJ2uI+RpE77Ly4ZiiaeHmaErCk0oWbJb8+BFZTE6QZzpRcMC7O1Gfl1bik95zUm0zf882bNrV9F9ZA+ZEhnbq0byQcxCNx52f+Aj4KTI8I02VbOU1H7Kizat7mridjf4n3o93U6IMhcoH+e+kjvQGaeM8EKR6wdfMF/jnz3Zszgkiw6ZuNm0sZIW+4LPGXTaszRYD003eh640pqxiAXYrFDxEIPaVi7AnMO191yipx8swVmtjHQrEqzArOb1VmjySKgOg+mtzREwTHPTjaeJWzH4uEAvDvCSCGDmO9JY2P74NUpzLdCfRFQdMEhrw4qjfrWxG/XDjDRCsP2QUySx/fy7yWGwwPsH0uOMN5kyTSTvpOas9ghn71tOugnzuoXbQW7jabiZNMcV2fM9qTO7soLqWhfp++aJI9eMbkLgxv59TuupzZ1L0HMfb7fiTnCm/H1N2jkLWK05+AOacow1pIeMcJcOjMnKNT67fQMfkgCTlGSPrBXHeSx5q+86Os53aAJT659Mq4uyDVI+MQkEchChkZ8JsVKS7E3iikXb3O/t8PL5nUg5JDzy+5Po/dmN8PC0nAaRLTytwIf2XhzVKQi1eGBQPuAWmC9fnrRaSv+9E4fGzH2Xn2/I4AA/EdkaPjUXyII5QeaaJcSZXc5svDd1P6Ox/747w8+7yIk3fvMiLDePD6aoAW0VhAU8f2J//xLjFvNxjm8diaayqxTrGix7MhJ56AHP97b//kVTn67xNBbyhdB3/r1JB9P/Fs448DZnGPB/2OMBcTXFG+r0l0nFkUPfFHWVEs1opprPSho27cs61sO84gLvo8FceVo/DKqlqQGi1KcUsWZtCyyHwrqHAWirCZG++a4jmc+7y7RUaRp3RlA9325mIXNJm4oR6tzQiDQKj9HKEWoC1/Th23Tel+FWVLHgGnNtGkFx4YzrUO+TNk8og4Oiy1qqv/7OFtzuy7X/xmxxvHVAj8nYB7vmdk2Bziym/S7OG6lnvQ3w1y8wr3yZs8/hKJ8F+gAAAAAAwPLfzxoAtlU7viScpD8/UIsCXRs+xiVT9oAp4V7cLz6JN8lgmA/tzCi49ZbCVulWxa51rk6MpB1tGWEwdMeW5iHPFXJVi0VquaVB5gZKo543UmBmm6TBn60Bj4HqW8OJRKIwo2ftREcr0kYKXpBZHy2AhIt3ucw/FcNqzDPnglxxCc523kacC/6Mdwqvo95TWqX0jKds1nqAbegVgB7R9DsONQnBfP46ugMsMxsVvCgcLnmARYxzz5xj6yfBvQOL4gGiM8k1VXwV9ADwq0/2GTRNh/qUB34ialMuafq7yRnRLYhi2q/uCA+fZfDURTNo5dozyySP1dj3+KWzToDJGZd50uM+d73ZHGUzu3jx1AoANsSj9ohm0RDt7qf9T6kuigzMwOYCBiOZRH0CMbfWTdNxRPNCwba22vWLGtrnW8oGXche8NypAz67sZtMGS0zBToxD/iDIXVkEymD75xdEXeH/RW0wOjxZFzedv7xZFVE7Z92X2Te7A+4pBP15jaDxJIdtl56ygMqs2mrEPHaP2owfdO65SlKSoEYwPSmSKPG8Gudb8RnKRSEsUfDpEhmfmWTYvmjAVDvm4A5Tm7MrV1FJvzGEp2849rQ9UVj5cZp1WlkfQoHlXsa/6AMcmCALv/EHUUJBqVgp4Us0K8zbgoRFTXU+zw2kP0W9CrZZPp2EeaJPO0kbQkl9lfU0P43dwOikRZ67bhxNGHQwV0qIw9mkfn86aL/BlI4qecu0mUCMtxKSfyGmrB2j2jlrftIbiieHQMAc1apHEbFXFNRboNuO2PlJle+x47qxLTbBwthPjZAsDFH9LPEJc2EnI1cjHiUE9zy67AXw5rwSFs+Pmei82YD1/E0yO99+P+fFD4d1PWk0bDm795SVdG2MZHvzN5lWxIwU7C4tmH97IqBHL0CoL37cdkYDw/b4GfAYEuR+oseOqlLMUCir/thsF3Yx9pkRn9FIshgG4EZZ3wKeinNWxk1NBrwGWCUZ8qCKYCvsg66L9nFXLOQWJwHyqEWR2wN6+eJzn0idJiNOfl3zzKCIAGTvBTAAJlnp0SahFxMeiI2OY5KexRMCn2HqzyPIeifZOPSNzdTKzGqiBTDD6MzVNHvCWp2ucYJfRMnKRny9yQq0PXR9TRIhEGp9OkPnWmJo7Z2iNVOjRsdYtKe5YcmmN5uErom/8U/F9Xg508KZDvdTIy9Dm8fwxxa4UhIDfUaC8cPua+HlwDUcZG9octCaBxpICbBiWleNc4LxcVpYuddtltsm5kN+PeHrE7Xjsr+967R3L2dAC+9UcQpYB3gTf/AVZyi3yd8HuOLEMc53+E9B/lrvNUaI2sPfj2D4p7KFWZt8hdqFEMJ8BdTg5k3CrdYimYxcZF5RKB77Bh+di8B4Y1YOMQhVzbpJRhGp6OWHHldQy4bmW7Wsr0+gCceaLto6JHWNyYdpsDKX1fCHXm6jeeNj6RSgTpxE2LhczV/BUfJRsOukPs6rVamJt4dHFTYWTD+r+k9jhufaS9Fh0MvdYRp8iHYtoqY/C+E16WAGb7ldypZO6rZy2qJ0gfU8dVEilFRuh9+T5luRFDbJtwtKE/6JciQufysPDNxW7i106EPKaAMQEgm3tEseI1HCcHzGyFT8QEetMn3yzS3fbR5MDvtLE+JugnYdPb6xvfXJDsD3wMC4Wk2SmQWSPIZmGisrO+t47jZDD+7idopmAEyyMYxlaV9jaekVn2eMcnDqFcHmLTQ6kSnnFdMExwbUqGIj8P92YXfpnzJQklUH4hmgD4ZoWkna7vD5SefWR+Cn2+iCQ5/9Wl9aaXvHJio83WpTrt1YI0pheJWaN7vf0TTGtUL4ORDVGchoJHJtQGdXcl8FbTIFg2cJNIwSd4JD80kXi1uA4Nb8o4yKXleFlgsMKNtGr0k/UOcgWPd667h9EGqYL5IAdUmI4Yeh18PhmGJlkD9cZruB6PCNAj1q127ogtgmewyHXEOOu09L02qUbGEqVbcIAQDNliPyfZelX6CMhy7mgq/HHuZRmw+ZbihRGWgpJxupXyH4eqbJZ/ydMcepS/89bW++IwGIFjUt96a9nlPAhnnGsKPiXy93c2jtrVjtTrLuT1R2iJ5GNNYmQxtGzDmuSeBDxxM/dNVUzxO130VjM0zMyDwt3hXbMNsOZaScFwaSBUxt7V6mz63RXssyXuUOJfnRLCqKUnlD4f3kkDv/QGNQYFtQ28bDFt0cOmWIDC2ABINWpF2TENe9dX+TD+p2Xk6we4ArpcQXjJiixZ8i2CbFMyeXpwNWYo8jxzdoYjgRO4vCXAHcTqaJaNiKM1zp8x9pM36vbEUUwDbMnPf7kyYXGgyO0+quomDGX4dPe++VXU/eSVMufKmJ5SGlpwAPzFNv0p8dV6N3UihS0n0E19LnivfS+Oow7XRjeqbgsseuzU8veuLMRqDfju3+9Sej028Qy0S1ZK1ZoF5A72uHm6t6cUdSvEmPvWZ41TlAhWEJ4kLPbBjFpfqzZTTp1AhfhqaSNIwA30xSuOXZfsJAzY/WtWS27+IxNxYC4VIpMeeDcr1PNGzLpt2gVPOairLT4yvZulZaPFYgFoTdx+t6RyDczzFnZ/wXTcK/114iCZ/A26Whj1/xqioGCitzKv35GjjTsuVeNd+raI7DruURBTV6aMa3qf/hAfdSQP54T+0L8Py/xbdVqjxPrnzLMKV9n0Bm3eUT5rzal16bNgy2gQvVEmVwV4CcGqvyjbJxjqYvEM3HY064KeGd9zqdaLJDp0y0KPRUOjcHjQNDb87svG4h4BMi/xu6R4yIac9CnVI5PuuBvXkr7nzzYwxysIAZ0OEYEXBLjFFbd4BUCtma7zUgh8yiqnU6ygQfdggj44lxmlEWnhvBoHceAITMxDmw7wuJ/aa8lNZRAqT6J87dtChYw7Y/OEgPZu+ym769+WdW4gDliXQDDGg498E9ByJ82707UYtv7EmqBE5e3z/mOITqGhwRX8mahS5rifF7lN3exF02U3OisZuKfzCS6pIOFfGEPFNe+N3pYSQzKatPGojX/8UbcTEEQpNByi7apMCCtE66Hz5wGcPwZDNG3TEYyx1PCHu+1BTpT/ZOw4jUj5lC/FYZ1jr7igniuR7ZhAuaT7O/FT1LZMfyRt92+tpvE9AiCJkLZc7lkJZp2H/24DHYEgbOr2SKZmJ7myqBi1n3Up4GgBdF6it+DQ7eL+cBddjpQB+Ndvu+ChmV723ph9dO4RBhiVUEr15G2FFLjDTGnUMAqCJCcCey/2OFyVON7jLUmU82OhjM9IqB3udHHqPgqtVNDGMZW2t97siiOqpyXjGdDTnvIegK8uq4dcBww92v40ZKdPWTw/IA3svJUdvjYZUF8TKWActXH6BuFvJDYCu6nh0gjrcQhEIT8QNcei/xaUWkyBGnC719DKZk2fziWT5MHQZM9uU2re5bSK78jd+fRaGYAXQKhgks6N/V0bRRx+MqlB7sTKliYzMpRmhq7s2NGVEVxpV866YA51mgu2CvIbqffsd1QBz2yYerjPYyte6lhC/qsZH11z+40tdE8Ce+fln9vDXPIVMl2WJnyCUqZ4xSeVA3w4Ac0JGEEaEyhQgApXaZV6KayehNz59NSD/jrKMEolTfZnaHxdjpVPYlMgKLtUWyO0lKvHAk08vk1K+pDxCarj5IN29GBE7ah24rRe4RtYeRwj702nXhgf6pJTMXB0U/l+wfp3qga1jV4os6KJxkNHPwrSsg8pCXN+Up6CTIQii9BYB8d4lXQDRD6vkoNApqgZI47/PudZXnNsMT5vLasTa60kDAvlEf6PLUHVnKGUro+xjRQr+qpXorYvm3eWmlZA7ZyevcNyIWWbo/+dOJbe2OQh+T6HbrbQDTt9u7wca8905FeV4Gd0LTF7UG32+Lobos5CUid1Qy5eGyBnlr31YTdfBWaFLplU9SzEttIq2v3qU2regCJYzJOgF96wOesfwzpK31s5/Idi6id9vH0gXx2pzcHGuE6KJ0bBCOz8KZ/lOvY1ejlSTRrLwTxJFc5XBMr3YwYVhbqsZUnLxRQLJrxH+BeNinNNpXPKyepwnzYJ5sWwZM6FfjKDjyDFXd/3xqG8CJy8+8P7s+kNh+WWb8FiGpIqVY3tf+2EwzCl9F5qZR12aVTrbl9kcTpXtdc6c+1PQSKfWGureu+mgmg9z6bj+O8gbnYEhqVqX4/cf3LVRPaNsG1cHDlPmQbIMMwcyp/tcpHN7CJOOFtFiFhy1KUkBXSRcviMwbqFhNw4hCYDsW8ehNj97OzcjInso6cmK7mSiUKUWyWIzZCiieWfiKxToORD2C2KTGI8woQEIPfabCnKzZy1E366/USAXThnn6CrUCr3ufyYClhvk3EQ/a6BktZLTyDF5ydJ6EZlzFHdFc5T1D2G43pxesIp319oaaG+lIldRIKYcQa+/CGpcyBM0X3nvbFU+iYkmykRk/f5vHZ7wg44DLV1/0yF12Oo8O+HCDElE/iQHxkP9pMTMVHf42AuGDrsROBzNrX8lTjOxY1qdW5r2RRXUDglTmVEjnkJQTKm3G89yNctI2/jCHXt3xrWzzzxKZqbz2uZWnY144cpg0eMf5Ov5xoxewI/w8p+NsbSRix0eMmFejQu9qWEIH3ZBq3tht2lhORMCIOMCCJDb/K4srer5c+MTlkjp3dgGNFEqGQSJ3hpuQBRVgzObl/1r0Kt8HmIB9KArPtjlK6pgZlCojyLI3DGuxr94GEsFhUtSXIum0fbl4VWBXx2epSwVeRm8xIGB/tj7ajA0pxe59Oqz+3puBAbQiR/1789rpom5J0+/9v464rGs0hj+RNk2tn7JHK2ddAXC25lnmLUgnQnUY3w39c5b9gTlbXgUfdfEfO47jTHzX7CauyyksDzDZahN8y+84UGZhlSoV4jkjj9nztnmCL/KDpuRbYPmPS5Nqk7EwYj7Oda+5SKmrXxdk4QsWGlXIaZffbL09fxJ2ZNnL+RqNCBwCiBYM73fsED2I/esJz3MUI/TUeX+vPVS7kxKZj0WGYgcdtc1aS+TSVK6+Q7N40MpIfCsd1Z7k21GLo/t4aNoMSaQsKalbDtfA1JUgrNjVhDmM647xJU24YeZGC/gHPGyGNK2zfQ+cNGPFVM13i4DXYrIAxVYQKZLr5ZXwdd6H2cyuYKHACjMcN3XZ09FOMx11GhwjR0I656v/UDVGie8liYGv8rsjOhAOM3NvsdsTdHgo0v9J0r/41C7FkjpH0F9EFN/MhRWcBm/7U7/28X2VaRTM1gR42OA5qarA7gAAAA"); }
+html, body { margin: 0; background: transparent; }
+* { box-sizing: border-box; }
+.wrap { padding: 2px; --p-fg: var(--foreground, #1d1d1f); --p-mu: var(--muted-foreground, #6e6e73); --p-bd: var(--border, rgba(128,128,128,.32)); --p-card: var(--card, rgba(128,128,128,.09)); --p-pri: var(--primary, #1d1d1f); --p-prifg: var(--primary-foreground, #fff);
+  display: flex; gap: 18px; align-items: flex-start; justify-content: center; flex-wrap: wrap; font-family: var(--font-sans, -apple-system, system-ui, "Helvetica Neue", Arial, sans-serif); color: var(--p-fg); }
+@media (prefers-color-scheme: dark) { .wrap { padding: 2px; --p-fg: var(--foreground, #f5f5f7); --p-mu: var(--muted-foreground, #a1a1a6); --p-pri: var(--primary, #f5f5f7); --p-prifg: var(--primary-foreground, #1d1d1f); } }
+
+/* ---------- side panel (neutral) ---------- */
+.panel { flex: 1 1 250px; min-width: 250px; max-width: 420px; font-size: 13px; line-height: 1.45; padding-top: 6px; }
+.panel h3 { font-size: 15px; margin: 0; font-weight: 650; }
+.panel .sub { margin: 2px 0 12px; color: var(--p-mu); font-size: 12px; }
+.panel h4 { font-size: 12px; margin: 16px 0 6px; font-weight: 650; text-transform: uppercase; letter-spacing: .04em; color: var(--p-mu); }
+.panel .ctl { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.panel .ctl > span { width: 78px; flex: none; color: var(--p-mu); font-size: 12px; }
+.segp { display: inline-flex; border: 1px solid var(--p-bd); border-radius: 9px; padding: 2px; gap: 2px; background: var(--p-card); }
+.segp button, .pbtn { font: inherit; font-size: 12.5px; color: var(--p-fg); background: none; border: 0; border-radius: 7px; padding: 4px 10px; cursor: pointer; }
+.segp button.on { background: var(--p-pri); color: var(--p-prifg); }
+.pbtn { border: 1px solid var(--p-bd); background: var(--p-card); border-radius: 9px; padding: 5px 12px; }
+.now { border: 1px solid var(--p-bd); background: var(--p-card); border-radius: 10px; padding: 8px 10px; margin-top: 12px; min-height: 58px; }
+.now .who { display: inline-block; font-size: 10.5px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; padding: 1px 6px; border-radius: 5px; border: 1px solid var(--p-bd); margin-bottom: 4px; }
+.now .txt { display: block; color: var(--p-mu); font-size: 12.5px; }
+.now.flash { animation: nowFlash .9s ease; }
+@keyframes nowFlash { 0%, 60% { border-color: var(--p-fg); } }
+.panel ol { margin: 0; padding-left: 18px; color: var(--p-mu); }
+.panel ol li { margin-bottom: 5px; }
+.panel ol b { color: var(--p-fg); font-weight: 600; }
+.panel code { font-family: var(--font-mono, ui-monospace, Menlo, monospace); font-size: 12px; border: 1px solid var(--p-bd); padding: 0 4px; border-radius: 4px; color: var(--p-fg); }
+.panel .small { color: var(--p-mu); font-size: 11.5px; margin: 12px 0 0; }
+
+/* ---------- device ---------- */
+.fit { flex: none; width: 426px; height: 898px; }
+.device { width: 426px; height: 898px; padding: 12px; border-radius: 68px; background: linear-gradient(145deg, #3a3a3d, #151517 40%, #2b2b2e); box-shadow: 0 0 0 1px #56565a inset, 0 0 0 3px #0c0c0d inset, 0 14px 34px rgba(0,0,0,.28); transform-origin: 0 0; }
+.phone { position: relative; width: 402px; height: 874px; border-radius: 56px; overflow: hidden; isolation: isolate; background: var(--bg); color: var(--lb);
+  font: 17px/22px -apple-system, "SF Pro Text", system-ui, "Helvetica Neue", Helvetica, Arial, sans-serif; letter-spacing: -.012em; -webkit-font-smoothing: antialiased; user-select: none; -webkit-user-select: none; text-align: left; }
+.phone.dark { color-scheme: dark; --bg: #000; --bbg: #1c1c1e; --sheetbg: #1c1c1e; --cell: #2c2c2e; --lb: #fff; --l2: rgba(235,235,245,.6); --l3: rgba(235,235,245,.3); --sep: rgba(110,110,118,.5);
+  --fill: rgba(120,120,128,.36); --fill3: rgba(118,118,128,.24); --ac: #0091ff; --red: #ff4245; --green: #30d158; --yellow: #ffd60a;
+  --glass: rgba(58,58,64,.58); --gthick: rgba(38,38,42,.86); --gedge: rgba(255,255,255,.14); --ghi: rgba(255,255,255,.2); --gring: rgba(0,0,0,0); --dim: rgba(0,0,0,.5); --pv: #2c2c2e;
+  --brand-bg: radial-gradient(110% 62% at 50% 22%, rgba(255,122,40,.34), rgba(255,122,40,0) 62%), linear-gradient(180deg, #3d3625 0%, #24343c 52%, #101a20 100%); --brand-fg: #fff; --paper: #1c1c1e; }
+.phone.light { color-scheme: light; --bg: #fff; --bbg: #fff; --sheetbg: #f2f2f7; --cell: #fff; --lb: #000; --l2: rgba(60,60,67,.62); --l3: rgba(60,60,67,.3); --sep: rgba(60,60,67,.22);
+  --fill: rgba(120,120,128,.2); --fill3: rgba(118,118,128,.12); --ac: #0088ff; --red: #ff383c; --green: #34c759; --yellow: #ffcc00;
+  --glass: rgba(255,255,255,.66); --gthick: rgba(248,248,250,.9); --gedge: rgba(255,255,255,.95); --ghi: rgba(255,255,255,1); --gring: rgba(0,0,0,.075); --dim: rgba(0,0,0,.24); --pv: #fff;
+  --brand-bg: radial-gradient(110% 62% at 50% 22%, rgba(255,255,255,.5), rgba(255,255,255,0) 62%), linear-gradient(180deg, #ffecb5 0%, #d9dcc0 48%, #8ea6af 100%); --brand-fg: #12222a; --paper: #f2f2f7; }
+:where(.phone) button { font: inherit; color: inherit; letter-spacing: inherit; background: none; border: 0; padding: 0; margin: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+:where(.phone) input { font: inherit; color: inherit; letter-spacing: inherit; background: none; border: 0; outline: none; padding: 0; margin: 0; min-width: 0; user-select: text; -webkit-user-select: text; }
+:where(.phone) svg { display: block; flex: none; }
+.status { position: absolute; top: 0; left: 0; right: 0; height: 54px; z-index: 200; pointer-events: none; color: var(--lb); }
+.status b { position: absolute; left: 0; width: 138px; text-align: center; top: 19px; font-size: 17px; font-weight: 600; letter-spacing: -.02em; }
+.status span { position: absolute; right: 0; width: 138px; top: 21px; display: flex; gap: 6px; align-items: center; justify-content: center; }
+.island { position: absolute; top: 11px; left: 50%; width: 126px; height: 37px; margin-left: -63px; border-radius: 19px; background: #000; z-index: 201; pointer-events: none; }
+.homeind { position: absolute; bottom: 8px; left: 50%; width: 144px; height: 5px; margin-left: -72px; border-radius: 3px; background: var(--lb); opacity: .9; z-index: 201; pointer-events: none; }
+#apps, #ovs { position: absolute; inset: 0; }
+#ovs { pointer-events: none; z-index: 50; }
+.app { position: absolute; inset: 0; background: var(--bg); opacity: 0; transform: scale(.93); pointer-events: none; visibility: hidden; transition: opacity .3s ease, transform .4s cubic-bezier(.2,.9,.25,1), visibility 0s .4s; border-radius: 56px; overflow: hidden; }
+.app.on { opacity: 1; transform: none; pointer-events: auto; visibility: visible; z-index: 2; transition: opacity .3s ease, transform .4s cubic-bezier(.2,.9,.25,1), visibility 0s; }
+
+/* ---------- Liquid Glass control layer ---------- */
+.g { background: var(--glass); -webkit-backdrop-filter: blur(22px) saturate(1.8); backdrop-filter: blur(22px) saturate(1.8); box-shadow: 0 6px 20px rgba(0,0,0,.13), 0 0 0 .5px var(--gring), inset 0 0 0 .5px var(--gedge), inset 0 1px 0 var(--ghi); }
+.gb { width: 44px; height: 44px; border-radius: 22px; display: inline-flex; align-items: center; justify-content: center; flex: none; transition: transform .2s; }
+.gb.lg { width: 48px; height: 48px; border-radius: 24px; }
+.gb.gf, .tb.gf { background: var(--fill3); }
+.tb { height: 44px; border-radius: 22px; padding: 0 16px; display: inline-flex; align-items: center; justify-content: center; gap: 7px; font-size: 17px; font-weight: 500; flex: none; white-space: nowrap; transition: transform .2s; }
+.tb.lg { height: 48px; border-radius: 24px; padding: 0 18px; }
+.tb.prom, .gb.prom { background: var(--ac); color: #fff; font-weight: 600; box-shadow: 0 4px 14px color-mix(in srgb, var(--ac) 38%, transparent), inset 0 1px 0 rgba(255,255,255,.3); }
+.gg { display: inline-flex; border-radius: 24px; flex: none; }
+.gb:active, .tb:active { transform: scale(.94); }
+.dis { opacity: .36; pointer-events: none; }
+.sp { flex: 1; }
+.tap { cursor: pointer; }
+.pressing { transform: scale(.97); transition: transform .35s; }
+
+/* ---------- slots and transitions ---------- */
+.slot { position: absolute; inset: 0; }
+.slot > .view { position: absolute; inset: 0; }
+.slot.full { pointer-events: none; z-index: 5; }
+.slot.full > .view { pointer-events: auto; }
+.slot.full > .view:empty { pointer-events: none; }
+.view.out { pointer-events: none !important; }
+@keyframes inPush { from { transform: translateX(100%); } }
+@keyframes outPush { to { transform: translateX(-28%); opacity: .35; } }
+@keyframes inPop { from { transform: translateX(-28%); opacity: .35; } }
+@keyframes outPop { to { transform: translateX(100%); } }
+@keyframes fadeIn { from { opacity: 0; } }
+@keyframes fadeOut { to { opacity: 0; } }
+@keyframes zoomIn { from { transform: scale(.1); opacity: 0; border-radius: 120px; } 35% { opacity: 1; } }
+@keyframes zoomOut { to { transform: scale(.1); opacity: 0; border-radius: 120px; } }
+.in-push { animation: inPush .46s cubic-bezier(.2,.9,.25,1); z-index: 2; box-shadow: -12px 0 30px rgba(0,0,0,.16); }
+.out-push { animation: outPush .46s cubic-bezier(.2,.9,.25,1) forwards; }
+.in-pop { animation: inPop .46s cubic-bezier(.2,.9,.25,1); }
+.out-pop { animation: outPop .46s cubic-bezier(.2,.9,.25,1) forwards; z-index: 2; box-shadow: -12px 0 30px rgba(0,0,0,.16); }
+.in-fade { animation: fadeIn .26s ease; }
+.out-fade { animation: fadeOut .2s ease forwards; }
+.in-zoom { animation: zoomIn .5s cubic-bezier(.2,.95,.25,1); transform-origin: var(--ox, 50%) var(--oy, 50%); z-index: 2; overflow: hidden; }
+.out-zoom { animation: fadeOut .5s step-end forwards; }
+.out-unzoom { animation: zoomOut .4s cubic-bezier(.45,0,.7,.4) forwards; transform-origin: var(--ox, 50%) var(--oy, 50%); z-index: 2; overflow: hidden; }
+.scroll { overflow-y: auto; overflow-x: hidden; scrollbar-width: none; overscroll-behavior: contain; }
+.scroll::-webkit-scrollbar { display: none; }
+
+/* ---------- Zforge launch: brand area + embedded system browser ---------- */
+.launch { position: absolute; inset: 0; isolation: isolate; z-index: 1; }
+.brand { position: absolute; left: 0; right: 0; top: 0; height: 380px; background: var(--brand-bg); color: var(--brand-fg); }
+.brand-big { position: absolute; left: 0; right: 0; top: 70px; display: flex; flex-direction: column; align-items: center; transition: opacity .28s ease, transform .5s cubic-bezier(.25,1,.3,1), visibility 0s; }
+.appicon { width: 76px; height: 76px; border-radius: 22.4%; background: var(--zf-icon) center/cover; box-shadow: 0 10px 24px rgba(0,0,0,.3), 0 0 0 .5px rgba(0,0,0,.16); flex: none; display: block; }
+.brand h1 { font-size: 34px; line-height: 41px; font-weight: 700; letter-spacing: .004em; margin: 10px 0 14px; }
+.cta { display: flex; gap: 12px; width: 100%; padding: 0 20px; }
+.cta button { flex: 1; height: 50px; border-radius: 25px; font-size: 17px; font-weight: 600; display: flex; gap: 7px; align-items: center; justify-content: center; transition: transform .2s; }
+.cta button:active { transform: scale(.96); }
+.cta .pri { background: var(--ac); color: #fff; box-shadow: 0 6px 18px color-mix(in srgb, var(--ac) 40%, transparent), inset 0 1px 0 rgba(255,255,255,.3); }
+.brand-bar { position: absolute; left: 16px; right: 16px; top: 56px; height: 44px; display: flex; align-items: center; gap: 10px; opacity: 0; pointer-events: none; visibility: hidden; transform: translateY(10px); transition: opacity .28s ease, transform .5s cubic-bezier(.25,1,.3,1), visibility 0s .3s; }
+.brand-bar .appicon { width: 32px; height: 32px; box-shadow: 0 2px 6px rgba(0,0,0,.25); }
+.brand-bar b { font-size: 20px; font-weight: 700; flex: 1; }
+.launch.compact .brand-big { opacity: 0; transform: translateY(-34px) scale(.86); pointer-events: none; visibility: hidden; transition: opacity .28s ease, transform .5s cubic-bezier(.25,1,.3,1), visibility 0s .3s; }
+.launch.compact .brand-bar { opacity: 1; transform: none; pointer-events: auto; visibility: visible; transition: opacity .28s ease, transform .5s cubic-bezier(.25,1,.3,1), visibility 0s; }
+.bsheet { position: absolute; left: 0; right: 0; bottom: 0; top: 236px; border-radius: 36px 36px 0 0; background: var(--bbg); box-shadow: 0 -8px 30px rgba(0,0,0,.2); overflow: hidden; transition: top .52s cubic-bezier(.25,1,.3,1); }
+.launch.compact .bsheet { top: 106px; }
+.grab { position: absolute; top: 0; left: 50%; width: 80px; height: 20px; margin-left: -40px; z-index: 6; cursor: pointer; }
+.grab::after { content: ""; position: absolute; left: 22px; top: 6px; width: 36px; height: 5px; border-radius: 3px; background: var(--l3); }
+.bsheet .view { background: var(--bbg); }
+.bh { position: absolute; top: 18px; left: 16px; right: 16px; height: 44px; display: flex; align-items: center; gap: 8px; z-index: 4; }
+.bh h2 { font-size: 30px; line-height: 36px; font-weight: 700; margin: 0 0 0 4px; flex: 1; letter-spacing: .005em; }
+.bh .mid { position: absolute; left: 56px; right: 56px; text-align: center; font-size: 17px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none; }
+.bsheet .scroll, .files .scroll { position: absolute; top: 68px; left: 0; right: 0; bottom: 0; padding: 4px 0 124px; }
+.tabbar { position: absolute; left: 20px; right: 20px; bottom: 24px; display: flex; gap: 10px; z-index: 8; }
+.tabs { flex: 1; height: 62px; border-radius: 31px; padding: 4px; display: flex; position: relative; }
+.tab { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; font-size: 10px; line-height: 12px; font-weight: 600; color: var(--lb); z-index: 1; transition: color .2s; }
+.tab.on { color: var(--ac); }
+.tsel { position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc((100% - 8px) / 3); border-radius: 27px; background: var(--fill3); transition: transform .38s cubic-bezier(.3,1.25,.4,1); }
+.tsearch { width: 62px; height: 62px; border-radius: 31px; }
+.fadeb { position: absolute; left: 0; right: 0; bottom: 0; height: 110px; background: linear-gradient(transparent, var(--fb, var(--bbg)) 88%); pointer-events: none; z-index: 3; }
+
+/* ---------- lists, grids, icons (content layer) ---------- */
+.row { display: flex; align-items: center; gap: 12px; min-height: 62px; padding: 0 20px 0 16px; position: relative; }
+.row:active { background: var(--fill3); }
+.row .ri { width: 46px; display: flex; justify-content: center; align-items: center; flex: none; }
+.row .rt { flex: 1; min-width: 0; }
+.row .rt b { display: block; font-weight: 400; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.row .rt i { display: block; font-style: normal; font-size: 14px; line-height: 18px; color: var(--l2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.row::after { content: ""; position: absolute; left: 74px; right: 0; bottom: 0; height: 1px; background: var(--sep); transform: scaleY(.5); transform-origin: bottom; }
+.row:last-child::after { display: none; }
+.row.sel-on { background: color-mix(in srgb, var(--ac) 14%, transparent); }
+.chev { color: var(--l3); flex: none; }
+.ck { width: 24px; height: 24px; border-radius: 12px; box-shadow: inset 0 0 0 1.5px var(--l3); display: inline-flex; align-items: center; justify-content: center; flex: none; color: #fff; transition: background .15s; }
+.ck svg { opacity: 0; }
+.ck.on { background: var(--ac); box-shadow: none; }
+.ck.on svg { opacity: 1; }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px 2px; padding: 8px 12px 0; }
+.cell { text-align: center; min-width: 0; padding: 4px 2px; border-radius: 14px; position: relative; }
+.cell .th { height: 86px; display: flex; align-items: center; justify-content: center; position: relative; }
+.cell b { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-weight: 400; font-size: 13px; line-height: 16px; padding: 0 3px; margin-top: 4px; word-break: break-word; }
+.cell i { display: block; font-style: normal; font-size: 12px; line-height: 15px; color: var(--l2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cell i.ac { color: var(--ac); }
+.cell .ck { position: absolute; right: 16px; bottom: 2px; background: var(--bbg); }
+.cell .ck.on { background: var(--ac); }
+.dimmed { opacity: .38; pointer-events: none; }
+.sysf { position: relative; display: inline-block; width: var(--w); line-height: 0; filter: drop-shadow(0 1px 1.5px rgba(0,0,0,.16)); }
+.sysf svg { width: 100%; height: auto; }
+.sysf .fb { position: absolute; left: 50%; top: 61%; width: 42%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 23%; display: flex; align-items: center; justify-content: center; color: #fff; box-shadow: 0 .5px 2px rgba(0,0,0,.3); }
+.sysf .fb.zf { background: var(--zf-icon) center/cover; }
+.sysf .fg { position: absolute; left: 50%; top: 61%; transform: translate(-50%, -50%); color: rgba(16,84,160,.5); }
+.zfolder { display: inline-block; width: var(--w); aspect-ratio: 264 / 213; background: var(--zf-folder) center/contain no-repeat; flex: none; }
+.thumb { display: inline-block; width: var(--w); aspect-ratio: 4 / 3; border-radius: 4px; overflow: hidden; box-shadow: 0 0 0 .5px rgba(128,128,128,.4), 0 1px 3px rgba(0,0,0,.25); flex: none; }
+.thumb svg { width: 100%; height: 100%; }
+.doc { display: inline-block; width: var(--w); position: relative; line-height: 0; filter: drop-shadow(0 .5px 1.5px rgba(0,0,0,.32)); flex: none; }
+.doc svg { width: 100%; height: auto; }
+.doc .zfi { position: absolute; left: 50%; top: 59%; width: 56%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 22.4%; background: var(--zf-icon) center/cover; }
+.sech { display: flex; align-items: center; padding: 18px 20px 6px; font-size: 22px; line-height: 28px; font-weight: 700; }
+.sech span { flex: 1; }
+.sech svg { color: var(--ac); }
+.loc { display: flex; align-items: center; gap: 14px; min-height: 52px; padding: 0 20px; position: relative; }
+.loc:active { background: var(--fill3); }
+.loc > svg { color: var(--ac); }
+.loc::after { content: ""; position: absolute; left: 62px; right: 0; bottom: 0; height: 1px; background: var(--sep); transform: scaleY(.5); transform-origin: bottom; }
+.loc .appicon { width: 28px; height: 28px; box-shadow: 0 0 0 .5px rgba(0,0,0,.2); }
+.loc .dot { width: 14px; height: 14px; border-radius: 7px; margin: 0 7px; flex: none; }
+.empty { position: absolute; inset: 0 40px 150px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center; color: var(--l2); }
+.empty b { font-size: 22px; line-height: 28px; font-weight: 700; color: var(--lb); margin-top: 8px; }
+.empty p { margin: 0; font-size: 15px; line-height: 20px; }
+.empty .tb { margin-top: 12px; }
+
+/* ---------- Zforge archive screens ---------- */
+.av { position: absolute; inset: 0; background: var(--bg); --fb: var(--bg); }
+.nav { position: absolute; top: 56px; left: 16px; right: 16px; height: 44px; display: flex; align-items: center; gap: 8px; z-index: 6; }
+.nav .mid { position: absolute; left: 60px; right: 60px; text-align: center; font-size: 17px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none; }
+.lt { position: absolute; top: 108px; left: 20px; right: 20px; height: 38px; display: flex; align-items: center; gap: 8px; font-size: 30px; line-height: 38px; font-weight: 700; letter-spacing: .005em; }
+.lt span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lt svg { color: var(--l2); }
+.crumb { position: absolute; top: 148px; left: 20px; right: 20px; font-size: 13px; line-height: 18px; color: var(--l2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; direction: rtl; text-align: left; }
+.crumb span { direction: ltr; unicode-bidi: embed; }
+.crumb b { color: var(--lb); font-weight: 500; }
+.av > .scroll { position: absolute; top: 176px; left: 0; right: 0; bottom: 0; padding: 0 0 124px; }
+.av .cell .ck { background: var(--bg); }
+.av .cell .ck.on { background: var(--ac); }
+.tbar { position: absolute; left: 20px; right: 20px; bottom: 26px; display: flex; align-items: center; gap: 10px; z-index: 8; }
+.gal { padding: 4px 16px 0; }
+.hero { height: 300px; border-radius: 22px; background: var(--paper); display: flex; align-items: center; justify-content: center; overflow: hidden; position: relative; }
+.hero > svg { width: 100%; height: 100%; }
+.hero .page { transform: scale(.62); }
+.gttl { padding: 14px 4px 10px; }
+.gttl b { display: block; font-size: 20px; line-height: 25px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gttl i { font-style: normal; font-size: 15px; color: var(--l2); }
+.strip { position: absolute; left: 0; right: 0; bottom: 90px; height: 72px; align-items: center; display: flex; gap: 8px; padding: 6px 20px; overflow-x: auto; scrollbar-width: none; z-index: 7; }
+.strip::-webkit-scrollbar { display: none; }
+.strip .s { width: 56px; height: 56px; border-radius: 12px; flex: none; display: flex; align-items: center; justify-content: center; background: var(--paper); overflow: hidden; opacity: .6; transition: opacity .2s, box-shadow .2s; }
+.strip .s > svg { width: 100%; height: 100%; }
+.strip .s.on { opacity: 1; box-shadow: 0 0 0 2.5px var(--bg), 0 0 0 5px var(--ac); }
+.card { background: var(--paper); border-radius: 22px; padding: 4px 16px; margin: 0 0 14px; }
+.card h4 { margin: 0; padding: 12px 0 4px; font-size: 13px; font-weight: 600; color: var(--l2); }
+.kv { display: flex; justify-content: space-between; gap: 16px; min-height: 44px; align-items: center; font-size: 16px; position: relative; padding: 6px 0; }
+.kv + .kv::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: var(--sep); transform: scaleY(.5); }
+.kv span:first-child { color: var(--l2); flex: none; }
+.kv span:last-child { text-align: right; min-width: 0; overflow-wrap: anywhere; }
+.kv .mono { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 15px; letter-spacing: 0; }
+
+/* ---------- overlays ---------- */
+.ov { position: absolute; inset: 0; pointer-events: auto; }
+.ov.out { pointer-events: none; }
+.dimr { position: absolute; inset: 0; background: var(--dim); }
+.dimr.clear { background: transparent; }
+.dimr.blur { background: color-mix(in srgb, var(--dim) 60%, transparent); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
+.dimr.none { display: none; }
+.ov.in .dimr { animation: fadeIn .3s ease; }
+.ov.out .dimr { animation: fadeOut .28s ease forwards; }
+.ovc { position: absolute; }
+/* sheets */
+.sheet { background: var(--sheetbg); box-shadow: 0 -10px 40px rgba(0,0,0,.28), inset 0 0 0 .5px var(--gedge); display: flex; flex-direction: column; overflow: hidden; }
+.sheet.lg { left: 0; right: 0; top: 58px; bottom: 0; border-radius: 38px 38px 0 0; }
+.sheet.md { left: 8px; right: 8px; bottom: 8px; border-radius: 38px 38px 48px 48px; max-height: 760px; }
+@keyframes sheetIn { from { transform: translateY(105%); } }
+@keyframes sheetOut { to { transform: translateY(105%); } }
+.ov-sheet.in .ovc { animation: sheetIn .5s cubic-bezier(.2,.95,.25,1); }
+.ov-sheet.out .ovc { animation: sheetOut .3s cubic-bezier(.5,0,.8,.4) forwards; }
+.sgrab { width: 36px; height: 5px; border-radius: 3px; background: var(--l3); margin: 6px auto -11px; flex: none; }
+.shead { min-height: 68px; flex: none; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, auto) minmax(0, 1fr); align-items: center; padding: 0 14px; gap: 8px; }
+.shead > b { text-align: center; font-size: 17px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.shead .l, .shead .r { display: flex; gap: 8px; align-items: center; }
+.shead .r { justify-content: flex-end; }
+.sbody { flex: 1; min-height: 0; position: relative; }
+.sbody.scroll { padding-bottom: 30px; }
+.sheet .slot .scroll { position: absolute; inset: 0; padding: 0 0 40px; }
+.sheet .slot .view { background: var(--sheetbg); }
+.form { background: var(--cell); border-radius: 26px; margin: 0 16px 8px; padding: 0 16px; }
+.fr { min-height: 52px; display: flex; align-items: center; justify-content: space-between; gap: 12px; position: relative; }
+.fr + .fr::before { content: ""; position: absolute; left: 0; right: -16px; top: 0; height: 1px; background: var(--sep); transform: scaleY(.5); }
+.fr > span:first-child { flex: none; }
+.fr input { flex: 1; text-align: right; }
+.fr input.left { text-align: left; }
+.fr .v { color: var(--l2); display: inline-flex; align-items: center; justify-content: flex-end; gap: 4px; white-space: nowrap; min-width: 44px; min-height: 44px; }
+.fr .v.pop { color: var(--ac); }
+.fr .v span { overflow: hidden; text-overflow: ellipsis; }
+.hint { font-size: 13px; line-height: 18px; color: var(--l2); padding: 0 32px 14px; }
+.hint.red { color: var(--red); }
+.fsec { font-size: 13px; font-weight: 600; color: var(--l2); padding: 10px 32px 6px; }
+.sw { width: 51px; height: 31px; border-radius: 16px; background: var(--fill); position: relative; flex: none; transition: background .25s; }
+.sw::after { content: ""; position: absolute; top: 2px; left: 2px; width: 27px; height: 27px; border-radius: 14px; background: #fff; box-shadow: 0 2px 5px rgba(0,0,0,.25); transition: transform .28s cubic-bezier(.3,1.3,.5,1); }
+.sw.on { background: var(--green); }
+.sw.on::after { transform: translateX(20px); }
+.seg { display: inline-flex; background: var(--fill3); border-radius: 100px; padding: 2px; position: relative; }
+.seg button { min-width: 62px; height: 32px; padding: 0 12px; font-size: 15px; font-weight: 500; border-radius: 100px; position: relative; z-index: 1; }
+.seg i { position: absolute; top: 2px; bottom: 2px; left: 2px; width: calc(50% - 2px); border-radius: 100px; background: var(--segth, #fff); box-shadow: 0 1px 4px rgba(0,0,0,.18); transition: transform .3s cubic-bezier(.3,1.2,.5,1); }
+.phone.dark .seg i { --segth: rgba(120,120,128,.6); }
+.ihead { display: flex; align-items: center; gap: 16px; padding: 4px 24px 18px; }
+.ihead .ii { width: 76px; display: flex; justify-content: center; flex: none; }
+.ihead b { display: block; font-size: 20px; line-height: 25px; font-weight: 600; overflow-wrap: anywhere; }
+.ihead i { font-style: normal; font-size: 15px; color: var(--l2); }
+.sheet .card { background: var(--cell); margin: 0 16px 10px; }
+.rtitle { display: flex; align-items: center; gap: 10px; padding: 6px 24px 4px; font-size: 22px; line-height: 28px; font-weight: 700; }
+.rsum { padding: 0 24px 12px; color: var(--l2); font-size: 15px; line-height: 20px; }
+.fail { display: flex; gap: 10px; padding: 12px 0; position: relative; }
+.fail + .fail::before { content: ""; position: absolute; left: 32px; right: 0; top: 0; height: 1px; background: var(--sep); transform: scaleY(.5); }
+.fail svg { color: var(--red); margin-top: 1px; }
+.fail b { display: block; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fail i { display: block; font-style: normal; font-size: 15px; line-height: 20px; color: var(--l2); }
+.fail div { min-width: 0; }
+.sfoot { padding: 6px 16px 22px; flex: none; }
+.sfoot .tb { width: 100%; height: 50px; border-radius: 25px; }
+/* share sheet */
+.shhead { display: flex; align-items: center; gap: 12px; padding: 18px 16px 14px 20px; }
+.shhead .rt { flex: 1; min-width: 0; }
+.shhead b { display: block; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.shhead i { font-style: normal; font-size: 14px; color: var(--l2); }
+.shapps { display: flex; gap: 6px; padding: 6px 14px 16px; overflow-x: auto; scrollbar-width: none; }
+.shapps::-webkit-scrollbar { display: none; }
+.sha { width: 76px; flex: none; text-align: center; font-size: 12px; line-height: 15px; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.sha .ai { width: 60px; height: 60px; border-radius: 22.4%; display: flex; align-items: center; justify-content: center; color: #fff; box-shadow: 0 0 0 .5px rgba(128,128,128,.35); }
+.sha .ai.zf { background: var(--zf-icon) center/cover; }
+.shact { display: flex; align-items: center; justify-content: space-between; min-height: 52px; position: relative; }
+.shact + .shact::before { content: ""; position: absolute; left: 0; right: -16px; top: 0; height: 1px; background: var(--sep); transform: scaleY(.5); }
+.shact .appicon { width: 26px; height: 26px; box-shadow: none; }
+/* alerts */
+.alertw { inset: 0; display: flex; align-items: center; justify-content: center; padding-bottom: 60px; pointer-events: none; }
+.alert { width: 304px; border-radius: 34px; padding: 22px 18px 18px; background: var(--gthick); -webkit-backdrop-filter: blur(30px) saturate(1.8); backdrop-filter: blur(30px) saturate(1.8); box-shadow: 0 16px 50px rgba(0,0,0,.32), inset 0 0 0 .5px var(--gedge), inset 0 1px 0 var(--ghi); pointer-events: auto; }
+.alert h5 { margin: 0 6px 4px; font-size: 17px; line-height: 22px; font-weight: 600; overflow-wrap: anywhere; }
+.alert p { margin: 0 6px 14px; font-size: 15px; line-height: 20px; color: var(--l2); overflow-wrap: anywhere; }
+.alert p.err { color: var(--red); margin-top: -8px; }
+.field { height: 46px; border-radius: 14px; background: var(--fill3); display: flex; align-items: center; padding: 0 14px; margin: 0 0 14px; }
+.field input { flex: 1; width: 100%; }
+.field.err { box-shadow: inset 0 0 0 1.5px var(--red); }
+@keyframes shakeA { 20% { transform: translateX(-9px); } 40% { transform: translateX(8px); } 60% { transform: translateX(-5px); } 80% { transform: translateX(3px); } }
+@keyframes shakeB { 20% { transform: translateX(-9px); } 40% { transform: translateX(8px); } 60% { transform: translateX(-5px); } 80% { transform: translateX(3px); } }
+.shake0 { animation: shakeA .4s; } .shake1 { animation: shakeB .4s; }
+.ab { display: flex; gap: 8px; }
+.ab.st { flex-direction: column-reverse; }
+.ab.st .abtn { flex: none; }
+.abtn { flex: 1; min-height: 48px; border-radius: 24px; background: var(--fill3); display: flex; align-items: center; justify-content: center; font-weight: 500; text-align: center; padding: 0 12px; transition: transform .2s; }
+.abtn:active { transform: scale(.96); }
+.abtn.prom { background: var(--ac); color: #fff; font-weight: 600; }
+.abtn.red { color: var(--red); }
+@keyframes alertIn { from { transform: scale(1.14); opacity: 0; } }
+@keyframes alertOut { to { transform: scale(.94); opacity: 0; } }
+.ov-alert.in .alert, .ov-progress.in .prog { animation: alertIn .32s cubic-bezier(.2,.9,.3,1); }
+.ov-alert.out .alert, .ov-progress.out .prog { animation: alertOut .22s ease forwards; }
+/* progress */
+.prog { width: 304px; border-radius: 34px; padding: 22px 22px 18px; background: var(--gthick); -webkit-backdrop-filter: blur(30px) saturate(1.8); backdrop-filter: blur(30px) saturate(1.8); box-shadow: 0 16px 50px rgba(0,0,0,.32), inset 0 0 0 .5px var(--gedge), inset 0 1px 0 var(--ghi); pointer-events: auto; }
+.prog b { display: block; font-weight: 600; overflow-wrap: anywhere; }
+.prog i { display: block; font-style: normal; font-size: 14px; line-height: 18px; color: var(--l2); min-height: 18px; margin-top: 2px; }
+.barp { height: 6px; border-radius: 3px; background: var(--fill); margin: 14px 0 16px; overflow: hidden; }
+.barp u { display: block; height: 100%; width: 100%; background: var(--ac); border-radius: 3px; transform-origin: 0 50%; animation: barGrow var(--dur, 1.4s) cubic-bezier(.3,.1,.5,1) both; }
+@keyframes barGrow { from { transform: scaleX(0); } }
+/* menus */
+.menuw { inset: 0; pointer-events: none; }
+.pvw { position: absolute; border-radius: 20px; background: var(--pv); box-shadow: 0 12px 40px rgba(0,0,0,.35); overflow: hidden; pointer-events: none; display: flex; flex-direction: column; justify-content: center; }
+.pvw .row::after { display: none; }
+.pvw .row { min-height: 100%; }
+.menu { position: absolute; width: 258px; border-radius: 28px; padding: 8px 0; background: var(--gthick); -webkit-backdrop-filter: blur(30px) saturate(1.8); backdrop-filter: blur(30px) saturate(1.8); box-shadow: 0 16px 50px rgba(0,0,0,.3), inset 0 0 0 .5px var(--gedge), inset 0 1px 0 var(--ghi); pointer-events: auto; max-height: 760px; }
+.mi { width: 100%; height: 46px; display: flex; align-items: center; gap: 12px; padding: 0 18px; font-size: 17px; text-align: left; }
+.mi:active { background: var(--fill3); }
+.mi span { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mi.red { color: var(--red); }
+.mi .mk { width: 18px; flex: none; color: var(--lb); }
+.ms { height: 1px; background: var(--sep); margin: 7px 18px; transform: scaleY(.5); }
+.mh { font-size: 13px; color: var(--l2); padding: 4px 18px 6px; font-weight: 500; }
+@keyframes menuIn { from { transform: scale(.2); opacity: 0; } 50% { opacity: 1; } }
+@keyframes menuOut { to { transform: scale(.4); opacity: 0; } }
+@keyframes pvIn { from { transform: scale(.96); } }
+.ov-menu.in .menu { animation: menuIn .38s cubic-bezier(.2,1.2,.35,1); }
+.ov-menu.out .menu { animation: menuOut .2s ease-in forwards; }
+.ov-menu.in .pvw { animation: pvIn .38s cubic-bezier(.2,1.4,.35,1); }
+.ov-menu.out .pvw { animation: fadeOut .2s ease forwards; }
+/* Quick Look */
+.qlw { inset: 0; }
+.ql { position: absolute; inset: 0; background: var(--bg); }
+.ql .stage { position: absolute; inset: 112px 0 40px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; }
+.ql .photo { width: 100%; aspect-ratio: 4 / 3; }
+.ql .photo svg { width: 100%; height: 100%; }
+.page { width: 318px; height: 420px; background: #fff; color: #1c1c1e; border-radius: 3px; box-shadow: 0 4px 26px rgba(0,0,0,.28); padding: 30px 28px; font-size: 10px; line-height: 15px; letter-spacing: 0; overflow: hidden; flex: none; }
+.page h6 { margin: 0 0 10px; font-size: 16px; line-height: 20px; }
+.page p { margin: 0 0 8px; color: #48484a; }
+.page pre { margin: 0; font: 11px/17px ui-monospace, "SF Mono", Menlo, monospace; white-space: pre-wrap; }
+.page .fig { height: 86px; border-radius: 4px; background: linear-gradient(135deg, #dbe6f4, #c3d3ea); margin: 10px 0; }
+.ql .np b { font-size: 20px; font-weight: 600; max-width: 320px; text-align: center; overflow-wrap: anywhere; }
+.ql .np i { font-style: normal; color: var(--l2); font-size: 15px; }
+.ov-ql.in .ovc { animation: zoomIn .46s cubic-bezier(.2,.95,.25,1); overflow: hidden; }
+.ov-ql.out .ovc { animation: zoomOut .34s cubic-bezier(.45,0,.7,.4) forwards; overflow: hidden; }
+/* toast */
+#toasts { position: absolute; top: 58px; left: 16px; right: 16px; display: flex; justify-content: center; z-index: 150; pointer-events: none; }
+.toast { max-width: 100%; border-radius: 28px; padding: 10px 20px 10px 12px; display: flex; gap: 10px; align-items: center; animation: toastIn .5s cubic-bezier(.2,1.25,.4,1); position: absolute; top: 0; }
+.toast > svg { color: var(--green); }
+.toast.neutral > svg { color: var(--l2); }
+.toast div { min-width: 0; }
+.toast b { display: block; font-size: 15px; line-height: 20px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.toast i { display: block; font-style: normal; font-size: 13px; line-height: 17px; color: var(--l2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.toast.out { animation: toastOut .3s ease-in forwards; }
+@keyframes toastIn { from { transform: translateY(-70px) scale(.8); opacity: 0; } }
+@keyframes toastOut { to { transform: translateY(-50px) scale(.85); opacity: 0; } }
+
+/* ---------- Files and Mail ---------- */
+.files { position: absolute; inset: 0; background: var(--bg); --bbg: var(--bg); }
+.files .bh { top: 56px; }
+.files .scroll { top: 104px; }
+.files .lt { top: 104px; }
+.files .scroll.root { top: 150px; }
+.files .slot .view { background: var(--bg); }
+.mail { position: absolute; inset: 0; background: var(--bg); --fb: var(--bg); }
+.mail .body { position: absolute; top: 108px; left: 0; right: 0; bottom: 0; padding: 4px 20px 130px; }
+.mail h2 { font-size: 26px; line-height: 32px; font-weight: 700; margin: 0 0 14px; }
+.mfrom { display: flex; gap: 12px; align-items: center; padding-bottom: 14px; position: relative; }
+.mfrom::after { content: ""; position: absolute; left: 0; right: -20px; bottom: 0; height: 1px; background: var(--sep); transform: scaleY(.5); }
+.avatar { width: 42px; height: 42px; border-radius: 21px; background: linear-gradient(#a9b0bd, #7b8494); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 600; flex: none; }
+.mfrom .rt { flex: 1; min-width: 0; }
+.mfrom b { display: block; font-weight: 600; }
+.mfrom i { font-style: normal; font-size: 14px; color: var(--l2); }
+.mail .txt { padding: 16px 0; line-height: 24px; }
+.att { display: inline-flex; align-items: center; gap: 12px; padding: 12px 18px 12px 14px; border-radius: 18px; background: var(--paper); max-width: 100%; }
+.att:active { background: var(--fill); }
+.att .rt { min-width: 0; }
+.att b { display: block; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.att i { font-style: normal; font-size: 14px; color: var(--l2); }
+.auth { position: absolute; inset: 0 40px 140px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center; color: var(--l2); }
+.auth b { font-size: 22px; line-height: 28px; font-weight: 700; color: var(--lb); margin-top: 8px; }
+.auth p { margin: 0 0 12px; font-size: 15px; line-height: 20px; }
+@media (prefers-reduced-motion: reduce) { .phone *, .phone *::after { animation-duration: .01s !important; transition-duration: .01s !important; } }
+
+.tabbar.seltb { align-items: center; }
+.tabbar.seltb .sp { flex: 1; }
+.tabbar.seltb .tb { display: flex; gap: 6px; align-items: center; }
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="fit"><div class="device">
+    <div class="phone dark" id="phone">
+      <div id="screen">
+        <div id="apps"></div>
+        <div id="ovs"></div>
+        <div id="toasts"></div>
+      </div>
+      <div class="status"><b>9:41</b><span id="status-icons"></span></div>
+      <div class="island"></div>
+      <div class="homeind"></div>
+    </div>
+  </div></div>
+  <aside class="panel">
+    <h3>Zforge for iPhone</h3>
+    <p class="sub">Interactive mock · iOS 26 · iPhone 17 Pro (402 × 874 pt)</p>
+    <div class="ctl"><span>App</span><div class="segp" id="appseg"><button data-app="zforge">Zforge</button><button data-app="files">Files</button><button data-app="mail">Mail</button></div></div>
+    <div class="ctl"><span>Appearance</span><div class="segp" id="themeseg"><button data-theme="dark">Dark</button><button data-theme="light">Light</button></div></div>
+    <div class="ctl"><span>State</span><button class="pbtn" id="reset">Reset</button></div>
+    <div class="now" id="now"><span class="who"></span><span class="txt"></span></div>
+    <h4>Things to try</h4>
+    <ol>
+      <li>Open <b>Projects.zip</b>, enter <b>Design</b>, go back and open the nested <b>Archive 2025.zip</b>. Change the view (List, Icons, Gallery) and tap a file for Quick Look.</li>
+      <li><b>Press and hold</b> (or right-click) an archive in Recents or in Browse › On My iPhone › Downloads. Hold a file that is not an archive for Compress.</li>
+      <li><b>Extract Here</b> twice in Downloads: the folder sheet appears only the first time.</li>
+      <li>Open <b>Contracts 2026.7z</b>. The password is <code>forge</code>; try a wrong one first.</li>
+      <li><b>Validate</b> <b>Scans 2019.zip</b> (damaged) to see the report.</li>
+      <li><b>Compress</b>: in Browse › On My iPhone › Downloads, tap ⋯ › Select, mark files, then Compress. Or hold one file › Compress.</li>
+      <li>Inside an archive: <b>Select</b>, <b>+</b> (Add), <b>ⓘ</b> (Get Info), and hold an item.</li>
+      <li><b>Files</b>: Browse › Zforge Archives. Hold an item, Copy, then Paste from a folder's ⋯ menu.</li>
+      <li><b>Mail</b>: tap the attachment, then Zforge or Extract with Zforge.</li>
+    </ol>
+    <p class="small">System surfaces (document browser, pickers, share sheet, Files, Mail) are imitations. The note above says which layer you are looking at.</p>
+  </aside>
+</div>
+<script>
+(() => {
+'use strict';
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+let uid = 0;
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const PROG_MS = 1500;
+
+/* ================= SF Symbols (inline approximations, 24 pt grid) ================= */
+const dot = (x, y, r = 1.25) => `<circle cx="${x}" cy="${y}" r="${r}" fill="currentColor" stroke="none"/>`;
+const kdot = (x, y, r = 1.25) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#000" stroke="none"/>`;
+const FOLDER_D = 'M2.6 7.1a2.6 2.6 0 0 1 2.6-2.6h3.9c.7 0 1.4.3 1.9.8l1.3 1.4h6.5a2.6 2.6 0 0 1 2.6 2.6v7.6a2.6 2.6 0 0 1-2.6 2.6H5.2a2.6 2.6 0 0 1-2.6-2.6z';
+const BOX = '<rect x="2.8" y="4" width="18.4" height="4.8" rx="1.5"/><path d="M4.2 8.8v8.6A2.6 2.6 0 0 0 6.8 20h10.4a2.6 2.6 0 0 0 2.6-2.6V8.8"/>';
+const DOC_D = 'M7 2.8h6.6L19 8.2v10.6a2.4 2.4 0 0 1-2.4 2.4H7a2.4 2.4 0 0 1-2.4-2.4V5.2A2.4 2.4 0 0 1 7 2.8z';
+const DOC_FOLD = '<path d="M13.4 3v3.2a2.2 2.2 0 0 0 2.2 2.2h3.2"/>';
+const SEAL = (() => {
+  const n = 8, p = (a, r) => `${(12 + r * Math.cos(a)).toFixed(2)} ${(12 + r * Math.sin(a)).toFixed(2)}`;
+  let d = '';
+  for (let i = 0; i < n; i++) {
+    const a0 = (i / n) * 2 * Math.PI - Math.PI / 2, a1 = ((i + .5) / n) * 2 * Math.PI - Math.PI / 2, a2 = ((i + 1) / n) * 2 * Math.PI - Math.PI / 2;
+    if (i === 0) d += `M${p(a0, 8.6)}`;
+    d += `Q${p(a1, 11.6)} ${p(a2, 8.6)}`;
+  }
+  return `<path d="${d}z"/>`;
+})();
+const SYM = {
+  'chevron.left': '<path d="M14.6 4.8L7.4 12l7.2 7.2"/>',
+  'chevron.right': '<path d="M9.4 4.8l7.2 7.2-7.2 7.2"/>',
+  'chevron.down': '<path d="M4.8 9l7.2 7.2L19.2 9"/>',
+  'chevron.updown': '<path d="M7.8 9.2L12 5l4.2 4.2M7.8 14.8L12 19l4.2-4.2"/>',
+  'ellipsis': dot(5, 12, 1.8) + dot(12, 12, 1.8) + dot(19, 12, 1.8),
+  'magnifyingglass': '<circle cx="10.4" cy="10.4" r="6.6"/><path d="M15.3 15.3l5.2 5.2"/>',
+  'clock.fill': { f: '<circle cx="12" cy="12" r="9.6"/>', k: '<path d="M12 6.6V12l3.7 2.3"/>', kw: 1.9 },
+  'folder.fill': { f: `<path d="${FOLDER_D}"/>`, k: '' },
+  'folder': `<path d="${FOLDER_D}"/>`,
+  'folder.person': { f: `<path d="${FOLDER_D}"/>`, k: kdot(12, 11.4, 1.9) + '<path d="M8.5 17.2c.3-2 1.6-3 3.5-3s3.200 1 3.500 3z" fill="#000" stroke="none"/>' },
+  'share': '<path d="M12 14.6V3.2M8.2 6.9L12 3.1l3.800 3.800"/><path d="M8.3 9.800H7a2.400 2.400 0 0 0-2.400 2.400v6.400A2.400 2.400 0 0 0 7 21h10a2.400 2.400 0 0 0 2.400-2.400v-6.400A2.400 2.400 0 0 0 17 9.800h-1.300"/>',
+  'plus': '<path d="M12 4.6v14.800M4.6 12h14.800"/>',
+  'xmark': '<path d="M5.8 5.8l12.400 12.400M18.200 5.800L5.800 18.200"/>',
+  'checkmark': '<path d="M4.6 12.900l4.900 4.900L19.400 6.400"/>',
+  'info.circle': '<circle cx="12" cy="12" r="9"/><path d="M12 11v5.600"/>' + dot(12, 7.6, 1.15),
+  'checkmark.seal': SEAL + '<path d="M8.400 12.200l2.500 2.500 4.700-5.100"/>',
+  'archivebox': BOX + '<path d="M9.600 12.600h4.800"/>',
+  'extract': BOX + '<path d="M12 17.100v-5.500M9.600 13.800l2.400-2.400 2.400 2.400"/>',
+  'compress': BOX + '<path d="M12 11.500V17M9.600 14.800l2.400 2.400 2.400-2.400"/>',
+  'doc.zipper': `<path d="${DOC_D}"/>${DOC_FOLD}<path d="M10.400 6.300h1.800M12.200 8.500h-1.800M10.400 10.700h1.800" stroke-width="1.5"/><rect x="9.900" y="12.900" width="2.800" height="4.300" rx="1" stroke-width="1.5"/>`,
+  'doc': `<path d="${DOC_D}"/>${DOC_FOLD}`,
+  'list.bullet': '<path d="M9 6.500h11.200M9 12h11.200M9 17.500h11.200"/>' + dot(4.3, 6.5, 1.3) + dot(4.3, 12, 1.3) + dot(4.3, 17.5, 1.3),
+  'square.grid.2x2': '<rect x="3.800" y="3.800" width="6.900" height="6.900" rx="1.800"/><rect x="13.300" y="3.800" width="6.900" height="6.900" rx="1.800"/><rect x="3.800" y="13.300" width="6.900" height="6.900" rx="1.800"/><rect x="13.300" y="13.300" width="6.900" height="6.900" rx="1.800"/>',
+  'gallery': '<rect x="3" y="3.800" width="18" height="10.600" rx="2.600"/><rect x="3" y="17.200" width="4.200" height="3.400" rx="1"/><rect x="9.900" y="17.200" width="4.200" height="3.400" rx="1"/><rect x="16.800" y="17.200" width="4.200" height="3.400" rx="1"/>',
+  'trash': '<path d="M4.400 6.600h15.200M9.400 6.600V5.200a1.700 1.700 0 0 1 1.700-1.700h1.800a1.700 1.700 0 0 1 1.700 1.700v1.400"/><path d="M6.200 6.800l.8 11.800a2.200 2.200 0 0 0 2.200 2h5.600a2.200 2.200 0 0 0 2.200-2l.8-11.800M10 10.600v6M14 10.600v6"/>',
+  'pencil': '<path d="M4 20l1.100-4.500L16.400 4.200a2.200 2.200 0 0 1 3.100 3.100L8.500 18.900z"/><path d="M14.600 6l3.200 3.200"/>',
+  'duplicate': '<rect x="8.200" y="8.200" width="12.300" height="12.300" rx="2.800"/><path d="M15.800 8V6.300a2.800 2.800 0 0 0-2.800-2.800H6.300a2.800 2.800 0 0 0-2.800 2.800V13a2.800 2.800 0 0 0 2.800 2.800H8M14.350 11.600v5.500M11.600 14.350h5.500"/>',
+  'copy': '<rect x="8.400" y="7.400" width="11" height="13.600" rx="2.400"/><path d="M15.600 7.200V5.400A2.400 2.400 0 0 0 13.200 3H7a2.400 2.400 0 0 0-2.400 2.400v8.800A2.400 2.400 0 0 0 7 16.600h1.200"/>',
+  'paste': '<rect x="5" y="4.600" width="14" height="16.400" rx="2.600"/><rect x="8.800" y="2.800" width="6.400" height="3.800" rx="1.400"/>',
+  'tag': '<path d="M3.800 5.600a1.800 1.800 0 0 1 1.800-1.800h5.700c.5 0 1 .2 1.300.5l7.300 7.300a1.800 1.800 0 0 1 0 2.600l-5.700 5.700a1.800 1.800 0 0 1-2.600 0l-7.300-7.300a1.800 1.800 0 0 1-.5-1.300z"/>' + dot(8.2, 8.2, 1.3),
+  'eye': '<path d="M2.400 12S5.900 5.600 12 5.600 21.600 12 21.600 12 18.100 18.400 12 18.400 2.400 12 2.400 12z"/><circle cx="12" cy="12" r="3.100"/>',
+  'lock.fill': { f: '<rect x="5.200" y="10.400" width="13.600" height="10.400" rx="2.600"/>', k: '', s: '<path d="M8.300 10.600V8a3.700 3.700 0 0 1 7.400 0v2.600" stroke-width="2.100"/>' },
+  'icloud': '<path d="M7.200 18.600a4.300 4.300 0 0 1-.8-8.500 5.900 5.900 0 0 1 11.400 1.200 3.700 3.700 0 0 1-.4 7.300z"/>',
+  'iphone': '<rect x="6.600" y="2.600" width="10.800" height="18.800" rx="2.800"/><path d="M10.600 5.400h2.800"/>',
+  'externaldrive': '<rect x="2.800" y="12.600" width="18.400" height="6.600" rx="2.200"/><path d="M4.600 12.800l2.200-6.200a1.800 1.800 0 0 1 1.700-1.200h7a1.800 1.800 0 0 1 1.700 1.200l2.200 6.200"/>' + dot(17.2, 15.9, 1),
+  'arrow.down.circle': '<circle cx="12" cy="12" r="9"/><path d="M12 7.600v8.600M8.600 13l3.400 3.400 3.400-3.400"/>',
+  'warn.fill': { f: '<path d="M10.200 3.900a2.100 2.100 0 0 1 3.600 0l7.900 13.700a2.100 2.100 0 0 1-1.800 3.100H4.100a2.100 2.100 0 0 1-1.800-3.100z"/>', k: '<path d="M12 9v5"/>' + kdot(12, 17.3, 1.2), kw: 2 },
+  'xmark.octagon.fill': { f: '<path d="M8.600 2.600h6.800a1.600 1.600 0 0 1 1.100.5l4.400 4.400a1.600 1.600 0 0 1 .5 1.100v6.800a1.600 1.600 0 0 1-.5 1.100l-4.400 4.400a1.600 1.600 0 0 1-1.100.5H8.600a1.600 1.600 0 0 1-1.100-.5l-4.400-4.400a1.600 1.600 0 0 1-.5-1.100V8.600a1.600 1.600 0 0 1 .5-1.100l4.400-4.400a1.600 1.600 0 0 1 1.100-.5z"/>', k: '<path d="M8.800 8.800l6.400 6.400M15.200 8.800l-6.400 6.400"/>', kw: 2 },
+  'checkmark.circle.fill': { f: '<circle cx="12" cy="12" r="9.800"/>', k: '<path d="M7.600 12.400l3 3 5.800-6.400"/>', kw: 2.1 },
+  'paperclip': '<path d="M19.400 11.200l-7.300 7.300a4.600 4.600 0 0 1-6.500-6.500l7.900-7.900a3.100 3.100 0 0 1 4.400 4.400l-7.700 7.700a1.600 1.600 0 0 1-2.300-2.300l6.900-6.900"/>',
+  'reply': '<path d="M9.600 5.200L3.400 11l6.200 5.800v-3.500c5.200-.2 8.600 1.400 10.800 5.200-.5-6.200-4.200-10-10.800-10.400z"/>',
+  'compose': '<path d="M11.400 4.600H7a2.600 2.600 0 0 0-2.600 2.600V17A2.600 2.600 0 0 0 7 19.600h9.800a2.600 2.600 0 0 0 2.600-2.600v-4.400"/><path d="M10 14l.7-3.200 8-8a1.800 1.800 0 0 1 2.500 2.500l-8 8z"/>',
+  'airdrop': dot(12, 13.4, 1.7) + '<path d="M8.400 16.400a5.200 5.200 0 1 1 7.200 0M5.600 19a9 9 0 1 1 12.800 0"/>',
+  'message.fill': { f: '<path d="M12 3.800c5 0 9 3.300 9 7.500s-4 7.500-9 7.500c-.9 0-1.800-.1-2.600-.3-1.300 1-2.900 1.600-4.700 1.700.9-.9 1.500-2 1.700-3.200C4.300 15.600 3 13.600 3 11.300c0-4.200 4-7.500 9-7.500z"/>', k: '' },
+  'envelope.fill': { f: '<rect x="2.600" y="5" width="18.800" height="14" rx="2.800"/>', k: '<path d="M3.400 7.400l8.600 6.400 8.600-6.400"/>', kw: 1.6 },
+  'note': '<path d="M6 9.500h12M6 13.500h12M6 17.500h7"/>',
+  'chart': '<path d="M6 19v-7M12 19V5M18 19v-4.500" stroke-width="3.200"/>',
+  'display': '<rect x="3" y="4.500" width="18" height="11.500" rx="2"/><path d="M12 16v3.500M8 19.500h8"/>',
+  'owl': '<circle cx="8.300" cy="11" r="3.300"/><circle cx="15.700" cy="11" r="3.300"/><path d="M10.800 16.500l1.200 1.700 1.200-1.700"/>',
+  'photo': '<rect x="3" y="5" width="18" height="14" rx="2.800"/><path d="M4 16.500l4.500-4.500 3.500 3.500 2.500-2.500 5.500 5.500"/>' + dot(15.5, 9.3, 1.3),
+};
+function sym(name, size = 22, o = {}) {
+  const d = SYM[name];
+  let body;
+  if (typeof d === 'string') body = d;
+  else {
+    const id = 'm' + (++uid);
+    body = `<defs><mask id="${id}" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect width="24" height="24" fill="#fff"/><g fill="none" stroke="#000" stroke-width="${d.kw || 2}" stroke-linecap="round" stroke-linejoin="round">${d.k}</g></mask></defs><g mask="url(#${id})" fill="currentColor" stroke="none">${d.f}</g>${d.s || ''}`;
+  }
+  return `<svg class="sf" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${o.w || 1.9}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"${o.c ? ` style="color:${o.c}"` : ''}>${body}</svg>`;
+}
+const STATUS = `<svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="7.500" width="3" height="4.500" rx=".8"/><rect x="5" y="5" width="3" height="7" rx=".8"/><rect x="10" y="2.500" width="3" height="9.500" rx=".8"/><rect x="15" y="0" width="3" height="12" rx=".8"/></svg>
+<svg width="17" height="12" viewBox="0 0 17 12" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M1.200 4.300a10.400 10.400 0 0 1 14.600 0" stroke-width="2"/><path d="M3.900 7a6.600 6.600 0 0 1 9.200 0" stroke-width="2"/><circle cx="8.500" cy="10.100" r="1.500" fill="currentColor" stroke="none"/></svg>
+<svg width="27" height="13" viewBox="0 0 27 13" fill="none"><rect x=".5" y=".5" width="23" height="12" rx="3.800" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="20" height="9" rx="2.400" fill="currentColor"/><path d="M25 4.500v4c.8-.3 1.500-1.100 1.500-2s-.7-1.700-1.500-2z" fill="currentColor" opacity=".45"/></svg>`;
+
+/* ================= content art: photos, documents, folders ================= */
+const SC = [
+  { sky: ['#f6a55a', '#fcd9a0'], sun: ['#fff6cf', 78, 34, 9], far: '#c0604a', near: '#6a2f46' },
+  { sky: ['#69aee8', '#d6ecfb'], sun: ['#ffffff', 92, 20, 7], far: '#6aa77c', near: '#2f6b4c' },
+  { sky: ['#23305f', '#e9798d'], sun: ['#ffd9a8', 34, 50, 8], far: '#4a3a70', near: '#1d1838' },
+  { sky: ['#4fb3d9', '#e4f6f5'], sun: ['#fffbe2', 64, 18, 7], far: '#2a97bd', near: '#ecd7a8' },
+  { sky: ['#0e1d3c', '#35568a'], sun: ['#f4efd6', 90, 20, 6], far: '#1c3454', near: '#0a1426' },
+  { sky: ['#efc29a', '#fbeedb'], sun: ['#ffffff', 40, 28, 8], far: '#cf9265', near: '#8e543d' },
+];
+const HILLS = [
+  ['M0 60Q18 42 40 56T82 50T120 58V90H0z', 'M0 74Q30 58 60 72T120 66V90H0z'],
+  ['M0 58L26 38L48 54L70 34L96 56L120 46V90H0z', 'M0 72Q40 62 70 74T120 70V90H0z'],
+  ['M0 62H120V90H0z', 'M0 78Q30 70 64 80T120 74V90H0z'],
+];
+function scene(i) {
+  const s = SC[i % SC.length], h = HILLS[i % HILLS.length], id = 'sc' + (++uid);
+  return `<svg viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${s.sky[0]}"/><stop offset="1" stop-color="${s.sky[1]}"/></linearGradient></defs><rect width="120" height="90" fill="url(#${id})"/><circle cx="${s.sun[1]}" cy="${s.sun[2]}" r="${s.sun[3]}" fill="${s.sun[0]}"/><path d="${h[0]}" fill="${s.far}"/><path d="${h[1]}" fill="${s.near}"/></svg>`;
+}
+function docSvg(kind) {
+  const page = '<path d="M4.500 0H27l13 13v33.500a4.500 4.500 0 0 1-4.500 4.500h-31A4.500 4.500 0 0 1 0 46.500v-42A4.500 4.500 0 0 1 4.500 0z" fill="#fff"/><path d="M27 0l13 13h-8.500A4.500 4.500 0 0 1 27 8.500z" fill="#d4d4da"/>';
+  const line = (y, w = 26) => `<rect x="7" y="${y}" width="${w}" height="1.800" rx=".9" fill="#c3c3ca"/>`;
+  let c = '';
+  if (kind === 'zip') {
+    for (let i = 0; i < 6; i++) c += `<rect x="${i % 2 ? 20 : 16}" y="${4 + i * 4}" width="4" height="2.400" rx=".6" fill="#8e8e93"/>`;
+    c += '<rect x="15.500" y="29" width="9" height="11" rx="2.500" fill="none" stroke="#8e8e93" stroke-width="1.800"/><rect x="18.200" y="32.500" width="3.600" height="4.500" rx="1" fill="#8e8e93"/>';
+  } else if (kind === 'pdf') {
+    c = '<rect x="7" y="17" width="15" height="3" rx="1" fill="#8e8e93"/><rect x="7" y="24" width="11" height="9" rx="1.500" fill="#cfdcee"/>' + [24, 28, 32].map(y => `<rect x="21" y="${y}" width="12" height="1.800" rx=".9" fill="#c3c3ca"/>`).join('') + line(37) + line(41, 18);
+  } else if (kind === 'text') {
+    c = [18, 22.5, 27, 31.5, 36, 40.5].map((y, i) => line(y, i === 5 ? 15 : 26)).join('');
+  } else if (kind === 'sheet') {
+    c = '<rect x="7" y="18" width="26" height="4.500" rx="1" fill="#34c759"/>' + [25, 29.5, 34, 38.5].map(y => `<rect x="7" y="${y}" width="7.500" height="2.800" fill="#d5d5db"/><rect x="16.200" y="${y}" width="7.500" height="2.800" fill="#e3e3e8"/><rect x="25.500" y="${y}" width="7.500" height="2.800" fill="#e3e3e8"/>`).join('');
+  } else if (kind === 'font') {
+    c = '<text x="20" y="38" text-anchor="middle" font-size="15" font-weight="700" fill="#48484a" font-family="Georgia,serif">Aa</text>';
+  } else if (kind === 'code') {
+    c = '<text x="20" y="37" text-anchor="middle" font-size="13" font-weight="600" fill="#8e8e93" font-family="ui-monospace,Menlo,monospace">{ }</text>';
+  }
+  return `<svg viewBox="0 0 40 51">${page}${c}</svg>`;
+}
+function ftype(n) {
+  if (n.type === 'archive') return /\.zip$/i.test(setOf(n).name) ? 'zip' : 'zfdoc';
+  const ext = (n.name.split('.').pop() || '').toLowerCase();
+  return ({ pdf: 'pdf', txt: 'text', md: 'text', csv: 'sheet', numbers: 'sheet', json: 'code', otf: 'font' })[ext] || 'text';
+}
+function sysFolder(n, w) {
+  const id = 'fg' + (++uid);
+  let badge = '';
+  if (n.app) badge = n.app.zf ? '<i class="fb zf"></i>' : `<i class="fb" style="background:${n.app.color}">${sym(n.app.glyph, Math.max(9, Math.round(w * .27)), { w: 2.3 })}</i>`;
+  else if (n.glyph) badge = `<i class="fg">${sym(n.glyph, Math.round(w * .36), { w: 2.1 })}</i>`;
+  return `<span class="sysf" style="--w:${w}px"><svg viewBox="0 0 64 52"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#73c6ff"/><stop offset="1" stop-color="#3b9df6"/></linearGradient></defs><path d="M3 9a6 6 0 0 1 6-6h14.200c1.700 0 3.300.7 4.400 2l2.400 2.800H55a6 6 0 0 1 6 6V22H3z" fill="#2c8de8"/><rect x="3" y="12.500" width="58" height="36.500" rx="6.500" fill="url(#${id})"/></svg>${badge}</span>`;
+}
+/* ctx 'zf' = inside an archive (Zforge draws the stamped folder); otherwise the system draws the icon */
+function icon(n, w, ctx) {
+  if (n.type === 'folder') return ctx === 'zf' ? `<span class="zfolder" style="--w:${w}px"></span>` : sysFolder(n, w);
+  if (n.g != null) return `<span class="thumb" style="--w:${w}px">${scene(n.g)}</span>`;
+  const k = ftype(n), dw = Math.round(w * .72);
+  return `<span class="doc" style="--w:${dw}px">${docSvg(k === 'zfdoc' ? '' : k)}${k === 'zfdoc' ? '<i class="zfi"></i>' : ''}</span>`;
+}
+
+/* ================= sample data ================= */
+const KB = 1000, MB = 1e6, GB = 1e9;
+function sz(b) {
+  b = Math.round(b);
+  if (b < 1000) return plural(b, 'byte', 'bytes');
+  if (b < MB) return `${Math.round(b / KB)} KB`;
+  if (b < GB) { const v = b / MB; return `${v >= 100 ? Math.round(v) : v.toFixed(1).replace(/\.0$/, '')} MB`; }
+  return `${(b / GB).toFixed(2).replace(/\.?0+$/, '')} GB`;
+}
+const F = (name, children = [], x = {}) => ({ type: 'folder', name, children, ...x });
+const D = (name, kind, bytes, date, x = {}) => ({ type: 'file', name, kind, bytes, date, ...x });
+const P = (name, g, bytes, date = '12/3/26') => D(name, /\.png$/i.test(name) ? 'PNG image' : 'JPEG image', bytes, date, { g });
+const A = (name, kind, date, contents, x = {}) => ({ type: 'archive', name, kind, date, contents, ...x });
+const setOf = n => n.volOf || n;
+const kids = n => n.children || setOf(n).contents || [];
+const is7z = a => /\.7z(\.\d+)?$/i.test(a.name);
+const ratio = (n, a) => (n.g != null ? .97 : /pdf/i.test(n.kind) ? .82 : .38) * (is7z(a) ? .92 : 1);
+function packed(n, a) {
+  if (n.type === 'folder') return n.children.reduce((s, k) => s + packed(k, a), 0);
+  if (n.type === 'archive') return Math.round(abytes(n) * .99);
+  return Math.max(1, Math.round(n.bytes * ratio(n, a)));
+}
+function unpacked(n) {
+  if (n.type === 'folder') return n.children.reduce((s, k) => s + unpacked(k), 0);
+  if (n.type === 'archive') return abytes(n);
+  return n.bytes;
+}
+function abytes(a) { a = setOf(a); return a.bytes || a.contents.reduce((s, k) => s + packed(k, a), 0) + 180 * countAll(a.contents) + 22; }
+function countAll(items) { return items.reduce((s, k) => s + 1 + (k.type === 'folder' ? countAll(k.children) : 0), 0); }
+function fileBytes(n) {
+  if (n.type === 'folder') return unpacked(n);
+  if (n.type !== 'archive') return n.bytes;
+  const s = setOf(n);
+  if (!s.volumes) return abytes(s);
+  const part = n.part || 1;
+  return part < s.volumes ? s.volBytes : Math.max(1, abytes(s) - s.volBytes * (s.volumes - 1));
+}
+function crc(name) { let h = 0x811c9dc5; for (const c of name) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return (h >>> 0).toString(16).toUpperCase().padStart(8, '0'); }
+const method = a => is7z(a) ? 'LZMA2' : 'Deflate';
+const clone = items => JSON.parse(JSON.stringify(items, (k, v) => (k === 'volOf' ? undefined : v)));
+const itemCount = n => plural(kids(n).length, 'item', 'items');
+const baseName = name => name.replace(/\.(7z|zip)\.\d{3}$/i, '').replace(/\.(zip|7z)$/i, '');
+function uniqueName(folder, name, ext = '') {
+  let c = name + ext, i = 2;
+  while (folder.children.some(k => k.name === c)) c = `${name} ${i++}${ext}`;
+  return c;
+}
+function volumesOf(set) {
+  const out = [];
+  for (let p = 2; p <= set.volumes; p++) out.push({ type: 'archive', name: set.name.replace(/\d{3}$/, String(p).padStart(3, '0')), kind: 'Split archive', date: set.date, volOf: set, part: p });
+  return out;
+}
+
+function initialFS() {
+  const projects = A('Projects.zip', 'ZIP archive', '10:31 AM', [
+    F('Design', [P('Logo.png', 0, 84 * KB), P('Palette.png', 1, 120 * KB), F('Mockups', [P('Home.png', 2, 1.4 * MB), P('Settings.png', 3, 1.1 * MB)])]),
+    D('Notes.txt', 'Plain text document', 9, '12/3/26', { text: 'Ship it.\n' }),
+    P('Cover.png', 4, 1.2 * MB),
+    A('Archive 2025.zip', 'ZIP archive', '12/2/26', [D('Report.pdf', 'PDF document', 64 * KB, '12/1/26'), D('Data.csv', 'CSV document', 12 * KB, '12/1/26', { text: 'month,total\nJan,120\nFeb,98\nMar,143\nApr,131' })]),
+  ]);
+  const contracts = A('Contracts 2026.7z', '7-Zip archive', 'Yesterday', [
+    D('Lease.pdf', 'PDF document', 1.1 * MB, '12/8/26'), D('Addendum.pdf', 'PDF document', 420 * KB, '12/8/26'),
+    F('Signed', [D('Lease signed.pdf', 'PDF document', 900 * KB, '12/9/26')]),
+  ], { encrypted: true, password: 'forge', solid: true });
+  const trip = A('Trip to Recife.zip', 'ZIP archive', '12/8/26', [0, 1, 2, 3, 4, 5].map(i => P(`IMG_00${12 + i}.jpg`, i, (2 + i * .3) * MB, '12/6/26')));
+  const backup = A('Backup.7z.001', 'Split archive', '12/2/26', [
+    F('Documents', [D('Taxes 2025.pdf', 'PDF document', 2.2 * MB, '11/30/26'), D('Insurance.pdf', 'PDF document', 1.6 * MB, '11/30/26')]),
+    F('Photos', [P('Wedding.jpg', 0, 9.4 * MB, '11/28/26'), P('Graduation.jpg', 1, 8.8 * MB, '11/28/26')]),
+    D('Settings.json', 'JSON document', 4 * KB, '11/30/26', { text: '{\n  "theme": "dark",\n  "language": "en"\n}' }),
+  ], { volumes: 3, volBytes: 8 * MB, solid: true });
+  const scans = A('Scans 2019.zip', 'ZIP archive', '11/20/26', [P('IMG_0418.jpg', 5, 2.4 * MB, '3/2/19'), P('IMG_0419.jpg', 1, 2.6 * MB, '3/2/19'), P('IMG_0420.jpg', 3, 2.2 * MB, '3/2/19')], { badItem: 'IMG_0420.jpg' });
+  const downloads = F('Downloads', [projects, contracts, trip, backup, ...volumesOf(backup), scans,
+    D('Invoice.pdf', 'PDF document', 167 * KB, 'Yesterday'), D('Notes.md', 'Markdown document', 2 * KB, '12/5/26', { text: '# Notes\n\n- Renew the lease\n- Send the photos to Ana' }), P('Screenshot.png', 2, 640 * KB, '12/4/26')], { glyph: 'arrow.down.circle' });
+  const app = (name, color, glyph, children = []) => F(name, children, { app: { color, glyph } });
+  const onMy = F('On My iPhone', [
+    downloads,
+    F('Zforge', [], { app: { zf: true } }),
+    F('Images', [P('Beach.jpg', 3, 2.1 * MB), P('Dinner.jpg', 2, 1.9 * MB), P('Sunset.jpg', 0, 2.3 * MB)]),
+    app('Pages', 'linear-gradient(#ffb43c,#ff8a00)', 'pencil', [D('Letter.txt', 'Plain text document', 1 * KB, '12/1/26', { text: 'Dear Ana,' })]),
+    app('Numbers', 'linear-gradient(#4cd964,#1fae3c)', 'chart'),
+    app('Keynote', 'linear-gradient(#3fa9ff,#0a6ee0)', 'display'),
+    app('Owlfiles', 'linear-gradient(#ff9d4d,#e8642a)', 'owl', [D('Welcome.pdf', 'PDF document', 90 * KB, '12/1/26')]),
+    app('iZip', 'linear-gradient(#ffd84d,#f0b000)', 'doc.zipper', [D('Readme.txt', 'Plain text document', 1 * KB, '12/1/26', { text: 'iZip' })]),
+  ]);
+  const icloud = F('iCloud Drive', [
+    F('Work', [D('Q4 Report.pdf', 'PDF document', 3.2 * MB, '12/7/26'), A('Assets.zip', 'ZIP archive', '12/6/26', [P('icon.png', 3, 40 * KB), D('Font.otf', 'OpenType font', 180 * KB, '12/6/26')])]),
+    F('Personal', [P('Passport scan.jpg', 4, 1.8 * MB)]),
+    D('Budget.numbers', 'Numbers spreadsheet', 220 * KB, '12/4/26'),
+  ]);
+  const drive = F('Backup Drive', [F('Archive', [A('Site 2024.7z', '7-Zip archive', '6/14/26', [D('index.html.txt', 'Plain text document', 14 * KB, '6/1/26', { text: '<!doctype html>' }), P('hero.jpg', 1, 3.1 * MB, '6/1/26')], { solid: true })]), D('Manual.pdf', 'PDF document', 5.4 * MB, '5/2/26')]);
+  const mailPhotos = A('Photos.zip', 'ZIP archive', '9:58 AM', [0, 1, 2, 3].map(i => P(`Party_0${i + 1}.jpg`, i + 2, (5.6 + i * .4) * MB, '12/5/26')));
+  return { roots: { 'iCloud Drive': icloud, 'On My iPhone': onMy, 'Backup Drive': drive }, downloads, mailPhotos, recents: [projects, contracts, trip, backup] };
+}
+
+/* ================= state ================= */
+let S, theme = 'dark';
+function reset() {
+  const fs = initialFS();
+  S = { app: 'zforge', fs, tab: 'recents', browse: [], expanded: false, stack: [], mode: 'list', selecting: false, selected: new Set(), gi: 0, ov: [],
+        authorized: new Set(), recents: fs.recents.map(node => ({ node, folder: fs.downloads })), filesPath: [], blayout: null, bsel: null, clip: null, anim: null, origin: null, flash: null };
+  hideToast(true);
+  render();
+}
+const top = () => S.stack[S.stack.length - 1];
+function nodeAt(path) {
+  if (!path.length) return null;
+  let n = S.fs.roots[path[0]];
+  for (const p of path.slice(1)) n = n && n.children.find(c => c.name === p && c.type === 'folder');
+  return n;
+}
+function findPath(node) {
+  for (const [name, root] of Object.entries(S.fs.roots)) {
+    const walk = (n, path) => { if (n === node) return path; for (const c of n.children) if (c.type === 'folder') { const r = walk(c, [...path, c.name]); if (r) return r; } return null; };
+    const r = walk(root, [name]);
+    if (r) return r;
+  }
+  return null;
+}
+const whereOf = folder => folder ? folder.name : 'Mail';
+
+/* ================= handlers, morphing renderer, slots ================= */
+const screenEl = $('#screen');
+let handlers = [];
+const H = fn => { handlers.push(fn); return handlers.length - 1; };
+const on = fn => `data-h="${H(fn)}"`;
+const lp = (fn, menu) => `data-h="${H(fn)}" data-lp="${H(menu)}"`;
+
+function morph(a, b) {
+  if (a.nodeType !== b.nodeType || a.nodeName !== b.nodeName) { a.replaceWith(b); return; }
+  if (a.nodeType === 3) { if (a.data !== b.data) a.data = b.data; return; }
+  if (a.nodeType !== 1) return;
+  for (const at of [...a.attributes]) if (!b.hasAttribute(at.name) && at.name !== 'style') a.removeAttribute(at.name);
+  for (const at of [...b.attributes]) if (a.getAttribute(at.name) !== at.value) a.setAttribute(at.name, at.value);
+  if (!b.hasAttribute('style') && a.hasAttribute('style') && !a.classList.contains('slot')) a.removeAttribute('style');
+  if (a.classList.contains('slot')) { setSlot(a, b.dataset.key, b.innerHTML, b.dataset.anim); return; }
+  if (a.tagName === 'INPUT') { const v = b.getAttribute('value') || ''; if (a.value !== v && document.activeElement !== a) a.value = v; return; }
+  if (a.namespaceURI !== 'http://www.w3.org/1999/xhtml') { if (a.innerHTML !== b.innerHTML) a.innerHTML = b.innerHTML; return; }
+  morphKids(a, b);
+}
+function morphKids(a, b) {
+  const oc = [...a.childNodes], nc = [...b.childNodes], n = Math.min(oc.length, nc.length);
+  for (let i = 0; i < n; i++) morph(oc[i], nc[i]);
+  for (let i = n; i < oc.length; i++) oc[i].remove();
+  for (let i = n; i < nc.length; i++) a.appendChild(nc[i]);
+}
+function morphInto(el, html) {
+  const t = document.createElement('template');
+  t.innerHTML = html;
+  morphKids(el, t.content);
+  initSlots(el);
+}
+function initSlots(root) {
+  root.querySelectorAll('.slot').forEach(s => {
+    if (s._cur) return;
+    const v = document.createElement('div');
+    v.className = 'view';
+    v.append(...s.childNodes);
+    s.appendChild(v);
+    s._cur = v; s._key = s.dataset.key;
+  });
+}
+function setSlot(slot, key, html, anim) {
+  const cur = slot._cur;
+  if (cur && slot._key === key) { morphInto(cur, html); return; }
+  const v = document.createElement('div');
+  v.className = 'view';
+  v.innerHTML = html;
+  initSlots(v);
+  slot._key = key; slot._cur = v;
+  if (S.origin) { slot.style.setProperty('--ox', S.origin.x + 'px'); slot.style.setProperty('--oy', S.origin.y + 'px'); }
+  slot.appendChild(v);
+  if (!cur) return;
+  if (!anim || anim === 'none' || reduceMotion) { cur.remove(); return; }
+  cur.classList.add('out', 'out-' + anim);
+  v.classList.add('in-' + anim);
+  setTimeout(() => { cur.remove(); v.classList.remove('in-' + anim); }, 540);
+}
+const slot = (name, key, html, cls = '') => `<div class="slot ${cls}" data-slot="${name}" data-key="${esc(key)}" data-anim="${S.anim || 'fade'}">${html}</div>`;
+function relRect(el) {
+  const s = screenEl.getBoundingClientRect(), r = el.getBoundingClientRect(), k = screenEl.offsetWidth / s.width;
+  return { x: (r.left - s.left) * k, y: (r.top - s.top) * k, w: r.width * k, h: r.height * k };
+}
+const centerOf = el => { if (!el || !el.isConnected) return null; const r = relRect(el); return { x: r.x + r.w / 2, y: r.y + r.h / 2 }; };
+/* run a state change with a transition hint for the slots whose key changes */
+function go(anim, fn, el) { S.anim = anim; if (el) S.origin = centerOf(el) || S.origin; fn(); render(); }
+
+function render() {
+  handlers = [];
+  const apps = { zforge: zforgeHTML, files: filesHTML, mail: mailHTML };
+  morphInto($('#apps'), Object.entries(apps).map(([k, f]) => `<div class="app app-${k} ${S.app === k ? 'on' : ''}">${f()}</div>`).join(''));
+  renderOverlays();
+  S.anim = null;
+  document.querySelectorAll('#appseg button').forEach(b => b.classList.toggle('on', b.dataset.app === S.app));
+  document.querySelectorAll('#themeseg button').forEach(b => b.classList.toggle('on', b.dataset.theme === theme));
+  const [who, txt] = describe();
+  $('#now .who').textContent = who; $('#now .txt').textContent = txt;
+}
+function sysNote(text) {
+  S.flash = text; render();
+  const n = $('#now'); n.classList.remove('flash'); void n.offsetWidth; n.classList.add('flash');
+  clearTimeout(sysNote.t); sysNote.t = setTimeout(() => { S.flash = null; render(); }, 4200);
+}
+function describe() {
+  if (S.flash) return ['System', S.flash];
+  const o = S.ov[S.ov.length - 1];
+  if (o && o.note) return o.note;
+  if (S.app === 'files') return ['System', S.filesPath[0] === 'Zforge Archives' ? 'Files, browsing Zforge’s File Provider location. Archives opened in Zforge appear as folders; copying or dragging an item out extracts it.' : 'The Files app. “Zforge Archives” under Locations comes from Zforge’s File Provider extension.'];
+  if (S.app === 'mail') return ['System', 'Mail. Tap the attachment for its share sheet: Zforge is in the app row, and “Extract with Zforge” is an App Intents action.'];
+  if (S.stack.length) return ['Zforge', 'Inside an archive everything is Zforge’s own interface: view modes, Select, Extract All, Share, Add and Get Info.'];
+  return ['Zforge + System', 'Document launch scene: Zforge’s branded area on top, the system document browser embedded below. Folder names and app icons are drawn by the system.'];
+}
+
+/* ================= Zforge: launch scene ================= */
+function zforgeHTML() {
+  const inFolder = S.tab === 'browse' && S.browse.length > 0;
+  const compact = inFolder || S.expanded;
+  const key = S.tab === 'browse' ? 'browse/' + S.browse.join('/') : S.tab;
+  let inner;
+  if (S.tab === 'recents') inner = recentsHTML();
+  else if (S.tab === 'shared') inner = `<div class="bh"><h2>Shared</h2></div><div class="empty">${sym('folder.person', 54, { c: 'var(--l3)' })}<b>No Shared Documents</b><p>Documents shared with you through iCloud appear here.</p></div>`;
+  else inner = browserHeader(S.browse, 'zforge') + `<div class="scroll">${browserContent(S.browse, 'zforge')}</div>`;
+  const ti = ['recents', 'shared', 'browse'].indexOf(S.tab);
+  const setTab = t => () => go('fade', () => { S.bsel = null; if (S.tab === t && t === 'browse') S.browse = []; S.tab = t; });
+  const entry = top();
+  return `<div class="launch ${compact ? 'compact' : ''}">
+    <div class="brand">
+      <div class="brand-big"><i class="appicon"></i><h1>Zforge</h1></div>
+      <div class="brand-bar"><i class="appicon"></i><b>Zforge</b></div>
+    </div>
+    <div class="bsheet"><i class="grab" ${on(() => { S.expanded = !S.expanded; render(); })}></i>${slot('zb', key, inner)}<div class="fadeb"></div></div>
+    ${S.bsel && S.tab === 'browse' ? `<div class="tabbar seltb"><button class="tb g" ${on(() => { S.bsel = null; render(); })}>Cancel</button><span class="sp"></span><button class="tb prom ${S.bsel.picked.size ? '' : 'dimmed'}" ${on(() => { if (!S.bsel.picked.size) return; const b = S.bsel; S.bsel = null; compressCustom([...b.picked], b.folder); })}>${sym('compress', 19)}${S.bsel.picked.size ? `Compress ${S.bsel.picked.size} Item${S.bsel.picked.size > 1 ? 's' : ''}…` : 'Compress…'}</button></div>` : ''}
+    <div class="tabbar" ${S.bsel && S.tab === 'browse' ? 'style="display:none"' : ''}><div class="tabs g"><i class="tsel" style="transform:translateX(${ti * 100}%)"></i>
+      <button class="tab ${ti === 0 ? 'on' : ''}" ${on(setTab('recents'))}>${sym('clock.fill', 26)}Recents</button>
+      <button class="tab ${ti === 1 ? 'on' : ''}" ${on(setTab('shared'))}>${sym('folder.person', 26)}Shared</button>
+      <button class="tab ${ti === 2 ? 'on' : ''}" ${on(setTab('browse'))}>${sym('folder.fill', 26)}Browse</button></div>
+      <button class="gb g tsearch" aria-label="Search" ${on(() => sysNote('Search belongs to the system document browser; it is not part of this mock.'))}>${sym('magnifyingglass', 25, { w: 2.1 })}</button></div>
+  </div>${slot('zs', entry ? 'a' + entry.id : '', entry ? archiveHTML(entry) : '', 'full')}`;
+}
+function recentsHTML() {
+  let h = `<div class="bh"><h2>Recents</h2><button class="gb g" aria-label="More" ${on((el) => browserMoreMenu(el, 'zforge'))}>${sym('ellipsis', 22)}</button></div><div class="scroll">`;
+  if (!S.recents.length) return h + `</div><div class="empty"><b>No Recents</b></div>`;
+  h += '<div class="grid">';
+  S.recents.forEach(r => {
+    const n = r.node;
+    h += `<div class="cell tap" ${lp((el) => openArchive(n, r.folder, { el }), (el) => browserMenu(n, r.folder, el))}><div class="th">${icon(n, 78)}</div><b>${esc(n.name)}</b><i>${esc(n.date)}</i><i>${sz(fileBytes(n))}</i><i class="ac">${esc(whereOf(r.folder))}</i></div>`;
+  });
+  return h + '</div></div>';
+}
+
+/* ================= the system document browser (shared by Zforge, Files and the pickers) ================= */
+function setPathFor(mode, o) {
+  return (p, anim) => go(anim, () => { if (mode === 'zforge') { S.browse = p; S.bsel = null; } else if (mode === 'files') S.filesPath = p; else o.path = p; });
+}
+function browserHeader(path, mode) {
+  const setPath = setPathFor(mode);
+  if (!path.length) return `<div class="bh"><h2>Browse</h2><button class="gb g" aria-label="More" ${on((el) => browserMoreMenu(el, mode))}>${sym('ellipsis', 22)}</button></div>`;
+  return `<div class="bh"><button class="gb g" aria-label="Back" ${on(() => setPath(path.slice(0, -1), 'pop'))}>${sym('chevron.left', 22, { w: 2.2 })}</button><div class="mid">${esc(path[path.length - 1])}</div><span class="sp"></span><button class="gb g" aria-label="More" ${on((el) => browserMoreMenu(el, mode, path))}>${sym('ellipsis', 22)}</button></div>`;
+}
+function locationsHTML(mode, setPath) {
+  const loc = (label, ic, fn, extra = '') => `<div class="loc tap ${fn ? '' : 'dimmed'}" ${fn ? on(fn) : ''}>${ic}<span>${label}</span>${extra}</div>`;
+  let h = `<div class="sech"><span>Locations</span>${sym('chevron.down', 18, { w: 2.4 })}</div>`;
+  h += loc('iCloud Drive', sym('icloud', 26), () => setPath(['iCloud Drive'], 'push'));
+  h += loc('On My iPhone', sym('iphone', 26), () => setPath(['On My iPhone'], 'push'));
+  if (mode === 'files') h += loc('Zforge Archives', '<i class="appicon"></i>', () => setPath(['Zforge Archives'], 'push'));
+  h += loc('Backup Drive', sym('externaldrive', 26), () => setPath(['Backup Drive'], 'push'));
+  if (mode === 'zforge' || mode === 'files') h += loc('Recently Deleted', sym('trash', 26), () => sysNote('Recently Deleted is the system’s own location.'));
+  h += `<div class="sech"><span>Favorites</span>${sym('chevron.down', 18, { w: 2.4 })}</div>`;
+  h += loc('Downloads', sym('arrow.down.circle', 26), () => setPath(['On My iPhone', 'Downloads'], 'push'));
+  if (mode === 'zforge' || mode === 'files') {
+    h += `<div class="sech"><span>Tags</span>${sym('chevron.down', 18, { w: 2.4 })}</div>`;
+    [['Red', '#ff453a'], ['Orange', '#ff9f0a'], ['Blue', '#0a84ff']].forEach(([t, c]) => { h += loc(t, `<i class="dot" style="background:${c}"></i>`, () => sysNote('Tags are shown and edited by the system browser only; apps cannot read them on iOS.')); });
+  }
+  return h;
+}
+function itemMeta(n) { return n.type === 'folder' ? itemCount(n) : `${n.date} · ${sz(fileBytes(n))}`; }
+/* modes: zforge | files | open | compress | add | folder (the last four are document-picker modes; o = the picker overlay) */
+function browserContent(path, mode, o) {
+  const setPath = setPathFor(mode, o);
+  if (!path.length) return locationsHTML(mode, setPath);
+  if (mode === 'files' && path[0] === 'Zforge Archives') return providerHTML(path, setPath);
+  const node = nodeAt(path);
+  if (!node.children.length) return `<div class="empty"><b>Folder Is Empty</b></div>`;
+  const layout = S.blayout || (node === S.fs.roots['On My iPhone'] ? 'icons' : 'list');
+  if (mode === 'zforge' && S.bsel && S.bsel.folder === node) o = S.bsel;
+  const multi = mode === 'compress' || mode === 'add' || (mode === 'zforge' && o === S.bsel && !!S.bsel);
+  let h = layout === 'icons' ? '<div class="grid">' : '';
+  node.children.forEach(k => {
+    const open = (el) => {
+      if (S.bsel && o === S.bsel) { o.picked.has(k) ? o.picked.delete(k) : o.picked.add(k); return render(); }
+      if (k.type === 'folder') return setPath([...path, k.name], 'push');
+      if (mode === 'open') return k.type === 'archive' ? o.done(setOf(k), node, el) : null;
+      if (multi) { o.picked.has(k) ? o.picked.delete(k) : o.picked.add(k); return render(); }
+      if (mode === 'folder') return null;
+      if (k.type === 'archive' && mode === 'zforge') return openArchive(k, node, { el });
+      quickLook(k, el);
+    };
+    const menu = mode === 'zforge' ? (el) => browserMenu(k, node, el) : mode === 'files' ? (el) => filesMenu(k, node, el) : null;
+    const attrs = menu ? lp(open, menu) : on(open);
+    const dim = ((mode === 'open' && k.type === 'file') || (mode === 'folder' && k.type !== 'folder')) ? 'dimmed' : '';
+    const check = multi && (k.type !== 'folder' || o === S.bsel) ? `<span class="ck ${o.picked.has(k) ? 'on' : ''}">${sym('checkmark', 14, { w: 2.8 })}</span>` : '';
+    if (layout === 'icons') h += `<div class="cell tap ${dim}" ${attrs}><div class="th">${icon(k, 78)}${check}</div><b>${esc(k.name)}</b><i>${k.type === 'folder' ? itemCount(k) : esc(k.date)}</i>${k.type === 'folder' ? '' : `<i>${sz(fileBytes(k))}</i>`}</div>`;
+    else h += `<div class="row tap ${dim}" ${attrs}>${check}<span class="ri">${icon(k, 44)}</span><div class="rt"><b>${esc(k.name)}</b><i>${esc(itemMeta(k))}</i></div>${k.type === 'folder' ? `<span class="chev">${sym('chevron.right', 15, { w: 2.6 })}</span>` : ''}</div>`;
+  });
+  return h + (layout === 'icons' ? '</div>' : '');
+}
+function browserMoreMenu(el, mode, path) {
+  const cur = S.blayout;
+  const items = [];
+  const here = path && path[0] !== 'Zforge Archives' ? nodeAt(path) : null;
+  if (mode === 'files' && S.clip && here) items.push({ label: 'Paste', icon: 'paste', fn: () => pasteInto(here) }, '-');
+  if (mode === 'zforge' && here) items.push({ label: 'Select', icon: 'checkmark.circle.fill', fn: () => { S.bsel = { folder: here, picked: new Set() }; render(); } }, '-');
+  items.push({ label: 'Icons', icon: 'square.grid.2x2', check: cur === 'icons', fn: () => { S.blayout = 'icons'; render(); } },
+             { label: 'List', icon: 'list.bullet', check: cur === 'list', fn: () => { S.blayout = 'list'; render(); } }, '-');
+  ['Name', 'Kind', 'Date', 'Size'].forEach((t, i) => items.push({ label: t, check: i === 0, fn: () => sysNote('Sorting is the system browser’s own option.') }));
+  openMenu(items, el, { note: ['System', 'The system browser’s own view options.'] });
+}
+/* Zforge's actions next to the system's, in the embedded browser */
+function browserMenu(n, folder, el) {
+  const set = setOf(n), items = [];
+  if (n.type === 'archive') items.push(
+    { label: 'Open in Zforge', icon: 'doc.zipper', fn: () => openArchive(set, folder, {}) },
+    { label: 'Extract Here', icon: 'extract', fn: () => extractHere(set, folder) },
+    { label: 'Validate', icon: 'checkmark.seal', fn: () => validate(set) });
+  else items.push(
+    { label: 'Compress', icon: 'compress', fn: () => compressItems([n], folder, { format: 'zip' }) },
+    { label: 'Compress Custom…', icon: 'archivebox', fn: () => compressCustom([n], folder) });
+  items.push('-', { label: 'Share', icon: 'share', fn: () => shareSheet(n, 'zforge') });
+  [['Rename', 'pencil'], ['Move', 'folder'], ['Duplicate', 'duplicate'], ['Tags', 'tag']].forEach(([t, i]) => items.push({ label: t, icon: i, fn: () => sysNote(`${t} is the system browser’s own action.`) }));
+  items.push('-', { label: 'Delete', icon: 'trash', cls: 'red', fn: () => sysNote('Delete is the system browser’s own action.') });
+  openMenu(items, el, { preview: true, note: ['Zforge + System', 'System context menu. The first group holds Zforge’s actions; the rest are the system’s. Whether an embedded browser accepts app actions here is an open platform question.'] });
+}
+
+/* ================= Zforge: inside an archive ================= */
+function openArchive(n, folder, opt = {}) {
+  const set = setOf(n), origin = centerOf(opt.el) || { x: 201, y: 437 };
+  withPassword(set, 'browse', () => {
+    S.recents = [{ node: set, folder }, ...S.recents.filter(r => r.node !== set)].filter(r => r.folder).slice(0, 9);
+    if (!folder) S.recents = S.recents.filter(r => r.node !== set);
+    const base = folder ? [whereOf(folder)] : ['Mail'];
+    S.ov = []; S.app = 'zforge';
+    S.selecting = false; S.selected.clear(); S.gi = 0;
+    S.origin = origin;
+    go('zoom', () => { S.stack = [{ id: ++uid, title: set.name, items: set.contents, node: set, archive: set, folder, viaMail: !!opt.viaMail, path: base, origin }]; });
+  });
+}
+function closeArchive() {
+  const a = top().archive;
+  if (S.stack.length === 1) S.origin = top().origin;
+  go(S.stack.length > 1 ? 'pop' : 'unzoom', () => {
+    S.stack.pop(); S.selecting = false; S.selected.clear(); S.gi = 0;
+    if (!S.stack.length) a.unlocked = false;
+  });
+}
+function enter(k) {
+  const t = top();
+  go('push', () => { S.stack.push({ ...t, id: ++uid, title: k.name, items: kids(k), node: k, path: [...t.path, t.title] }); S.gi = 0; S.selecting = false; S.selected.clear(); });
+}
+const MODE_SYM = { list: 'list.bullet', icons: 'square.grid.2x2', gallery: 'gallery' };
+function archiveHTML(t) {
+  const sel = S.selecting, n = S.selected.size, a = t.archive;
+  const act = k => (el) => {
+    if (sel) { S.selected.has(k) ? S.selected.delete(k) : S.selected.add(k); return render(); }
+    if (k.type === 'folder' || k.type === 'archive') return enter(k);
+    quickLook(k, el);
+  };
+  const menu = k => (el) => sel ? null : entryMenu(k, el);
+  let h = `<div class="av"><div class="nav">`;
+  if (sel) h += `<button class="tb g" ${on(() => { const all = t.items.every(k => S.selected.has(k)); S.selected = new Set(all ? [] : t.items); render(); })}>${t.items.length && t.items.every(k => S.selected.has(k)) ? 'Deselect All' : 'Select All'}</button><span class="sp"></span><button class="tb prom" ${on(() => { S.selecting = false; S.selected.clear(); render(); })}>Done</button>`;
+  else h += `<button class="gb g" aria-label="Back" ${on(closeArchive)}>${sym('chevron.left', 22, { w: 2.2 })}</button><span class="sp"></span><button class="tb g" ${on(() => { S.selecting = true; S.selected.clear(); render(); })}>Select</button>
+      <span class="gg g"><button class="gb" aria-label="View" ${on((el) => openMenu(['list', 'icons', 'gallery'].map(m => ({ label: m[0].toUpperCase() + m.slice(1), icon: MODE_SYM[m], check: S.mode === m, fn: () => go('fade', () => { S.mode = m; S.gi = 0; }) })), el, { note: ['Zforge', 'Zforge’s view modes: List, Icons and Gallery, as on the Mac.'] }))}>${sym(MODE_SYM[S.mode], 22)}</button><button class="gb" aria-label="More" ${on((el) => openMenu([{ label: 'Validate', icon: 'checkmark.seal', fn: () => validate(a) }, { label: 'Get Info', icon: 'info.circle', fn: () => infoSheet(a, t) }], el, { note: ['Zforge', 'Zforge’s archive actions.'] }))}>${sym('ellipsis', 22)}</button></span>`;
+  h += `</div><div class="lt">${sel ? `<span>${n ? `${n} Selected` : 'Select Items'}</span>` : `<span>${esc(t.title)}</span>${a.encrypted && S.stack.indexOf(t) === 0 ? sym('lock.fill', 20) : ''}`}</div>`;
+  h += `<div class="crumb"><span>${t.path.map(p => esc(p) + ' › ').join('')}<b>${esc(t.title)}</b> · ${itemCount(t.node)}</span></div>`;
+  h += slot('am' + t.id, S.mode, archiveContent(t, act, menu), 'amode');
+  h += `<div class="fadeb"></div><div class="tbar">`;
+  if (sel) h += `<button class="gb lg g ${n ? '' : 'dis'}" aria-label="Share" ${on(() => shareSheet([...S.selected], 'zforge', a))}>${sym('share', 23)}</button><span class="gg g ${n ? '' : 'dis'}"><button class="gb lg" aria-label="Get Info" ${on(() => infoSheet([...S.selected], t))}>${sym('info.circle', 23)}</button><button class="gb lg" aria-label="Remove from Archive…" style="color:var(--red)" ${on(removeSelection)}>${sym('trash', 23)}</button></span><span class="sp"></span><button class="tb lg prom ${n ? '' : 'dis'}" ${on(extractSelection)}>${sym('extract', 22)}Extract Selected</button>`;
+  else h += `<button class="gb lg g" aria-label="Share" ${on(() => shareSheet(a, 'zforge'))}>${sym('share', 23)}</button><span class="gg g"><button class="gb lg" aria-label="Add to Archive…" ${on(addToArchive)}>${sym('plus', 23)}</button><button class="gb lg" aria-label="Get Info" ${on(() => infoSheet(a, t))}>${sym('info.circle', 23)}</button></span><span class="sp"></span><button class="tb lg prom" ${on(() => extractHere(a, t.folder, { viaMail: t.viaMail }))}>${sym('extract', 22)}Extract All</button>`;
+  return h + '</div></div>';
+}
+function entryMeta(k, a) {
+  if (k.type === 'folder') return `Folder · ${itemCount(k)}`;
+  if (k.type === 'archive') return `${k.kind} · ${sz(fileBytes(k))}`;
+  return `${k.kind} · ${sz(k.bytes)}`;
+}
+function archiveContent(t, act, menu) {
+  const items = t.items, a = t.archive, sel = S.selecting;
+  const ck = k => sel ? `<span class="ck ${S.selected.has(k) ? 'on' : ''}">${sym('checkmark', 14, { w: 2.8 })}</span>` : '';
+  if (!items.length) return `<div class="empty" style="top:176px"><b>${t.node === a ? 'Archive Is Empty' : 'Folder Is Empty'}</b></div>`;
+  if (S.mode === 'list') return `<div class="scroll" style="position:absolute;inset:176px 0 0;padding-bottom:124px">${items.map(k => `<div class="row tap ${sel && S.selected.has(k) ? 'sel-on' : ''}" ${lp(act(k), menu(k))}>${ck(k)}<span class="ri">${icon(k, 44, 'zf')}</span><div class="rt"><b>${esc(k.name)}</b><i>${esc(entryMeta(k, a))}</i></div>${k.type !== 'file' && !sel ? `<span class="chev">${sym('chevron.right', 15, { w: 2.6 })}</span>` : ''}</div>`).join('')}</div>`;
+  if (S.mode === 'icons') return `<div class="scroll" style="position:absolute;inset:176px 0 0;padding-bottom:124px"><div class="grid">${items.map(k => `<div class="cell tap" ${lp(act(k), menu(k))}><div class="th">${icon(k, 80, 'zf')}${ck(k)}</div><b>${esc(k.name)}</b><i>${k.type === 'folder' ? itemCount(k) : sz(fileBytes(k))}</i></div>`).join('')}</div></div>`;
+  const gi = Math.min(S.gi, items.length - 1), k = items[gi];
+  const big = k.g != null ? scene(k.g) : k.type === 'file' ? pageHTML(k) : icon(k, 170, 'zf');
+  return `<div class="scroll" style="position:absolute;inset:176px 0 166px;padding-bottom:8px"><div class="gal"><div class="hero tap" ${lp(act(k), menu(k))}>${big}${sel ? `<span class="ck ${S.selected.has(k) ? 'on' : ''}" style="position:absolute;right:14px;bottom:14px;background:${S.selected.has(k) ? 'var(--ac)' : 'var(--bg)'}">${sym('checkmark', 14, { w: 2.8 })}</span>` : ''}</div>
+    <div class="gttl"><b>${esc(k.name)}</b><i>${esc(entryMeta(k, a))}</i></div>
+    <div class="card"><h4>Information</h4>${infoRows(k, a).slice(0, 4).map(kvHTML).join('')}</div></div></div>
+    <div class="strip">${items.map((it, i) => `<button class="s ${i === gi ? 'on' : ''}" aria-label="${esc(it.name)}" ${on(() => { S.gi = i; render(); })}>${it.g != null ? scene(it.g) : icon(it, 40, 'zf')}</button>`).join('')}</div>`;
+}
+function entryMenu(k, el) {
+  const t = top(), items = [];
+  if (k.type === 'file') items.push({ label: 'Quick Look', icon: 'eye', fn: () => quickLook(k) });
+  else items.push({ label: 'Open', icon: k.type === 'folder' ? 'folder' : 'doc.zipper', fn: () => enter(k) });
+  items.push({ label: 'Get Info', icon: 'info.circle', fn: () => infoSheet([k], t) },
+             { label: 'Extract Selected', icon: 'extract', fn: () => extractItems([k]) },
+             { label: 'Share', icon: 'share', fn: () => shareSheet([k], 'zforge', t.archive) }, '-',
+             { label: 'Remove from Archive…', icon: 'trash', cls: 'red', fn: () => removeItems([k]) });
+  openMenu(items, el, { preview: true, note: ['Zforge', 'Zforge’s own context menu for an item inside the archive.'] });
+}
+
+/* ================= operations ================= */
+function withPassword(set, purpose, then) {
+  if (!set.encrypted || set.unlocked) return then();
+  openOv({ type: 'alert', kind: 'password', set, purpose, tries: 0, vals: { pw: '' }, then, note: ['Zforge', 'Zforge’s password prompt (the password is “forge”). A wrong password keeps the prompt open with a retry message.'] });
+}
+function needFolder(folder, viaMail, then) {
+  if (!viaMail && folder && S.authorized.has(folder)) return then(folder);
+  const start = (folder && findPath(folder)) || ['On My iPhone', 'Downloads'];
+  openOv({ type: 'picker', kind: 'folder', path: start, picked: new Set(), note: ['System', viaMail ? 'System folder picker. This archive came from another app, so Zforge has no folder to remember and asks where to save every time.' : 'System folder picker, already on the target folder. Tap Open once: Zforge keeps access to this folder and later operations here write directly.'],
+    done: dest => { if (!viaMail) S.authorized.add(dest); closeAll(); then(dest); } });
+}
+function runProgress(title, done, opt = {}) {
+  const o = openOv({ type: 'progress', title, stages: opt.stages, dur: opt.dur || PROG_MS, note: ['Zforge', 'Zforge’s progress, with Cancel.'] });
+  const stages = opt.stages || [];
+  stages.forEach((s, i) => setTimeout(() => { const el = document.querySelector(`#o${o.id} .prog i`); if (el && S.ov.includes(o)) el.textContent = s; }, (o.dur / stages.length) * i));
+  o.timer = setTimeout(() => { if (!S.ov.includes(o)) return; closeOv(o, true); done(); render(); }, o.dur);
+}
+function extractHere(n, folder, opt = {}) {
+  const set = setOf(n);
+  withPassword(set, 'extract', () => needFolder(folder, opt.viaMail, dest => runProgress(`Extracting “${set.name}”…`, () => {
+    const name = uniqueName(dest, baseName(set.name));
+    dest.children.push(F(name, clone(set.contents)));
+    toast(`Extracted to ${dest.name} › ${name}`);
+  })));
+}
+function extractItems(items) {
+  const t = top();
+  needFolder(t.folder, t.viaMail, dest => runProgress(items.length === 1 ? `Extracting “${items[0].name}”…` : 'Extracting selected items…', () => {
+    items.forEach(k => { const c = clone([k])[0]; c.name = uniqueName(dest, c.name.replace(/(\.[^.]+)$/, ''), (c.name.match(/\.[^.]+$/) || [''])[0]); dest.children.push(c); });
+    S.selecting = false; S.selected.clear();
+    toast('Selected items extracted successfully.', `${dest.name} · ${plural(items.length, 'item', 'items')}`);
+  }));
+}
+const extractSelection = () => extractItems([...S.selected]);
+function validate(n) {
+  const set = setOf(n);
+  withPassword(set, 'validate', () => runProgress('Validating archives…', () => {
+    if (!set.badItem) return toast('Archives validated successfully.', set.name);
+    openOv({ type: 'report', failures: [{ name: set.name, reason: `The archive is damaged: “${set.badItem}” does not match its checksum.` }], note: ['Zforge', 'Zforge’s validation report, as on the Mac: it appears only when an archive is invalid. A valid archive shows a confirmation instead.'] });
+  }));
+}
+function compressItems(items, folder, opts) {
+  needFolder(folder, false, dest => runProgress('Compressing selected items…', () => {
+    const ext = opts.format === '7z' ? '.7z' : '.zip';
+    const base = opts.name || (items.length === 1 ? items[0].name.replace(/\.[^.]+$/, '') : 'Archive');
+    const contents = clone(items.map(k => k.type === 'archive' ? { ...setOf(k) } : k));
+    const arc = A('x' + ext, opts.format === '7z' ? '7-Zip archive' : 'ZIP archive', 'Just now', contents, { encrypted: !!opts.password, password: opts.password || undefined, solid: !!opts.solid });
+    const total = abytes(arc);
+    let nodes = [arc];
+    if (opts.volBytes) {
+      arc.volumes = Math.max(2, Math.ceil(total / opts.volBytes)); arc.volBytes = Math.min(opts.volBytes, Math.ceil(total / 2)); arc.kind = 'Split archive';
+      arc.name = uniqueName(dest, base, ext + '.001');
+      nodes = [arc, ...volumesOf(arc)];
+    } else arc.name = uniqueName(dest, base, ext);
+    dest.children.unshift(...nodes);
+    S.recents = [{ node: arc, folder: dest }, ...S.recents].slice(0, 9);
+    toast('Archive created successfully.', `${dest.name} › ${arc.name}`);
+  }));
+}
+function compressCustom(items, folder) {
+  openOv({ type: 'compress', items, folder, format: 'zip', profile: 'Default', level: 'Normal', protect: false, encNames: false, zipEnc: 'AES-256', split: 'Don’t split', solid: false,
+    vals: { name: items.length === 1 ? items[0].name.replace(/\.[^.]+$/, '') : 'Archive', pw: '', pw2: '', vol: '100' }, note: ['Zforge', 'Zforge’s compression options, with the same choices as Compress Custom… on the Mac.'] });
+}
+function addToArchive() {
+  const t = top();
+  openOv({ type: 'picker', kind: 'add', path: (t.folder && findPath(t.folder)) || ['On My iPhone', 'Downloads'], picked: new Set(), note: ['System', 'System document picker with multiple selection: choose what to add.'],
+    done: picked => {
+      closeAll();
+      openOv({ type: 'alert', kind: 'confirm', title: 'Modify Archive?', text: `Add ${plural(picked.length, 'item', 'items')} to ${t.archive.name}? The archive will be modified.`, ok: 'Add to Archive', note: ['Zforge', 'Zforge confirms before changing an archive. It then writes a new copy, validates it, and only then replaces the original.'],
+        then: () => runProgress('Adding to archive…', () => {
+          clone(picked.map(k => k.type === 'archive' ? { ...setOf(k) } : k)).forEach(c => { c.name = uniqueName({ children: t.items }, c.name.replace(/(\.[^.]+)$/, ''), (c.name.match(/\.[^.]+$/) || [''])[0]); t.items.push(c); });
+          toast('Items added to archive successfully.', t.archive.name);
+        }, { stages: ['Writing a new copy…', 'Validating the new copy…', 'Replacing the original…'], dur: 2400 }) });
+    } });
+}
+function removeItems(items) {
+  const t = top();
+  openOv({ type: 'alert', kind: 'confirm', title: 'Remove from Archive?', text: 'The selected items will be permanently removed from the archive.', ok: 'Remove', destructive: true, note: ['Zforge', 'Zforge confirms before changing an archive.'],
+    then: () => runProgress('Removing from archive…', () => {
+      items.forEach(k => { const i = t.items.indexOf(k); if (i >= 0) t.items.splice(i, 1); });
+      S.selecting = false; S.selected.clear(); S.gi = 0;
+      toast('Items removed from archive successfully.', t.archive.name);
+    }, { stages: ['Writing a new copy…', 'Validating the new copy…', 'Replacing the original…'], dur: 2400 }) });
+}
+const removeSelection = () => removeItems([...S.selected]);
+function openPicker(kind) {
+  const base = { type: 'picker', kind, path: ['On My iPhone', 'Downloads'], picked: new Set() };
+  if (kind === 'open') openOv({ ...base, note: ['System', 'System document picker. Only archives can be chosen; other files are dimmed.'], done: (set, folder, el) => openArchive(set, folder, {}) });
+  else openOv({ ...base, note: ['System', 'System document picker with multiple selection: choose what to compress, then tap Open.'], done: (picked, folder) => { closeAll(); compressCustom(picked, folder); } });
+}
+function pasteInto(folder) {
+  const k = clone([S.clip])[0];
+  k.name = uniqueName(folder, k.name.replace(/(\.[^.]+)$/, ''), (k.name.match(/\.[^.]+$/) || [''])[0]);
+  if (k.type === 'archive') k.date = 'Just now';
+  folder.children.unshift(k);
+  S.clip = null;
+  sysNote(`Files asked Zforge’s File Provider for “${k.name}”, which extracted it into ${folder.name}.`);
+}
+
+/* ================= overlays ================= */
+function openOv(o) { o.id = ++uid; S.ov.push(o); render(); return o; }
+function closeOv(o, quiet) { clearTimeout(o.timer); S.ov = S.ov.filter(x => x !== o); if (!quiet) render(); }
+function closeAll() { S.ov.forEach(o => clearTimeout(o.timer)); S.ov = []; }
+function renderOverlays() {
+  const layer = $('#ovs'), live = new Set(S.ov.map(o => 'o' + o.id));
+  [...layer.children].forEach(el => { if (!live.has(el.id) && !el.classList.contains('out')) { el.classList.remove('in'); el.classList.add('out'); setTimeout(() => el.remove(), reduceMotion ? 0 : 360); } });
+  S.ov.forEach((o, i) => {
+    const r = OV[o.type](o);
+    let el = document.getElementById('o' + o.id);
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'o' + o.id; el.className = `ov in ov-${r.kind || o.type}`;
+      el.innerHTML = '<div class="dimr"></div><div class="ovc"></div>';
+      layer.appendChild(el);
+      setTimeout(() => el.classList.remove('in'), 560);
+      setTimeout(() => { const inp = el.querySelector('input[data-focus]'); if (inp) inp.focus({ preventScroll: true }); }, 30);
+    }
+    el.style.zIndex = 10 + i;
+    el.firstElementChild.className = 'dimr ' + (r.dim || '');
+    el.firstElementChild.onclick = r.dismiss === false ? null : () => closeOv(o);
+    const c = el.lastElementChild;
+    c.className = 'ovc ' + r.cls;
+    if (c.getAttribute('style') !== (r.style || '')) c.setAttribute('style', r.style || '');
+    morphInto(c, r.html);
+  });
+}
+const kvHTML = ([k, v, mono]) => `<div class="kv"><span>${esc(k)}</span><span ${mono ? 'class="mono"' : ''}>${esc(v)}</span></div>`;
+function infoRows(k, a) {
+  const yn = b => b ? 'Yes' : 'No';
+  if (k === a) {
+    const size = k.contents.reduce((s, x) => s + unpacked(x), 0);
+    const rows = [['Kind', k.kind], ['Size', sz(size)], ['Packed Size', sz(abytes(k))], ['Compression method', method(k)], ['Solid', yn(k.solid)], ['Encrypted', yn(k.encrypted)]];
+    if (k.volumes) rows.push(['Volumes', String(k.volumes)]);
+    rows.push(['Modified', k.date]);
+    return rows;
+  }
+  if (k.type === 'folder') return [['Kind', 'Folder'], ['Size', sz(unpacked(k))], ['Packed Size', sz(packed(k, a))], ['Items', String(k.children.length)], ['Encrypted', yn(a.encrypted)]];
+  return [['Kind', k.kind], ['Size', sz(fileBytes(k))], ['Packed Size', sz(packed(k, a))], ['Compression method', method(a)], ['Encrypted', yn(a.encrypted)], ['CRC', crc(k.name), true], ['Modified', k.date]];
+}
+function infoSheet(target, t) {
+  const a = t.archive;
+  if (Array.isArray(target) && target.length === 1) target = target[0];
+  openOv({ type: 'info', target, a, where: target === a ? S.stack[0].path.join(' › ') : [...t.path, t.title].join(' › '), note: ['Zforge', 'Zforge’s Get Info. Kind, Size, Solid, Encrypted and Compression method use the Mac app’s wording; Packed Size and CRC are new labels.'] });
+}
+function pageHTML(k) {
+  if (k.text) return `<div class="page"><pre>${esc(k.text)}</pre></div>`;
+  return `<div class="page"><h6>${esc(k.name.replace(/\.[^.]+$/, ''))}</h6><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p><div class="fig"></div><p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p><p>Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p></div>`;
+}
+function quickLook(k, el) {
+  S.origin = centerOf(el) || { x: 201, y: 437 };
+  openOv({ type: 'ql', node: k, origin: S.origin, note: ['System', 'Quick Look, the system preview.'] });
+}
+function shareSheet(target, from, a) {
+  const many = Array.isArray(target);
+  const one = many ? target[0] : target;
+  openOv({ type: 'share', node: one, count: many ? target.length : 1, from, note: ['System', from === 'zforge' ? 'The system share sheet.' : 'The system share sheet for the attachment. Zforge appears in the app row; “Extract with Zforge” is an App Intents action.'] });
+}
+function openMenu(items, el, opt = {}) {
+  const anchor = relRect(el);
+  const pv = opt.preview ? el.outerHTML.replace(/ data-(h|lp)="\d+"/g, '').replace(/\bpressing\b/g, '') : null;
+  openOv({ type: 'menu', items, anchor, pv, grid: el.classList.contains('cell') || el.classList.contains('hero'), note: opt.note });
+}
+const MENU_W = 258;
+const OV = {
+  menu(o) {
+    const H = o.items.reduce((s, it) => s + (it === '-' ? 15 : 46), 16), a = o.anchor;
+    let html = '', mx, my, ox, oy;
+    if (o.pv) {
+      const w = Math.min(a.w, 370), h = Math.min(a.h, 300);
+      let px = Math.max(12, Math.min(a.x, 402 - 12 - w)), py = a.y;
+      const below = py + h + 10 + H <= 874 - 20, above = py - 10 - H >= 56;
+      if (!below && !above) py = Math.max(60, 874 - 24 - H - 10 - h);
+      const under = below || !above;
+      my = under ? py + h + 10 : py - 10 - H;
+      mx = px + w / 2 > 201 ? Math.max(12, px + w - MENU_W) : px;
+      if (mx + MENU_W > 390) mx = 390 - MENU_W;
+      ox = px + w / 2 > 201 ? '85%' : '15%'; oy = under ? '0%' : '100%';
+      html += `<div class="pvw" style="left:${px}px;top:${py}px;width:${w}px;height:${h}px">${o.pv}</div>`;
+    } else {
+      const right = a.x + a.w / 2 > 201;
+      mx = right ? Math.max(12, Math.min(a.x + a.w - MENU_W, 390 - MENU_W)) : Math.max(12, a.x);
+      const under = a.y + a.h + 8 + H <= 874 - 20;
+      my = under ? a.y + a.h + 8 : a.y - 8 - H;
+      ox = right ? '90%' : '10%'; oy = under ? '0%' : '100%';
+    }
+    html += `<div class="menu" role="menu" style="left:${mx}px;top:${my}px;transform-origin:${ox} ${oy}">` + o.items.map(it => it === '-' ? '<div class="ms"></div>' :
+      `<button class="mi ${it.cls || ''}" role="menuitem" ${on(() => { closeOv(o, true); if (it.fn) it.fn(); render(); })}>${it.icon ? sym(it.icon, 21) : ('check' in it ? `<i class="mk">${it.check ? sym('checkmark', 17, { w: 2.5 }) : ''}</i>` : '')}<span>${esc(it.label)}</span>${it.icon && it.check ? sym('checkmark', 17, { w: 2.5 }) : ''}</button>`).join('') + '</div>';
+    return { cls: 'menuw', html, dim: o.pv ? 'blur' : 'clear' };
+  },
+  alert(o) {
+    if (o.kind === 'password') {
+      const msg = { browse: 'Enter the password to browse this archive. It stays in memory only for this window.', extract: `Enter the password to extract “${o.set.name}”.`, validate: `Enter the password to validate “${o.set.name}”.` }[o.purpose];
+      const unlock = () => {
+        if (o.vals.pw === o.set.password) { if (o.purpose === 'browse') o.set.unlocked = true; closeOv(o, true); o.then(); render(); }
+        else { o.tries++; o.vals.pw = ''; const inp = document.querySelector(`#o${o.id} input`); if (inp) { inp.value = ''; inp.focus({ preventScroll: true }); } render(); }
+      };
+      o.submit = unlock;
+      return { kind: 'alert', cls: 'alertw', dismiss: false, html: `<div class="alert ${o.tries ? 'shake' + (o.tries % 2) : ''}" role="alertdialog" aria-label="Encrypted Archive"><h5>Encrypted Archive</h5><p>${esc(msg)}</p>${o.tries ? '<p class="err">Incorrect password. Try again.</p>' : ''}
+        <div class="field ${o.tries ? 'err' : ''}"><input type="password" placeholder="Archive Password" autocomplete="off" data-bind="pw" data-focus value="${esc(o.vals.pw)}"></div>
+        <div class="ab"><button class="abtn" ${on(() => closeOv(o))}>Cancel</button><button class="abtn prom" ${on(unlock)}>Unlock</button></div></div>` };
+    }
+    if (o.kind === 'confirm') return { kind: 'alert', cls: 'alertw', dismiss: false, html: `<div class="alert" role="alertdialog"><h5>${esc(o.title)}</h5><p>${esc(o.text)}</p><div class="ab ${o.ok.length > 9 ? 'st' : ''}"><button class="abtn" ${on(() => closeOv(o))}>Cancel</button><button class="abtn ${o.destructive ? 'red' : 'prom'}" ${on(() => { closeOv(o, true); o.then(); })}>${esc(o.ok)}</button></div></div>` };
+    return { kind: 'alert', cls: 'alertw', dismiss: false, html: `<div class="alert" role="alertdialog"><h5>${esc(o.title)}</h5><p>${esc(o.text)}</p><div class="ab"><button class="abtn prom" ${on(() => closeOv(o))}>OK</button></div></div>` };
+  },
+  progress(o) {
+    return { cls: 'alertw', dismiss: false, html: `<div class="prog" role="status"><b>${esc(o.title)}</b><i>${esc((o.stages || [''])[0])}</i><div class="barp"><u style="--dur:${o.dur}ms"></u></div><div class="ab"><button class="abtn" ${on(() => { closeOv(o, true); toast('The operation was cancelled.', null, 'neutral'); render(); })}>Cancel</button></div></div>` };
+  },
+  picker(o) {
+    const mode = o.kind, multi = mode === 'compress' || mode === 'add', n = o.picked.size;
+    const here = o.path.length ? nodeAt(o.path) : null;
+    const setPath = setPathFor(mode, o);
+    const canOpen = multi ? n > 0 : !!here;
+    const confirm = mode === 'open' ? '' : `<button class="tb prom ${canOpen ? '' : 'dis'}" ${on(() => multi ? o.done([...o.picked], here) : o.done(here))}>Open</button>`;
+    return { kind: 'sheet', cls: 'sheet lg', dismiss: false, html: `<div class="shead"><span class="l"><button class="gb gf" aria-label="Cancel" ${on(() => closeOv(o))}>${sym('xmark', 19, { w: 2.3 })}</button>${o.path.length ? `<button class="gb gf" aria-label="Back" ${on(() => setPath(o.path.slice(0, -1), 'pop'))}>${sym('chevron.left', 21, { w: 2.2 })}</button>` : ''}</span><b>${esc(o.path.length ? o.path[o.path.length - 1] : 'Browse')}</b><span class="r">${confirm}</span></div>
+      <div class="sbody">${slot('pk' + o.id, o.path.join('/'), `<div class="scroll">${browserContent(o.path, mode, o)}</div>`)}</div>` };
+  },
+  compress(o) {
+    const v = o.vals, z7 = o.format === '7z';
+    const mismatch = o.protect && v.pw2 && v.pw !== v.pw2;
+    const nameOk = v.name.trim() && !/[\/:]/.test(v.name);
+    const custom = o.split === 'Custom Size';
+    const ok = nameOk && (!o.protect || (v.pw && v.pw === v.pw2)) && (!custom || +v.vol > 0);
+    const pop = (label, value, items, set) => `<div class="fr"><span>${label}</span><button class="v pop" ${on((el) => openMenu(items.map(x => ({ label: x, check: x === value, fn: () => { set(x); render(); } })), el, { note: ['Zforge', 'A pull-down menu in Zforge’s options.'] }))}><span>${esc(value)}</span>${sym('chevron.updown', 15, { w: 2.3 })}</button></div>`;
+    const toggle = (label, key) => `<div class="fr"><span>${label}</span><button class="sw ${o[key] ? 'on' : ''}" role="switch" aria-label="${label}" aria-checked="${!!o[key]}" ${on(() => { o[key] = !o[key]; render(); })}></button></div>`;
+    const PROFILES = { 'Default': ['zip', 'Normal', false], 'Smallest 7z': ['7z', 'Ultra', true], 'Fast ZIP': ['zip', 'Fastest', false] };
+    const go2 = () => {
+      const volBytes = o.split === 'Don’t split' ? 0 : custom ? +v.vol * MB : ({ '10 MB': 10 * MB, '100 MB': 100 * MB, '700 MB – CD': 700 * MB, '4 GB – FAT32': 4 * GB, '4.7 GB – DVD': 4.7 * GB })[o.split];
+      closeOv(o, true);
+      compressItems(o.items, o.folder, { format: o.format, name: v.name.trim(), password: o.protect ? v.pw : '', solid: z7 && o.solid, volBytes });
+    };
+    return { kind: 'sheet', cls: 'sheet lg', dismiss: false, html: `<div class="shead"><span class="l"><button class="gb gf" aria-label="Cancel" ${on(() => closeOv(o))}>${sym('xmark', 19, { w: 2.3 })}</button></span><b>Compress Files</b><span class="r"><button class="tb prom ${ok ? '' : 'dis'}" ${on(go2)}>Compress</button></span></div>
+      <div class="sbody scroll">
+        <div class="form"><div class="fr"><span>Save As</span><input data-bind="name" aria-label="Save As" value="${esc(v.name)}" autocomplete="off" spellcheck="false"></div>
+          <div class="fr"><span>Where</span><button class="v" ${on(() => openOv({ type: 'picker', kind: 'folder', path: (o.folder && findPath(o.folder)) || ['On My iPhone', 'Downloads'], picked: new Set(), note: ['System', 'System folder picker: choose where the new archive is saved.'], done: dest => { S.authorized.add(dest); o.folder = dest; S.ov.pop(); render(); } }))}>${sym('folder.fill', 19, { c: 'var(--ac)' })}<span>${esc(o.folder ? o.folder.name : 'Choose…')}</span>${sym('chevron.updown', 15, { w: 2.3 })}</button></div></div>
+        <div class="hint">${plural(o.items.length, 'item', 'items')} · ${sz(o.items.reduce((s, k) => s + (k.type === 'file' ? k.bytes : fileBytes(k)), 0))}</div>
+        <div class="form"><div class="fr"><span>Archive format</span><span class="seg" role="group" aria-label="Archive format"><i style="transform:translateX(${z7 ? '100%' : '0'})"></i><button ${on(() => { o.format = 'zip'; render(); })}>ZIP</button><button ${on(() => { o.format = '7z'; render(); })}>7z</button></span></div>
+          ${pop('Compression profile', o.profile, Object.keys(PROFILES), x => { o.profile = x; [o.format, o.level, o.solid] = PROFILES[x]; })}
+          ${pop('Compression level', o.level, ['Store', 'Fastest', 'Fast', 'Normal', 'Maximum', 'Ultra'], x => { o.level = x; })}
+          ${z7 ? toggle('Solid archive', 'solid') : ''}</div>
+        <div class="hint">Changes apply to this archive only.</div>
+        <div class="form">${toggle('Protect with password', 'protect')}
+          ${o.protect ? `<div class="fr"><input class="left" type="password" placeholder="Password" aria-label="Password" data-bind="pw" value="${esc(v.pw)}" autocomplete="off"></div><div class="fr"><input class="left" type="password" placeholder="Confirm password" aria-label="Confirm password" data-bind="pw2" value="${esc(v.pw2)}" autocomplete="off"></div>
+          ${z7 ? toggle('Encrypt file names', 'encNames') : pop('ZIP encryption', o.zipEnc, ['AES-256', 'ZipCrypto'], x => { o.zipEnc = x; })}` : ''}</div>
+        ${mismatch ? '<div class="hint red">Passwords do not match.</div>' : ''}
+        ${o.protect ? `<div class="hint">Passwords stay in memory for this session and are never saved in profiles.${!z7 && o.zipEnc === 'ZipCrypto' ? ' ZipCrypto offers weaker protection than AES-256.' : ''}</div>` : '<div class="hint"></div>'}
+        <div class="form">${pop('Split into volumes', o.split, ['Don’t split', '10 MB', '100 MB', '700 MB – CD', '4 GB – FAT32', '4.7 GB – DVD', 'Custom Size'], x => { o.split = x; })}
+          ${custom ? `<div class="fr"><span>Volume size in MB</span><input inputmode="numeric" aria-label="Volume size in MB" data-bind="vol" value="${esc(v.vol)}" autocomplete="off"></div>` : ''}</div>
+      </div>` };
+  },
+  info(o) {
+    const many = Array.isArray(o.target), k = many ? null : o.target, a = o.a;
+    let head, rows;
+    if (many) {
+      const size = o.target.reduce((s, x) => s + unpacked(x), 0);
+      head = `<div class="ii">${icon(o.target[0], 64, 'zf')}</div><div><b>${plural(o.target.length, 'item', 'items')}</b><i>${sz(size)}</i></div>`;
+      rows = [['Size', sz(size)], ['Packed Size', sz(o.target.reduce((s, x) => s + packed(x, a), 0))], ['Compression method', method(a)], ['Encrypted', a.encrypted ? 'Yes' : 'No']];
+    } else {
+      head = `<div class="ii">${icon(k, k.type === 'folder' ? 72 : 64, 'zf')}</div><div><b>${esc(k.name)}</b><i>${esc(k === a ? `${a.kind} · ${itemCount(a)}` : entryMeta(k, a))}</i></div>`;
+      rows = infoRows(k, a);
+    }
+    rows.push(['Where', o.where]);
+    const solidNote = a.solid && !(k === a) ? '<div class="hint" style="padding-top:2px">An item in a solid block is measured by the compressed size of its block.</div>' : '';
+    return { kind: 'sheet', cls: 'sheet md', html: `<i class="sgrab"></i><div class="shead"><span class="l"></span><b>${esc(many ? `Info: ${o.target.length} Items` : `Info: ${k.name}`)}</b><span class="r"><button class="gb gf" aria-label="Close" ${on(() => closeOv(o))}>${sym('xmark', 19, { w: 2.3 })}</button></span></div>
+      <div class="sbody scroll" style="max-height:640px"><div class="ihead">${head}</div><div class="card"><h4>Information</h4>${rows.map(kvHTML).join('')}</div>${solidNote}</div>` };
+  },
+  report(o) {
+    const n = o.failures.length;
+    return { kind: 'sheet', cls: 'sheet md', html: `<i class="sgrab"></i><div style="height:26px;flex:none"></div><div class="rtitle">${sym('warn.fill', 30, { c: 'var(--yellow)' })}${n} Invalid ${n === 1 ? 'Archive' : 'Archives'}</div>
+      <div class="card" style="margin-top:12px">${o.failures.map(f => `<div class="fail">${sym('xmark.octagon.fill', 22)}<div><b>${esc(f.name)}</b><i>${esc(f.reason)}</i></div></div>`).join('')}</div>
+      <div class="sfoot"><button class="tb prom" ${on(() => closeOv(o))}>OK</button></div>` };
+  },
+  share(o) {
+    const n = o.node, out = o.from !== 'zforge', set = n.type === 'archive' ? setOf(n) : null;
+    const tile = (label, bg, glyph, fn, color = '#fff') => `<button class="sha" ${on(fn || (() => sysNote(`${label} is one of the system share sheet’s own targets.`)))}><span class="ai" style="background:${bg};color:${color}">${glyph}</span>${label}</button>`;
+    const act = (label, ic, fn) => `<button class="shact fr" style="width:100%" ${on(fn || (() => sysNote(`${label} is the system share sheet’s own action.`)))}><span>${label}</span>${ic}</button>`;
+    return { kind: 'sheet', cls: 'sheet md', html: `<i class="sgrab"></i><div class="shhead"><span class="ri" style="width:48px;display:flex;justify-content:center">${icon(n, 46, o.from === 'zforge' && n.type === 'folder' ? 'zf' : '')}</span><div class="rt"><b>${esc(o.count > 1 ? plural(o.count, 'item', 'items') : n.name)}</b><i>${esc(o.count > 1 ? 'Documents' : `${n.kind || 'Folder'} · ${sz(fileBytes(n))}`)}</i></div><button class="gb gf" aria-label="Close" ${on(() => closeOv(o))}>${sym('xmark', 19, { w: 2.3 })}</button></div>
+      <div class="shapps">${tile('AirDrop', 'linear-gradient(#fff,#e9eef5)', sym('airdrop', 34, { w: 1.9 }), null, '#0a84ff')}${out && set ? `<button class="sha" ${on(() => { closeAll(); openArchive(set, null, { viaMail: true }); })}><span class="ai zf"></span>Zforge</button>` : ''}${tile('Messages', 'linear-gradient(#5ff777,#0bbd2a)', sym('message.fill', 36))}${tile('Mail', 'linear-gradient(#1e9bff,#0a63e8)', sym('envelope.fill', 36))}${tile('Notes', 'linear-gradient(#ffd84d 0 28%,#fff 28%)', sym('note', 34, { c: '#b9b9be' }))}</div>
+      <div class="form">${act('Copy', sym('copy', 22))}${out && set ? act('Extract with Zforge', '<i class="appicon"></i>', () => { closeAll(); extractHere(set, null, { viaMail: true }); }) : ''}${act('Save to Files', sym('folder', 22))}</div>
+      <div style="height:16px;flex:none"></div>` };
+  },
+  ql(o) {
+    const k = o.node;
+    const body = k.g != null ? `<div class="photo">${scene(k.g)}</div>` : k.type === 'file' ? pageHTML(k) : `<div class="np" style="display:flex;flex-direction:column;align-items:center;gap:10px">${icon(k, 120)}<b>${esc(k.name)}</b><i>${esc(k.kind)} · ${sz(fileBytes(k))}</i></div>`;
+    return { cls: 'qlw', dim: 'none', style: `transform-origin:${o.origin.x}px ${o.origin.y}px`, html: `<div class="ql"><div class="nav"><button class="gb g" aria-label="Done" ${on(() => closeOv(o))}>${sym('xmark', 20, { w: 2.3 })}</button><div class="mid">${esc(k.name)}</div><span class="sp"></span><button class="gb g" aria-label="Share" ${on(() => shareSheet(k, 'zforge'))}>${sym('share', 22)}</button></div><div class="stage">${body}</div></div>` };
+  },
+};
+
+/* ================= toast ================= */
+let toastTimer;
+function toast(title, sub, cls = '') {
+  const layer = $('#toasts');
+  layer.querySelectorAll('.toast').forEach(t => t.remove());
+  const el = document.createElement('div');
+  el.className = 'toast g ' + cls; el.setAttribute('role', 'status');
+  el.innerHTML = `${sym(cls === 'neutral' ? 'xmark.octagon.fill' : 'checkmark.circle.fill', 28)}<div><b>${esc(title)}</b>${sub ? `<i>${esc(sub)}</i>` : ''}</div>`;
+  layer.appendChild(el);
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => hideToast(), 3400);
+}
+function hideToast(now) {
+  clearTimeout(toastTimer);
+  $('#toasts').querySelectorAll('.toast').forEach(t => { if (now) return t.remove(); t.classList.add('out'); setTimeout(() => t.remove(), 320); });
+}
+
+/* ================= Files app ================= */
+function filesHTML() {
+  const path = S.filesPath;
+  const tabs = `<div class="fadeb"></div><div class="tabbar"><div class="tabs g"><i class="tsel" style="transform:translateX(200%)"></i><button class="tab">${sym('clock.fill', 26)}Recents</button><button class="tab">${sym('folder.person', 26)}Shared</button><button class="tab on">${sym('folder.fill', 26)}Browse</button></div><button class="gb g tsearch" aria-label="Search">${sym('magnifyingglass', 25, { w: 2.1 })}</button></div>`;
+  let inner;
+  if (!path.length) inner = `<div class="nav"><span class="sp"></span><button class="gb g" aria-label="More" ${on((el) => browserMoreMenu(el, 'files'))}>${sym('ellipsis', 22)}</button></div><div class="lt"><span>Browse</span></div><div class="scroll root">${browserContent(path, 'files')}</div>`;
+  else inner = browserHeader(path, 'files') + `<div class="scroll">${browserContent(path, 'files')}</div>`;
+  return `<div class="files">${slot('fb', 'f/' + path.join('/'), inner)}${tabs}</div>`;
+}
+function providerHTML(path, setPath) {
+  const sets = S.recents.map(r => r.node);
+  if (path.length === 1) {
+    if (!sets.length) return `<div class="empty"><b>Folder Is Empty</b></div>`;
+    return sets.map(n => `<div class="row tap" ${on(() => setPath([...path, n.name], 'push'))}><span class="ri">${sysFolder({}, 44)}</span><div class="rt"><b>${esc(n.name)}</b><i>${n.encrypted && !n.fpUnlocked ? 'Locked' : itemCount(n)}</i></div><span class="chev">${sym('chevron.right', 15, { w: 2.6 })}</span></div>`).join('');
+  }
+  const arc = sets.find(n => n.name === path[1]);
+  if (!arc) return `<div class="empty"><b>Folder Is Empty</b></div>`;
+  if (arc.encrypted && !arc.fpUnlocked) return `<div class="auth">${sym('lock.fill', 50, { c: 'var(--l3)' })}<b>Authentication Required</b><p>“${esc(arc.name)}” is encrypted.</p><button class="tb prom" ${on(() => openOv({ type: 'alert', kind: 'password', set: arc, purpose: 'browse', tries: 0, vals: { pw: '' }, then: () => { arc.unlocked = false; arc.fpUnlocked = true; }, note: ['Zforge', 'Zforge’s password prompt, presented by its File Provider UI extension inside Files (the password is “forge”).'] }))}>Authenticate</button></div>`;
+  let items = arc.contents;
+  for (const p of path.slice(2)) { const f = items.find(k => k.name === p); items = f ? kids(f) : []; }
+  if (!items.length) return `<div class="empty"><b>Folder Is Empty</b></div>`;
+  return items.map(k => {
+    const open = (el) => k.type === 'file' ? quickLook(k, el) : setPath([...path, k.name], 'push');
+    return `<div class="row tap" ${lp(open, (el) => filesMenu(k, null, el, true))}><span class="ri">${k.type === 'file' ? icon(k, 44) : sysFolder({}, 44)}</span><div class="rt"><b>${esc(k.name)}</b><i>${esc(k.type === 'file' ? `${k.date} · ${sz(k.bytes)}` : itemCount(k))}</i></div>${k.type !== 'file' ? `<span class="chev">${sym('chevron.right', 15, { w: 2.6 })}</span>` : ''}</div>`;
+  }).join('');
+}
+function filesMenu(k, folder, el, provider) {
+  const sysAct = (t, i, cls) => ({ label: t, icon: i, cls, fn: () => sysNote(`${t} is the Files app’s own action.`) });
+  const items = [{ label: 'Copy', icon: 'copy', fn: () => { S.clip = k; sysNote(provider ? `“${k.name}” copied. Open a folder in Files and choose Paste from its ⋯ menu: the item is extracted there.` : `“${k.name}” copied.`); } }];
+  if (!provider) items.push(sysAct('Duplicate', 'duplicate'), sysAct('Move', 'folder'));
+  items.push({ label: 'Share', icon: 'share', fn: () => shareSheet(k, 'files') });
+  if (k.type === 'file') items.push({ label: 'Quick Look', icon: 'eye', fn: () => quickLook(k) });
+  items.push(sysAct('Get Info', 'info.circle'), sysAct('Tags', 'tag'));
+  if (!provider) items.push('-', sysAct('Delete', 'trash', 'red'));
+  openMenu(items, el, { preview: true, note: ['System', provider ? 'The Files app’s own menu on an item inside an archive. Copy (or a drag) makes Files request the item, and Zforge extracts it.' : 'The Files app’s own context menu. Share leads to Zforge and “Extract with Zforge”.'] });
+}
+
+/* ================= Mail ================= */
+function mailHTML() {
+  const a = S.fs.mailPhotos;
+  const share = () => shareSheet(a, 'mail');
+  return `<div class="mail"><div class="nav"><button class="gb g" aria-label="Back">${sym('chevron.left', 22, { w: 2.2 })}</button><span class="sp"></span><span class="gg g"><button class="gb" aria-label="Previous">${sym('chevron.down', 20, { w: 2.2 })}</button></span></div>
+    <div class="body scroll"><h2>Photos from Saturday</h2>
+      <div class="mfrom"><span class="avatar">AS</span><div class="rt"><b>Ana Souza</b><i>To: You</i></div><i style="font-style:normal;font-size:14px;color:var(--l2)">9:58 AM</i></div>
+      <div class="txt">Hi!<br>Here are the photos from the party. I zipped them so they would fit in one message.<br><br>Ana</div>
+      <button class="att tap" ${lp(share, share)}>${icon(a, 44)}<div class="rt"><b>${esc(a.name)}</b><i>${sz(abytes(a))}</i></div></button></div>
+    <div class="fadeb"></div><div class="tbar"><button class="gb lg g" aria-label="Delete">${sym('trash', 23)}</button><button class="gb lg g" aria-label="Move">${sym('folder', 23)}</button><span class="sp"></span><button class="gb lg g" aria-label="Reply">${sym('reply', 23)}</button><button class="gb lg g" aria-label="Compose">${sym('compose', 23)}</button></div></div>`;
+}
+
+/* ================= input: tap, long press, right-click, typing ================= */
+let pressTimer = null, feedbackTimer = null, longFired = false, pressEl = null;
+const clearPress = () => { clearTimeout(pressTimer); clearTimeout(feedbackTimer); if (pressEl) pressEl.classList.remove('pressing'); pressEl = null; };
+screenEl.addEventListener('pointerdown', e => {
+  longFired = false;
+  const el = e.target.closest('[data-lp]');
+  if (!el || e.button === 2) return;
+  pressEl = el;
+  feedbackTimer = setTimeout(() => el.classList.add('pressing'), 140);
+  pressTimer = setTimeout(() => { el.classList.remove('pressing'); longFired = true; const fn = handlers[+el.dataset.lp]; fn && fn(el); }, 480);
+});
+['pointerup', 'pointerleave', 'pointercancel'].forEach(t => screenEl.addEventListener(t, clearPress));
+screenEl.addEventListener('pointermove', e => { if (pressEl && (Math.abs(e.movementX) > 6 || Math.abs(e.movementY) > 6)) clearPress(); });
+screenEl.addEventListener('contextmenu', e => {
+  e.preventDefault();
+  const el = e.target.closest('[data-lp]');
+  if (!el) return;
+  clearPress(); longFired = true;
+  const fn = handlers[+el.dataset.lp]; fn && fn(el);
+  setTimeout(() => { longFired = false; }, 0);
+});
+screenEl.addEventListener('click', e => {
+  if (longFired) { longFired = false; return; }
+  const el = e.target.closest('[data-h]');
+  if (!el || el.closest('.out')) return;
+  const fn = handlers[+el.dataset.h]; fn && fn(el, e);
+});
+screenEl.addEventListener('input', e => {
+  const key = e.target.dataset && e.target.dataset.bind;
+  if (!key) return;
+  const ov = e.target.closest('.ov'), o = ov && S.ov.find(x => 'o' + x.id === ov.id);
+  if (!o) return;
+  o.vals[key] = e.target.value;
+  if (o.type === 'compress') render();
+});
+screenEl.addEventListener('keydown', e => {
+  if (e.key !== 'Enter' || !e.target.dataset || e.target.dataset.bind !== 'pw') return;
+  const o = S.ov[S.ov.length - 1];
+  if (o && o.submit) o.submit();
+});
+
+/* ================= side panel ================= */
+$('#appseg').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; closeAll(); hideToast(true); S.app = b.dataset.app; render(); });
+$('#themeseg').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; theme = b.dataset.theme; $('#phone').className = 'phone ' + theme; render(); });
+$('#reset').addEventListener('click', reset);
+function fit() {
+  const wrap = $('.wrap'), f = $('.fit'), d = $('.device');
+  const s = Math.min(1, wrap.clientWidth / 426);
+  d.style.transform = s < 1 ? `scale(${s})` : '';
+  f.style.width = 426 * s + 'px'; f.style.height = 898 * s + 'px';
+}
+addEventListener('resize', fit);
+$('#status-icons').innerHTML = STATUS;
+fit();
+reset();
+window.__mock = { get state() { return S; }, reset };
+})();
+
+</script>
+</body>
+</html>

@@ -1,285 +1,285 @@
 import Foundation
 import Observation
 
-enum MobileTab: Hashable {
-    case recents
-    case browse
-}
-
-/// A long operation in progress, shown over the window with a Cancel button.
-struct MobileOperation: Identifiable {
-    let id = UUID()
-    let title: String
-    var fraction: Double?
-}
-
-struct MobilePasswordPrompt: Identifiable {
-    let id = UUID()
-    let archiveName: String
-    let isRetry: Bool
-    let continuation: CheckedContinuation<String?, Never>
-}
-
-struct MobileConflictPrompt: Identifiable {
-    let id = UUID()
-    let conflict: ArchiveConflict
-    let continuation: CheckedContinuation<ArchiveConflictDecision, Never>
-}
-
-struct MobileMessage: Identifiable {
-    let id = UUID()
-    let title: String
-    let detail: String?
-}
-
-/// The state of the iPhone and iPad app: navigation, archive sessions and the operations the
-/// browser starts. The engine, its sessions and the archive models are the Mac app's own.
+/// The state of an iPhone or iPad window: the open archive and its navigation, and the
+/// operations started from the archive screen or from the system browser's menus. The engine,
+/// its sessions and the archive models are the Mac app's own.
 @MainActor
 @Observable
 final class MobileAppModel {
     let engine = NativeSevenZipArchiveEngine()
-    let fileSystem = FileSystemService()
-    let locations = MobileLocationStore()
-    let recents = MobileRecentsStore()
+    @ObservationIgnored let presenter: MobilePresenter
+    @ObservationIgnored private let folders = MobileFolderAccess()
+    /// Closes the window's document, which shows the launch scene again.
+    @ObservationIgnored var closeDocument: () -> Void = {}
 
-    var selectedTab: MobileTab = .browse
-    var browsePath: [BrowserLocation] = [] {
-        didSet { closeSessionsOutsidePath() }
+    /// The archive on disk the window shows, and its root level.
+    private(set) var archiveURL: URL?
+    private(set) var rootLocation: BrowserLocation?
+    private(set) var isOpening = false
+    var path: [BrowserLocation] = [] {
+        didSet { closeInnerSessionsOutsidePath() }
     }
     private(set) var titles: [BrowserLocation: String] = [:]
     /// Changes after every operation that can change a listing, so visible lists reload.
     private(set) var revision = 0
 
-    var operation: MobileOperation?
-    var passwordPrompt: MobilePasswordPrompt?
-    var conflictPrompt: MobileConflictPrompt?
-    var message: MobileMessage?
-    var previewURL: URL?
-    var shareURLs: [URL] = []
-    var isPickingLocation = false
+    @ObservationIgnored private var rootSessionID: UUID?
+    @ObservationIgnored private var innerRoots: [(location: BrowserLocation, sessionID: UUID)] = []
+    @ObservationIgnored private var accessedArchive: URL?
+    @ObservationIgnored private var cancelCurrent: (() -> Void)?
 
-    private var archiveRoots: [(location: BrowserLocation, sessionID: UUID)] = []
-    private var operationTask: Task<Void, Never>?
-    private var externalAccess: [URL] = []
+    init(presenter: MobilePresenter) {
+        self.presenter = presenter
+    }
 
-    // MARK: - Listing
+    // MARK: - Archive screen
+
+    func openDocument(_ url: URL) async {
+        await closeSessions()
+        if url.startAccessingSecurityScopedResource() { accessedArchive = url }
+        isOpening = true
+        defer { isOpening = false }
+        do {
+            let result = try await withPassword(archiveName: url.lastPathComponent) { password in
+                try await self.engine.openArchive(at: url, password: password)
+            }
+            let location = BrowserLocation.archive(result.address)
+            titles = [location: result.displayName]
+            rootSessionID = result.address.sessionID
+            archiveURL = url
+            rootLocation = location
+            path = []
+        } catch {
+            present(error)
+            close()
+        }
+    }
+
+    /// Back to the launch scene.
+    func close() {
+        Task { await closeSessions() }
+        closeDocument()
+    }
+
+    private func closeSessions() async {
+        let sessions = innerRoots.map(\.sessionID) + [rootSessionID].compactMap { $0 }
+        innerRoots = []
+        rootSessionID = nil
+        rootLocation = nil
+        archiveURL = nil
+        path = []
+        titles = [:]
+        accessedArchive?.stopAccessingSecurityScopedResource()
+        accessedArchive = nil
+        for session in sessions { await engine.closeSession(session) }
+    }
 
     func title(for location: BrowserLocation) -> String {
         if let title = titles[location] { return title }
-        switch location {
-        case let .fileSystem(url): return url.lastPathComponent
-        case let .archive(address): return (address.internalPath as NSString).lastPathComponent
-        default: return ""
-        }
+        if case let .archive(address) = location { return (address.internalPath as NSString).lastPathComponent }
+        return ""
     }
 
     func items(at location: BrowserLocation) async throws -> [BrowserItem] {
-        let items: [BrowserItem]
-        switch location {
-        case let .fileSystem(url):
-            items = try await fileSystem.items(in: url, showHidden: false, includeExtendedMetadata: false)
-        case let .archive(address):
-            items = try await engine.items(at: address)
-        default:
-            items = []
-        }
-        return BrowserSort().sorted(items)
-    }
-
-    // MARK: - Navigation
-
-    func showFolder(_ url: URL, title: String) {
-        let location = BrowserLocation.fileSystem(url)
-        titles[location] = title
-        browsePath = [location]
+        guard case let .archive(address) = location else { return [] }
+        return BrowserSort().sorted(try await engine.items(at: address))
     }
 
     func activate(_ item: BrowserItem) async {
         if item.isContainer {
             titles[item.location] = item.name
-            browsePath.append(item.location)
+            path.append(item.location)
         } else if item.isArchive {
-            await openArchive(item)
+            do {
+                let result = try await withPassword(archiveName: item.name) { password in
+                    try await self.engine.openInnerArchive(item: item, password: password)
+                }
+                let location = BrowserLocation.archive(result.address)
+                titles[location] = result.displayName
+                innerRoots.append((location, result.address.sessionID))
+                path.append(location)
+            } catch {
+                present(error)
+            }
         } else {
             await preview(item)
         }
     }
 
-    func openArchive(_ item: BrowserItem) async {
-        do {
-            let result: ArchiveOpenResult
-            if case let .fileSystem(url) = item.location {
-                result = try await withPassword(archiveName: item.name) { password in
-                    try await self.engine.openArchive(at: url, password: password)
-                }
-                recents.record(url)
-            } else {
-                result = try await withPassword(archiveName: item.name) { password in
-                    try await self.engine.openInnerArchive(item: item, password: password)
-                }
-            }
-            pushArchive(result)
-        } catch {
-            present(error)
-        }
-    }
-
-    func openRecent(_ url: URL) async {
-        selectedTab = .browse
-        let parent = url.deletingLastPathComponent()
-        let location = BrowserLocation.fileSystem(parent)
-        titles[location] = parent.lastPathComponent
-        browsePath = [location]
-        do {
-            let result = try await withPassword(archiveName: url.lastPathComponent) { password in
-                try await self.engine.openArchive(at: url, password: password)
-            }
-            recents.record(url)
-            pushArchive(result)
-        } catch {
-            present(error)
-        }
-    }
-
-    /// An archive or folder opened from Files or another app ("Open in Zforge").
-    func openExternal(_ url: URL) async {
-        if url.startAccessingSecurityScopedResource() { externalAccess.append(url) }
-        let isDirectory = (try? url.resourceValues(forKeys: [.isDirectoryKey]).isDirectory) ?? false
-        if isDirectory {
-            selectedTab = .browse
-            showFolder(url, title: url.lastPathComponent)
-        } else {
-            await openRecent(url)
-        }
-    }
-
-    private func pushArchive(_ result: ArchiveOpenResult) {
-        let location = BrowserLocation.archive(result.address)
-        titles[location] = result.displayName
-        archiveRoots.append((location, result.address.sessionID))
-        browsePath.append(location)
-    }
-
-    private func closeSessionsOutsidePath() {
-        let visible = Set(browsePath)
-        let closing = archiveRoots.filter { !visible.contains($0.location) }
+    private func closeInnerSessionsOutsidePath() {
+        let visible = Set(path)
+        let closing = innerRoots.filter { !visible.contains($0.location) }
         guard !closing.isEmpty else { return }
-        archiveRoots.removeAll { !visible.contains($0.location) }
+        innerRoots.removeAll { !visible.contains($0.location) }
         for root in closing {
             titles.removeValue(forKey: root.location)
             Task { await engine.closeSession(root.sessionID) }
         }
     }
 
-    // MARK: - Actions
-
     func preview(_ item: BrowserItem) async {
-        if let url = item.localURL {
-            previewURL = url
-            return
-        }
-        do {
-            previewURL = try await engine.materialize(item: item, purpose: .preview, automaticLimit: nil)
-        } catch {
-            present(error)
-        }
+        guard let url = await materialize(item, purpose: .preview) else { return }
+        presenter.preview(url)
     }
 
     func share(_ item: BrowserItem) async {
-        if let url = item.localURL {
-            shareURLs = [url]
-            return
-        }
+        guard let url = await materialize(item, purpose: .openExternally) else { return }
+        presenter.share([url])
+    }
+
+    /// A file that is not an archive, picked in the browser.
+    func previewFile(_ url: URL) {
+        presenter.preview(url)
+    }
+
+    private func materialize(_ item: BrowserItem, purpose: ArchiveMaterializationPurpose) async -> URL? {
         do {
-            shareURLs = [try await engine.materialize(item: item, purpose: .openExternally, automaticLimit: nil)]
+            return try await withPassword(archiveName: item.name) { password in
+                try await self.engine.materialize(item: item, purpose: purpose, automaticLimit: nil, password: password)
+            }
         } catch {
             present(error)
+            return nil
         }
     }
 
-    /// Extracts an archive into a folder named after it, next to it, as the Mac's Extract to "Name".
-    func extractHere(_ item: BrowserItem) {
-        guard let url = item.localURL else { return }
-        let folderName = ArchiveNaming.extractionDirectoryName(for: item.name, fallback: item.name)
-        let destination = url.deletingLastPathComponent().appendingPathComponent(folderName, isDirectory: true)
-        run(title: AppLocalization.string("Extracting “\(item.name)”…")) { model, progress in
-            try await model.withPassword(archiveName: item.name) { password in
-                try await model.engine.extractArchive(
-                    at: url, to: destination, password: password,
-                    resolveConflict: { conflict in await model.resolve(conflict) },
-                    progress: progress)
-            }
-        }
+    /// Extracts the whole archive into a folder named after it, next to it.
+    func extractAll() async {
+        guard let url = archiveURL else { return }
+        await extractHere([url])
     }
 
-    /// Extracts items of an open archive next to the archive on disk.
-    func extract(_ items: [BrowserItem], from address: ArchiveAddress) {
-        run(title: AppLocalization.string("Extracting selected items…")) { model, progress in
-            let archive = try await model.engine.outermostArchiveURL(for: address)
+    /// Extracts items of the open archive next to the archive on disk.
+    func extract(_ items: [BrowserItem]) async {
+        guard let archive = archiveURL,
+              let folder = await writableFolder(archive.deletingLastPathComponent()) else { return }
+        let done = await perform(AppLocalization.string("Extracting selected items…")) { model, progress in
             try await model.engine.extractItems(
-                items, to: archive.deletingLastPathComponent(), password: nil,
-                resolveConflict: { conflict in await model.resolve(conflict) },
+                items, to: folder, password: nil,
+                resolveConflict: { conflict in await model.presenter.askConflict(conflict) },
                 progress: progress)
         }
+        if done {
+            presenter.toast(AppLocalization.string("Items extracted successfully."), detail: nil)
+        }
     }
 
-    func validate(_ item: BrowserItem) {
-        guard let url = item.localURL else { return }
-        run(title: AppLocalization.string("Validating archives…")) { model, _ in
-            try await model.withPassword(archiveName: item.name) { password in
-                try await model.engine.testArchive(at: url, password: password)
+    // MARK: - Browser actions
+
+    /// Extracts each archive into a folder named after it, next to it.
+    func extractHere(_ urls: [URL]) async {
+        var written: [URL] = []
+        for url in urls {
+            let scoped = url.startAccessingSecurityScopedResource()
+            defer { if scoped { url.stopAccessingSecurityScopedResource() } }
+            guard let folder = await writableFolder(url.deletingLastPathComponent()) else { return }
+            let name = ArchiveNaming.extractionDirectoryName(for: url.lastPathComponent, fallback: url.lastPathComponent)
+            let destination = Self.availableURL(in: folder, base: name, extension: nil)
+            let done = await perform(AppLocalization.string("Extracting “\(url.lastPathComponent)”…")) { model, progress in
+                try await model.withPassword(archiveName: url.lastPathComponent) { password in
+                    try await model.engine.extractArchive(
+                        at: url, to: destination, password: password,
+                        resolveConflict: { conflict in await model.presenter.askConflict(conflict) },
+                        progress: progress)
+                }
             }
-            model.message = MobileMessage(title: AppLocalization.string("Archives validated successfully."), detail: item.name)
+            guard done else { return }
+            written.append(destination)
+        }
+        if let last = written.last {
+            presenter.toast(AppLocalization.string("Archives extracted successfully."), detail: Self.place(of: last))
         }
     }
 
-    /// Compresses items into a ZIP archive next to them, named after the item (or "Archive").
-    func compress(_ items: [BrowserItem]) {
-        let urls = items.compactMap(\.localURL)
+    func validate(_ urls: [URL]) async {
+        for url in urls {
+            let scoped = url.startAccessingSecurityScopedResource()
+            defer { if scoped { url.stopAccessingSecurityScopedResource() } }
+            let done = await perform(AppLocalization.string("Validating archives…")) { model, _ in
+                try await model.withPassword(archiveName: url.lastPathComponent) { password in
+                    try await model.engine.testArchive(at: url, password: password)
+                }
+            }
+            guard done else { return }
+        }
+        presenter.toast(AppLocalization.string("Archives validated successfully."),
+                        detail: urls.count == 1 ? urls[0].lastPathComponent : nil)
+    }
+
+    /// Compresses items into a new archive next to them: a ZIP named after the item, or the
+    /// options the user picks.
+    func compress(_ urls: [URL], custom: Bool) async {
         guard let first = urls.first else { return }
-        let folder = first.deletingLastPathComponent()
-        let base = urls.count == 1 ? ArchiveNaming.baseName(first.lastPathComponent) : "Archive"
-        let output = Self.availableURL(in: folder, base: base, extension: "zip")
-        run(title: AppLocalization.string("Compressing selected items…")) { model, progress in
-            try await model.engine.createArchive(
-                from: urls, outputURL: output, options: CompressionOptions(format: .zip),
-                password: nil, progress: progress)
+        let scoped = urls.map { $0.startAccessingSecurityScopedResource() }
+        defer { for (url, didStart) in zip(urls, scoped) where didStart { url.stopAccessingSecurityScopedResource() } }
+        let suggested = urls.count == 1 ? ArchiveNaming.baseName(first.lastPathComponent) : "Archive"
+        var options = CompressionOptions(format: .zip)
+        var password: String?
+        var name = suggested
+        if custom {
+            guard let choice = await presenter.compressionChoice(suggestedName: suggested) else { return }
+            options = choice.options
+            password = choice.password
+            name = choice.name
+        }
+        guard let folder = await writableFolder(first.deletingLastPathComponent()) else { return }
+        let output = Self.availableURL(in: folder, base: name, extension: options.format == .sevenZip ? "7z" : "zip")
+        let done = await perform(AppLocalization.string("Compressing selected items…")) { model, progress in
+            try await model.engine.createArchive(from: urls, outputURL: output, options: options, password: password, progress: progress)
+        }
+        if done {
+            presenter.toast(AppLocalization.string("Archive created successfully."), detail: Self.place(of: output))
         }
     }
 
-    func delete(_ item: BrowserItem) {
-        guard let url = item.localURL else { return }
-        do {
-            try FileManager.default.removeItem(at: url)
-            revision += 1
-        } catch {
-            present(error)
-        }
+    // MARK: - Writing
+
+    /// The folder to write into. iOS gives Zforge only the items the user picked, so the first
+    /// write into a folder asks for it once in the system folder picker, already on that folder;
+    /// the permission is remembered. Picking another folder writes there instead.
+    private func writableFolder(_ folder: URL) async -> URL? {
+        if folders.covers(folder) { return folder }
+        guard await presenter.askFolderAccess(),
+              let picked = await presenter.pickFolder(startingAt: folder) else { return nil }
+        folders.add(picked)
+        return MobileFolderAccess.isInside(folder, picked) ? folder : picked
     }
+
+    // MARK: - Running
 
     func cancelOperation() {
-        operationTask?.cancel()
+        cancelCurrent?()
         Task { await engine.cancelAllOperations() }
     }
 
-    // MARK: - Prompts
-
-    func answerPassword(_ password: String?) {
-        guard let prompt = passwordPrompt else { return }
-        passwordPrompt = nil
-        prompt.continuation.resume(returning: password)
-    }
-
-    func answerConflict(_ decision: ArchiveConflictDecision) {
-        guard let prompt = conflictPrompt else { return }
-        conflictPrompt = nil
-        prompt.continuation.resume(returning: decision)
-    }
-
-    private func resolve(_ conflict: ArchiveConflict) async -> ArchiveConflictDecision {
-        await withCheckedContinuation { continuation in
-            conflictPrompt = MobileConflictPrompt(conflict: conflict, continuation: continuation)
+    /// Runs `body` with a progress panel; false when it failed or was cancelled.
+    private func perform(
+        _ title: String,
+        _ body: @escaping (MobileAppModel, @escaping ArchiveProgressHandler) async throws -> Void
+    ) async -> Bool {
+        let progress = presenter.showProgress(title) { [weak self] in self?.cancelOperation() }
+        let handler: ArchiveProgressHandler = { update in
+            Task { @MainActor in progress.fraction = update.fraction }
         }
+        let task = Task { () -> Error? in
+            do {
+                try await body(self, handler)
+                return nil
+            } catch {
+                return error
+            }
+        }
+        cancelCurrent = { task.cancel() }
+        let failure = await task.value
+        presenter.hideProgress(progress)
+        cancelCurrent = nil
+        revision += 1
+        if let failure {
+            present(failure)
+            return false
+        }
+        return true
     }
 
     /// Runs `body` without a password, then asks for one while the engine says it is required
@@ -294,51 +294,80 @@ final class MobileAppModel {
             } catch ArchiveEngineError.invalidPassword {
                 isRetry = true
             }
-            let answer = await withCheckedContinuation { continuation in
-                passwordPrompt = MobilePasswordPrompt(archiveName: archiveName, isRetry: isRetry, continuation: continuation)
+            guard let answer = await presenter.askPassword(archiveName: archiveName, isRetry: isRetry) else {
+                throw CancellationError()
             }
-            guard let answer else { throw CancellationError() }
             password = answer
             isRetry = true
-        }
-    }
-
-    private func run(title: String, _ body: @escaping (MobileAppModel, @escaping ArchiveProgressHandler) async throws -> Void) {
-        guard operation == nil else { return }
-        let current = MobileOperation(title: title)
-        operation = current
-        let id = current.id
-        let progress: ArchiveProgressHandler = { [weak self] update in
-            Task { @MainActor in
-                guard let self, self.operation?.id == id else { return }
-                self.operation?.fraction = update.fraction
-            }
-        }
-        operationTask = Task {
-            do {
-                try await body(self, progress)
-            } catch {
-                present(error)
-            }
-            operation = nil
-            operationTask = nil
-            revision += 1
         }
     }
 
     private func present(_ error: Error) {
         if error is CancellationError { return }
         if let engineError = error as? ArchiveEngineError, engineError == .cancelled { return }
-        message = MobileMessage(title: error.localizedDescription, detail: nil)
+        presenter.showMessage(error.localizedDescription)
     }
 
-    private static func availableURL(in folder: URL, base: String, extension fileExtension: String) -> URL {
-        var candidate = folder.appendingPathComponent(base).appendingPathExtension(fileExtension)
+    /// The name of a written result. Its folder is not named: iOS reports an app's folder as
+    /// "Documents", not with the name Files shows.
+    private static func place(of url: URL) -> String {
+        url.lastPathComponent
+    }
+
+    private static func availableURL(in folder: URL, base: String, extension fileExtension: String?) -> URL {
+        func candidate(_ name: String) -> URL {
+            let url = folder.appendingPathComponent(name, isDirectory: fileExtension == nil)
+            return fileExtension.map { url.appendingPathExtension($0) } ?? url
+        }
+        var url = candidate(base)
         var number = 2
-        while FileManager.default.fileExists(atPath: candidate.path) {
-            candidate = folder.appendingPathComponent("\(base) \(number)").appendingPathExtension(fileExtension)
+        while FileManager.default.fileExists(atPath: url.path) {
+            url = candidate("\(base) \(number)")
             number += 1
         }
-        return candidate
+        return url
+    }
+}
+
+/// The folders the user allowed Zforge to write into, kept as bookmarks.
+@MainActor
+final class MobileFolderAccess {
+    private static let defaultsKey = "mobileAllowedFolders"
+    private let defaults: UserDefaults
+    private var bookmarks: [Data]
+    private var folders: [URL] = []
+
+    init(defaults: UserDefaults = ZforgeDefaults.application) {
+        self.defaults = defaults
+        bookmarks = defaults.array(forKey: Self.defaultsKey) as? [Data] ?? []
+        // The app's own folder (On My iPhone/iPad › Zforge) is always writable.
+        folders = [FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]]
+        for bookmark in bookmarks {
+            var stale = false
+            if let url = try? URL(resolvingBookmarkData: bookmark, bookmarkDataIsStale: &stale) {
+                _ = url.startAccessingSecurityScopedResource()
+                folders.append(url)
+            }
+        }
+    }
+
+    func covers(_ folder: URL) -> Bool {
+        folders.contains { Self.isInside(folder, $0) }
+    }
+
+    func add(_ url: URL) {
+        _ = url.startAccessingSecurityScopedResource()
+        folders.append(url)
+        if let bookmark = try? url.bookmarkData() {
+            bookmarks.append(bookmark)
+            defaults.set(bookmarks, forKey: Self.defaultsKey)
+        }
+    }
+
+    /// Whether `folder` is `root` or inside it, compared by path components.
+    static func isInside(_ folder: URL, _ root: URL) -> Bool {
+        let inner = folder.resolvingSymlinksInPath().standardizedFileURL.pathComponents
+        let outer = root.resolvingSymlinksInPath().standardizedFileURL.pathComponents
+        return inner.count >= outer.count && Array(inner.prefix(outer.count)) == outer
     }
 }

@@ -1,18 +1,37 @@
-import SwiftUI
+import UIKit
 
-/// The iPhone and iPad app (experimental port, ZF-99). It shares the engine, the bridge and the
-/// archive models with the Mac app; only the interface and file access are its own.
+/// The iPhone and iPad app is a document app (ZF-101, archive-centric model of 2026-12-10): the
+/// system's document launch scene, branded for Zforge, with the system browser embedded, and
+/// Zforge's own screen for an open archive.
 @main
-struct ZforgeMobileApp: App {
-    @State private var model = MobileAppModel()
+final class ZforgeAppDelegate: UIResponder, UIApplicationDelegate {
+    func application(
+        _ application: UIApplication,
+        configurationForConnecting session: UISceneSession,
+        options: UIScene.ConnectionOptions
+    ) -> UISceneConfiguration {
+        UISceneConfiguration(name: "Default Configuration", sessionRole: session.role)
+    }
+}
 
-    var body: some Scene {
-        WindowGroup {
-            MobileRootView()
-                .environment(model)
-                .onOpenURL { url in
-                    Task { await model.openExternal(url) }
-                }
-        }
+final class ZforgeSceneDelegate: UIResponder, UIWindowSceneDelegate {
+    var window: UIWindow?
+    private var documentController: ArchiveDocumentViewController?
+
+    func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options: UIScene.ConnectionOptions) {
+        guard let windowScene = scene as? UIWindowScene else { return }
+        let window = UIWindow(windowScene: windowScene)
+        let model = MobileAppModel(presenter: MobilePresenter(window: window))
+        let controller = ArchiveDocumentViewController(model: model)
+        window.rootViewController = controller
+        window.makeKeyAndVisible()
+        self.window = window
+        documentController = controller
+        if let url = options.urlContexts.first?.url { controller.openExternal(url) }
+    }
+
+    /// An archive opened from Files or another app ("Open in Zforge").
+    func scene(_ scene: UIScene, openURLContexts URLContexts: Set<UIOpenURLContext>) {
+        if let url = URLContexts.first?.url { documentController?.openExternal(url) }
     }
 }
