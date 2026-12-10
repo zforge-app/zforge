@@ -142,7 +142,20 @@ actor FileSystemService: FileSystemServing {
     }
 
     private func makeItem(at url: URL, includeExtendedMetadata: Bool) throws -> BrowserItem {
-        let values = try url.resourceValues(forKeys: Self.keys)
+        let values: URLResourceValues
+        let contentType: UTType?
+        do {
+            values = try url.resourceValues(forKeys: Self.keys)
+            contentType = values.contentType
+        } catch {
+            // The system can refuse one item's type while the rest of its values read normally
+            // (an iPhone's Downloads denied the type of `.sis` installers, OSStatus -54), and one
+            // such item must not fail its whole folder: the type then follows the extension.
+            var keys = Self.keys
+            keys.remove(.contentTypeKey)
+            values = try url.resourceValues(forKeys: keys)
+            contentType = values.isDirectory == true ? .folder : UTType(filenameExtension: url.pathExtension)
+        }
         let isDirectory = values.isDirectory ?? false
         let isPackage = values.isPackage ?? false
         let name = values.name ?? url.lastPathComponent
@@ -170,7 +183,7 @@ actor FileSystemService: FileSystemServing {
             accessDate: values.contentAccessDate,
             tags: tags,
             tagColorIndexes: tagColorIndexes,
-            contentTypeIdentifier: values.contentType?.identifier,
+            contentTypeIdentifier: contentType?.identifier,
             encrypted: false,
             checksum: nil,
             compressionMethod: nil
