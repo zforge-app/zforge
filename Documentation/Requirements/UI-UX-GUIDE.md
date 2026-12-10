@@ -51,6 +51,8 @@ The [zforge_icon.icon](../../Zforge/zforge_icon.icon/icon.json) file, exported b
 - The user asked to separate candidate 30 into two or three coherent layers for the Icon Composer. The [plan of three layers](../Design/IconCandidates/31-layer-plan.md) defines base at the bottom, Z in the middle and head of the press in front, all in the same canvas and without including the rounded background of the front. Insulation attempts per generation changed scale and position; There are still no layers lined up delivered.
 - Later, the user exported his/her own `zforge_icon.icon` in Icon Composer, with three images in two groups and appearance variants, and requested its use in the application. The exported file is now the source of the Debug and Release icon; the visual comparison with the previous Composer remains pending.
 
+- **iPhone, iPhone Duo and iPad (planned, 2026-12-08):** mockups of the whole app are in [`../Design/iPhoneMocks/`](../Design/iPhoneMocks/README.md) and [`../Design/iPadMocks/`](../Design/iPadMocks/README.md). They are not part of this guide's contract until the user approves them (ZF-94); this guide still describes the macOS app only.
+
 ## 2. Main window structure
 
 The window uses `NavigationSplitView` with:

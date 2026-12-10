@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zforge for iPhone and iPhone Duo — browsing mocks</title>
+<link rel="stylesheet" href="mock-kit.css">
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script src="mock-kit.js"></script>
+<script>
+/* Page 2 of 4: locations, Recents, Tags, view modes, search, selection, menus, Get Info, Edit Tags, empty states. */
+const loc = (t, n, s, x = {}) => ({ t, n, s, small: 1, nav: 1, c: 'var(--ac)', ...x });
+const LOCS = [loc('iphone', 'On My iPhone', 'Zforge'), loc('cloud', 'iCloud Drive', 'Projects'), loc('drive', 'SSD Felipe', 'External drive'), loc('server', 'Media', 'nas.local · Not connected', { dim: 1 })];
+const FAVS = [loc('down', 'Downloads', 'On My iPhone'), loc('ofolder', 'Projects', 'iCloud Drive')];
+const TAGS = [['#007aff', 'Travel'], ['#34c759', 'Portugal'], ['#ff9f0a', 'Receipts'], ['#ff3b30', 'Urgent']];
+const tagList = `<div class="list sm">${TAGS.map(t => `<div class="r"><i class="dot" style="background:${t[0]};width:14px;height:14px;border-radius:7px;margin:0 5px"></i><div class="rt"><b>${t[1]}</b></div>${ic('chev', 14, 'var(--l3)')}</div>`).join('')}</div>`;
+const rootNav = nav('', grp(['folderplus', 'more']));
+
+/* ---- first launch and locations ---- */
+const firstBody = rootNav + lt('Browse') + sec('Locations') + list([LOCS[0]], 1) +
+  `<div class="card" style="margin-top:22px;text-align:center;padding:24px 20px">${ic('folderplus', 42, 'var(--ac)')}<p style="font-weight:600;font-size:17px;margin:8px 0 4px">Add the folders you use</p><p style="color:var(--l2)">Zforge can browse a folder, a drive or a server share after you choose it. Access is remembered.</p>${cbtn('Add Location…', 1)}</div>`;
+const sFirst = phone(firstBody + tabBarH('browse'));
+const PICK = [loc('cloud', 'iCloud Drive'), loc('iphone', 'On My iPhone'), loc('drive', 'SSD Felipe'), loc('server', 'nas.local')];
+const sPicker = phone(firstBody + sheetS({ head: shead(tb('Cancel'), 'SSD Felipe', tb('Open', 1)), body:
+  `<div class="sys">System document picker (illustrative)</div>${sec('Locations')}${list(PICK, 4, { sm: 1, sel: 2 })}${sec('SSD Felipe')}${list([{ t: 'folder', n: 'Backups', s: '6 items' }, { t: 'folder', n: 'Photos 2025', s: '1,204 items' }, { t: 'folder', n: 'Projects', s: '18 items' }, { t: 'zip', n: 'scans.7z.001', s: 'Split archive · 100 MB', dim: 1, nonav: 1 }], 4)}` }));
+const rootBody = rootNav + lt('Browse') + sec('Favorites') + list(FAVS, 2) + sec('Locations') + list(LOCS, 4) + sec('Tags') + tagList;
+const sRoot = phone(rootBody + tabBarH('browse'));
+
+/* ---- Recents and Tags ---- */
+const REC = [
+  { t: 'zip', n: 'Trip-2026.7z', s: 'Downloads · Today, 9:38' },
+  { t: 'img', n: 'IMG_2041.heic', s: 'Trip-2026.7z › Photos · Today, 9:38', nonav: 1 },
+  { t: 'zip', n: 'old-site.zip', s: 'Downloads · Yesterday' },
+  { t: 'doc', n: 'report.pdf', s: 'Downloads · Yesterday' },
+  { t: 'folder', n: 'Projects', s: 'iCloud Drive · Monday' },
+  { t: 'zip', n: 'scans.7z.001', s: 'SSD Felipe · 2 Dec' },
+  { t: 'doc', n: 'itinerary.pdf', s: 'Trip-2026.7z › Photos · 2 Dec' },
+];
+const sRecents = phone(nav('', gb('more')) + lt('Recents') + list(REC, 7) + tabBarH('recents'));
+const TAGGED = [
+  { t: 'zip', n: 'Trip-2026.7z', s: 'On My iPhone › Downloads' },
+  { t: 'folder', n: 'Lisbon selects', s: 'iCloud Drive › Projects' },
+  { t: 'doc', n: 'report.pdf', s: 'On My iPhone › Downloads' },
+  { t: 'img', n: 'receipt.jpg', s: 'On My iPhone › Downloads' },
+  { t: 'doc', n: 'boarding-pass.pdf', s: 'iCloud Drive › Projects' },
+];
+const sTag = phone(nav(gb('back'), grp(['list', 'more'])) + lt(`<i class="dot" style="width:18px;height:18px;border-radius:9px;background:#007aff"></i>Travel`) + `<div class="crumb">5 items in 2 locations</div>` + list(TAGGED, 5) + tabBarH('browse'));
+
+/* ---- view modes ---- */
+const sIcons = phone(nav(gb('back'), grp(['grid', 'more'])) + lt('Photos') + crumb(PATH) + `<div class="grid">${[...FILES, { t: 'doc', n: 'map.pdf', s: '2 MB' }].map(cell).join('')}</div>` + tabBarH('browse'));
+const EXP = [
+  { ...FILES[0], disc: 'closed' }, { ...FILES[1], disc: 'closed' }, { ...FILES[2], disc: 'open' },
+  { t: 'folder', n: '2019', s: '212 items', in: 1, disc: 'closed' },
+  { t: 'img', n: 'DSC_0001.nef', s: 'Raw image · 24 MB', in: 1 },
+  { t: 'img', n: 'DSC_0002.nef', s: 'Raw image · 25 MB', in: 1 },
+  ...FILES.slice(3, 8)];
+const viewMenu = menu([['grid', 'Icons'], ['list', 'List', 'on'], ['cols', 'Columns'], ['gallery', 'Gallery'], '-', ['', 'Name', 'on'], ['', 'Date Modified'], ['', 'Size'], ['', 'Kind']], 'right:6px;top:176px;width:230px');
+const cList = duoC(lt('Photos', 'padding-top:20px') + crumb(PATH) + list(EXP, 10) + viewMenu, ...browseRailC());
+const moreMenu = menu([['valid', 'Select'], ['folderplus', 'New Folder'], ['info', 'Get Info'], '-', ['extract', 'Extract All…'], ['valid', 'Validate'], '-', ['eye', 'Show Hidden Files']], 'right:6px;top:226px;width:230px');
+const cMore = duoC(photosC() + moreMenu, ...browseRailC());
+const sCols = phone(nav(gb('back'), grp(['cols', 'more'])) + lt('Photos') + crumb(PATH) + list(FILES.map(f => ({ ...f, s: '', small: 1 })), 11, { sm: 1 }) + tabBarH('browse'));
+const cr = (f, cls) => `<div class="cr ${cls || ''}">${ic(f.t, 22, COLORS[f.t])}<span>${f.n}</span>${f.t == 'folder' || f.t == 'zip' ? ic('chev', 12, cls == 'sel' ? '#fff' : 'var(--l3)') : ''}</div>`;
+const colv = (items, w, par, sel) => `<div class="colv" style="width:${w}px">${items.map((f, i) => cr(f, i === sel ? 'sel' : i === par ? 'par' : '')).join('')}</div>`;
+const TRIP = [{ t: 'folder', n: 'Documents' }, { t: 'folder', n: 'Photos' }, { t: 'folder', n: 'Videos' }, { t: 'doc', n: 'readme.txt' }];
+const colPreview = `<div class="colv" style="flex:1;border:0;padding:8px 10px">${hero(126, 'margin:0 0 10px;border-radius:12px')}<b style="font-size:14px">IMG_2041.heic</b><div style="font-size:12px;color:var(--l2);margin:2px 0 8px">HEIF image · 3.2 MB</div><div class="kv" style="font-size:12px"><span>Created</span><span>12 Aug 2026</span></div><div class="kv" style="font-size:12px"><span>Modified</span><span>12 Aug 2026</span></div><div class="kv" style="font-size:12px"><span>Last opened</span><span>Today</span></div></div>`;
+const oCols = duoO(`<div class="pane" style="flex:1"><div class="phead">${gb('back')}<b>Photos</b>${gb('cols')}</div><div style="display:flex;flex:1;min-height:0;border-top:.5px solid var(--sep)">${colv(DOWN.slice(0, 9), 222, 1)}${colv(TRIP, 223, 1)}${colv(FILES.slice(0, 9), 190, null, 3)}${colPreview}</div><div style="border-top:.5px solid var(--sep);padding-top:8px">${crumb(['On My iPhone', ...PATH, 'IMG_2041.heic'])}</div></div>` + openRail);
+const sGallery = phone(nav(gb('back'), grp(['gallery', 'more']), 'Photos') + hero(360, 'margin:4px 16px 6px') + `<div class="strip" style="padding:8px 16px 12px"><i class="f"></i><i class="z"></i><i class="on"></i><i></i><i></i><i></i></div>` + ttl + info + itemBarH);
+
+/* ---- search ---- */
+const RES = [
+  ...FILES.filter(f => f.t == 'img').map(f => ({ ...f, s: 'Trip-2026.7z › Photos' })),
+  { t: 'img', n: 'img-banner.png', s: 'old-site.zip › assets' },
+  { t: 'folder', n: 'img', s: 'old-site.zip' },
+];
+const seg = `<div class="seg"><span>All Locations</span><span class="on">“Downloads”</span></div>`;
+const sfield = (q, style = '') => `<span class="sfield g" style="${style}">${ic('search', 19, 'var(--l2)')}<span>${q}</span>${ic('x', 16, 'var(--l2)')}</span>`;
+const tabMinH = `<span class="tbc g"><span class="ti on" style="width:48px;height:40px">${ic('folder', 21)}</span></span>`;
+const sSearch = phone(lt('Searching “img”', 'padding-top:20px') + seg + list(RES, 7) + hint('Searches file names in the folders Zforge is allowed to open, and inside the archive you are browsing.', '') + fade + `<div class="bb" style="gap:10px">${tabMinH}${sfield('img')}</div>`);
+const trailBook = `<div class="pane" style="flex:1;padding:14px 0 0 14px">${hero(250)}${ttl}${info}${tags}</div>`;
+const oSearch = duoO(`<div class="pane lead" style="width:445px"><div class="phead" style="gap:8px">${gb('back')}${sfield('img', 'height:44px')}</div><div style="height:8px"></div>${seg}${list(RES, 7, { sel: 0 })}</div>` + trailBook + openRail, { fold: 'v' });
+
+/* ---- selection and menus ---- */
+const sSelect = phone(nav(tb('Select All'), gb('check', 'prom')) + lt('3 Selected') + crumb(PATH) + list(FILES, 11, { checks: [3, 4, 5] }) + fade + bar(gb('share'), grp(['tag', 'trash']), gb('extract', 'prom')));
+const archiveMenu = [['open', 'Open'], ['eye', 'Quick Look'], ['info', 'Get Info'], '-', ['extract', 'Extract Here'], ['ofolder', 'Extract to “raw-backup”'], ['extract', 'Extract…'], ['valid', 'Validate'], ['addarch', 'Add to Archive…'], '-', ['share', 'Share'], ['copy', 'Copy'], ['tag', 'Edit Tags'], ['pencil', 'Rename'], ['dup', 'Duplicate'], ['trash', 'Remove from Archive…', 'red']];
+const lifted = (f, top) => `<div style="position:absolute;z-index:6;left:14px;right:14px;top:${top}px;background:var(--card);border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.25)">${row(f)}</div>`;
+const sCtx = phone(photosS() + dim + lifted(FILES[2], 64) + menu(archiveMenu, 'left:14px;top:134px;width:270px'));
+const plainMenu = [['open', 'Open'], ['eye', 'Quick Look'], ['info', 'Get Info'], '-', ['compress', 'Compress'], ['gear', 'Compress Custom…'], ['addarch', 'Add to Archive…'], '-', ['star', 'Add to Favorites'], ['share', 'Share'], ['copy', 'Copy'], ['tag', 'Edit Tags'], ['pencil', 'Rename'], ['dup', 'Duplicate'], ['trash', 'Delete', 'red']];
+const cCtx = duoC(downC() + dim + menu(plainMenu, 'left:14px;top:14px;width:270px'), ...browseRailC());
+
+/* ---- Get Info, Edit Tags, New Folder, preview limit ---- */
+const kv = (k, v) => `<div class="kv"><span>${k}</span><span>${v}</span></div>`;
+const sInfo = phone(photosS() + sheetS({ head: shead(gb('x'), 'Info: IMG_2041.heic', ''), body:
+  `<div style="display:flex;flex-direction:column;align-items:center;padding:4px 0 14px">${ic('img', 76, COLORS.img)}<b style="font-size:18px">IMG_2041.heic</b><span style="font-size:13px;color:var(--l2)">HEIF image · 3.2 MB</span></div>
+  <div class="card"><h4>Information</h4>${kv('Kind', 'HEIF image')}${kv('Size', '3.2 MB')}${kv('Where', 'Trip-2026.7z › Photos')}${kv('Created', '12 Aug 2026, 18:42')}${kv('Modified', '12 Aug 2026, 18:42')}${kv('Last opened', 'Today, 9:38')}</div>${tags}` }));
+const tagk = (c, n) => `<i class="dot" style="background:${c};width:14px;height:14px;border-radius:7px"></i>${n}`;
+const SW = ['transparent', '#ff3b30', '#ff9f0a', '#ffcc00', '#34c759', '#007aff', '#af52de', '#8e8e93'];
+const sTags = phone(downS({ sel: 1 }) + sheetS({ inset: 1, h: 590, head: shead(tb('Cancel'), 'Edit Tags', tb('Apply', 1)), body:
+  form(fr(tagk(TAGS[0][0], 'Travel'), '', 'ck'), fr(tagk(TAGS[1][0], 'Portugal'), '', 'ck'), fr(tagk(TAGS[2][0], 'Receipts')), fr(tagk(TAGS[3][0], 'Urgent'))) +
+  fsec('New Tag') + form(`<div class="fr"><span style="color:var(--l2)">Tag name</span></div>`, `<div class="swatches">${SW.map((c, i) => `<i class="${i == 5 ? 'on' : ''}" style="background:${c};${i ? '' : 'box-shadow:inset 0 0 0 1.5px var(--l3)'}"></i>`).join('')}</div>`) +
+  hint('Changes apply to all selected items. Other tags are preserved.') + hint('This list shows the tags found in your files.') }));
+const cNewFolder = duoC(downC() + alert('New Folder', '', [['Cancel'], ['OK', 'prom']], { extra: field('untitled folder') }), ...browseRailC());
+const cPreview = duoC(`<div style="height:14px;flex:none"></div><div class="hero ph" style="height:300px">${ic('doc', 54, 'var(--l3)')}<b>Preview not loaded</b><p>This item is larger than the 512 MB preview limit set in Settings.</p>${cbtn('Load Preview')}</div><div class="ttl"><b>walk-through.mov</b><i>QuickTime movie · 1.8 GB · in Trip-2026.7z</i></div>${info}`, gb('back') + gb('more'), itemBarV);
+
+/* ---- empty states ---- */
+const cEmpty = duoC(lt('Scans', 'padding-top:20px') + crumb(['iCloud Drive', 'Projects', 'Scans']) + empty('ofolder', 'Folder Is Empty', 'Use New Folder, or copy items here from another folder or archive.'), ...browseRailC());
+const cNoRes = duoC(lt('Searching “xyz”', 'padding-top:20px') + seg + empty('search', 'No Results', 'No item name contains “xyz” in the folders Zforge is allowed to open.') + `<div style="position:absolute;left:14px;right:6px;bottom:14px;display:flex">${sfield('xyz')}</div>`, '', tabMin);
+const cGone = duoC(lt('SSD Felipe', 'padding-top:20px') + empty('drive', 'Not Connected', 'Connect this drive, then try again. Zforge can’t connect to or eject drives and servers; the Files app does that.', cbtn('Try Again', 1) + cbtn('Remove Location')), gb('back') + gb('more'), tabBarV());
+
+page(`<h2>Zforge for iPhone and iPhone Duo — page 2 of 4: browsing</h2>
+<p class="note">Continues <b>iphone-duo-mocks.html</b> with the same style and rules. Each screen is drawn once, on the device where it is easiest to read; the other devices follow the rules of page 1: <b>Duo closed</b> = the iPhone screen with its bars rotated onto the side strip, <b>Duo open</b> = one more level of hierarchy beside it. Screens drawn for the open Duo are the ones whose layout really changes. Interface text uses the app's existing English strings where one exists.</p>`, [
+  ['1 · First launch and locations', 'The app can only see its own folder until the person picks more in the system picker. Picked folders, drives and server shares stay in <b>Locations</b>, with access saved. Zforge never lists volumes on its own, and cannot mount, connect or eject.', [
+    figS(sFirst, `${NEW} <b>First launch.</b> The app opens on Browse, with its own folder and one explanation. Add Location is also the first button of the top bar from then on.`),
+    figS(sPicker, `${ADP} <b>Add Location…</b> opens the system picker (drawn only as an illustration). Drives and SMB shares that Files has connected appear there. It replaces the Mac's folder-access prompt and Add Remote….`),
+    figS(sRoot, `${ADP} <b>Browse root = the Mac sidebar.</b> Favorites, Locations, Tags. A location whose drive or server is gone stays in the list, dimmed. No Computer, Network, Shared or Eject.`),
+  ]],
+  ['2 · Recents and Tags', 'Recents cannot come from Spotlight on iOS, so it lists what was opened in Zforge. Tags stay: they are read from the files, so the tag list is built from the tags found in the allowed folders.', [
+    figS(sRecents, `${ADP} <b>Recents.</b> Items opened in Zforge, newest first, with where each one lives. Empty state: “No Recents”.`),
+    figS(sTag, `${REAL} <b>A tag.</b> Tapping a tag in Browse lists its items across every location. With no tag found yet, the section shows “No tags”.`),
+  ]],
+  ['3 · View modes', 'The four modes of the Mac. The view button shows the current mode and opens modes and sorting; More (•••) holds Select, New Folder and the actions on the current folder or archive.', [
+    figS(sIcons, `${REAL} <b>Icons.</b> Three columns, content thumbnails, two-line names. Pinch changes the icon size.`),
+    figS(sCols, `${ADP} <b>Columns, compact width.</b> One column per screen: the navigation stack is the column browser. Rows are denser than in List and have no second line.`),
+    figC(cList, `${REAL} <b>List with inline expansion</b> of folders and of ZIP and 7z archives, and the view menu (modes, then Sort By). The menu opens next to its button on the side strip.`),
+    figC(cMore, `${ADP} <b>More menu inside an archive.</b> Select, New Folder and Get Info, then the actions on the archive being browsed, then Show Hidden Files. At the Browse root it also holds Settings.`),
+    figO(oCols, `${REAL} <b>Columns on the open Duo.</b> Four columns, two on each side of the fold, so no row sits on it: where you came from on the left, the current folder and the preview on the right. The path bar returns at the bottom.`),
+    figS(sGallery, `${REAL} <b>Gallery.</b> Large preview, thumbnail band, Information. There is always a current item, so the bottom bar is the item toolbar. Page 1 shows it split by the fold.`),
+  ]],
+  ['4 · Search', 'Search matches file names, as on the Mac, within the allowed folders and inside the archive being browsed. Tapping Search turns the tab bar into the field, at the bottom.', [
+    figS(sSearch, `${REAL} <b>Results.</b> Title “Searching …”, scope bar (All Locations replaces This Mac), each result with its path. The current tab collapses beside the field.`),
+    figC(cNoRes, `${REAL} <b>No results, Duo closed.</b> A text field is too wide for the side strip, so it stays in a horizontal bar at the bottom of the content.`),
+    figO(oSearch, `${ADP} <b>Search on the open Duo.</b> The field sits at the top of the list pane, with the list's other controls; the selected result opens beside it.`),
+  ]],
+  ['5 · Selection and context menus', 'Touch and hold opens the context menu. Menus follow the iPad mocks: three groups (look, archive actions, file actions), destructive action last, unavailable items hidden.', [
+    figS(sSelect, `${NEW} <b>Selection mode</b> (More ▸ Select, or a two-finger drag). The title counts, Done is the prominent top-bar button, and the tab bar gives way to the selection toolbar: Share, Edit Tags + Remove, and the archive action (Extract Selected here).`),
+    figS(sCtx, `${REAL} <b>Menu of an archive inside an archive.</b> Extract Here, Extract to “Name”, Extract…, Validate, Add to Archive…; inside an archive, Delete becomes Remove from Archive….`),
+    figC(cCtx, `${REAL} <b>Menu of a folder or file on disk.</b> Compress, Compress Custom…, Add to Archive…. ${ADP} Add to Favorites replaces Add to Sidebar; Open With, Make Alias and Copy Pathname have no iOS equivalent.`),
+  ]],
+  ['6 · Get Info, Edit Tags, New Folder, preview limit', 'The Mac windows and sheets become sheets. On the Duo outer display the buttons of a sheet move to the side strip as symbols (see page 3).', [
+    figS(sInfo, `${ADP} <b>Get Info</b> as a sheet titled “Info: Name”, with the Mac's fields plus Kind, Size and Where. A folder shows “Calculating…” until its size is known.`),
+    figS(sTags, `${REAL} <b>Edit Tags.</b> Tag list with checkmarks, New Tag with the eight colours, Cancel and Apply. ${ADP} The list comes from tags found in files, not from the Files app's own list.`),
+    figC(cNewFolder, `${REAL} <b>New Folder</b> and Rename ask for the name in an alert with a field.`),
+    figC(cPreview, `${REAL} <b>Preview not loaded.</b> Items inside archives above the limit in Settings show their icon and Load Preview, as on the Mac.`),
+  ]],
+  ['7 · Empty states', 'One pattern: symbol, title, one sentence, and a button only when there is something to do.', [
+    figC(cEmpty, `${ADP} <b>Empty folder.</b>`),
+    figC(cGone, `${NEW} <b>Location not connected.</b> The saved access no longer resolves. Zforge can retry or forget the location, nothing else.`),
+  ]],
+]);
+</script>
+</body>
+</html>

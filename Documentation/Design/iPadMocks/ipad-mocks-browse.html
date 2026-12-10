@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zforge iPad mocks — browsing</title>
+<link rel="stylesheet" href="mock-kit.css">
+</head>
+<body>
+<div class="page">
+<h1>Zforge for iPad — browsing</h1>
+<p class="sub">Continues <a href="ipad-mocks.html">ipad-mocks.html</a>, with the same style and the same HIG rules. Nothing is implemented. Text marked <span class="bd nw">New</span> does not exist in the Mac's string catalog and must be written and translated.</p>
+<p class="nav3"><b>Pages:</b> <a href="ipad-mocks.html">1 · Overview</a> <span>2 · Browsing (this page)</span> <a href="ipad-mocks-operations.html">3 · Operations</a> <a href="ipad-mocks-system.html">4 · System, dark mode and coverage</a></p>
+
+<h2>7 · The four modes at regular width</h2>
+<p class="sub">List, Columns and Gallery are in mocks 2, 1 and 6 of the overview. Icons in landscape is still missing:</p>
+<div class="fit" id="b1"></div>
+<ul class="nt">
+<li><span class="bd ex">Exists on Mac</span>Grid with content thumbnails (the "Show previews in icon view" setting), name with extension and capsule selection. The contextual action in the toolbar shows "Extract All" because only one archive is selected.</li>
+<li><span class="bd ad">Adapted</span>No sorting outside List, as on the Mac: folders first, then by name.</li>
+</ul>
+
+<h2>8 · The four modes at compact width</h2>
+<p class="sub">Same interface as the iPhone: Back on the left, view mode + More on the right, large title, path, tab bar with search beside it. 360 pt windows.</p>
+<div class="fit" id="b2"></div>
+<ul class="nt">
+<li><span class="bd ad">Adapted</span><b>Columns</b> shows one column at a time, with denser rows and the path as a trail of the previous columns; when the window widens, the previous columns reappear.</li>
+<li><span class="bd ad">Adapted</span><b>Gallery</b> stacks the large preview, the thumbnail strip and Information, in the same order as the iPhone.</li>
+<li><span class="bd ad">Adapted</span><b>Browse</b> is the sidebar as the root of the stack: Favorites, Locations and Tags. The add-location button sits at the top, as in the sidebar.</li>
+<li><span class="bd nw">New</span><b>Selection</b> starts from More ▸ Select; the title becomes the count and the tab bar gives way to the action bar, with the archive action prominent.</li>
+</ul>
+
+<h2>9 · Search and results</h2>
+<div class="fit" id="b3"></div>
+<ul class="nt">
+<li><span class="bd ex">Exists on Mac</span>Virtual location "Searching “…”" with the results in the normal browser (four modes, sorting, preview, menus). Search by name, ignoring case and accents; inside an archive the search walks its listing. Limit of 1,000 results with the Mac's notice.</li>
+<li><span class="bd ad">Adapted</span>The "This Mac" scope becomes <b>"This iPad"</b> <span class="bd nw">New</span> and covers only the authorized locations. The second scope is the current folder, in quotes, as on the Mac.</li>
+<li><span class="bd ex">Exists on Mac</span>The path bar shows where the selected result is.</li>
+</ul>
+<div class="fit" id="b3c"></div>
+<ul class="nt">
+<li><span class="bd ad">Adapted</span>At compact width the search button beside the tab bar becomes the field, at the bottom, as on the iPhone. "No Results" is the standard system screen.</li>
+</ul>
+
+<h2>10 · Recents</h2>
+<div class="fit" id="b4"></div>
+<ul class="nt">
+<li><span class="bd ad">Adapted</span>On the Mac, Recents comes from Spotlight (files used in the last 30 days in the home folder). On iPad the app has no such query: the list becomes <b>what was opened in Zforge</b>, newest first, files only, up to 250. It is still the start screen.</li>
+</ul>
+
+<h2>11 · Tags</h2>
+<div class="fit" id="b5"></div>
+<ul class="nt">
+<li><span class="bd ad">Adapted</span><b>Tag list built from the files.</b> iPadOS does not allow reading the Files app's tag list, so the sidebar shows the tags found in the authorized locations. A tag that is not on any visible file does not appear.</li>
+<li><span class="bd ex">Exists on Mac</span>Tapping a tag lists every file and folder that has it, from any location; the path bar shows where the selected item is.</li>
+<li>Reading tags works in the simulator. Writing ("Edit Tags", mock 15) still depends on validation on a device.</li>
+</ul>
+
+<h2>12 · First launch and "Add Location…"</h2>
+<div class="fit" id="b6"></div>
+<ul class="nt">
+<li><span class="bd nw">New</span>On first launch only "On My iPad" exists (the app's own folder). The screen explains why and offers "Add Location…", the same command as the button at the top of the sidebar. No tour, no welcome screens.</li>
+</ul>
+<div class="fit" id="b7"></div>
+<ul class="nt">
+<li><span class="bd ad">Adapted</span><b>System folder picker</b> (illustrative; iPadOS draws it). It replaces the Mac's "Allow Zforge to Access This Folder" panel. Access is saved and the location goes into Locations.</li>
+<li><span class="bd ad">Adapted</span><b>Volumes.</b> USB drives, SSDs and SMB servers appear here when the Files app has already connected them. Zforge does not discover volumes, mount, connect to servers or eject: that is why there is no "Remote", "Network" or eject button.</li>
+</ul>
+
+<h2>13 · Sidebar over the content in portrait</h2>
+<div class="fit pt" id="b9"></div>
+<ul class="nt">
+<li><span class="bd ad">Adapted</span>In portrait the sidebar opens over the content, from the button or by swiping from the left edge, and closes when a destination is chosen or on a tap outside it. Same content and same order as in landscape. List drops the date column before squeezing the name.</li>
+</ul>
+
+<h2>14 · Context menus</h2>
+<p class="sub">Touch and hold or secondary click. Always up to three groups, with icons, and the destructive action last. The menu of an archive is in mock 2.</p>
+<div class="fit" id="b11"></div>
+<ul class="nt">
+<li><span class="bd ad">Adapted</span>"Open With", "Make Alias", "Copy Pathname", "Slideshow" and "Delete Immediately…" are dropped. "Open in New Tab" becomes "Open in New Window".</li>
+<li><span class="bd ex">Exists on Mac</span>Inside an archive there is no Rename, Duplicate or tags; "Remove from Archive…" only appears when the archive can be updated (ZIP and 7z).</li>
+<li><span class="bd nw">New</span>"Select" and "Zforge Settings" go into the More menu, because the menu bar cannot be relied on on iPad.</li>
+</ul>
+
+<h2>15 · Get Info and Edit Tags</h2>
+<p class="sub">Sheets: centered at regular width, rising from the bottom at compact width.</p>
+<div class="fit" id="b10"></div>
+<ul class="nt">
+<li><span class="bd ad">Adapted</span><b>Get Info</b> was a separate 360 × 470 window on the Mac; it becomes a sheet with the same content and nothing more: icon, name, "kind · size", Created, Modified, Last opened (single item only) and Tags.</li>
+<li><span class="bd ex">Exists on Mac</span><b>Edit Tags</b> is already a sheet on the Mac: the same list with a checkmark (all items) or a dash (some), "New Tag" with a name and eight colors, Cancel and Apply.</li>
+</ul>
+
+<h2>16 · Empty and waiting states</h2>
+<div class="fit" id="b12"></div>
+<ul class="nt">
+<li><span class="bd nw">New</span>The Mac has no text for an empty folder, an empty archive or empty Recents (the window stays blank). On iPad an empty background looks like a defect, so all three get the standard content-unavailable screen.</li>
+<li><span class="bd ex">Exists on Mac</span>The others use the current strings. "Folder Access Required" also covers a disconnected volume: the location stays in the sidebar, dimmed.</li>
+</ul>
+</div>
+
+<script src="mock-kit.js"></script>
+<script>
+const un=(rows)=>rows.map(r=>[r[0],r[1],0,r[3]]);
+
+/* ---- b1: Icons, regular ---- */
+const ICL=un(IC); ICL[3][2]=1;
+const b1=app({side:'sh',title:'Studio Handoff',mode:'grid',body:iconGrid(ICL,6,{h:104,s:80,im:112,style:'gap:14px 8px'}),path:PATH,over:touch(770,196)});
+
+/* ---- b2: four modes, compact ---- */
+const CW=360,CH=700,PC=['Studio Handoff','Brand Kit.7z','Wallpapers.zip'];
+const WP=[['Mobile','folder','Folder'],['Aurora.png','img','PNG image · 2.4 MB'],['Credits.txt','doc','Plain text · 1 KB'],['Dunes.png','img','PNG image · 3.0 MB'],['Ember.png','img','PNG image · 2.1 MB'],['Meadow.png','img','PNG image · 1.8 MB'],['Tide.png','img','PNG image · 2.6 MB']];
+const WPI=[['Mobile','folder'],['Aurora.png','img',0,'aurora'],['Credits.txt','doc'],['Dunes.png','img',0,'dunes'],['Ember.png','img',0,'ember'],['Meadow.png','img',0,'meadow'],['Tide.png','img',0,'tide']];
+const cIcons=cwin({w:CW,h:CH,title:'Wallpapers.zip',crumb:PC,mode:'grid',body:iconGrid(WPI,3,{h:74,s:58,im:86,style:'gap:12px 4px;padding:6px 12px'})});
+const cList=cwin({w:CW,h:CH,title:'Wallpapers.zip',crumb:PC,mode:'list',body:cl(WP)});
+const cCols=cwin({w:CW,h:CH,title:'Wallpapers.zip',crumb:PC,mode:'cols',body:`<div style="padding:0 10px">${C3.map(x=>crow([x[0],x[1]])).join('')}</div>`});
+const cGal=cwin({w:CW,h:CH,title:'Wallpapers.zip',crumb:PC,mode:'gal',body:`<div class="ihero" style="height:186px;background:${G.aurora}"></div>
+ <div class="strip" style="padding:0 0 12px;gap:8px">${STRIP.map(s=>G[s[0]]?`<div class="${s[1]||''}" style="background:${G[s[0]]};width:40px;height:40px"></div>`:`<div style="width:40px;height:40px">${fi(s[0],30)}</div>`).join('')}</div>
+ <div class="ittl"><b>Aurora.png</b><span class="g">PNG image · 2.4 MB</span></div>
+ <div class="icard"><h4>Information</h4><div class="kv"><span>Created</span><span>—</span></div><div class="kv"><span>Modified</span><span>Nov 18, 2026</span></div><div class="kv"><span>Last opened</span><span>—</span></div></div>`});
+const N={nav:1};
+const cRoot=cwin({w:CW,h:CH,root:1,title:'Browse',right:capg(['foldplus','more']),body:`<div class="csec">Favorites</div>${cl([['Downloads','','',0,{ic:'down',nav:1}],['Documents','','',0,{ic:'doc',nav:1}],['Studio Handoff','','',0,{ic:'fold',nav:1}]]).replaceAll('class="cr"','class="cr" style="height:48px"')}
+ <div class="csec">Locations</div>${cl([['On My iPad','','',0,{ic:'ipad',nav:1}],['iCloud Drive','','',0,{ic:'cloud',nav:1}],['SSD Felipe','','',0,{ic:'drive',nav:1}],['Projects','','',0,{ic:'server',nav:1}]]).replaceAll('class="cr"','class="cr" style="height:48px"')}
+ <div class="csec">Tags</div>${cl(TAGS.map(t=>[t[1],'','',0,{dot:t[0],nav:1}])).replaceAll('class="cr"','class="cr" style="height:48px"')}`});
+const selRow=(x,on)=>`<div class="cr"><span class="ck${on?' on':''}" style="position:static;border-color:${on?'var(--ac)':'var(--l3)'};background:${on?'var(--ac)':'transparent'};box-shadow:none">${on?I('check',14):''}</span>${fi(x[1],30)}<div class="n"><div>${x[0]}</div><div class="g" style="font-size:12.5px">${x[2]}</div></div></div>`;
+const cSel=cwin({w:CW,h:CH,title:'3 Selected',crumb:PC,right:`<div class="cap txt pri">Done</div>`,body:`<div class="cl">${WP.map((x,i)=>selRow(x,[1,3,4].includes(i))).join('')}</div>`,bar:'item'});
+const b2=board([['Icons',cIcons],['List',cList],['Columns',cCols],['Gallery',cGal],['Browse (stack root)',cRoot],['Selection',cSel]],{w:1264,wall:1});
+
+/* ---- b3: search ---- */
+const SR=[['Brand Kit.7z','zip','Nov 18, 2026','48.2 MB',ARC],
+ ['Brand Guidelines.pdf','doc','Nov 14, 2026','3.1 MB','PDF document',0,null,'sel'],
+ ['Brand Assets','folder','Nov 9, 2026','—','Folder'],
+ ['brand-colors.json','doc','Nov 14, 2026','2 KB','JSON'],
+ ['Rebrand Notes.md','doc','Nov 20, 2026','6 KB','Markdown']];
+const scope=`<div class="scope"><span>Search:</span><div class="seg"><span>This iPad</span><span class="on">“Studio Handoff”</span></div></div>`;
+const b3=app({h:560,side:'sh',title:'Searching “brand”',query:'brand',mode:'list',scope,body:listView(SR),
+ path:[...PATH,['Brand Kit.7z','zip'],['Brand Guidelines.pdf','doc']]});
+const searchBar=(q)=>`<div class="fade"></div><div class="bb" style="gap:10px"><div class="csf">${I('search',19,GR)}<span class="sp">${q}</span></div><div class="rnd" style="width:48px;height:48px">${I('x',20)}</div></div>`;
+const cScope=`<div style="padding:0 18px 10px"><div class="seg" style="display:inline-flex;font-size:13.5px"><span>This iPad</span><span class="on">“Studio Handoff”</span></div></div>`;
+const cS1=cwin({w:CW,h:560,root:1,right:'',title:'Searching “brand”',body:cScope+cl([['Brand Kit.7z','zip','Studio Handoff'],['Brand Guidelines.pdf','doc','Studio Handoff › Brand Kit.7z'],['Brand Assets','folder','Studio Handoff › Launch'],['brand-colors.json','doc','Studio Handoff › Website']]),bar:searchBar('brand')});
+const cS2=cwin({w:CW,h:560,root:1,right:'',title:'Searching “brnd”',body:cScope+ph('search','No Results for “brnd”','Check the spelling or try a new search.'),bar:searchBar('brnd')});
+const b3c=board([['Results',cS1],['No results (system screen)',cS2]],{w:850,wall:1});
+
+/* ---- b4: recents ---- */
+const RC=[['Brand Kit.7z','zip','Today, 9:38 AM','48.2 MB',ARC,0,null,'sel'],
+ ['Aurora.png','img','Today, 9:12 AM','2.4 MB','PNG image'],
+ ['Project Brief.pdf','doc','Yesterday, 6:04 PM','820 KB','PDF document'],
+ ['Photos 2026.7z.001','zip','Yesterday, 5:51 PM','100 MB',SPL],
+ ['Legacy Assets.rar','zip','Dec 5, 2026','212 MB',ARC],
+ ['Handoff Notes.md','doc','Dec 3, 2026','6 KB','Markdown'],
+ ['Backup.tar.gz','zip','Nov 28, 2026','1.2 GB',ARC]];
+const b4=app({h:600,side:'rec',noback:1,title:'Recents',mode:'list',field:1,body:listView(RC,0,{dh:'Date Last Opened',sortDate:1}),path:[...PATH,['Brand Kit.7z','zip']]});
+
+/* ---- b5: tags ---- */
+const TG=[['Contract 2026.pdf','doc'],['Aurora.png','img',1,'aurora'],['Brand Kit.7z','zip'],['Final Delivery','folder'],['Budget.xlsx','doc'],['Dunes.png','img',0,'dunes']];
+const b5=app({h:600,side:'Client',noback:1,title:`<span style="margin-right:4px">${dot('red')}</span>Client`,mode:'grid',insp:1,
+ body:iconGrid(TG,3,{h:104,s:80,im:112,style:'gap:14px 8px'})+inspector({h:150,tags:[['red','Client'],['green','Final']]}),
+ path:[...PATH,['Brand Kit.7z','zip'],['Wallpapers.zip','zip'],['Aurora.png','img']]});
+
+/* ---- b6: first run ---- */
+const b6=app({h:600,side:'rec',sb:{first:1},noback:1,title:'Recents',mode:'list',
+ body:ph('foldplus','Add a Location','Zforge can only see its own folder and the locations you choose, such as iCloud Drive or an external drive. Access is remembered securely.','Add Location…'),
+ over:touch(824,392)});
+
+/* ---- b7: system folder picker ---- */
+const pk=`<div class="fs" style="width:780px;height:560px"><div class="pk">
+ <div class="sb" style="border-right:1px solid var(--sep)"><div class="sbh"><b style="font-size:20px;padding-left:10px">Browse</b></div>
+ <div class="sh" style="padding-top:4px">Locations</div>${si('cloud','iCloud Drive')}${si('ipad','On My iPad')}${si('drive','SSD Felipe',1)}${si('server','studio.local')}
+ <div class="sh">Favorites</div>${si('down','Downloads')}
+ <div class="sh">Tags</div>${tg('red','Red')}${tg('orange','Orange')}</div>
+ <div style="flex:1;display:flex;flex-direction:column;min-width:0;background:var(--bg)">
+ <div class="tb"><div class="cap"><div class="b dim">${I('chl')}</div></div><div class="tt">SSD Felipe</div><div class="sp"></div><div class="cap txt">Cancel</div><div class="cap txt pri">Open</div></div>
+ ${iconGrid([['Backups','folder'],['Clients','folder'],['Photos 2026','folder'],['Projects','folder'],['Videos','folder']],4,{h:92,s:74,style:'gap:10px 6px;padding:8px 16px'})}
+ <div class="pb" style="justify-content:center;border:0">iPadOS folder picker (illustrative)</div></div></div></div>`;
+const b7=app({h:660,side:'rec',sb:{first:1},noback:1,title:'Recents',mode:'list',body:ph('foldplus','Add a Location','','Add Location…'),over:over(pk)+touch(934,62)});
+
+/* ---- b9: portrait, sidebar over the content ---- */
+const b9=app({w:834,h:1100,side:false,title:'Studio Handoff',stage:'compact',mode:'list',body:listView(plain(LR),1),path:PATH,
+ inapp:`<div class="dimr" style="z-index:3;background:rgba(0,0,0,.14)"></div>${sidebar('sh',{ov:1})}`,over:touch(236,520)});
+
+/* ---- b11: context menus ---- */
+const M=(items,w=300)=>menu(items,`width:${w}px`,1);
+const ZIPA=[['Compress','cmp'],['Compress Custom…','zip'],['Add to Archive…','add']];
+const EDIT=[['Share','share'],['Copy','copy'],['Edit Tags','tag'],['Rename','pencil'],['Duplicate','dup'],['Delete','trash','red']];
+const b11=board([
+ ['File',M([['Open','open'],['Quick Look','eye'],['Get Info','info'],'-',...ZIPA,'-',...EDIT])],
+ ['Folder',M([['Open','open'],['Open in New Window','newwin'],['Get Info','info'],'-',...ZIPA,'-',['Add to Sidebar','sidebar'],...EDIT])],
+ ['Multiple items',M([['Quick Look','eye'],['Get Info','info'],'-',...ZIPA,'-',['Share','share'],['Copy','copy'],['Edit Tags','tag'],['Duplicate','dup'],['Delete','trash','red']])],
+ ['Item inside an archive',M([['Open','open'],['Quick Look','eye'],['Get Info','info'],'-',['Share','share'],['Copy','copy'],'-',['Remove from Archive…','trash','red']])],
+ ['Empty area of a folder',M([['New Folder','foldplus'],['Paste','copy'],'-',['Get Info','info']])],
+ ['Favorite or location in the sidebar',M([['Open in New Window','newwin'],['Show in Enclosing Folder','fold'],['Get Info','info'],'-',['Remove from Sidebar','minus','red']])],
+ ['Tag and Recents','<div class="g" style="width:300px;text-align:center;padding:20px 0">No menu, as on the Mac.</div>'],
+ ['More (•••), with an archive selected',M([['Select','sel'],['New Folder','foldplus'],'-',['Open','open'],['Quick Look','eye'],['Get Info','info'],['Validate','shield'],['Add to Archive…','add'],['Rename','pencil'],['Duplicate','dup'],'-',['Show Hidden Files','eye'],['Zforge Settings','gear']],330)],
+],{w:1390});
+
+/* ---- b10: Get Info and Edit Tags ---- */
+const xBtn=`<div class="cap"><div class="b">${I('x')}</div></div>`;
+const ih=(icon,t,s)=>`<div style="display:flex;flex-direction:column;align-items:center;gap:4px;padding:4px 20px 18px;text-align:center">${icon}<b style="font-size:19px;margin-top:6px">${t}</b><span class="g">${s}</span></div>`;
+const info1=fsheet({w:380,head:`<div class="shd"><span></span><b></b>${xBtn}</div>`,body:ih(fi('zip',72),'Brand Kit.7z',ARC+' · 48.2 MB')+
+ fgh('Information')+fg(fr('Created','Nov 12, 2026, 10:02 AM'),fr('Modified','Nov 18, 2026, 4:40 PM'),fr('Last opened','Today, 9:38 AM'))+
+ fgh('Tags')+`<div class="fg" style="padding:8px 12px 12px">${chip('red','Client')}${chip('green','Final')}</div>`});
+const stack3=`<div style="position:relative;width:110px;height:76px"><div style="position:absolute;left:0;top:4px;transform:rotate(-8deg)">${fi('doc',64)}</div><div style="position:absolute;left:44px;top:4px;transform:rotate(8deg)">${fi('doc',64)}</div><div style="position:absolute;left:20px;top:0">${fi('folder',72)}</div></div>`;
+const infoN=fsheet({w:380,head:`<div class="shd"><span></span><b></b>${xBtn}</div>`,body:ih(stack3,'3 items','2 documents · 1 folder · 51.3 MB')+
+ fgh('Information')+fg(fr('Created','Nov 9 – 14, 2026'),fr('Modified','Nov 14 – 18, 2026'))+
+ fgh('Tags')+`<div class="fg" style="padding:12px 14px"><span class="g">No tags</span></div>`});
+const trow=(c,l,st)=>`<div class="fr"><span>${dot(c)}${l}</span><span class="v">${st=='all'?I('check',18,AC):st=='some'?I('minus',18,AC):''}</span></div>`;
+const tagsS=fsheet({w:460,l:'Cancel',t:'Edit Tags',r:'Apply',body:fc('Changes apply to all selected items. Other tags are preserved.').replace('margin-top:-8px','')+
+ `<div style="height:10px"></div>`+fg(trow('red','Client','all'),trow('orange','Review','some'),trow('green','Final',''),trow('','Draft',''))+
+ fgh('New Tag')+`<div class="fg">${fr('<span style="color:var(--l3)">Tag name</span>','')}<div class="sw8"><i class="on" style="border:1.5px solid var(--l3)"></i>${['red','orange','yellow','green','blue','purple','gray'].map(c=>`<i style="background:${TAGC[c]}"></i>`).join('')}<span class="sp"></span><div class="cap txt dis" style="height:32px">Add</div></div></div>`});
+const b10=board([['Get Info · one item',info1],['Get Info · multiple items',infoN],['Edit Tags',tagsS]],{w:1330});
+
+/* ---- b12: empty and waiting states ---- */
+const E=(html)=>pane(400,280,html);
+const b12=board([
+ ['Empty folder · New',E(ph('fold','Folder Is Empty','Drag items here, or create a folder with More ▸ New Folder.'))],
+ ['Empty archive · New',E(ph('zip','Archive Is Empty','Drag items here to add them.'))],
+ ['Empty Recents · New',E(ph('clock','No Recents','Files you open in Zforge appear here.'))],
+ ['Search with no results · system',E(ph('search','No Results for “brnd”','Check the spelling or try a new search.'))],
+ ['Location without access or disconnected',E(ph('foldq','Folder Access Required','Zforge needs your permission to browse this location. Access is remembered securely for future windows.','Choose Folder…'))],
+ ['Loading',E(`<div class="ph"><div class="glass stc" style="display:flex;align-items:center;gap:12px;font-weight:500">${spin(20)}Loading…</div></div>`)],
+ ['Preview over the limit',E(ph('eye','Preview not loaded','This item is larger than the 50 MB preview limit set in Settings.','Load Preview'))],
+ ['Preview of an encrypted item',E(ph('lock','Preview not loaded','The contents of this item are encrypted. Load Preview asks for the password.','Load Preview'))],
+ ['Archive search (Siri and Spotlight)',E(ph('search','No Archives Found','No archive directly inside your allowed folders has a name containing “brnd”.'))],
+],{w:1330});
+
+mount({b1,b2,b3,b3c,b4,b5,b6,b7,b9,b10,b11,b12});
+</script>
+</body>
+</html>

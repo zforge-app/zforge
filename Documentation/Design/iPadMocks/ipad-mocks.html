@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zforge iPad mocks</title>
+<link rel="stylesheet" href="mock-kit.css">
+</head>
+<body>
+<div class="page">
+<h1>Zforge for iPad — mocks</h1>
+<p class="sub">Visual exploration, nothing implemented. 11" iPad (1210 × 834 pt) on iPadOS 27. The numbered orange circles refer to the notes below each mock. Sample files are fictitious.</p>
+<p class="nav3"><b>Pages:</b> <span>1 · Overview (this page)</span> <a href="ipad-mocks-browse.html">2 · Browsing</a> <a href="ipad-mocks-operations.html">3 · Operations</a> <a href="ipad-mocks-system.html">4 · System, dark mode and coverage</a></p>
+<p><span class="bd ex">Exists on Mac</span> same function as the current app · <span class="bd ad">Adapted</span> same function, different form · <span class="bd nw">New</span> does not exist today · <span class="bd no">No equivalent</span> left out on iPad</p>
+
+<h2>1 · Landscape, full screen, touch — Columns</h2>
+<p class="sub">The Mac window translated almost 1:1: sidebar, toolbar in capsules, columns, preview and path bar.</p>
+<div class="fit" id="m1"></div>
+<ol class="lg">
+<li><b>1</b><span><span class="bd ad">Adapted</span><b>Locations are authorized folders.</b> On iPad the app sees only its own folder ("On My iPad › Zforge") and whatever the person picks in the system picker. The button at the top of the sidebar opens that picker once and keeps the access; iCloud Drive, an external SSD and third-party providers are added this way. No Computer level, Network or eject. Every icon uses the accent color, as the HIG asks for sidebars.</span></li>
+<li><b>2</b><span><span class="bd ad">Adapted</span><b>Toolbar laid out as in the HIG.</b> Navigation and title on the left; in the center, the four modes and the common actions (contextual archive action, Share, Tags), which the system collapses on its own when space runs out; on the right, inspector, More and search. 44 pt targets. On the Mac, "More" sits inside the action group and there is no inspector button.</span></li>
+<li><b>3</b><span><span class="bd ex">Exists on Mac</span><b>An archive is a folder.</b> A ZIP inside a 7z opens as one more column, without extracting first.</span></li>
+<li><b>4</b><span><span class="bd ad">Adapted</span><b>Preview as an inspector,</b> with its own button in the toolbar (on the Mac there is only the ⇧⌘P command; on iPad the menu bar is usually hidden, so everything has to be in the interface). Same content as on the Mac; at compact width it becomes the item screen (mock 5).</span></li>
+<li><b>5</b><span><span class="bd ex">Exists on Mac</span><b>Path bar at the bottom,</b> with archives as components. Tapping a component navigates to it.</span></li>
+</ol>
+
+<h2>2 · Landscape with keyboard and trackpad — List</h2>
+<p class="sub">With a pointer, the app behaves as on the Mac: click selects, ⌘/⇧-click extends, secondary click opens the context menu, no edit mode.</p>
+<div class="fit" id="m2"></div>
+<ol class="lg">
+<li><b>1</b><span><span class="bd ex">Exists on Mac</span><b>List with columns and inline expansion</b> of folders and ZIP/7z. Headers sort; the same optional columns as on the Mac are in the header menu.</span></li>
+<li><b>2</b><span><span class="bd ad">Adapted</span><b>Context menu in three groups,</b> with icons and the destructive action last, as the HIG recommends; the order differs from the Mac's. Items with no equivalent (Open With, Make Alias) are dropped, and so is the row of colored tags, which becomes "Edit Tags". Unavailable items are hidden, not dimmed. "Move to Trash" becomes "Delete", with no alert because Undo is available; removing from inside an archive keeps the confirmation. A long press opens the same menu.</span></li>
+<li><b>3</b><span><span class="bd ex">Exists on Mac</span><b>Split archives</b> appear volume by volume, with the kind "Split archive". Opening, extracting or validating any volume acts on the whole set.</span></li>
+</ol>
+<p class="sub" style="margin-top:22px">Detail: the iPadOS menu bar with the Mac's menus and shortcuts.</p>
+<div class="fit" id="m2b"></div>
+<ol class="lg">
+<li><b>4</b><span><span class="bd ad">Adapted</span><b>Menu bar.</b> File, Edit, View, Go, Window and Help, in HIG order, reuse the current commands and shortcuts (⌘1–⌘4, ⇧⌘P, ⌘F, ⇧⌘N, ⌘I, Space for Quick Look). Back and Forward are in Go, not in View. Unavailable items are dimmed, never hidden. "Settings…" in the app menu opens Zforge's page in the system Settings; the in-app settings get a separate item right below it. Everything in the menu also exists in the interface.</span></li>
+</ol>
+
+<h2>3 · Portrait, touch — Icons with multiple selection</h2>
+<p class="sub">In portrait the sidebar starts collapsed and opens over the content, from the button or by swiping from the edge; the toolbar compacts in stages, like the Mac's stages.</p>
+<div class="fit pt" id="m3"></div>
+<ol class="lg">
+<li><b>1</b><span><span class="bd nw">New</span><b>Selection mode for touch.</b> You enter it from More ▸ Select or by dragging two fingers across the items. The checkmarks appear, the title becomes the count and "Done" (the toolbar's only prominent action) ends it. The actions stay in the same toolbar group, so there is no second bar to learn.</span></li>
+<li><b>2</b><span><span class="bd ex">Exists on Mac</span><b>Contextual action.</b> Only archives selected: the button is "Extract All". Mixed selection: "Compress Selected". Inside an archive: "Extract Selected".</span></li>
+<li><b>3</b><span><span class="bd ex">Exists on Mac</span><b>Compact mode picker</b> (current icon + arrows) when the four segments do not fit. It is the second stage of the Mac toolbar.</span></li>
+<li><b>4</b><span><span class="bd ad">Adapted</span><b>Pinch to zoom</b> instead of ⌘+/⌘− (same 70–160% steps); with a keyboard the shortcuts still work.</span></li>
+</ol>
+
+<h2>4 · Resizable windows and dragging between apps</h2>
+<p class="sub">iPadOS 26+ windowing mode: Zforge next to the Files app. The layout depends on the window width, never on the orientation or the device.</p>
+<div class="fit" id="m4"></div>
+<ol class="lg">
+<li><b>1</b><span><span class="bd ad">Adapted</span><b>Window controls</b> sit at the leading edge of the toolbar; the app's buttons move in to make room for them, instead of adding an extra strip at the top.</span></li>
+<li><b>2</b><span><span class="bd ex">Exists on Mac</span><b>Toolbar stages.</b> Narrower window: compact picker, the archive action visible and the rest (Share, Tags, inspector) in the "•••" menu. The sidebar collapses automatically and comes back when there is room.</span></li>
+<li><b>3</b><span><span class="bd ex">Exists on Mac</span><b>Dragging out extracts a copy.</b> Only the dragged items are extracted. Between apps iPadOS always copies; you can add more items to the drag with another finger.</span></li>
+<li><b>4</b><span><span class="bd ad">Adapted</span><b>Multiple windows instead of tabs.</b> "Open in New Window" replaces "Open in New Tab"; each window has its own title (the current folder or archive).</span></li>
+</ol>
+
+<h2>5 · Compact width — a third of the screen or Slide Over</h2>
+<p class="sub">Three windows side by side (≈ 380 pt each). Navigation becomes a stack, the inspector becomes the item screen and forms become sheets. It is the same interface as the iPhone mocks.</p>
+<div class="fit" id="m5"></div>
+<ol class="lg">
+<li><b>1</b><span><span class="bd ad">Adapted</span><b>Same interface as the iPhone.</b> Navigation stack with a large title and the path right below it; the sidebar becomes the tab bar (Recents, Browse) with search beside it. At the top, Back and the view mode + More group. No function disappears: Columns shows one column at a time, which is the stack itself, and shows several again when the window gets wider.</span></li>
+<li><b>2</b><span><span class="bd ex">Exists on Mac</span><b>Progress in the window itself,</b> with the Mac's text, bar and Cancel. <span class="bd nw">New</span> If the app goes to the background, the operation continues as a system continued-processing task with a Live Activity (iPadOS 26+), where it can be cancelled.</span></li>
+<li><b>3</b><span><span class="bd ad">Adapted</span><b>Item screen</b> instead of the preview pane: tapping a file pushes the preview, Information and Tags. The bottom bar holds Share, Tags + Information and the archive action as the only prominent action, as on iPhone.</span></li>
+<li><b>4</b><span><span class="bd ex">Exists on Mac</span><b>Compress Custom</b> with the Mac's options and names; only the rows the format accepts appear (the drawing shows the top of the sheet; the full version is in "Operations"). It is a sheet: Cancel on the left, Save on the right, and at regular width it is centered. The password for an encrypted archive uses the same pattern ("Encrypted Archive", Cancel / Unlock).</span></li>
+</ol>
+
+<h2>6 · Gallery with Apple Pencil</h2>
+<p class="sub">Zforge is not a drawing app: the Pencil works as a precise finger, with no features of its own.</p>
+<div class="fit" id="m6"></div>
+<ol class="lg">
+<li><b>1</b><span><span class="bd ex">Exists on Mac</span><b>Gallery:</b> large featured image, thumbnail strip and inspector on the right. The sample folder is an ordinary folder; inside archives the strip uses static icons, as on the Mac.</span></li>
+<li><b>2</b><span><span class="bd nw">New</span><b>Hover only previews.</b> Pencil or pointer over a thumbnail highlights it; nothing is triggered without a tap. No tooltip, which the HIG does not provide for on iPadOS.</span></li>
+<li><b>3</b><span><span class="bd ex">Exists on Mac</span><b>Search field at rest</b> when there is room. <span class="bd nw">New</span> Handwriting (Scribble) works for free in search, Rename and "Save As"; password fields do not accept it, by system rule.</span></li>
+</ol>
+
+<h2>From Mac to iPad</h2>
+<table>
+<tr><th>On the Mac today</th><th>On iPad</th><th></th></tr>
+<tr><td>Sidebar: Recents, Favorites, Locations, Shared, Tags</td><td>Recents (items opened in Zforge), Favorites, authorized Locations, Tags</td><td><span class="bd ad">Adapted</span></td></tr>
+<tr><td>Four modes, sorting, zoom, hidden files</td><td>The same; at compact width, Columns shows one column at a time</td><td><span class="bd ex">Exists</span></td></tr>
+<tr><td>Opening, browsing and editing archives; nested archives; split archives</td><td>The same, with the same confirmations ("Modify Archive?")</td><td><span class="bd ex">Exists</span></td></tr>
+<tr><td>Extract Here / to "Name" / Extract…, Validate, Compress, Compress Custom…, profiles</td><td>The same; "Extract…" uses the system folder picker</td><td><span class="bd ex">Exists</span></td></tr>
+<tr><td>Preview pane, Get Info in its own window</td><td>Inspector (column or sheet); Get Info as a sheet</td><td><span class="bd ad">Adapted</span></td></tr>
+<tr><td>Window tabs, new windows</td><td>Multiple iPadOS windows; no tabs</td><td><span class="bd ad">Adapted</span></td></tr>
+<tr><td>Menu bar and shortcuts</td><td>iPadOS menu bar with the same commands</td><td><span class="bd ad">Adapted</span></td></tr>
+<tr><td>Zforge submenu in Finder</td><td>"Zforge" action in the Files app's Share menu, with the same items as the submenu, and Zforge as an app for opening archives</td><td><span class="bd nw">New</span></td></tr>
+<tr><td>Shortcuts (4 App Intents actions)</td><td>The same actions</td><td><span class="bd ex">Exists</span></td></tr>
+<tr><td>Settings in a two-column window</td><td>In-app settings sheet with the same panes, except Finder and MCP, opened from its own item; "Settings…" in the app menu leads to the system Settings</td><td><span class="bd ad">Adapted</span></td></tr>
+<tr><td>MCP server, Computer level, Network/Remote, Eject, Open With, Make Alias, Go to Folder</td><td>—</td><td><span class="bd no">No equivalent</span></td></tr>
+</table>
+</div>
+
+<script src="mock-kit.js"></script>
+<script>
+/* ---- M1 ---- */
+const m1=app({side:'sh',title:'Wallpapers.zip',mode:'cols',insp:1,
+ body:column(C1)+column(C2)+column(C3)+inspector({fl:1}),path:[...PATH,['Brand Kit.7z','zip'],['Wallpapers.zip','zip']],
+ over:touch(790,120)+pin(1,228,78)+pin(2,850,70)+pin(3,640,300)+pin(4,1150,118)+pin(5,800,776)});
+
+/* ---- M2 ---- */
+const ctx=menu([['Open','open'],['Quick Look','eye'],['Get Info','info'],'-',
+ ['Extract Here','down'],['Extract to "Brand Kit"','fold','hv'],['Extract…','ext'],['Validate','shield'],['Add to Archive…','add'],'-',
+ ['Share','share'],['Copy','copy'],['Edit Tags','tag'],['Rename','pencil'],['Duplicate','dup'],['Delete','trash','red']],'left:520px;top:176px;width:330px');
+const m2=app({side:'sh',title:'Studio Handoff',mode:'list',field:1,body:listView(LR),path:PATH,
+ over:ctx+ptr(742,366)+pin(1,1168,92)+pin(2,864,200)+pin(3,440,572)});
+
+const vm=menu([['Icons','-','','⌘1'],['List','check','','⌘2'],['Columns','-','hv','⌘3'],['Gallery','-','','⌘4'],'-',
+ ['Hide Sidebar','-','','⌃⌘S'],['Show Preview','-','','⇧⌘P'],['Show Hidden Files','-','','⇧⌘.'],'-',
+ ['Zoom In','-','','⌘+'],['Zoom Out','-','','⌘−'],['Actual Size','-','','⌘0']],'left:300px;top:28px;width:310px');
+const m2b=app({h:470,st:{menu:'View'},side:'sh',title:'Studio Handoff',mode:'list',field:1,body:listView(plain(LR)),
+ over:vm+ptr(520,132)+pin(4,632,40)});
+
+/* ---- M3 portrait ---- */
+const m3=app({w:834,h:1210,side:false,title:'3 items',stage:'compact',mode:'grid',done:1,body:iconGrid(IC,4,{check:1}),path:PATH,
+ over:touch(700,360)+pin(1,640,76)+pin(2,400,76)+pin(3,322,76)+pin(4,60,860)});
+
+/* ---- M4 windows ---- */
+const INSIDE=[
+ ['Fonts','folder','','—','Folder',0,0],['Logos','folder','','—','Folder',0,0],
+ ['Brand Guidelines.pdf','doc','','3.1 MB','PDF document',0,null,'sel'],['Palette.json','doc','','2 KB','JSON',0,null,'sel'],
+ ['Read Me.txt','doc','','1 KB','Plain text',0],['Wallpapers.zip','zip','','14.6 MB',ARC,0,0]];
+const filesWin=`<div class="win" style="left:716px;top:150px;width:470px;height:560px;outline:3px solid rgba(0,122,255,.55)">
+ <div class="tb"><div class="wc"><i></i><i></i><i></i></div><div class="cap"><div class="b">${I('sidebar')}</div></div><div class="tt">Projects</div><div class="sp"></div><div class="cap"><div class="b">${I('more')}</div></div><div class="cap"><div class="b">${I('search')}</div></div></div>
+ ${iconGrid([['Clients','folder'],['Deliverables','folder'],['References','folder'],['Notes.txt','doc']],3,{h:104,s:80})}
+ <div class="pb" style="justify-content:center;border:0">Files app (illustrative)</div></div>`;
+const m4=device(1210,834,`${status({w:1})}
+ <div class="win" style="left:26px;top:52px;width:664px;height:740px">
+ ${toolbar({wc:1,sidebarBtn:1,title:'Brand Kit.7z',stage:'window',mode:'list'})}
+ <div class="body">${listView(INSIDE,1)}</div>${pathbar([...PATH,['Brand Kit.7z','zip']])}</div>
+ ${filesWin}
+ <div class="dragp" style="left:872px;top:466px;transform:rotate(-3deg)">${fi('doc',24)}<span>Palette.json</span></div>
+ <div class="dragp" style="left:880px;top:476px">${fi('doc',24)}<span>Brand Guidelines.pdf</span><span class="badge">+</span><span class="badge cnt">2</span></div>
+ ${touch(900,498)}${pin(1,30,60)}${pin(2,676,70)}${pin(3,1100,452)}${pin(4,300,34)}`,' wall');
+
+/* ---- M5 compact ---- */
+const W=380,gap=17.5,at=(n)=>`left:${gap*(n+1)+W*n}px;top:44px`;
+const wA=cwin({pos:at(0),title:'Brand Kit.7z',crumb:['Studio Handoff','Brand Kit.7z'],body:cl(CL),
+ float:progress('Extracting selected items…','left:14px;right:14px;bottom:92px')});
+const wB=cwin({pos:at(1),right:capg(['more']),body:itemScreen,bar:'item'});
+const wC=cwin({pos:at(2),title:'Studio Handoff',crumb:['On My iPad','Zforge','Studio Handoff'],body:cl([['Contracts','folder','Folder'],['Launch','folder','Folder']]),
+ over:csheet({top:36,head:shdS('Cancel','Compress Custom','Save'),body:`<div class="form">
+ ${fg(fr('Save As','Brand Kit.7z','txt'),fr('Where','Studio Handoff','pop'),fr('Compression profile','Auto','pop'))}
+ ${fg(fr('Archive format','7z','pop'),fr('Compression level','Normal','pop'),fr('Compression method','LZMA2','pop'),fr('Dictionary size','Automatic','pop'),fr('Split into volumes','Don’t split','pop'),fr('Solid archive','','sw'))}
+ ${fg(fr('Protect with password','','sw'),fr('Password','••••••••','txt'),fr('Confirm password','••••••••','txt'),fr('Encrypt file names','','off'))}</div>`})});
+const m5=device(1210,834,`${status({w:1})}${wA}${wB}${wC}${pin(1,22,50)}${pin(2,330,630)}${pin(3,740,330)}${pin(4,1172,50)}`,' wall');
+
+/* ---- M6 gallery + pencil ---- */
+const m6=app({side:'sh',title:'Wallpapers',mode:'gal',field:1,insp:1,
+ body:gallery([['folder'],['aurora','cur'],['doc'],['dunes'],['ember','hov'],['meadow'],['tide']])+inspector({nohero:1}),path:[...PATH,['Wallpapers','folder']],
+ over:`<div class="pencil" style="left:668px;top:724px;transform:rotate(-38deg)"></div>${pin(1,300,110)}${pin(2,770,700)}${pin(3,1010,70)}`});
+
+mount({m1,m2,m2b,m3,m4,m5,m6});
+</script>
+</body>
+</html>

@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zforge iPad mocks — system surfaces, dark mode and coverage</title>
+<link rel="stylesheet" href="mock-kit.css">
+</head>
+<body>
+<div class="page">
+<h1>Zforge for iPad — system, dark mode and coverage</h1>
+<p class="sub">Settings, About, Acknowledgments, the extension in the Files app, the main screens in dark mode and the coverage table. System screens (iPadOS Settings, the Share menu, the Files app) are illustrative: iPadOS draws them.</p>
+<p class="nav3"><b>Pages:</b> <a href="ipad-mocks.html">1 · Overview</a> <a href="ipad-mocks-browse.html">2 · Browsing</a> <a href="ipad-mocks-operations.html">3 · Operations</a> <span>4 · System, dark mode and coverage (this page)</span></p>
+
+<h2>24 · Zforge Settings (inside the app)</h2>
+<p class="sub">Opens from More ▸ Zforge Settings or from its own item in the app menu (⌘,).</p>
+<div class="fit" id="s1"></div>
+<ul class="nt">
+<li><span class="bd ad">Adapted</span>The Mac settings window (list on the left, pane on the right) becomes a sheet with the same split and the same six panes, in the same order and with the same colors. In compact width the list becomes the root of a stack. About and Acknowledgments go at the end of the list, because on iPad the app menu is usually hidden.</li>
+<li><span class="bd ad">Adapted</span><b>General.</b> "Archives Opened from Finder" now refers to the Files app, with the same three options. "Language" becomes a shortcut to the system Settings, where iPadOS keeps each app's language. The "Finder" group (turning on the extension) goes away: the iPad extension does not need to be turned on.</li>
+</ul>
+<div class="fit" id="s1b"></div>
+<ul class="nt">
+<li><span class="bd ex">Exists on Mac</span><b>View Options</b> and <b>Previews in Archives</b> keep the Mac controls and text. The "Version" and "Comments" columns, which depend on Finder, are dropped from the column list.</li>
+<li><span class="bd ad">Adapted</span><b>Sidebar.</b> On the Mac these are switches for the drives and servers the system lists. On iPad the app knows only what was authorized, so the pane lists those locations and lets you remove the saved access. A disconnected volume stays in the list, marked.</li>
+<li><span class="bd ad">Adapted</span><b>Automation.</b> The folders allowed for Shortcuts and Siri and the "Open Shortcuts" button stay. Everything about the MCP server goes.</li>
+<li><b>Compression</b> (profiles) is in mock 20.</li>
+</ul>
+
+<h2>25 · The Zforge page in system Settings</h2>
+<div class="fit" id="s2"></div>
+<ul class="nt">
+<li><span class="bd nw">New</span>This is where "Settings…" in the app menu leads, as the HIG reserves it. It holds only what the system puts there (language, Siri &amp; Search, Live Activities, Background App Refresh). Zforge does not repeat its own settings on that page, so the same option never lives in two places.</li>
+</ul>
+
+<h2>26 · About and Acknowledgments</h2>
+<div class="fit" id="s3"></div>
+<ul class="nt">
+<li><span class="bd nw">New</span><b>About.</b> On the Mac it is the standard system panel; iPadOS has none, so it becomes a sheet with icon, name, version and build. It carries the <b>link to the official repository</b> (ZF-93), so anyone with the app knows where the complete code is.</li>
+<li><span class="bd ad">Adapted</span><b>Acknowledgments.</b> Same split as on the Mac: components on the left; on the right Version, License, Website, the 7-Zip note and the license files in monospaced text. Next to the 7-Zip code, the <b>"Source of This Build" link points to the build's exact tag</b>. EventSource, MCP Swift SDK, Swift Logging and Swift System appear only if they are actually included in the iPad app (today they are MCP server dependencies).</li>
+</ul>
+
+<h2>27 · Extension in the Files app</h2>
+<p class="sub">Replaces Finder's "Zforge" submenu. The person selects items in Files, taps Share and chooses the "Zforge" action.</p>
+<div class="fit" id="s4"></div>
+<div class="fit" id="s4b"></div>
+<ul class="nt">
+<li><span class="bd ad">Adapted</span>A single "Zforge" action opens a sheet with the same items as the Finder submenu, in the same order and according to the selection: one archive, several, or regular files and folders. The title of a Share menu action is fixed, so "Extract Here" cannot sit directly in the system menu.</li>
+<li><span class="bd ex">Exists on Mac</span>Progress uses the text of the Mac's windowless extraction ("Extracting “…”…"), with a bar and Cancel; password and conflicts use the sheets of mocks 17 and 18.</li>
+<li><b>Open question:</b> extensions have little memory. Large operations may have to be handed to the app ("Open in Zforge") instead of running in the extension.</li>
+</ul>
+
+<h2>28 · Dark mode</h2>
+<p class="sub">System colors only, as on the Mac: background, bars and sheets follow the theme; the accent color is the system's; the only fixed colors are those of the tags and the red of destructive actions and errors.</p>
+<div class="fit" id="d1"></div>
+<div class="fit" id="d2"></div>
+<div class="fit" id="d3"></div>
+<div class="fit" id="d4"></div>
+
+<h2>Coverage: Mac screen → iPad screen</h2>
+<table>
+<tr><th>On the Mac</th><th>On iPad</th><th>Mock</th></tr>
+<tr><td>Main window: sidebar, toolbar, path bar</td><td>Same structure in regular width; stack with tab bar in compact width; overlaid sidebar in portrait</td><td>1–6, 8, 13</td></tr>
+<tr><td>Icons, List, Columns, Gallery modes</td><td>All four, in both widths</td><td>7, 2, 1, 6 · 8</td></tr>
+<tr><td>Toolbar stages, zoom, hidden files, optional List columns</td><td>Same; zoom also by pinch</td><td>3, 4, 24</td></tr>
+<tr><td>Search with scopes</td><td>Same; "This Mac" becomes "This iPad"</td><td>9</td></tr>
+<tr><td>Recents</td><td>Items opened in Zforge</td><td>10</td></tr>
+<tr><td>Tags in the sidebar and listing by tag</td><td>Same; the list is built from the files</td><td>11</td></tr>
+<tr><td>Shared section, Network, "Remote" (connect to server), Eject</td><td><b>Out.</b> The app does not discover, mount or eject volumes. USB drives and SMB servers come in through "Add Location…" after Files connects them</td><td>12</td></tr>
+<tr><td>"Computer" level, home folder, "Go to Folder…", Go menu with fixed folders</td><td><b>Out.</b> There is no browsable file system outside the authorized locations</td><td>—</td></tr>
+<tr><td>"Folder Access Required" and authorization panel</td><td>First launch, "Add Location…" and the system picker</td><td>12, 16</td></tr>
+<tr><td>Preview pane</td><td>Inspector (regular) and item screen (compact)</td><td>1, 5, 6</td></tr>
+<tr><td>Quick Look</td><td>System Quick Look, full screen. No mock: the interface belongs to iPadOS</td><td>—</td></tr>
+<tr><td>Get Info (window)</td><td>Sheet</td><td>15</td></tr>
+<tr><td>Edit Tags</td><td>Same sheet; writing still to be validated on a device</td><td>15</td></tr>
+<tr><td>Context menus (item, background, sidebar) and More menu</td><td>Three groups, with icons</td><td>2, 14</td></tr>
+<tr><td>Menu bar</td><td>iPadOS menu bar</td><td>2 (detail)</td></tr>
+<tr><td>"Keyboard Shortcuts" window</td><td><b>Out.</b> iPadOS shows the app's shortcuts when you hold ⌘</td><td>—</td></tr>
+<tr><td>Tabs and new windows</td><td>iPadOS windows; no tabs</td><td>4</td></tr>
+<tr><td>Rename, Duplicate, New Folder, Copy/Paste</td><td>Commands in the menus; Rename edits the name in place. No screen of its own</td><td>14</td></tr>
+<tr><td>Move to Trash, Delete Immediately…</td><td>"Delete" (open question about what it does)</td><td>2, 14</td></tr>
+<tr><td>Open With / Always Open With, Make Alias, Show Original, Copy Pathname, Slideshow</td><td><b>Out.</b> No equivalent in iPadOS; "Share" covers opening in another app</td><td>—</td></tr>
+<tr><td>Password sheet</td><td>Same</td><td>17</td></tr>
+<tr><td>Extract Here / to "Name" / Extract…, progress, conflicts, errors, cancellation</td><td>Same; a conflict becomes a small sheet; background work with a Live Activity</td><td>18, 5</td></tr>
+<tr><td>"Open or extract?" when opening from Finder</td><td>Same, when opening from the Files app</td><td>18, 24</td></tr>
+<tr><td>Compress and Compress Custom…</td><td>Same</td><td>19, 5</td></tr>
+<tr><td>Compression profiles (list and editor)</td><td>Same, inside Settings</td><td>20</td></tr>
+<tr><td>Split volumes</td><td>Same; the folder of the set must be authorized</td><td>21, 2</td></tr>
+<tr><td>Add to an archive (menu and drag), move and remove items</td><td>Same, with the same confirmations</td><td>22, 4</td></tr>
+<tr><td>Writing back an archive inside an archive</td><td>Same; progress on the window card</td><td>22</td></tr>
+<tr><td>Validate and report</td><td>Same</td><td>23</td></tr>
+<tr><td>Drag out of the app</td><td>Same (always a copy)</td><td>4</td></tr>
+<tr><td>Settings: General, View Options, Sidebar, Compression, Previews, Automation</td><td>Sheet with the six panes, adapted</td><td>24, 20</td></tr>
+<tr><td>—</td><td>Page in system Settings</td><td>25</td></tr>
+<tr><td>About (standard panel) and Acknowledgments…</td><td>Sheets, with the links to the repository</td><td>26</td></tr>
+<tr><td>"Zforge" submenu in Finder</td><td>"Zforge" action in the Share menu of the Files app</td><td>27</td></tr>
+<tr><td>Shortcuts (Compress Files, Extract Archive, Test Archive Integrity, Open Archive in Zforge) and Siri/Spotlight search</td><td>The same actions. No mock: the interface belongs to the Shortcuts app; the empty search state is in mock 16</td><td>16</td></tr>
+<tr><td>MCP server and "Copy MCP Configuration"</td><td><b>Out.</b> An iPad app cannot be launched by another process as a local server</td><td>—</td></tr>
+<tr><td>Local network turned off notice</td><td><b>Out.</b> The app does not access the network; Files is what talks to servers</td><td>—</td></tr>
+<tr><td>Dark mode</td><td>Same, system colors only</td><td>28</td></tr>
+</table>
+
+<h2>Choices kept until you decide</h2>
+<ul class="nt">
+<li><b>Windows instead of tabs.</b> "Open in New Window" replaces "Open in New Tab" in every menu.</li>
+<li><b>Edge-to-edge sidebar</b> in regular width, and overlaid on the content in portrait.</li>
+<li><b>Visible file extensions</b> in every mode, as on the Mac.</li>
+</ul>
+
+<h2>Open questions</h2>
+<ul class="nt">
+<li><b>"Delete".</b> On iPad there is no app Trash. Delete can move items to Recently Deleted in Files (when the provider offers it) or delete them permanently. The mocks show "Delete" without an alert, which only holds if there is Undo.</li>
+<li><b>Extraction conflict.</b> A small sheet with the "Apply to All" switch (as drawn) or a standard alert with more buttons ("Replace All", "Keep All")?</li>
+<li><b>Recents.</b> Confirm that "items opened in Zforge" is the intended meaning, since iPadOS does not provide the system's recents.</li>
+<li><b>Tags.</b> Writing is still to be validated on a device; if it does not work on some provider (iCloud, external drive, SMB), "Edit Tags" needs a disabled state with an explanation, which has not been designed yet.</li>
+<li><b>New strings.</b> "This iPad", "Add Location…", "Add a Location", "Folder Is Empty", "Archive Is Empty", "No Recents", "Source Code", "Source of This Build", "Zforge Settings", "Select" and the adapted alert titles need translating into the 21 languages.</li>
+<li><b>Inconsistent terms in the Mac's Brazilian Portuguese catalog,</b> which that localization of these screens would copy as is (the English terms are consistent): "Etiquetas" vs "Editar tags / Nova tag" (Tags); "Comprimir" in the menus vs "Compactação / Compactando" in Settings and in progress (Compress); "Apagar" vs "Excluir" (Delete).</li>
+<li><b>Files extension.</b> One "Zforge" action with a sheet (as drawn) or separate actions in the system menu? And which operations run in the extension, given the memory limit?</li>
+<li><b>Write-back on exit.</b> What to do when iPadOS suspends the app with a modified inner file not yet written back.</li>
+<li><b>Minimum window width</b> and the point where the layout switches from regular to compact: these depend on device testing.</li>
+<li><b>Differences from the iPhone mocks</b> worth resolving in both: there, a "Sort By" menu exists outside List (on the Mac and here, only the List headers sort); there, cancellation shows a notice (on the Mac and here, it is silent); there, the selection bar has Remove, here it has Info; and there, Settings has no Sidebar pane.</li>
+<li><b>Mockup language.</b> Resolved 2026-12-09: docs and mockups use English for their examples; the app ships in the same 21 languages as the Mac.</li>
+<li><b>HIG items still at risk</b> (from the previous review): four capsules in the bar at full width, "Cancel/Save" as text instead of symbols, path bar and expanding list as custom components, the ⌃⌘S and ⌘[ ⌘] shortcuts, and the menu bar opened from the app name.</li>
+</ul>
+</div>
+
+<script src="mock-kit.js"></script>
+<script>
+const xBtn=`<div class="cap"><div class="b">${I('x')}</div></div>`;
+const appIcon=(s)=>`<span class="appic" style="width:${s}px;height:${s}px">${I('zip',s*.56)}</span>`;
+const dh=(t,back,close)=>`<div class="shd">${back?`<div class="cap"><div class="b">${I('chl')}</div></div>`:'<span></span>'}<b>${t}</b>${close?xBtn:'<span></span>'}</div>`;
+const D=(t,html,w=520)=>pane(w,0,dh(t)+html,'background:var(--bg2)');
+
+/* ---- s1: in-app settings ---- */
+const PANES=[['gear','#8e8e93','General'],['grid','#0a84ff','View Options'],['sidebar','#30b0c7','Sidebar'],['zip','#ff9500','Compression'],['eye','#34c759','Previews in Archives'],['layers','#5856d6','Automation']];
+const prow=(p,on)=>`<div class="si${on?' on':''}" style="height:auto;min-height:44px;padding:6px 10px">${tile(p[0],p[1])}<span style="line-height:1.2">${p[2]}</span></div>`;
+const setList=(on)=>`<div class="sb" style="width:260px;background:transparent"><div class="sbh"><b style="font-size:22px;padding-left:10px">Settings</b></div>${PANES.map(p=>prow(p,p[2]==on)).join('')}
+ <div style="height:14px"></div>${prow(['info','#8e8e93','About Zforge'])}${prow(['book','#8e8e93','Acknowledgments'])}</div>`;
+const geral=fg(fr('Language','English','link'))+fc('Zforge’s language is set in the Settings app.')+
+ fgh('Archives Opened from Files')+fg(fr('When Zforge Is the Default App','Ask Each Time','pop'))+
+ fc('When you tap an archive whose type opens with Zforge, or choose Zforge in Share, Zforge asks, opens it, or extracts it into a folder named after it, next to it, showing only the progress.')+
+ fgh('Files')+fg(fr('"Zforge" action in the Share menu','Always Available',''))+fc('To change where the action appears, open Share in the Files app and tap Edit Actions.');
+const settings=`<div class="fs" style="width:820px;height:600px"><div class="pk">${setList('General')}<div style="flex:1;min-width:0;border-left:1px solid var(--sep)">${dh('General',0,1)}${geral}</div></div></div>`;
+const s1=app({h:700,side:'sh',title:'Studio Handoff',mode:'list',field:1,body:listView(plain(LR)),path:PATH,over:over(settings)});
+
+const colRow=(l,k,lock)=>`<div class="fr"><span>${I('grip',18,'var(--l3)')}${l}</span>${lock?`<span class="v">${I('lock',15)}</span>`:`<span class="sw${k?'':' off'}"></span>`}</div>`;
+const view=fg(fr('Default View','List','pop'),fr('Show hidden files','','off'),fr('Show previews in icon view','','sw'))+fgh('List Columns')+
+ fg(colRow('Name',1,1),colRow('Date Modified',1),colRow('Size',1),colRow('Kind',1),colRow('Date Created',0),colRow('Date Last Opened',0),colRow('Date Added',0),colRow('Tags',0))+
+ fc('Choose the columns shown by default. Drag them to change their order. A folder can override this layout from a column header.');
+const loc=(ic,l,s,fixed)=>`<div class="fr" style="min-height:54px"><span>${I(ic,21,AC)}<span style="display:block"><span style="display:block">${l}</span><span class="g" style="font-size:12.5px">${s}</span></span></span>${fixed?'':`<span class="v" style="color:var(--red)">Remove</span>`}</div>`;
+const side=fgh('Locations')+fg(loc('ipad','On My iPad','Zforge folder',1),loc('cloud','iCloud Drive','Saved access'),loc('drive','SSD Felipe','Not connected'),loc('server','Projects','Server connected through the Files app'))+
+ fg(`<div class="fr ac" style="justify-content:flex-start">${I('foldplus',18)}Add Location…</div>`)+
+ fc('Choose the items shown in the sidebar Locations section. Removing a location deletes only the saved access; the files are not changed.');
+const srow=(l,v,p)=>`<div class="fr"><span>${l}</span><span class="v" style="flex:1;justify-content:flex-end;gap:12px">${sld(p)}<span style="width:52px;text-align:right">${v}</span></span></div>`;
+const prev=fg(srow('Preview size limit','50 MB',40))+fc('Larger items inside archives show their icon until you load the preview.')+
+ fg(srow('Thumbnail size limit','10 MB',22))+fc('Applies to thumbnails of items inside archives in the icon view and in multiple selections.')+
+ fg(fr('Preview solid archives','','off'))+fc('7z, RAR, CAB, WIM/ESD, tar.gz/tgz, … An item in a solid block is measured by the compressed size of its block.')+
+ fg(fr('Preview on removable drives','','sw'),srow('Size limit on removable drives','20 MB',30))+
+ fg(fr('Preview on network volumes','','off'));
+const auto=fgh('Allowed Folders')+fg(loc('fold','Studio Handoff','On My iPad › Zforge'),loc('fold','Deliveries','iCloud Drive'))+
+ fg(`<div class="fr ac" style="justify-content:flex-start">${I('foldplus',18)}Allow Folder…</div>`)+
+ fc('Allow folders that Zforge shortcuts may read and write. Existing browser permissions are separate. Removing a folder blocks new requests.')+
+ fg(fr('<span style="color:var(--ac)">Open Shortcuts</span>','','link'))+
+ fc('Archive names directly inside allowed folders are shared with Spotlight and Siri. Save shortcuts for compression and extraction.');
+const cset=pane(360,0,`<div class="shd"><span></span><b></b>${xBtn}</div><div class="lt" style="padding-top:0">Settings</div><div style="height:8px"></div>`+
+ fg(...PANES.map(p=>`<div class="fr" style="padding-top:8px;padding-bottom:8px"><span style="white-space:normal">${tile(p[0],p[1])}<span style="line-height:1.2">${p[2]}</span></span><span class="v">${I('chr',13,'var(--l3)')}</span></div>`))+
+ fg(fr('About Zforge','','nav'),fr('Acknowledgments','','nav')),'background:var(--bg2)');
+const s1b=board([['View Options',D('View Options',view)],['Sidebar',D('Sidebar',side)],['Previews in Archives',D('Previews in Archives',prev,560)],['Automation',D('Automation',auto,480)],['Compact width: list as root',cset]],{w:1160});
+
+/* ---- s2: page in the system Settings ---- */
+const sysRow=(ic,c,l,on)=>`<div class="si${on?' on':''}">${tile(ic,c)}<span>${l}</span></div>`;
+const s2=device(1210,560,`${status({app:'Settings'})}<div class="app" style="height:534px;background:var(--bg2)">
+ <div class="sb" style="width:320px"><div class="sbh"><b style="font-size:26px;padding-left:10px">Settings</b></div>${sysRow('gear','#8e8e93','General')}${sysRow('bell','#ff3b30','Notifications')}${sysRow('search','#8e8e93','Search')}${sysRow('grid','#5856d6','Apps',1)}</div>
+ <div class="main"><div class="tb"><div class="cap"><div class="b">${I('chl')}</div></div><div class="sp"></div><b>Zforge</b><div class="sp"></div><span style="width:44px"></span></div>
+ <div style="max-width:620px;width:100%;margin:0 auto">
+ <div style="display:flex;flex-direction:column;align-items:center;gap:8px;padding:0 0 18px">${appIcon(64)}<b style="font-size:20px">Zforge</b></div>
+ ${fgh('Allow Zforge to Access')}${fg(fr(`${tile('search','#8e8e93')}Siri &amp; Search`,'','nav'),fr(`${tile('play','#34c759')}Live Activities`,'','sw'),fr(`${tile('gear','#8e8e93')}Background App Refresh`,'','sw'))}
+ ${fgh('Preferred Language')}${fg(fr(`${tile('globe','#0a84ff')}Language`,'English','nav'))}
+ <div class="pb" style="justify-content:center;border:0">iPadOS Settings (illustrative)</div></div></div></div>`);
+
+/* ---- s3: About and Acknowledgments ---- */
+const REPO='github.com/zforge-app/zforge';
+const about=fsheet({w:420,head:`<div class="shd"><span></span><b></b>${xBtn}</div>`,body:`<div style="display:flex;flex-direction:column;align-items:center;gap:6px;padding:0 20px 20px">${appIcon(96)}<b style="font-size:24px;margin-top:8px">Zforge</b><span class="g">Version 1.0 (128)</span></div>
+ ${fg(fr('Source Code',REPO,'link'),fr('Acknowledgments','','nav'))}${fc('The complete Zforge source code is in the official repository.')}`});
+const comp=(n,v,on)=>`<div class="si${on?' on':''}" style="justify-content:space-between"><span>${n}</span><span class="g">${v}</span></div>`;
+const LIC=`  7-Zip
+  ~~~~~
+  License for use and distribution
+  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+  7-Zip Copyright (C) 1999-2026 Igor Pavlov.
+
+  The licenses for files are:`;
+const ack=`<div class="fs" style="width:860px;height:640px"><div class="pk"><div class="sb" style="width:250px;background:transparent"><div class="sbh"><b style="font-size:20px;padding-left:10px">Acknowledgments</b></div>${comp('Zforge','1.0')}${comp('7-Zip','26.06',1)}</div>
+ <div style="flex:1;min-width:0;border-left:1px solid var(--sep)">${dh('7-Zip',0,1)}
+ ${fg(fr('Version','26.06'),`<div class="fr" style="align-items:flex-start;padding-top:12px;padding-bottom:12px"><span>License</span><span class="g" style="text-align:right;line-height:1.35;max-width:380px">GNU LGPL 2.1 with the unRAR license restriction; BSD 3-clause and 2-clause licenses for some code</span></div>`,fr('Website','7-zip.org','link'),fr('Source of This Build',REPO+'/tree/v1.0','link'))}
+ ${fc('Zforge contains 7-Zip, linked statically. Zforge’s bridge to 7-Zip is licensed under the GNU LGPL 2.1 or later. The source code of each Zforge version, including the 7-Zip sources it builds and instructions for rebuilding it with a modified 7-Zip, is published in the Zforge repository.')}
+ ${fgh('DOC/License.txt')}<div class="fg"><div class="mono">${LIC}</div></div>${fgh('DOC/copying.txt')}<div class="fg"><div class="mono">		  GNU LESSER GENERAL PUBLIC LICENSE
+		       Version 2.1, February 1999</div></div></div></div></div>`;
+const s3=board([['About Zforge',about],['Acknowledgments',ack]],{w:1410});
+
+/* ---- s4: Share/Action extension from Files ---- */
+const shareRow=(ic,l,z)=>`<div class="fr"><span>${l}</span><span class="v">${z?appIcon(24):I(ic,20,'var(--lb)')}</span></div>`;
+const shareSheet=`<div class="fs" style="position:absolute;left:560px;top:96px;width:400px;z-index:6"><div style="display:flex;align-items:center;gap:12px;padding:16px 18px 12px">${fi('zip',40)}<div><b>Brand Kit.7z</b><div class="g">${ARC} · 48.2 MB</div></div><span class="sp"></span>${xBtn}</div>
+ <div class="shr">${['AirDrop','Messages','Mail','Notes'].map(n=>`<div><i></i>${n}</div>`).join('')}</div>
+ ${fg(shareRow('copy','Copy'),shareRow('tag','Add Tags'))}${fg(shareRow('','Zforge',1))}${fg(fr('<span style="color:var(--ac)">Edit Actions…</span>',''))}</div>`;
+const FI=[['Clients','folder'],['Deliveries','folder'],['Brand Kit.7z','zip',1],['Notes.txt','doc'],['Photos 2026.7z.001','zip'],['Photos 2026.7z.002','zip']];
+const s4=device(1210,640,`${status({app:'Files'})}<div class="app" style="height:614px"><div class="main">
+ <div class="tb"><div class="cap"><div class="b">${I('sidebar')}</div></div><div class="cap"><div class="b">${I('chl')}</div></div><div class="tt">Projects</div><div class="sp"></div><div class="cap"><div class="b">${I('share')}</div><div class="b">${I('tag')}</div><div class="b">${I('more')}</div></div><div class="cap"><div class="b">${I('search')}</div></div></div>
+ <div class="body">${iconGrid(FI,6,{h:104,s:80,style:'gap:14px 8px'})}</div><div class="pb" style="justify-content:center;border:0">Files app and Share menu (illustrative)</div></div></div>${shareSheet}${touch(880,470)}`);
+const ext=(hd,rows,extra='')=>fsheet({w:400,l:'Cancel',t:'Zforge',r:'',body:`<div style="display:flex;align-items:center;gap:12px;padding:0 20px 14px">${hd}</div>${fg(...rows.map(r=>`<div class="fr" style="justify-content:flex-start;gap:12px">${I(r[1],20,AC)}${r[0]}</div>`))}${extra}`});
+const one=`${fi('zip',40)}<div><b>Brand Kit.7z</b><div class="g">${ARC} · 48.2 MB</div></div>`;
+const s4b=board([
+ ['One archive',ext(one,[['Open','open'],['Extract Here','down'],['Extract to "Brand Kit"','fold'],['Extract…','ext'],['Validate','shield'],['Add to Archive…','add']])],
+ ['Files and folders',ext(`${fi('folder',40)}<div><b>3 items</b><div class="g">2 documents · 1 folder</div></div>`,[['Compress','cmp'],['Compress Custom…','zip'],['Add to Archive…','add']])],
+ ['During the operation',fsheet({w:400,l:'',t:'Zforge',r:'',body:`<div style="padding:0 20px 20px"><div style="font-weight:600">Extracting “Brand Kit.7z”…</div><div class="bar"><i></i></div><div class="ab"><div class="bt">Cancel</div></div></div>`})],
+],{w:1330});
+
+/* ---- dark mode ---- */
+const d1=app({cls:' dark',side:'sh',title:'Wallpapers.zip',mode:'cols',insp:1,body:column(C1)+column(C2)+column(C3)+inspector({fl:1}),path:[...PATH,['Brand Kit.7z','zip'],['Wallpapers.zip','zip']]});
+const ctx=menu([['Open','open'],['Quick Look','eye'],['Get Info','info'],'-',
+ ['Extract Here','down'],['Extract to "Brand Kit"','fold','hv'],['Extract…','ext'],['Validate','shield'],['Add to Archive…','add'],'-',
+ ['Share','share'],['Copy','copy'],['Edit Tags','tag'],['Rename','pencil'],['Duplicate','dup'],['Delete','trash','red']],'left:520px;top:112px;width:330px');
+const d2=app({cls:' dark',h:780,side:'sh',title:'Studio Handoff',mode:'list',field:1,body:listView(LR),path:PATH,over:ctx});
+const cmpS=csheet({top:36,head:shdS('Cancel','Compress Custom','Save'),body:`<div class="form">
+ ${fg(fr('Save As','Brand Kit.7z','txt'),fr('Where','Studio Handoff','pop'),fr('Compression profile','Auto','pop'))}
+ ${fg(fr('Archive format','7z','pop'),fr('Compression level','Normal','pop'),fr('Compression method','LZMA2','pop'),fr('Split into volumes','Don’t split','pop'),fr('Solid archive','','sw'))}
+ ${fg(fr('Protect with password','','sw'),fr('Password','••••••••','txt'),fr('Confirm password','••••••••','txt'))}</div>`});
+const d3=board([
+ ['',cwin({h:700,title:'Brand Kit.7z',crumb:['Studio Handoff','Brand Kit.7z'],body:cl(CL),float:progress('Extracting selected items…','left:14px;right:14px;bottom:92px')})],
+ ['',cwin({h:700,right:capg(['more']),body:itemScreen,bar:'item'})],
+ ['',cwin({h:700,title:'Studio Handoff',crumb:['On My iPad','Zforge','Studio Handoff'],body:cl([['Contracts','folder','Folder']]),over:cmpS})],
+],{w:1270,wall:1,dark:1});
+const pwD=fsheet({w:400,l:'Cancel',t:'',r:'Unlock',rc:'pri',body:`<div style="padding:0 26px 26px;text-align:center"><div style="display:grid;place-items:center">${I('lock',44,GR)}</div><b style="font-size:19px;display:block;margin-top:10px">Encrypted Archive</b>
+ <p style="margin:6px 0 4px;color:var(--l2);font-size:14.5px;line-height:1.35">Enter the password to browse this archive. It stays in memory only for this window.</p>${inp('••••••••',1)}<div class="err" style="text-align:left">Incorrect password. Try again.</div></div>`});
+const d4=board([
+ ['Password',pwD],
+ ['Confirmation',alertBox('Modify Archive?','Add 2 items to Brand Kit.7z? The archive will be modified.',[['Add to Archive','pri'],['Cancel']],'',340)],
+ ['Removal',alertBox('Remove from Archive?','The selected items will be permanently removed from the archive.',[['Cancel'],['Remove','red']])],
+ ['Empty state',pane(400,260,ph('foldq','Folder Access Required','Zforge needs your permission to browse this location.','Choose Folder…'))],
+ ['Completion',`<div style="padding:20px 0">${toast('Archives extracted successfully.',1)}</div>`],
+],{w:1330,dark:1});
+
+mount({s1,s1b,s2,s3,s4,s4b,d1,d2,d3,d4});
+</script>
+</body>
+</html>

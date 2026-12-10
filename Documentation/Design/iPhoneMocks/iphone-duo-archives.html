@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zforge for iPhone and iPhone Duo — archive operation mocks</title>
+<link rel="stylesheet" href="mock-kit.css">
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script src="mock-kit.js"></script>
+<script>
+/* Page 3 of 4: passwords, extraction, compression, profiles, split volumes, editing archives, write-back, validation. */
+const railB = browseRailC();
+const selNav = (n) => nav(tb('Select All'), gb('check', 'prom')) + lt(`${n} Selected`) + crumb(['On My iPhone', 'Downloads']);
+const selBar = (action) => fade + bar(gb('share'), grp(['tag', 'trash']), gb(action, 'prom'));
+const para = (t) => `<p style="margin:0 22px 14px;font-size:14px;line-height:1.4;color:var(--l2)">${t}</p>`;
+const pwField = (cls = '') => `<div style="margin:0 14px 8px">${field('<span style="flex:1;letter-spacing:3px">••••••••</span>' + ic('eye', 18, 'var(--l2)'), cls)}</div>`;
+
+/* ---- passwords ---- */
+const sPwd = phone(downS({ sel: 1 }) + sheetS({ inset: 1, h: 246, head: shead(tb('Cancel'), 'Encrypted Archive', tb('Unlock', 1)), body:
+  para('Enter the password to browse this archive. It stays in memory only for this window.') + pwField('err') + hint('Incorrect password. Try again.', 'red') }));
+const cPwd = duoCsheet(downC({ sel: 1 }), { title: 'Encrypted Archive', ok: 1, body: para('Enter the password to extract “Trip-2026.7z”.') + pwField() });
+const cOpening = duoC(downC({ sel: 1 }) + prog('Opening “Trip-2026.7z”…', 'Shown only after 0.4 s', 14), ...railB);
+
+/* ---- extraction ---- */
+const sExMenu = phone(selNav(1) + list(DOWN, 11, { checks: [1] }) + selBar('extract') +
+  menu([['extract', 'Extract Here'], ['ofolder', 'Extract to “Trip-2026”'], ['extract', 'Extract…']], 'right:20px;bottom:82px;width:250px'));
+const PICK = [{ t: 'cloud', n: 'iCloud Drive' }, { t: 'iphone', n: 'On My iPhone' }, { t: 'drive', n: 'SSD Felipe' }].map(f => ({ ...f, small: 1, nav: 1, c: 'var(--ac)' }));
+const sDest = phone(downS() + sheetS({ head: shead(tb('Cancel'), 'Extracted', tb('Choose', 1)), body:
+  `<div class="sys">System folder picker (illustrative)</div>${sec('Locations')}${list(PICK, 3, { sm: 1, sel: 1 })}${sec('On My iPhone › Zforge › Extracted')}${list([{ t: 'folder', n: 'Lisbon selects', s: '12 items' }, { t: 'folder', n: 'Scans', s: '5 items' }, { t: 'doc', n: 'readme.txt', s: 'Plain text · 1 KB', dim: 1 }], 3)}` }));
+const sProg = phone(downS({ sel: 1 }) + prog('Extracting “Trip-2026.7z”…', 'IMG_2043.heic · 1.7 GB of 2.8 GB') + tabBarH(), { live: 1 });
+const sConf = phone(downS() + alert('Replace existing item?', 'An item named “IMG_2041.heic” already exists in “Extracted”.', [['Keep', 'prom'], ['Replace', 'red'], ['Cancel']],
+  { stack: 1, extra: `<div class="fr" style="margin:0 4px 14px;font-size:13.5px"><span>Apply this decision to all conflicts</span><i class="sw on"></i></div>` }));
+const cSpace = duoC(downC() + alert('Large Archive Item', 'Extracting raw-backup.zip may require more than 1 GB of temporary disk space.', [['Cancel'], ['Continue', 'prom']]), ...railB);
+const cErr = duoC(downC() + alert('“Trip-2026.7z” couldn’t be extracted.', 'The archive is damaged: “IMG_2043.heic” does not match its checksum.', [['OK', 'prom']]), ...railB);
+const cDone = duoC(downC() + toast('Archives extracted successfully.', 'valid', 'top:auto;bottom:16px'), ...railB);
+const cCancel = duoC(downC() + toast('The operation was cancelled.', 'x', 'top:auto;bottom:16px'), ...railB);
+
+/* ---- compression ---- */
+const sCMenu = phone(selNav(3) + list(DOWN, 11, { checks: [0, 6, 7] }) + selBar('compress') +
+  menu([['compress', 'Compress'], ['gear', 'Compress Custom…'], ['addarch', 'Add to Archive…']], 'right:20px;bottom:82px;width:250px'));
+const ccHead = shead(tb('Cancel'), 'Compress 3 Items', tb('Save', 1));
+const sCC1 = phone(downS() + sheetS({ head: ccHead, body:
+  form(fr('Save As', 'Archive.7z'), fr('Tags', chip('#ff9f0a', 'Receipts').replace('margin-right:6px', '')), fr('Where', 'Downloads', 'nav')) +
+  form(fr('Compression profile', 'Default', 'pop')) + hint('Changes apply to this archive only.') +
+  form(fr('Archive format', '7z', 'pop'), fr('Compression level', 'Normal', 'pop'), fr('Compression method', 'LZMA2', 'pop'), fr('Dictionary size', '16 MB', 'pop'), fr('Fast bytes', '32', 'pop'), fr('CPU threads', 'Auto', 'pop'), fr('Solid archive', '', 'sw')) +
+  form(fr('Split into volumes', 'Don’t split', 'pop')) + form(fr('Protect with password', '', 'off')) }));
+const sCC2 = phone(downS() + sheetS({ head: ccHead, body:
+  form(fr('Save As', 'Archive.zip'), fr('Tags', '<span style="color:var(--l3)">None</span>'), fr('Where', 'Downloads', 'nav')) +
+  form(fr('Compression profile', 'Fast ZIP', 'pop')) + hint('Changes apply to this archive only.') +
+  form(fr('Archive format', 'zip', 'pop'), fr('Compression level', 'Fastest', 'pop'), fr('Compression method', 'Deflate', 'pop'), fr('CPU threads', 'Auto', 'pop')) +
+  form(fr('Split into volumes', '100 MB', 'pop')) +
+  form(fr('Protect with password', '', 'sw'), fr('Password', '<span style="letter-spacing:3px">••••••••</span>'), fr('Confirm password', '<span style="letter-spacing:3px">••••••••</span>'), fr('ZIP encryption', 'AES-256', 'pop')) +
+  hint('Enter and confirm a password. It remains in memory for this session.') + form(fr('Save as New Profile', '', '', 'ac')) }));
+const splitMenu = menu([['', 'Don’t split'], ['', '10 MB'], ['', '100 MB', 'on'], ['', '700 MB – CD'], ['', '4 GB – FAT32'], ['', '4.7 GB – DVD'], '-', ['', 'Custom Size']], 'right:14px;top:190px;width:230px');
+const cSplit = duoCsheet(downC(), { title: 'Compress 3 Items', ok: 1, body:
+  form(fr('Save As', 'Archive.7z'), fr('Where', 'Downloads', 'nav')) + form(fr('Compression profile', 'Default', 'pop')) +
+  form(fr('Archive format', '7z', 'pop'), fr('Compression level', 'Normal', 'pop'), fr('Split into volumes', '100 MB', 'pop'), fr('Solid archive', '', 'sw'), fr('Protect with password', '', 'off')) + splitMenu });
+const VOLS = [DOWN[0], { t: 'zip', n: 'Archive.7z.001', s: 'Split archive · 100 MB' }, { t: 'zip', n: 'Archive.7z.002', s: 'Split archive · 100 MB' }, { t: 'zip', n: 'Archive.7z.003', s: 'Split archive · 41 MB' }, ...DOWN.slice(1, 7)];
+const cVols = duoC(lt('Downloads', 'padding-top:20px') + crumb(['On My iPhone', 'Downloads']) + list(VOLS, 10) + toast('Archive created successfully.', 'valid', 'top:auto;bottom:16px'), ...railB);
+const sProfiles = phone(downS() + sheetS({ head: shead(gb('back'), 'Compression', ''), body:
+  hint('Profiles used to create archives.') + form(fr('Default compression profile', 'Default', 'pop')) + fsec('Profiles') +
+  form(fr('Default', '7z · Normal', 'nav'), fr('Maximum 7z', '7z · Ultra', 'nav'), fr('Fast ZIP', 'zip · Fastest', 'nav'), fr('Split for USB', '7z · 4 GB – FAT32', 'nav')) + form(fr('Add Profile', '', '', 'ac')) }));
+const sProfile = phone(downS() + sheetS({ head: shead(gb('back'), 'Maximum 7z', ''), body:
+  form(fr('Profile name', 'Maximum 7z')) +
+  form(fr('Archive format', '7z', 'pop'), fr('Compression level', 'Ultra', 'pop'), fr('Compression method', 'LZMA2', 'pop'), fr('Dictionary size', '64 MB', 'pop'), fr('Fast bytes', '64', 'pop'), fr('CPU threads', 'Auto', 'pop'), fr('Solid archive', '', 'sw'), fr('Split into volumes', 'Don’t split', 'pop')) +
+  form(fr('Protect with password', '', 'sw'), fr('Encrypt file names', '', 'sw')) + hint('Passwords stay in memory for this session and are never saved in profiles.') +
+  form(fr('Duplicate Profile', '', '', 'ac'), fr('Delete Profile', '', '', 'red')) + hint('Archives created with this profile are not affected.') }));
+
+/* ---- editing archives ---- */
+const sAdd = phone(photosS() + alert('Modify Archive?', 'Add 3 items to Trip-2026.7z? The archive will be modified.', [['Cancel'], ['Add to Archive', 'prom']]));
+const cRemove = duoC(photosC({ checks: [3, 4] }) + alert('Remove from Archive?', 'The selected items will be permanently removed from the archive.', [['Cancel'], ['Remove', 'red']]), gb('x') + gb('more'), '');
+const cMove = duoC(photosC() + alert('Modify the Original Archive?', 'Moving 2 item(s) to Lisbon will modify the original archive Trip-2026.7z. The source entries will be removed only after the transfer succeeds.', [['Cancel'], ['Move', 'prom']]), ...railB);
+const RAR = [{ t: 'folder', n: 'audio', s: '8 items' }, { t: 'folder', n: 'video', s: '5 items' }, { t: 'doc', n: 'setup.inf', s: 'Document · 3 KB' }, { t: 'doc', n: 'license.txt', s: 'Plain text · 11 KB' }];
+const cReadOnly = duoC(lt('drivers.rar', 'padding-top:20px') + crumb(['Downloads', 'drivers.rar']) + list(RAR, 4) + toast('Only ZIP and 7z archives can be updated.', 'lock', 'top:auto;bottom:16px'), ...railB);
+const sWB = phone(photosS() + prog('Writing “raw-backup.zip” back into “Trip-2026.7z”…', 'Saving Inner Archive') + tabBarH());
+const sWBC = phone(photosS() + alert('“Trip-2026.7z” changed since “raw-backup.zip” was opened from it.', 'Writing the inner archive back would replace those changes. You can save the inner archive separately or discard its changes.', [['Save Inner Archive As…', 'prom'], ['Replace Anyway', 'red'], ['Discard Changes', 'red']], { stack: 1 }));
+const cWBF = duoC(photosC() + alert('“raw-backup.zip” couldn’t be written back into “Trip-2026.7z”.', 'There is not enough disk space. The modified inner archive is kept.', [['Try Again', 'prom'], ['Save Inner Archive As…']], { stack: 1 }), ...railB);
+
+/* ---- validation ---- */
+const bad = (n, why) => `<div class="fr" style="align-items:flex-start;padding:10px 0"><span style="align-items:flex-start">${ic('zip', 26, COLORS.zip)}<span><b style="font-weight:500">${n}</b><br><span style="font-size:12.5px;line-height:1.35;color:var(--l2)">${why}</span></span></span></div>`;
+const report = form(bad('old-site.zip', 'The archive is damaged: “index.html” does not match its checksum.'), bad('scans.7z.001', 'The volume “scans.7z.003” of this split archive is missing. Put all of its volumes in the same folder and try again.')) + hint('Every other archive is valid.');
+const okRow = `<div style="display:flex;padding:4px 14px 14px"><span class="abtn prom">OK</span></div>`;
+const sReport = phone(selNav(4) + list(DOWN, 11, { checks: [1, 2, 3, 5] }) + sheetS({ inset: 1, h: 390, head: shead('', '2 Invalid Archives', ''), body: report + okRow }));
+const cValProg = duoC(downC() + prog('Validating archives…', 'scans.7z.001 · 3 of 4', 14), ...railB);
+const cValOk = duoC(downC() + toast('Archives validated successfully.', 'valid', 'top:auto;bottom:16px'), ...railB);
+const oReport = duoO(leadPane({ w: 445, files: DOWN, path: ['On My iPhone', 'Downloads'], title: '4 Selected', checks: [1, 2, 3, 5] }) +
+  `<div class="pane" style="flex:1"></div>` + rail(gb('more'), gb('share') + gb('extract', 'prom') + '<div class="gap"></div>' + tabMin) + dim +
+  `<div class="sheet" style="left:462px;top:10px;bottom:10px;width:354px">${shead('', '2 Invalid Archives', '')}${report}<div style="flex:1"></div>${okRow}</div>`, { fold: 'v' });
+
+page(`<h2>Zforge for iPhone and iPhone Duo — page 3 of 4: archive operations</h2>
+<p class="note">Same style and rules as pages 1 and 2. Titles, messages and button names are the Mac app's existing strings. Three patterns carry every operation: a <b>sheet</b> to ask for input, a <b>progress card</b> with Cancel while it runs, and a <b>toast</b> or an <b>alert</b> for the result. Long operations continue in the background as a Live Activity.</p>`, [
+  ['1 · Encrypted archives', 'One sheet for every case the Mac has (browse, open, preview, extract, share, validate, write back); only the sentence changes. The password stays in memory.', [
+    figS(sPwd, `${REAL} <b>Encrypted Archive.</b> Cancel leading, Unlock prominent and trailing. A wrong password keeps the sheet open with “Incorrect password. Try again.”`),
+    figC(cPwd, `${REAL} <b>Same sheet on the Duo outer display.</b> Its buttons move to the side strip as symbols: Close at the top, then the prominent confirm. Text buttons would not fit the strip.`),
+    figC(cOpening, `${REAL} <b>Opening a large archive.</b> The progress card appears only if opening takes longer than 0.4 s, as on the Mac.`),
+  ]],
+  ['2 · Extraction', 'The prominent toolbar button is the contextual archive action. With an archive selected it offers the three destinations of the Mac app; inside an archive it extracts the selected items.', [
+    figS(sExMenu, `${REAL} <b>Destination.</b> Extract Here, Extract to “Name”, Extract…. A tap on the button runs the first one; touch and hold opens the menu.`),
+    figS(sDest, `${ADP} <b>Extract…</b> uses the system folder picker (illustration). A folder picked here also becomes reachable later, as on the Mac.`),
+    figS(sProg, `${REAL} <b>Progress.</b> A glass card above the tab bar with the phase, the current item and Cancel; browsing stays available. ${NEW} The Dynamic Island shows the same progress when the app is in the background.`),
+    figS(sConf, `${REAL} <b>Conflict.</b> Replace, Keep or Cancel, and “Apply this decision to all conflicts”. Keep is the default; Replace is never the highlighted button.`),
+    figC(cSpace, `${REAL} <b>Large item warning</b> before an inner archive needs more than 1 GB of temporary space.`),
+    figC(cErr, `${REAL} <b>Error.</b> An alert with the engine's specific reason. Nothing partial is left presented as a result.`),
+    figC(cDone, `${REAL} <b>Done.</b> A toast at the top of the content.`),
+    figC(cCancel, `${REAL} <b>Cancelled.</b> Cancel on the card stops the operation and says so.`),
+  ]],
+  ['3 · Compression, profiles and split volumes', 'Compress uses the default profile at once. Compress Custom… is the Mac sheet with the same fields and names; only the options the chosen format accepts are shown.', [
+    figS(sCMenu, `${REAL} <b>Compress menu</b> for files and folders: Compress, Compress Custom…, Add to Archive….`),
+    figS(sCC1, `${REAL} <b>Compress Custom…, 7z.</b> Every field of the Mac sheet fits one screen: name, Tags, Where, profile, format, level, method, dictionary, fast bytes, threads, solid, volumes, password.`),
+    figS(sCC2, `${REAL} <b>Compress Custom…, ZIP with a password and volumes.</b> 7z-only rows are gone, ZIP encryption appears, and the settings can be saved as a new profile.`),
+    figC(cSplit, `${REAL} <b>Split into volumes</b> offers the Mac's sizes and Custom Size (in MB), for ZIP and 7z.`),
+    figC(cVols, `${REAL} <b>Result of a split archive.</b> Every volume stays visible with the kind “Split archive”; opening any of them opens the set.`),
+    figS(sProfiles, `${REAL} <b>Compression profiles</b> (Settings ▸ Compression): the default profile, the list and Add Profile.`),
+    figS(sProfile, `${REAL} <b>Profile editor.</b> The same options as the sheet, plus Duplicate and Delete. Passwords are never saved in a profile.`),
+  ]],
+  ['4 · Changing archives', 'ZIP and 7z archives, including split sets, can be changed. Every change is confirmed first, and the original is replaced only by a validated result. An archive stored inside another one is written back when you leave it.', [
+    figS(sAdd, `${REAL} <b>Add to Archive…</b> (menu, drop on an archive, or paste inside one) always asks before writing.`),
+    figC(cRemove, `${REAL} <b>Remove from Archive…</b> has no Trash and no Undo, so it is confirmed and destructive.`),
+    figC(cMove, `${REAL} <b>Moving items inside an archive</b> (drag onto a folder) names the archive that will change.`),
+    figC(cReadOnly, `${REAL} <b>Read-only formats.</b> RAR, TAR, ISO and others open and extract; the change actions are hidden and a drop explains why.`),
+    figS(sWB, `${REAL} <b>Write-back of an archive inside an archive</b> starts when you go back out of it, with its own progress and Cancel.`),
+    figS(sWBC, `${REAL} <b>The containing archive changed meanwhile.</b> Save Inner Archive As…, Replace Anyway or Discard Changes.`),
+    figC(cWBF, `${REAL} <b>Write-back failed or was cancelled.</b> The modified copy is kept: Try Again or Save Inner Archive As….`),
+  ]],
+  ['5 · Validate', 'Validate tests the selected archives with the 7-Zip engine. Success is a toast; any failure opens the report.', [
+    figC(cValProg, `${REAL} <b>Validating</b> several archives, with Cancel.`),
+    figC(cValOk, `${REAL} <b>All valid.</b>`),
+    figS(sReport, `${REAL} <b>Validation report.</b> Titled with the count, one row per invalid archive with the reason, then “Every other archive is valid.”`),
+    figO(oReport, `${REAL} <b>Report on the open Duo.</b> Like every sheet on the inner display it takes one half, clear of the fold, and the selection stays visible on the other.`),
+  ]],
+]);
+</script>
+</body>
+</html>

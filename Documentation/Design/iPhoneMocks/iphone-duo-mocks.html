@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zforge for iPhone and iPhone Duo — mocks</title>
+<style>
+  .wrap { font-family: var(--font-sans, -apple-system, system-ui, sans-serif); color: var(--foreground, #111); }
+  .wrap h2 { font-size: 17px; margin: 34px 0 4px; }
+  .wrap h2:first-child { margin-top: 0; }
+  .wrap p.note { font-size: 13px; line-height: 1.5; margin: 0 0 14px; color: var(--muted-foreground, #666); }
+  .wrap p.note b { color: var(--foreground, #111); }
+  .row { display: flex; gap: 22px; justify-content: center; align-items: flex-start; flex-wrap: wrap; }
+  figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 8px; max-width: 100%; }
+  figcaption { font-size: 12px; line-height: 1.45; text-align: center; color: var(--muted-foreground, #666); }
+  figcaption b { color: var(--foreground, #111); }
+  .badge { display: inline-block; font-size: 10.5px; font-weight: 600; padding: 1px 7px; border-radius: 99px; margin-right: 4px; border: 1px solid var(--border, #ccc); }
+  .badge.new { background: var(--accent-surface, #e8f0ff); }
+  /* size overview */
+  .sizes { display: flex; gap: 26px; justify-content: center; align-items: flex-end; flex-wrap: wrap; }
+  .sizes div.o { border: 2px solid var(--foreground, #111); border-radius: 12px; position: relative; opacity: .85; }
+  .sizes div.o.fv::after { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; border-left: 2px dashed var(--border, #999); }
+  .sizes div.o.fh::after { content: ""; position: absolute; top: 50%; left: 0; right: 0; border-top: 2px dashed var(--border, #999); }
+  .sizes figure { gap: 6px; }
+  .sizes figcaption { max-width: 170px; }
+
+  /* device */
+  .dev { background: #1b1b1f; border-radius: 46px; padding: 10px; position: relative; display: inline-block; box-shadow: 0 6px 22px rgba(0,0,0,.18); }
+  .scr { position: relative; overflow: hidden; border-radius: 37px; background: #f2f2f7; color: #111; font: 15px/1.25 -apple-system, "SF Pro Text", system-ui, sans-serif; display: flex; text-align: left; }
+  .scr.col { flex-direction: column; }
+  .scr b { font-weight: 600; }
+  .scr small { font-size: 10px; font-weight: 500; }
+  .fold { position: absolute; pointer-events: none; z-index: 5; }
+  .fold.v { top: 10px; bottom: 10px; left: calc(50% - 15px); width: 30px; background: linear-gradient(90deg, transparent, rgba(0,0,0,.16) 45%, rgba(255,255,255,.25) 50%, rgba(0,0,0,.16) 55%, transparent); }
+  .fold.h { left: 10px; right: 10px; top: calc(50% - 15px); height: 30px; background: linear-gradient(180deg, transparent, rgba(0,0,0,.16) 45%, rgba(255,255,255,.25) 50%, rgba(0,0,0,.16) 55%, transparent); }
+  .tick { position: absolute; left: calc(50% - 1px); width: 2px; height: 7px; background: #8a8a92; }
+  .tick.t { top: 1px; } .tick.b { bottom: 1px; }
+
+  /* Liquid Glass control layer: only bars, bar buttons and sheets use it */
+  .g { background: rgba(255,255,255,.74); -webkit-backdrop-filter: blur(14px) saturate(1.7); backdrop-filter: blur(14px) saturate(1.7); box-shadow: 0 3px 12px rgba(0,0,0,.10), inset 0 0 0 .5px rgba(255,255,255,.95), inset 0 0 0 1px rgba(0,0,0,.04); }
+  .gb { width: 44px; height: 44px; border-radius: 22px; display: inline-flex; align-items: center; justify-content: center; flex: none; }
+  .gb.prom { background: #007aff; color: #fff; box-shadow: 0 3px 12px rgba(0,122,255,.35); }
+  .gg { display: inline-flex; border-radius: 22px; flex: none; }
+  .gg.v { flex-direction: column; }
+  .gg .gb { background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .srch { width: 60px; height: 60px; border-radius: 30px; }
+  .tbc { display: inline-flex; border-radius: 30px; padding: 4px; flex: none; }
+  .tbc.v { flex-direction: column; border-radius: 28px; }
+  .ti { width: 88px; height: 52px; border-radius: 26px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; color: #3c3c43; }
+  .tbc.v .ti { width: 50px; height: 50px; border-radius: 25px; }
+  .tbc.v .ti small { font-size: 8.5px; }
+  .ti.on { background: rgba(120,120,128,.16); color: #007aff; }
+
+  /* status / top bar */
+  .sb { height: 54px; flex: none; display: flex; align-items: center; justify-content: space-between; padding: 6px 30px 0; font-weight: 600; }
+  .sb .pill { width: 110px; height: 32px; border-radius: 16px; background: #000; }
+  .bat { width: 25px; height: 12px; border-radius: 4px; background: #111; display: inline-block; }
+  .nav { height: 52px; flex: none; display: flex; align-items: center; justify-content: space-between; padding: 0 16px; position: relative; }
+  .nav > b { position: absolute; left: 0; right: 0; text-align: center; font-size: 16px; pointer-events: none; }
+  .crumb { display: flex; align-items: center; gap: 4px; font-size: 12px; color: #6d6d74; padding: 2px 18px 8px; flex: none; white-space: nowrap; }
+  .crumb b { color: #111; }
+  .lt { font-size: 28px; font-weight: 700; padding: 8px 18px 4px; flex: none; }
+
+  /* list (content layer: no glass) */
+  .list { padding: 0 10px; }
+  .r { height: 60px; display: flex; align-items: center; gap: 12px; padding: 0 10px; border-radius: 13px; position: relative; }
+  .r + .r::before { content: ""; position: absolute; left: 52px; right: 6px; top: 0; border-top: .5px solid #d6d6db; }
+  .r.sel { background: #007aff; color: #fff; }
+  .r.sel > svg { filter: brightness(0) invert(1); opacity: .95; }
+  .r.sel::before, .r.sel + .r::before { display: none; }
+  .rt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .rt b { font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .rt i { font-style: normal; font-size: 12px; color: #77777e; }
+  .r.sel .rt i { color: rgba(255,255,255,.8); }
+  .ck { width: 22px; height: 22px; border-radius: 11px; border: 1.5px solid #c4c4c9; display: inline-flex; align-items: center; justify-content: center; flex: none; }
+  .ck.on { background: #007aff; border-color: #007aff; }
+
+  /* bottom bars */
+  .bb { position: absolute; left: 20px; right: 20px; bottom: 24px; display: flex; justify-content: space-between; align-items: center; z-index: 2; }
+  .bb.c { justify-content: center; gap: 12px; }
+  .fade { position: absolute; left: 0; right: 0; bottom: 0; height: 120px; background: linear-gradient(transparent, #f2f2f7 85%); z-index: 1; }
+
+  /* vertical bar */
+  .rail { width: 64px; flex: none; display: flex; flex-direction: column; align-items: center; padding: 12px 0 14px; gap: 10px; }
+  .rail .isl { width: 34px; height: 92px; border-radius: 17px; background: #000; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 3px; padding-bottom: 8px; color: #fff; flex: none; }
+  .rail .isl.live { height: 124px; }
+  .ring { width: 20px; height: 20px; border-radius: 10px; background: conic-gradient(#30d158 62%, #3a3a3c 0); -webkit-mask: radial-gradient(circle, transparent 5.5px, #000 6px); mask: radial-gradient(circle, transparent 5.5px, #000 6px); }
+  .rail .time { font-size: 12px; font-weight: 600; }
+  .rail .sp { flex: 1; }
+  .rail .gap { height: 8px; }
+
+  /* preview (content layer) */
+  .hero { border-radius: 18px; margin: 4px 16px 12px; flex: none; background:
+    radial-gradient(circle at 70% 44%, #fff3c4 0 5%, transparent 6%),
+    linear-gradient(#6fa9dd 0%, #bcdcf2 34%, #f6cf9a 46%, #e79a5b 52%, #2f7391 53%, #1d4c68 100%); }
+  .ttl { padding: 0 18px 10px; flex: none; }
+  .ttl b { font-size: 18px; display: block; }
+  .ttl i { font-style: normal; font-size: 13px; color: #6d6d74; }
+  .card { background: #fff; border-radius: 16px; margin: 0 16px 12px; padding: 12px 14px; flex: none; }
+  .card h4 { margin: 0 0 6px; font-size: 13px; font-weight: 600; color: #6d6d74; }
+  .kv { display: flex; justify-content: space-between; font-size: 14px; padding: 5px 0; }
+  .kv + .kv { border-top: .5px solid #e2e2e6; }
+  .kv span:first-child { color: #6d6d74; }
+  .chip { display: inline-flex; align-items: center; gap: 5px; font-size: 13px; background: #f2f2f7; border-radius: 99px; padding: 4px 10px 4px 8px; margin-right: 6px; }
+  .dot { width: 10px; height: 10px; border-radius: 5px; display: inline-block; }
+  .stack { position: relative; width: 210px; height: 150px; flex: none; }
+  .stack i { position: absolute; left: 30px; top: 18px; width: 150px; height: 112px; border-radius: 10px; border: 3px solid #fff; box-shadow: 0 4px 14px rgba(0,0,0,.18); background: linear-gradient(#8fbfe6, #e9a56b 55%, #2a6784 56%); }
+  .stack i:nth-child(1) { transform: rotate(-9deg) translateX(-22px); }
+  .stack i:nth-child(2) { transform: rotate(7deg) translateX(22px); }
+
+  /* open layouts */
+  .pane { display: flex; flex-direction: column; min-width: 0; position: relative; }
+  .lead { border-right: .5px solid #d2d2d7; background: #f7f7fa; }
+  .phead { height: 60px; flex: none; display: flex; align-items: center; gap: 10px; padding: 8px 14px 0; }
+  .phead b { font-size: 20px; font-weight: 700; flex: 1; }
+  .win { background: #f2f2f7; border-radius: 30px; overflow: hidden; display: flex; flex: 1; min-width: 0; }
+  .drop { margin: 6px 12px; border: 2px dashed #007aff; border-radius: 16px; background: rgba(0,122,255,.07); flex: 1; display: flex; align-items: center; justify-content: center; color: #007aff; font-size: 14px; font-weight: 500; text-align: center; padding: 0 20px; }
+  .ghost { position: absolute; z-index: 6; left: 372px; top: 292px; transform: rotate(-4deg); background: #fff; border-radius: 14px; padding: 9px 14px 9px 10px; display: flex; align-items: center; gap: 8px; font-weight: 600; box-shadow: 0 10px 30px rgba(0,0,0,.3); }
+  .ghost .plus { position: absolute; right: -8px; top: -8px; width: 22px; height: 22px; border-radius: 11px; background: #30d158; display: flex; align-items: center; justify-content: center; }
+  .dim { position: absolute; inset: 0; background: rgba(0,0,0,.28); z-index: 3; }
+  .sheet { position: absolute; z-index: 4; border-radius: 27px; background: rgba(244,244,248,.94); box-shadow: 0 12px 40px rgba(0,0,0,.3), inset 0 0 0 .5px rgba(255,255,255,.9); display: flex; flex-direction: column; overflow: hidden; }
+  .shead { height: 64px; flex: none; display: flex; align-items: center; justify-content: space-between; padding: 0 12px; font-size: 16px; }
+  .tbtn { height: 40px; border-radius: 20px; padding: 0 16px; display: inline-flex; align-items: center; font-size: 15px; font-weight: 500; }
+  .tbtn.prom { background: #007aff; color: #fff; font-weight: 600; }
+  .form { background: #fff; border-radius: 16px; margin: 0 14px 10px; padding: 0 14px; }
+  .fr { height: 42px; display: flex; align-items: center; justify-content: space-between; font-size: 14.5px; }
+  .fr + .fr { border-top: .5px solid #e2e2e6; }
+  .fr span:last-child { color: #6d6d74; }
+  .sw { width: 44px; height: 26px; border-radius: 13px; background: #d1d1d6; position: relative; display: inline-block; }
+  .sw::after { content: ""; position: absolute; top: 2px; left: 2px; width: 22px; height: 22px; border-radius: 11px; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.25); }
+  .sw.on { background: #34c759; } .sw.on::after { left: 20px; }
+  .hint { font-size: 11.5px; color: #77777e; padding: 0 28px 10px; }
+  .strip { display: flex; gap: 8px; padding: 8px 20px 14px; flex: none; }
+  .strip i { flex: 1; height: 80px; border-radius: 10px; background: linear-gradient(#8fbfe6, #e9a56b 55%, #2a6784 56%); opacity: .75; }
+  .strip i.on { opacity: 1; outline: 3px solid #007aff; outline-offset: 2px; }
+  .strip i.f { background: #cfe4fb; } .strip i.z { background: #fbe3c2; }
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+const P = {
+  folder: '<path d="M3 7.5A2.5 2.5 0 0 1 5.5 5h4l2 2.2h7A2.5 2.5 0 0 1 21 9.7v7.8A2.5 2.5 0 0 1 18.5 20h-13A2.5 2.5 0 0 1 3 17.5z" fill="currentColor" stroke="none"/>',
+  zip: '<rect x="5" y="3" width="14" height="18" rx="2.5" fill="currentColor" stroke="none"/><path d="M12 5v2m0 2v2m0 2v2" stroke="#fff" stroke-width="2"/>',
+  img: '<rect x="3" y="5" width="18" height="14" rx="2.5" fill="currentColor" stroke="none"/><path d="M6 16l4-4 3 3 2-2 3 3" stroke="#fff"/>',
+  doc: '<path d="M7 3h7l4 4v12a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" fill="currentColor" stroke="none"/><path d="M9 12h6M9 15h6" stroke="#fff"/>',
+  back: '<path d="M15 5l-7 7 7 7"/>',
+  chev: '<path d="M9 6l6 6-6 6"/>',
+  more: '<circle cx="5.5" cy="12" r="1.4" fill="currentColor"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/><circle cx="18.5" cy="12" r="1.4" fill="currentColor"/>',
+  share: '<path d="M12 15V4m0 0l-4 4m4-4l4 4M6 12v6a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-6"/>',
+  search: '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',
+  clock: '<circle cx="12" cy="12" r="9" fill="currentColor" stroke="none"/><path d="M12 7.5V12l3 2" stroke="#fff"/>',
+  tag: '<path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h6l8.5 8.5-7.5 7.5L4 11.5z"/><circle cx="8.5" cy="8.5" r="1" fill="currentColor"/>',
+  extract: '<path d="M4 8h16v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M3 4h18v4H3z"/><path d="M12 17v-6m0 0l-2.5 2.5M12 11l2.5 2.5"/>',
+  list: '<path d="M8.5 7H20M8.5 12H20M8.5 17H20M4 7h.5M4 12h.5M4 17h.5"/>',
+  gallery: '<rect x="3" y="4" width="18" height="10" rx="2.5"/><path d="M4 18h3m3.5 0h3m3.5 0h3"/>',
+  check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  info: '<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.6v.2"/>',
+};
+const ic = (n, s = 22, c = 'currentColor') => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="color:${c};flex:none">${P[n]}</svg>`;
+const COLORS = { folder: '#3b9cf5', zip: '#f09a37', img: '#34c0a2', doc: '#9a9aa2' };
+const FILES = [
+  { t: 'folder', n: 'Lisbon', s: '48 items' },
+  { t: 'folder', n: 'Porto', s: '31 items' },
+  { t: 'zip', n: 'raw-backup.zip', s: 'ZIP archive · 1.2 GB' },
+  { t: 'img', n: 'IMG_2041.heic', s: 'HEIF image · 3.2 MB' },
+  { t: 'img', n: 'IMG_2042.heic', s: 'HEIF image · 2.9 MB' },
+  { t: 'img', n: 'IMG_2043.heic', s: 'HEIF image · 3.4 MB' },
+  { t: 'img', n: 'IMG_2044.heic', s: 'HEIF image · 3.0 MB' },
+  { t: 'doc', n: 'itinerary.pdf', s: 'PDF document · 220 KB' },
+  { t: 'doc', n: 'tickets.pdf', s: 'PDF document · 1.1 MB' },
+  { t: 'doc', n: 'notes.txt', s: 'Plain text · 4 KB' },
+  { t: 'img', n: 'IMG_2045.heic', s: 'HEIF image · 2.7 MB' },
+];
+const DEST = [
+  { t: 'folder', n: 'Lisbon selects', s: '12 items' },
+  { t: 'folder', n: 'Scans', s: '5 items' },
+  { t: 'doc', n: 'readme.txt', s: 'Plain text · 1 KB' },
+];
+const row = (f, o = {}) => `<div class="r ${o.sel ? 'sel' : ''}">${o.check != null ? `<span class="ck ${o.check ? 'on' : ''}">${o.check ? ic('check', 13, '#fff') : ''}</span>` : ''}${ic(f.t, 30, COLORS[f.t])}<div class="rt"><b>${f.n}</b><i>${f.s}</i></div>${(f.t == 'folder' || f.t == 'zip') ? ic('chev', 14, '#c4c4c9') : ''}</div>`;
+const list = (files, n, o = {}) => `<div class="list">${files.slice(0, n).map((f, i) => row(f, { sel: o.sel === i, check: o.checks ? o.checks.includes(i) : undefined })).join('')}</div>`;
+const crumb = (parts) => `<div class="crumb">${parts.map((p, i) => (p.endsWith('.7z') ? ic('zip', 13, COLORS.zip) : '') + (i == parts.length - 1 ? `<b>${p}</b>` : `${p} ›`)).join(' ')}</div>`;
+const PATH = ['Downloads', 'Trip-2026.7z', 'Photos'];
+
+/* bar items: one glass circle per item, or one shared glass capsule per group */
+const gb = (i, cls = '') => `<span class="gb g ${cls}">${ic(i, 21)}</span>`;
+const grp = (icons, v) => `<span class="gg g ${v ? 'v' : ''}">${icons.map(i => `<span class="gb">${ic(i, 21)}</span>`).join('')}</span>`;
+const tab = (i, l, on) => `<span class="ti ${on ? 'on' : ''}">${ic(i, 21)}<small>${l}</small></span>`;
+const tabs = (v) => `<span class="tbc g ${v ? 'v' : ''}">${tab('clock', 'Recents')}${tab('folder', 'Browse', 1)}</span>`;
+const sb = `<div class="sb"><b>9:41</b><span class="pill"></span><span class="bat"></span></div>`;
+const nav = (t, l, r) => `<div class="nav"><span>${l}</span><b>${t}</b><span>${r}</span></div>`;
+const fade = `<div class="fade"></div>`;
+/* bottom bars: the tab bar on browse screens, a toolbar on item and selection screens */
+const tabBarH = `${fade}<div class="bb c">${tabs()}<span class="gb g srch">${ic('search', 23)}</span></div>`;
+const itemBarH = `<div class="bb">${gb('share')}${grp(['tag', 'info'])}${gb('extract', 'prom')}</div>`;
+const tabBarV = `${tabs(1)}${gb('search')}`;
+const itemBarV = `${gb('share')}${grp(['tag', 'info'], 1)}${gb('extract', 'prom')}`;
+/* vertical bar = the bars rotated: top-bar items at the top, bottom-bar items at the bottom */
+const rail = (top, bottom, o = {}) => `<div class="rail">${o.outer ? `<div class="isl ${o.live ? 'live' : ''}">${o.live ? '<span class="ring"></span><small>62%</small>' : ''}</div>` : ''}${o.noTime ? '<div style="height:15px"></div>' : `<div class="time">9:41</div>`}${top}<div class="sp"></div>${bottom}</div>`;
+const info = `<div class="card"><h4>Information</h4><div class="kv"><span>Created</span><span>12 Aug 2026, 18:42</span></div><div class="kv"><span>Modified</span><span>12 Aug 2026, 18:42</span></div><div class="kv"><span>Last opened</span><span>Today, 9:38</span></div></div>`;
+const tags = `<div class="card"><h4>Tags</h4><span class="chip"><i class="dot" style="background:#007aff"></i>Travel</span><span class="chip"><i class="dot" style="background:#34c759"></i>Portugal</span></div>`;
+const hero = (h) => `<div class="hero" style="height:${h}px"></div>`;
+const ttl = `<div class="ttl"><b>IMG_2041.heic</b><i>HEIF image · 3.2 MB · in Trip-2026.7z</i></div>`;
+const dev = (w, h, inner, o = {}) => `<div class="dev"><div class="scr ${o.col ? 'col' : ''}" style="width:${w}px;height:${h}px;${o.bg ? 'background:' + o.bg : ''}">${inner}</div>${o.fold ? `<i class="fold ${o.fold}"></i>` : ''}${o.tick ? '<i class="tick t"></i><i class="tick b"></i>' : ''}</div>`;
+const fig = (w, z, device, cap) => `<figure data-w="${w + 20}" data-z="${z}"><div class="zoom">${device}</div><figcaption>${cap}</figcaption></figure>`;
+const REAL = '<span class="badge">In the Mac app</span>', NEW = '<span class="badge new">New for iPhone</span>';
+
+/* ---- iPhone (402 x 874) ---- */
+const a1 = dev(402, 874, sb + nav('', gb('back'), grp(['list', 'more'])) + `<div class="lt">Photos</div>` + crumb(PATH) + list(FILES, 11) + tabBarH, { col: 1 });
+const a2 = dev(402, 874, sb + nav('', gb('back'), gb('more')) + hero(300) + ttl + info + tags + itemBarH, { col: 1 });
+
+/* ---- Duo closed, outer display (466 x 678, assumed @3x) ---- */
+const b1 = dev(466, 678, `<div class="pane" style="flex:1"><div class="lt" style="padding-top:20px">Photos</div>${crumb(PATH)}${list(FILES, 10)}</div>` +
+  rail(gb('back') + grp(['list', 'more'], 1), tabBarV, { outer: 1 }));
+const b2 = dev(466, 678, `<div class="pane" style="flex:1;padding-top:14px">${hero(300)}${ttl}${info}${tags}</div>` +
+  rail(gb('back') + gb('more'), itemBarV, { outer: 1, live: 1 }));
+
+/* ---- Duo open, inner display landscape (890 x 626, assumed @3x) ---- */
+const leadPane = (o) => `<div class="pane lead" style="width:${o.w}px"><div class="phead">${gb('back')}<b>${o.title || 'Photos'}</b>${gb('list')}</div>${crumb(PATH)}${list(FILES, 8, o)}</div>`;
+const trailPane = `<div class="pane" style="flex:1;padding-top:14px">${hero(290)}${ttl}<div style="display:flex"><div style="flex:1.5">${info}</div><div style="flex:1;margin-left:-16px">${tags}</div></div></div>`;
+const trailBook = `<div class="pane" style="flex:1;padding:14px 0 0 14px">${hero(250)}${ttl}${info}${tags}</div>`;
+const trailMulti = `<div class="pane" style="flex:1;align-items:center;justify-content:center;gap:10px"><div class="stack"><i></i><i></i><i></i></div><div class="ttl" style="text-align:center"><b>3 items</b><i>HEIF images · 9.5 MB</i></div></div>`;
+const tabMin = `<div class="gap"></div><span class="tbc g v"><span class="ti on" style="height:44px;width:44px">${ic('folder', 21)}</span></span>`;
+const openRail = rail(gb('more'), itemBarV + tabMin);
+const c1 = dev(890, 626, leadPane({ w: 330, sel: 3 }) + trailPane + openRail, { tick: 1 });
+const c2 = dev(890, 626, leadPane({ w: 445, sel: 3 }) + trailBook + openRail, { fold: 'v' });
+
+const winL = `<div class="win">${rail(gb('back') + gb('more'), gb('share') + gb('extract', 'prom'), { noTime: 1 })}<div class="pane" style="flex:1"><div class="lt" style="font-size:22px;padding-top:18px">3 Selected</div>${crumb(['Trip-2026.7z', 'Photos'])}${list(FILES.slice(3), 7, { checks: [0, 1, 2] })}</div></div>`;
+const winR = `<div class="win"><div class="pane" style="flex:1"><div class="lt" style="font-size:22px;padding-top:18px">Extracted</div>${crumb(['On My iPhone', 'Zforge', 'Extracted'])}${list(DEST, 3)}<div class="drop">Drop to extract 3 items here</div><div style="height:14px"></div></div>${rail(gb('back') + grp(['list', 'more'], 1), tabBarV)}</div>`;
+const c3 = dev(890, 626, `<div style="display:flex;gap:8px;flex:1">${winL}${winR}</div><div class="ghost">${ic('img', 26, COLORS.img)}3 items<span class="plus">${ic('plus', 14, '#fff')}</span></div>`, { fold: 'v', bg: '#000' });
+
+const fr = (k, v) => `<div class="fr"><span>${k}</span><span>${v}</span></div>`;
+const sheet = `<div class="dim"></div><div class="sheet" style="left:462px;top:10px;bottom:10px;width:354px"><div class="shead"><span class="tbtn g">Cancel</span><b>Compress 3 Items</b><span class="tbtn prom">Save</span></div>
+  <div class="form">${fr('Save As', 'Photos.7z')}${fr('Where', 'Downloads')}</div>
+  <div class="form">${fr('Compression profile', 'Default')}</div><div class="hint">Changes apply to this archive only.</div>
+  <div class="form">${fr('Archive format', '7z')}${fr('Compression level', 'Normal')}${fr('Compression method', 'Automatic')}${fr('Split into volumes', "Don't split")}${fr('Solid archive', '<i class="sw on"></i>')}${fr('Protect with password', '<i class="sw"></i>')}</div></div>`;
+const c4 = dev(890, 626, leadPane({ w: 445, checks: [3, 4, 5], title: '3 Selected' }) + trailMulti + openRail + sheet, { fold: 'v' });
+
+/* ---- Duo open, inner display portrait, half folded (626 x 890) ---- */
+const c5 = dev(626, 890, `<div style="height:445px;flex:none;display:flex;flex-direction:column">${sb.replace('<span class="pill"></span>', '')}<div class="hero" style="flex:1;margin:0 20px 28px"></div></div>
+  <div style="height:14px;flex:none"></div>${nav('Photos', gb('back'), grp(['gallery', 'more']))}
+  <div class="strip"><i class="f"></i><i class="z"></i><i class="on"></i><i></i><i></i><i></i><i></i></div>
+  <div class="ttl" style="padding:0 22px 12px"><b>IMG_2041.heic</b><i>HEIF image · 3.2 MB · in Trip-2026.7z</i></div>
+  <div style="display:flex;margin:0 4px"><div style="flex:1.4">${info}</div><div style="flex:1;margin-left:-16px">${tags}</div></div>
+  ${itemBarH}`, { col: 1, fold: 'h' });
+
+const S = 0.19;
+const size = (w, h, cls, cap) => `<figure><div class="o ${cls}" style="width:${w * S}px;height:${h * S}px"></div><figcaption>${cap}</figcaption></figure>`;
+
+document.getElementById('app').innerHTML = `
+<h2>0 · Sizes at the same scale</h2>
+<p class="note">Pixel and millimetre figures are Apple's tech specs. Point sizes for iPhone Duo are <b>not published</b>; these mocks assume @3x (pixels ÷ 3). The outer display is compact width, the inner display is regular width.</p>
+<div class="sizes">
+${size(402, 874, '', '<b>iPhone</b> · 6.3″<br>402 × 874 pt')}
+${size(466, 678, '', '<b>Duo closed</b> · outer 5.4″<br>1398 × 2034 px → 466 × 678 pt (assumed)')}
+${size(890, 626, 'fv', '<b>Duo open</b> · inner 7.6″ landscape<br>2670 × 1878 px → 890 × 626 pt (assumed)')}
+${size(626, 890, 'fh', '<b>Duo open</b> · inner portrait<br>626 × 890 pt (assumed)')}
+</div>
+
+<h2>Bar rules used in every mock</h2>
+<p class="note"><b>Liquid Glass is the control layer only:</b> bar buttons, the tab bar, toolbars and sheets. Lists, cards and previews stay in the content layer with standard backgrounds. <b>Tab bar = navigation</b> (Recents, Browse, with Search as a separate button at its trailing end). <b>Toolbar = actions</b> on the open item or selection: symbols without labels, at most three groups, and one prominent action (Extract) at the trailing end. <b>More (•••)</b> belongs to the top bar's trailing edge. On iPhone Duo the bars are the same bars rotated onto the side: top-bar items sit at the top of the strip, bottom-bar items at the bottom.</p>
+
+<h2>1 · iPhone</h2>
+<p class="note">The Mac sidebar becomes two tabs plus Search. An archive is a folder: the path shows it as one more level. One level of hierarchy per screen.</p>
+<div class="row">
+${fig(402, .8, a1, `${REAL} <b>Browse inside an archive.</b> Top bar: Back, then view options and More in one group. Bottom: tab bar and Search.`)}
+${fig(402, .8, a2, `${REAL} <b>Item screen.</b> Preview without unpacking, Information and Tags. Bottom toolbar: Share, Edit Tags + Get Info, and Extract as the one prominent action.`)}
+</div>
+
+<h2>2 · iPhone Duo closed (outer display)</h2>
+<p class="note">Same hierarchy, same bars and same state as iPhone. The bars move to the side next to the camera, so the shorter display still shows about as many rows as a regular iPhone.</p>
+<div class="row">
+${fig(466, .7, b1, `${REAL} <b>Browse.</b> Top-bar items at the top of the strip (Back, then view options and More); tab bar and Search at the bottom.`)}
+${fig(466, .7, b2, `${REAL} <b>Item screen.</b> Back and More at the top; the toolbar at the bottom, in the same order as on iPhone. ${NEW} Extraction progress as a Live Activity in the Dynamic Island.`)}
+</div>
+
+<h2>3 · iPhone Duo open (inner display, landscape)</h2>
+<p class="note">Opening the device adds one level of hierarchy instead of stretching the list: the folder you were in stays on the left, the selected item appears on the right. Selection and scroll position carry over from the outer display. The list's controls stay at the top of its pane; the item's bars go to the side strip, with the tab bar collapsed to one control below the toolbar.</p>
+<div class="row">
+${fig(890, .77, c1, `${REAL} <b>Flat open: list + item.</b> The Mac's preview pane becomes the trailing pane. More at the top of the strip, the item toolbar at the bottom. Ticks mark the fold.`)}
+${fig(890, .77, c2, `${REAL} <b>Partially folded like a book.</b> Same screen; the panes become equal so the divider lands on the fold and nothing interactive sits in the folding region.`)}
+${fig(890, .77, c3, `${NEW} <b>Two Zforge windows in Split View: archive on one side, destination on the other.</b> Drag across the fold to extract; drag back to add to the archive (with the existing confirmation). Each window keeps its bars on its outer edge: a selection toolbar on the left, the tab bar on the right.`)}
+${fig(890, .77, c4, `${REAL} <b>Compress Custom… beside the selection.</b> The sheet sits on one half, clear of the fold, with horizontal bars: Cancel leading, Save prominent and trailing. The other half keeps the selected items visible.`)}
+</div>
+
+<h2>4 · iPhone Duo open, portrait, half folded on a table</h2>
+<p class="note">Gallery view maps onto the hinge: the preview fills the raised half, and every control sits on the half resting on the table. This is the one pose that keeps horizontal bars.</p>
+<div class="row">
+${fig(626, .7, c5, `${REAL} <b>Gallery view split by the fold.</b> Top bar, thumbnail band, Information and the item toolbar all below the fold; same items and order as the other poses.`)}
+</div>`;
+
+function fit() {
+  document.querySelectorAll('figure[data-w]').forEach(f => {
+    const avail = f.parentElement.clientWidth;
+    const z = Math.min(+f.dataset.z, avail / +f.dataset.w);
+    f.querySelector('.zoom').style.zoom = z;
+    f.style.width = Math.floor(+f.dataset.w * z) + 'px';
+  });
+}
+fit();
+let lastW = innerWidth;
+addEventListener('resize', () => { if (innerWidth !== lastW) { lastW = innerWidth; fit(); } });
+</script>
+</body>
+</html>

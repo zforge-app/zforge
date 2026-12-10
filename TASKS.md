@@ -649,6 +649,107 @@ Pending: in-app check of the row and the computer level in the four modes (light
 - [x] “Write-back alerts” snapshots (D-89): IconServices placeholder captured; the test waits until the application icon renders. Reference unchanged.
 - [x] Requirements: AGENT-INTEGRATION-PLAN measurement gate; RNF-Q08 rule on clocks in tests.
 
+### iOS and iPadOS port — task plan (2026-12-08)
+
+User request (2026-12-08, in Portuguese): create the tasks for the iPhone/iPad port, to be executed later. Requirements, decisions and platform limits: PRODUCT-REQUIREMENTS “iOS and iPadOS versions — planned”. Mockups: `Documentation/Design/iPhoneMocks/`, `Documentation/Design/iPadMocks/` (complete set delivered 2026-12-08; not yet approved). **All tasks below are pending; nothing is implemented.** They are ordered by dependency: ZF-94 to ZF-98 come before any iOS interface. Every task follows the project rules: characterization before refactoring, no regression on the Mac, warning-free commits, contracts updated in the same change.
+
+#### ZF-94 — Port decisions before code
+- [ ] Approve or change the proposed architecture (local Swift package with engine, bridge, core and shared SwiftUI; one iOS/iPadOS app target).
+- [x] Minimum iOS/iPadOS version: iOS 26 and iPadOS 26; later-only features (iPhone Duo, iOS 27) behind availability checks (user decision, 2026-12-09).
+- [ ] Answer the mockups' open questions (iPad: windows instead of tabs, sidebar style, in-app vs system Settings, file extensions, delete wording; iPhone/Duo: point sizes, drag between two windows in Split View, Standing pose).
+- [ ] Questions raised by the full mockups (2026-12-08): ~~one interface language for both sets~~ (resolved 2026-12-09: the apps ship in the Mac's 21 languages; docs and mockups use English, and the iPad pages were translated); the compact-width root (tab bar Recents/Browse on iPhone vs sidebar as stack root, already aligned to the tab bar on iPad's mock 5); Delete without confirmation only with Undo, and whether it goes to Files' Recently Deleted; extraction conflict as a small sheet with “Apply to all” vs an alert with Replace All/Keep All; tags on items inside archives (does the Mac offer it?); disabled Edit Tags state where writing fails; remaining iPhone/iPad differences (sort menu, cancellation notice, selection bar actions); the official website URL for About; about ten new strings to add in 21 languages and the catalog's inconsistent terms (Etiquetas/tags, Comprimir/Compactação, Apagar/Excluir).
+- [ ] Approve the final mockups ([iPhone/Duo](Documentation/Design/iPhoneMocks/README.md), [iPad](Documentation/Design/iPadMocks/README.md)) as the interface reference and record them in UI-UX-GUIDE.
+
+#### ZF-95 — 7-Zip engine for iOS
+- [ ] Parameterize `BuildSupport/SevenZip/build.sh` by SDK and deployment target (iOS device arm64, iOS Simulator arm64, macOS arm64), keeping the script sandbox and explicit inputs.
+- [ ] Package as an XCFramework or build per platform; keep `-force_load` for format/codec registration.
+- [ ] Audit sources, assembly and APIs the engine uses for iOS availability.
+- [ ] Run the engine and bridge tests on the iOS Simulator (formats, split volumes, passwords, update, validation).
+
+#### ZF-96 — Mobile memory and execution budget
+- [ ] Resolve or bound OR-11 (≈ 940 MiB retained after the large 7z pipeline) before shipping on iPhone.
+- [ ] Define per-device limits for dictionary size, threads and memory; decide which compression options the forms limit or hide.
+- [ ] Measure on real iPhone and iPad hardware with the existing benchmark workloads; Mac numbers do not set mobile limits.
+
+#### ZF-97 — Extract the shared package without changing the Mac app
+- [ ] Characterize the contracts that move (engine, sessions, extraction and write-back coordinators, volumes, profiles, search, browser projection).
+- [ ] Create the local package (`SevenZipCore`, `SevenZipBridge`, `ZforgeCore`) and move the platform-independent code; the macOS app consumes it.
+- [ ] Full `Unit` plan, affected UI tests and the warning gate pass with no behavior change.
+
+#### ZF-98 — Platform effects behind protocols
+- [ ] Split `FileBrowserState` so that AppKit calls (`NSAlert`, `NSWorkspace`, `NSPasteboard`, `NSSound`, `NSApp.keyWindow`) go through small protocols implemented per platform.
+- [ ] Replace returned `NSAlert`s with confirmation models that each platform presents natively (transfer, conflicts, write-back, validation).
+- [ ] Move pure SwiftUI components that both platforms use into `ZforgeSharedUI`.
+- [ ] No behavior change on the Mac; tests as in ZF-97.
+
+#### ZF-99 — iOS/iPadOS app target
+- [ ] Universal app for iPhone and iPad (one target), bundle identifier under `io.libor.Zforge`, App Sandbox entitlements, app group if needed.
+- [ ] Share the String Catalog: the Mac's 21 languages (user decision, 2026-12-09), same keys where the text is the same.
+- [ ] App icon variants for iOS.
+- [ ] Universal purchase with the Mac app in App Store Connect.
+
+#### ZF-100 — File access on iOS
+- [ ] “Add Location…” through the system document picker; persistent security-scoped bookmarks; stale bookmark and disconnected drive states.
+- [ ] External drives and SMB shares that Files connected, reached through the picker; no volume enumeration, mount or eject.
+- [ ] Opening archives from Files (“Open in Zforge”, document types) and from other apps.
+- [ ] Recents built from what Zforge opened (no global Spotlight query).
+
+#### ZF-101 — Browser on iPhone and iPad
+- [ ] The four modes (Icons, List, Columns, Gallery), entering archives and nested archives as folders, path display.
+- [ ] Preview with Quick Look, Get Info, search, context menus, empty states.
+- [ ] Touch selection mode and pointer selection on iPad.
+
+#### ZF-102 — Archive operations on iOS
+- [ ] Extract (destination, conflicts, errors, cancellation), compress with profiles and split volumes, add items with confirmation, write-back of nested archives, Validate and its report, password sheet.
+- [ ] Long operations continue in the background with the iOS background APIs; progress as a Live Activity.
+- [ ] Original replaced only by a validated result, as on the Mac.
+
+#### ZF-103 — Tags on iOS
+- [ ] Read and write tags through the `com.apple.metadata:_kMDItemUserTags` xattr (reused from the Mac).
+- [ ] Tag catalog derived from the tags found on files (Files' own catalog is not readable).
+- [ ] On the first device build, validate per provider: On My iPhone/iPad, iCloud Drive (sync with the Mac), external drives (exFAT/FAT), SMB. Record the result in PRODUCT-REQUIREMENTS and decide the behavior where writing fails (user decision, 2026-12-08: reading is good enough; writing is validated when a build exists).
+
+#### ZF-104 — iPad specifics
+- [ ] Multiple windows and resizable windows; layout by available width (regular and compact).
+- [ ] Drag and drop between Zforge windows and with Files and other apps.
+- [ ] Menu bar commands and keyboard shortcuts, pointer interactions, Apple Pencil hover.
+
+#### ZF-105 — iPhone Duo
+- [ ] Layouts for the closed, open and half-folded postures, with interactive elements kept off the fold and vertical bars per the HIG.
+- [ ] Two Zforge windows in Split View: archive on one side, destination on the other; drag between them if the platform allows it, otherwise an explicit action.
+- [ ] Gallery split across the fold in the half-folded portrait posture.
+
+#### ZF-106 — Extensions
+- [ ] Share/Action extension (compress, extract, add to archive) replacing the Finder submenu.
+- [ ] Later: File Provider extension that shows archives as folders in Files (separate design and approval).
+
+#### ZF-107 — Automation on iOS
+- [ ] Reuse the App Intents/Shortcuts actions (create, extract, test archives) on iPhone and iPad.
+- [ ] MCP server stays macOS-only; document it.
+
+#### ZF-108 — Tests and tooling for two platforms
+- [ ] `Unit` plan runs the shared code on macOS and on the iOS Simulator; snapshot references per platform.
+- [ ] iOS UI tests on the Simulator (no `zforge-xcuitest-sim`, which is macOS-only).
+- [ ] Platform dimension in `Scripts/affected-tests.py`, `TestPlans/ui-impact.json` and `Scripts/check-warnings.py`.
+
+#### ZF-109 — Documentation and contracts
+- [ ] CURRENT-STATE and UI-UX-GUIDE sections for iPhone, iPad and iPhone Duo as features land.
+- [ ] Update the macOS-only wording in `AGENTS.md`, PRODUCT-REQUIREMENTS and the workspace `AGENTS.md`.
+- [ ] README: build and install the iPhone/iPad app from source on one's own device (the free version), including free provisioning.
+
+#### ZF-110 — App Store distribution (Mac and iOS)
+- [ ] Legal review of LGPL 2.1 and the unRAR restriction in Apple's stores, for both platforms; Custom EULA stating that open-source components keep their own licenses, if the review recommends it.
+- [ ] Corresponding source tag for every store build; About link to the repository (ZF-93).
+- [ ] Store listing for the universal purchase; add it to the official channels in `TRADEMARK.md`.
+
+### ZF-93 — Repository link in About and Acknowledgments (2026-12-08)
+
+User request (2026-12-08, in Portuguese): show a link to the Zforge repository in the About window, so that whoever has the app, from any channel, knows where its complete source is. Requirement in PRODUCT-REQUIREMENTS “Licenses” (Repository link in About). **Pending; not implemented.**
+- [ ] macOS About window: link to the official repository (localized label, all 21 languages).
+- [ ] Acknowledgments: the same link next to 7-Zip's corresponding source, pointing at the build's exact tag or revision.
+- [ ] iPhone and iPad About screens, when those apps exist.
+- [ ] Tests for the link target and its presence in every distribution configuration.
+
 ### ZF-92 — Fix the wording and behavior gaps found while writing the wiki (2026-11-20, D-116)
 
 User request (2026-11-20, in Portuguese): fix the D-116 items, with a test that fails first for each fix; reproduce Validate stopping at the first failure and propose a behavior; propose a design for reviewing and revoking folder access; update the wiki only after the merge into `main`. Results in REGRESSION-COVERAGE “Wiki review findings — ZF-92”.

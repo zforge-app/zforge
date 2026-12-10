@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zforge for iPhone and iPhone Duo — settings, Files extension and dark mode mocks</title>
+<link rel="stylesheet" href="mock-kit.css">
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script src="mock-kit.js"></script>
+<script>
+/* Page 4 of 4: Settings, About, Acknowledgments, the Share/Action extension in Files, dark mode. */
+const railB = browseRailC();
+const trow = (i, c, l) => fr(tile(i, c) + l, '', 'nav');
+const sliderRow = (k, v, p) => `<div style="padding-top:10px"><div class="fr" style="min-height:26px"><span>${k}</span><span class="v">${v}</span></div><div class="slider" style="--p:${p}%"></div></div>`;
+const link = (t) => `<span style="color:var(--ac);display:flex;align-items:center;gap:4px">${t}${ic('link', 14)}</span>`;
+
+/* ---- Settings ---- */
+const rootBg = nav('', grp(['folderplus', 'more'])) + lt('Browse');
+const settingsBody = form(trow('gear', '#8e8e93', 'General'), trow('eye', '#007aff', 'View Options'), trow('archive', '#ff9500', 'Compression'), trow('img', '#34c759', 'Previews in Archives'), trow('shortcuts', '#5856d6', 'Shortcuts')) + form(trow('info', '#8e8e93', 'About Zforge'));
+const sSettings = phone(rootBg + sheetS({ head: shead(gb('x'), 'Settings', ''), body: settingsBody }));
+const sGeneral = phone(rootBg + sheetS({ head: shead(gb('back'), 'General', ''), body:
+  form(fr('Language', link('English'))) + hint('Opens the Zforge page of the Settings app, where iOS keeps the language of each app.') +
+  fsec('Archives Opened from Files') + form(fr('Ask Each Time', '', 'ck'), fr('Open in Zforge'), fr('Extract')) + hint('Extract creates a folder named after the archive, next to it.') +
+  fsec('Files') + form(fr('Zforge actions in Files', 'On')) + hint('Adds Extract, Compress and Validate with Zforge to the Share menu of the Files app.') }));
+const cView = duoCsheet(rootBg, { title: 'View Options', back: 1, body:
+  hint('How folders and archives appear.') + form(fr('Default View', 'List', 'pop'), fr('Show hidden files', '', 'off'), fr('Show previews in icon view', '', 'sw')) });
+const sPreviews = phone(rootBg + sheetS({ head: shead(gb('back'), 'Previews in Archives', ''), body:
+  hint('Limits for previews and thumbnails of items inside archives.') + form(sliderRow('Preview size limit', '512 MB', 62), sliderRow('Thumbnail size limit', '16 MB', 34)) +
+  hint('Larger items inside archives show their icon until you load the preview.') + form(fr('Preview solid archives', '', 'off')) +
+  form(fr('Preview on removable drives', '', 'sw'), sliderRow('Size limit on removable drives', '64 MB', 40)) + form(fr('Preview on network volumes', '', 'off')) }));
+const cShortcuts = duoCsheet(rootBg, { title: 'Shortcuts', back: 1, body:
+  hint('Folders that Zforge shortcuts may read and write.') +
+  form(fr(ic('minus', 22, 'var(--red)') + 'Downloads', 'On My iPhone'), fr(ic('minus', 22, 'var(--red)') + 'Projects', 'iCloud Drive')) +
+  form(fr('Allow Folder…', '', '', 'ac')) + form(fr('Open Shortcuts', ic('link', 14), '', 'ac')) +
+  hint('Compress Files, Extract Archive, Test Archive Integrity and Open Archive in Zforge are available in the Shortcuts app.') });
+
+/* ---- About and Acknowledgments ---- */
+const sAbout = phone(rootBg + sheetS({ head: shead(gb('back'), 'About Zforge', ''), body:
+  `<div style="display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 0 22px"><div class="appicon">Z</div><b style="font-size:22px;margin-top:8px">Zforge</b><span style="font-size:13px;color:var(--l2)">Version 0.1.0 (1)</span></div>` +
+  form(fr('Website', link('Open')), fr('Source Code', link('github.com/zforge-app/zforge'))) + hint('The official Zforge repository, with the complete source of this app.') +
+  form(fr('License', 'MIT', 'nav'), fr('Acknowledgments', '', 'nav')) }));
+const sAck = phone(rootBg + sheetS({ head: shead(gb('back'), '7-Zip', ''), body:
+  form(fr('Version', '26.02'), fr('License', 'GNU LGPL, BSD, unRAR restriction'), fr('Website', link('7-zip.org')), fr('Source of This Build', link('tag v0.1.0'))) +
+  hint('Zforge contains 7-Zip, linked statically. Zforge’s bridge to 7-Zip is licensed under the GNU LGPL 2.1 or later. The source code of each Zforge version, including the 7-Zip sources it builds and instructions for rebuilding it with a modified 7-Zip, is published in the Zforge repository.') +
+  fsec('License.txt') + `<div class="form" style="font:10px/1.5 ui-monospace,Menlo,monospace;padding:12px 14px;color:var(--l2);height:250px;overflow:hidden">7-Zip source code<br>~~~~~~~~~~~~~~~~~<br>License for use and distribution<br>~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~<br><br>7-Zip Copyright (C) 1999-2026 Igor Pavlov.<br><br>The licenses for files are:<br><br>&nbsp;- CPP/7zip/Compress/Rar* files: the "GNU LGPL"<br>&nbsp;&nbsp;&nbsp;with "unRAR license restriction"<br>&nbsp;- Some files are "public domain" files<br>&nbsp;- Source code in "C" folder is in "public domain"<br>&nbsp;- All other files: the "GNU LGPL"<br>…</div>` }));
+
+/* ---- Files extension ---- */
+const filesBg = nav(gb('back'), grp(['grid', 'more'])) + lt('Downloads') + list(DOWN, 11, { sel: 1 });
+const zrow = (l) => fr(`<span class="appicon sm" style="width:28px;height:28px;border-radius:7px;font-size:16px">Z</span>${l}`, '');
+const sFiles = phone(filesBg + sheetS({ inset: 1, h: 520, head: `<div class="shead" style="justify-content:flex-start;gap:10px;padding:0 16px">${ic('zip', 34, COLORS.zip)}<span style="flex:1"><b style="position:static;text-align:left;display:block">Trip-2026.7z</b><span style="font-size:12px;color:var(--l2)">7z archive · 2.8 GB</span></span>${gb('x')}</div>`, body:
+  `<div class="sys">Share sheet of the Files app (illustrative)</div>` + form(zrow('Extract with Zforge'), zrow('Open in Zforge'), zrow('Validate with Zforge')) +
+  `<div style="opacity:.45">${form(fr('Copy', ic('copy', 18)), fr('Add Tags', ic('tag', 18)), fr('Save to Files', ic('ofolder', 18)))}</div>` + hint('For files and folders that are not archives, the action is Compress with Zforge.') }));
+const sExt = phone(filesBg + sheetS({ inset: 1, h: 250, head: shead(tb('Cancel'), 'Zforge', ''), body:
+  `<div style="padding:4px 20px 0"><b>Extracting “Trip-2026.7z”…</b><div style="font-size:12.5px;color:var(--l2);margin-top:3px">To “Trip-2026”, next to the archive</div><div class="barp"><i></i></div></div><div style="height:16px"></div>` +
+  hint('A password, a conflict or an error is asked here with the same sheet or alert as in the app.') }));
+const sExtDone = phone(filesBg + sheetS({ inset: 1, h: 250, head: shead('', 'Zforge', ''), body:
+  `<div style="display:flex;align-items:center;gap:10px;padding:0 20px 18px">${ic('valid', 30, '#34c759')}<span><b>Archives extracted successfully.</b><br><span style="font-size:12.5px;color:var(--l2)">Trip-2026 · 143 items</span></span></div><div class="ab" style="padding:0 14px"><span class="abtn">Show in Zforge</span><span class="abtn prom">OK</span></div>` }));
+const cAsk = duoC(downC() + alert('Open or extract “Trip-2026.7z”?', 'Extract creates a folder named after the archive, next to it. You can change this choice in Settings ▸ General.', [['Open in Zforge', 'prom'], ['Extract'], ['Cancel']],
+  { stack: 1, extra: `<div class="fr" style="margin:0 4px 14px;font-size:13.5px"><span>Don’t ask again</span><i class="sw"></i></div>` }), ...railB);
+
+/* ---- dark mode ---- */
+const D = { dk: 1 };
+const dBrowse = phone(photosS() + tabBarH('browse'), D);
+const dItem = phone(nav(gb('back'), gb('more')) + hero(300) + ttl + info + tags + itemBarH, D);
+const dSheet = phone(downS() + sheetS({ head: shead(tb('Cancel'), 'Compress 3 Items', tb('Save', 1)), body:
+  form(fr('Save As', 'Archive.7z'), fr('Where', 'Downloads', 'nav')) + form(fr('Compression profile', 'Default', 'pop')) + hint('Changes apply to this archive only.') +
+  form(fr('Archive format', '7z', 'pop'), fr('Compression level', 'Normal', 'pop'), fr('Compression method', 'LZMA2', 'pop'), fr('Solid archive', '', 'sw')) +
+  form(fr('Split into volumes', 'Don’t split', 'pop')) + form(fr('Protect with password', '', 'off')) }), D);
+const dAlert = phone(photosS() + alert('Remove from Archive?', 'The selected items will be permanently removed from the archive.', [['Cancel'], ['Remove', 'red']]), D);
+const dClosed = duoC(photosC(), ...railB, D);
+const dMenu = duoC(photosC() + dim + menu([['open', 'Open'], ['eye', 'Quick Look'], ['info', 'Get Info'], '-', ['extract', 'Extract Here'], ['extract', 'Extract…'], '-', ['share', 'Share'], ['copy', 'Copy'], ['trash', 'Remove from Archive…', 'red']], 'left:14px;top:120px;width:270px'), ...railB, D);
+const dOpen = duoO(leadPane({ w: 330, sel: 3 }) + trailPane + openRail, D);
+
+page(`<h2>Zforge for iPhone and iPhone Duo — page 4 of 4: settings, Files extension, dark mode</h2>
+<p class="note">Same style and rules as the other pages. Settings open from More (•••) at the Browse root, as a sheet; on the open Duo the sheet takes one half, like Compress Custom on page 1.</p>`, [
+  ['1 · Settings', 'The Mac panes that still apply, as a list that pushes each pane. Left out: <b>Sidebar</b> (locations are only what the person adds) and the <b>MCP server</b>. The Finder extension becomes the Files actions of section 3.', [
+    figS(sSettings, `${ADP} <b>Settings.</b> General, View Options, Compression (profiles, on page 3), Previews in Archives, Shortcuts, About.`),
+    figS(sGeneral, `${ADP} <b>General.</b> Language hands over to the Settings app. “Archives Opened from Files” keeps the three choices of “Archives Opened from Finder”.`),
+    figS(sPreviews, `${REAL} <b>Previews in Archives.</b> The same limits and switches as on the Mac.`),
+    figC(cView, `${REAL} <b>View Options on the Duo outer display.</b> Back and Close move to the side strip. List Columns is left out: List on iPhone has one detail line.`),
+    figC(cShortcuts, `${ADP} <b>Shortcuts</b> (the Mac's Automation pane without MCP): the folders shortcuts may use, and a link to the Shortcuts app.`),
+  ]],
+  ['2 · About and Acknowledgments', 'About gains a link to the official repository (ZF-93). In Acknowledgments, next to the 7-Zip code, the link points to the exact tag this build was made from.', [
+    figS(sAbout, `${NEW} <b>About Zforge.</b> Version, Website, <b>Source Code</b> (the official repository), License and Acknowledgments. On the Mac this is the About window plus a menu item.`),
+    figS(sAck, `${REAL} <b>Acknowledgments ▸ 7-Zip.</b> Version, License, Website, the Mac's note and the full license texts. ${NEW} <b>Source of This Build</b> opens the repository at the build's tag.`),
+  ]],
+  ['3 · Share and Action extension in the Files app', 'Replaces the Zforge submenu of Finder: the same actions, reached from the Share menu of Files (and of any app that shares files). The work runs in a small sheet without leaving that app.', [
+    figS(sFiles, `${NEW} <b>Actions.</b> For archives: Extract with Zforge, Open in Zforge, Validate with Zforge. For anything else: Compress with Zforge.`),
+    figS(sExt, `${NEW} <b>Running.</b> Progress and Cancel in the extension's own sheet; the result lands next to the archive, as with Extract to “Name”.`),
+    figS(sExtDone, `${NEW} <b>Finished.</b> The Mac's result message, with a way into the app.`),
+    figC(cAsk, `${REAL} <b>Opening an archive from Files with Zforge as its app.</b> Ask, open or extract, following Settings ▸ General.`),
+  ]],
+  ['4 · Dark mode', 'The same screens with the system dark colours. Glass darkens with the content behind it; the accent colour and the one prominent action stay the only strong colour.', [
+    figS(dBrowse, `<b>Browse.</b>`),
+    figS(dItem, `<b>Item screen.</b>`),
+    figS(dSheet, `<b>Sheet.</b>`),
+    figS(dAlert, `<b>Alert.</b>`),
+    figC(dClosed, `<b>Duo closed.</b>`),
+    figC(dMenu, `<b>Context menu, Duo closed.</b>`),
+    figO(dOpen, `<b>Duo open: list + item.</b>`),
+  ]],
+]);
+</script>
+</body>
+</html>

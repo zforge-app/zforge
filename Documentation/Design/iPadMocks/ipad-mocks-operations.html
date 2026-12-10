@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zforge iPad mocks — archive operations</title>
+<link rel="stylesheet" href="mock-kit.css">
+</head>
+<body>
+<div class="page">
+<h1>Zforge for iPad — archive operations</h1>
+<p class="sub">Password, extraction, compression, modification and validation. The text comes from the Mac catalog, except where marked <span class="bd nw">New</span>. Dialogs are shown at real size on a neutral background; in use, they are centered over the window.</p>
+<p class="nav3"><b>Pages:</b> <a href="ipad-mocks.html">1 · Overview</a> <a href="ipad-mocks-browse.html">2 · Browsing</a> <span>3 · Operations (this page)</span> <a href="ipad-mocks-system.html">4 · System, dark mode and coverage</a></p>
+
+<h2>17 · Password sheet</h2>
+<div class="fit" id="o1"></div>
+<div class="fit" id="o1b"></div>
+<ul class="nt">
+<li><span class="bd ex">Exists on Mac</span>Same sheet: lock, "Encrypted Archive", a line saying what the password is for, a "Password" field, Cancel and Unlock (disabled while the field is empty). A wrong password keeps the sheet open with the warning in red.</li>
+<li><span class="bd ex">Exists on Mac</span>The password stays only in the window's memory. There is no option to remember it and no use of the Keychain; the mock does not invent one.</li>
+<li><span class="bd ad">Adapted</span>The buttons move up to the sheet header (Cancel on the left, action on the right), as in the other sheets. On the Mac, extractions without a window ask for the password in an alert; on the iPad every extraction has a window or comes from the extension (mock 27), so the sheet covers both cases.</li>
+</ul>
+
+<h2>18 · Extraction</h2>
+<p class="sub">Destination from the toolbar action button (or from the context menu in mock 2).</p>
+<div class="fit" id="o2"></div>
+<ul class="nt">
+<li><span class="bd ex">Exists on Mac</span>Three destinations, in the Mac's order: "Extract Here" (next to the archive), "Extract to "Name"" (a folder named after it) and "Extract…". Tapping the button without opening the menu runs "Extract All" with the first one.</li>
+<li><span class="bd ad">Adapted</span>"Extract…" opens the system folder picker (mock 12) with an "Extract" button. If the destination is outside the authorized locations, this picker is what grants access.</li>
+</ul>
+<div class="fit" id="o2b"></div>
+<ul class="nt">
+<li><span class="bd ex">Exists on Mac</span><b>Progress:</b> a card over the window with one line of text, a bar and Cancel. <b>Completion:</b> a capsule at the top for 2 s, no notification. <b>Cancel:</b> stops without an alert; what was already extracted stays and the folder is refreshed.</li>
+<li><span class="bd ad">Adapted</span><b>Conflict.</b> On the Mac it is an alert with the "Apply this decision to all conflicts" checkbox. iPadOS alerts do not accept controls, so it becomes a small sheet with the same text, the same switch and the same three buttons. "Keep" is the highlighted button; "Replace" never is, because it deletes data (as in the iPhone mocks).</li>
+<li><span class="bd ad">Adapted</span><b>Errors.</b> On the Mac the alert is titled "Zforge" and the reason goes in the body. The HIG asks for a title that says what happened, so the title becomes the sentence "“…” couldn’t be extracted." (already in the catalog) and the reason stays in the body.</li>
+<li><span class="bd nw">New</span><b>Background.</b> If the app leaves the foreground, the operation continues as a system continued-processing task, with a Live Activity that shows the same text and allows cancelling. iPadOS may end the task; in that case the cancellation rule applies.</li>
+</ul>
+
+<h2>19 · Compress Custom, complete</h2>
+<div class="fit" id="o3"></div>
+<ul class="nt">
+<li><span class="bd ex">Exists on Mac</span>All of the Mac's rows, in the same order and the same two columns: name, Tags, Where; profile (changes apply to this archive only); on the left format, level, method, solid and password; on the right dictionary, threads, volumes and file name encryption. Only the rows the format accepts appear.</li>
+<li><span class="bd ad">Adapted</span>"Where" opens the system folder picker. Cancel and Save sit in the header; Save is disabled when the name is empty or contains "/" or ":".</li>
+<li>"Compress" (without "Custom") has no screen: it uses the default profile, writes next to the items and shows "Compressing selected items…" and then "Archive created successfully."</li>
+</ul>
+<div class="fit" id="o3b"></div>
+<ul class="nt">
+<li><span class="bd ex">Exists on Mac</span>Option lists identical to the Mac's. ZIP replaces "Encrypt file names" with "ZIP encryption" (AES-256 or ZipCrypto, with the warning). TAR and WIM show only the format. "Fast bytes" appears in 7z with LZMA and in ZIP with Deflate.</li>
+<li><span class="bd ad">Adapted</span>At compact width the two columns become one, in the order of the profile editor (the beginning of that sheet is in mock 5).</li>
+</ul>
+
+<h2>20 · Compression profiles: list and editor</h2>
+<p class="sub">They live in Zforge Settings ▸ Compression (the settings sheet is in mock 24).</p>
+<div class="fit" id="o3c"></div>
+<ul class="nt">
+<li><span class="bd ex">Exists on Mac</span>Default profile, a list with a "Default" badge and a summary, "Add Profile". The editor stacks the same options, saves on its own, and ends with "Duplicate Profile" and "Delete Profile" (with confirmation). The only built-in profile is "Auto" (ZIP, Normal).</li>
+<li>Passwords typed in the editor stay in memory for the session and are never saved in the profile, as on the Mac.</li>
+</ul>
+
+<h2>21 · Split volumes</h2>
+<div class="fit" id="o3d"></div>
+<ul class="nt">
+<li><span class="bd ex">Exists on Mac</span>"Split into volumes" writes <code>Name.7z.001</code>, <code>.002</code>… Each volume appears in the folder with the kind "Split archive"; opening, extracting or validating any of them acts on the whole set. <code>.7z.NNN</code> and <code>.zip.NNN</code> sets can be updated; spanned ZIP and multi-part RAR are read-only.</li>
+<li><span class="bd ad">Adapted</span>On the iPad each volume must be in an authorized location. If the person opens a single volume from the Files app, Zforge cannot see its siblings: the missing-volume message then offers "Choose Folder…" <span class="bd nw">New</span> to authorize the set's folder.</li>
+</ul>
+
+<h2>22 · Adding items to an archive</h2>
+<p class="sub">Dragging between two Zforge windows, and from the Files app in Slide Over.</p>
+<div class="fit" id="o4"></div>
+<div class="fit" id="o4s"></div>
+<ul class="nt">
+<li><span class="bd ex">Exists on Mac</span>Dropping onto a ZIP or 7z (on its row, or inside it when open) always copies and always asks for the "Modify Archive?" confirmation. There is no "don’t ask again".</li>
+<li><span class="bd ad">Adapted</span>A valid destination gets the system drop highlight; RAR and other read-only formats do not highlight. Coming from another app, iPadOS always copies. Between Zforge windows, dragging out of an archive copies; to move, use the menu, since there is no Option key on touch.</li>
+<li><span class="bd ex">Exists on Mac</span>From the "Add to Archive…" menu item: first "Choose an Archive" (the system document picker), then the same confirmation.</li>
+</ul>
+<div class="fit" id="o4b"></div>
+<ul class="nt">
+<li><span class="bd ex">Exists on Mac</span>The Mac's text, buttons and limits. In alerts with a long label the buttons stack, with the main action on top and Cancel below.</li>
+</ul>
+<h3>Writing back an archive inside an archive</h3>
+<div class="fit" id="o4c"></div>
+<ul class="nt">
+<li><span class="bd ex">Exists on Mac</span>When a modified inner archive is closed, Zforge writes it back into the archive that contains it, with its own progress. If the outer archive changed in the meantime, or if the write fails, the same choices as on the Mac appear. "Save Inner Archive As…" uses the system picker.</li>
+<li><span class="bd ad">Adapted</span>On the Mac the progress is a floating panel; on the iPad it is the window card. "Closing" includes closing the window and iPadOS suspending the app, so the write needs a background task; if the system ends it first, the modified copy is kept for "Try Again" the next time it is opened. <b>Open question</b> (see coverage).</li>
+</ul>
+
+<h2>23 · Validate and validation report</h2>
+<div class="fit" id="o5"></div>
+<div class="fit" id="o5b"></div>
+<ul class="nt">
+<li><span class="bd ex">Exists on Mac</span>"Validate" only appears for archives (context menu, More and extension). All valid: a success capsule. One invalid archive: an alert with the reason. Several selected with some invalid: the report sheet, with a warning icon, count, summary and one row per invalid archive (name and reason), and only the OK button.</li>
+<li><span class="bd ad">Adapted</span>In the single-archive alert, the title comes from the report count ("1 Invalid Archive") instead of "Zforge".</li>
+</ul>
+</div>
+
+<script src="mock-kit.js"></script>
+<script>
+const P=(w,html,h)=>pane(w,h||0,html,'background:transparent;box-shadow:none;border-radius:0;overflow:visible;align-items:center');
+
+/* ---- o1: password ---- */
+const pw=(tx,o={})=>fsheet({w:o.w||440,l:'Cancel',t:'',r:o.r||'Unlock',rc:o.val?'pri':'pri dis',body:`<div style="padding:0 26px 26px;text-align:center">
+ <div style="display:grid;place-items:center">${I('lock',44,GR)}</div><b style="font-size:19px;display:block;margin-top:10px">Encrypted Archive</b>
+ <p style="margin:6px 0 4px;color:var(--l2);font-size:14.5px;line-height:1.35">${tx}</p>${inp(o.val||'Password',o.val)}${o.err?`<div class="err" style="text-align:left">${o.err}</div>`:''}</div>`});
+const LRS=plain(LR).map((r,i)=>i==10?[...r,'sel']:r);
+const o1=app({h:600,side:'sh',title:'Studio Handoff',mode:'list',field:1,body:listView(LRS),path:PATH,
+ over:over(pw('Enter the password to browse this archive. It stays in memory only for this window.'))});
+const o1b=board([
+ ['Incorrect password',pw('Enter the password to browse this archive. It stays in memory only for this window.',{val:'••••••••',err:'Incorrect password. Try again.',w:400})],
+ ['Extract or validate',pw('Enter the password to extract “Photos 2026.7z.001”.',{val:'••••••',w:400})],
+ ['Update an encrypted archive',pw('Enter the password to update this archive.',{r:'Continue',w:400})],
+],{w:1330});
+
+/* ---- o2: extraction ---- */
+const LR1=plain(LR).filter(r=>!r[5]).map(r=>r[0]=='Brand Kit.7z'?[r[0],r[1],r[2],r[3],r[4],0,0,'sel']:r);
+const o2=app({h:560,side:'sh',title:'Studio Handoff',mode:'list',field:1,body:listView(LR1),path:PATH,
+ over:menu([['Extract Here','down'],['Extract to "Brand Kit"','fold'],['Extract…','ext']],'left:650px;top:88px;width:280px')+touch(742,36)});
+const live=`<div style="width:380px;border-radius:26px;background:#1c1c1e;color:#fff;padding:14px 16px;box-shadow:0 10px 30px rgba(0,0,0,.3)"><div style="display:flex;align-items:center;gap:10px"><span class="tile" style="background:#ff5a1f">${I('zip',18)}</span><div style="flex:1"><div style="font-weight:600">Extracting archives…</div><div style="font-size:13px;color:#98989f">Zforge · 62%</div></div><div class="bt" style="flex:none;height:36px;background:#3a3a3c;font-size:14px">Cancel</div></div><div class="bar" style="background:#3a3a3c"><i></i></div></div>`;
+const o2b=board([
+ ['Progress',`<div style="width:420px">${progress('Extracting archives…','',1)}</div>`],
+ ['Completion',`<div style="padding:20px 0">${toast('Archives extracted successfully.',1)}</div>`],
+ ['Background: Live Activity · New',live],
+ ['Conflict at the destination',alertBox('Replace existing item?','On My iPad › Zforge › Studio Handoff › Brand Kit › Palette.json',[['Keep','pri'],['Replace','red'],['Cancel']],alrow('Apply this decision to all conflicts'),340)],
+ ['Error',alertBox('“Photos 2026.7z.001” couldn’t be extracted.','The volume “Photos 2026.7z.003” of this split archive is missing. Put all of its volumes in the same folder and try again.',[['OK','pri']])],
+ ['Large item inside an archive',alertBox('Large Archive Item','Extracting Final Video.mov may require more than 1 GB of temporary disk space.',[['Cancel'],['Continue','pri']])],
+ ['Opened from the Files app, with the "Ask Each Time" setting',alertBox('Open or extract “Brand Kit.7z”?','Extract creates a folder named after the archive, next to it. You can change this choice in Settings ▸ General.',[['Open','pri'],['Extract'],['Cancel']],alrow('Don’t ask again'),340)],
+],{w:1330});
+
+/* ---- o3: custom compression ---- */
+const pwRows=[fr('Protect with password','','sw'),fr('Password','••••••••••','txt'),fr('Confirm password','••••••••••','txt')];
+const cmp=fsheet({w:740,l:'Cancel',t:'Compress Custom',r:'Save',body:`<div style="padding-top:4px">
+ ${fg(fr('Save As','Studio Handoff.7z','txt'),fr('Tags','Client, Final','txt'),fr('Where',`${I('folder',18)}&nbsp;Studio Handoff`,'pop'))}
+ ${fg(fr('Compression profile','Client Delivery','pop'))}${fc('Changes apply to this archive only.')}
+ <div style="display:flex"><div style="flex:1;margin-right:-14px">${fg(fr('Archive format','7z','pop'),fr('Compression level','Ultra','pop'),fr('Compression method','LZMA2','pop'),fr('Solid archive','','sw'),...pwRows)}</div>
+ <div style="flex:1">${fg(fr('Dictionary size','64 MB','pop'),fr('CPU threads','Automatic','pop'),fr('Split into volumes','Don’t split','pop'),fr('Encrypt file names','','sw'))}${fc('Passwords stay in memory for this session and are never saved in profiles.')}</div></div></div>`});
+const ICS=un2(IC,[0,1,2,13,14]);
+function un2(rows,sel){return rows.map((r,i)=>[r[0],r[1],sel.includes(i)?1:0,r[3]]);}
+const o3=app({side:'sh',title:'Studio Handoff',mode:'grid',act:'cmp',body:iconGrid(ICS,6,{h:104,s:80,im:112,style:'gap:14px 8px'}),path:PATH,over:over(cmp)});
+
+const ck=(items,on,w=250)=>menu(items.map(x=>[x,x==on?'check':'-']),`width:${w}px`,1);
+const zipForm=fsheet({w:400,head:'',body:`<div style="padding-top:14px">
+ ${fg(fr('Save As','Studio Handoff.zip','txt'))}${fc('An archive with that name already exists.','red')}
+ ${fg(fr('Archive format','ZIP','pop'),fr('Compression level','Normal','pop'),fr('Compression method','Deflate','pop'),fr('Fast bytes','Automatic','pop'),fr('CPU threads','Automatic','pop'),fr('Split into volumes','Custom Size','pop'),fr('Volume size in MB','650 MB','txt'))}
+ ${fg(...pwRows.slice(0,2),fr('Confirm password','•••••••','txt'),fr('ZIP encryption','ZipCrypto','pop'))}${fc('Passwords do not match.','red')}${fc('ZipCrypto offers weaker protection than AES-256.').replace('margin-top:-8px','')}</div>`});
+const o3b=board([
+ ['ZIP, one column, with the warnings',zipForm],
+ ['Format',ck(['7z','ZIP','TAR','XZ','BZIP2','GZIP','WIM'],'7z',200)],
+ ['Compression level',ck(['Store','Fastest','Fast','Normal','Maximum','Ultra'],'Normal',230)],
+ ['Split into volumes',ck(['Don’t split','10 MB','100 MB','700 MB – CD','4 GB – FAT32','4.7 GB – DVD','Custom Size'],'Don’t split',260)],
+],{w:1330});
+
+/* ---- o3c: profiles ---- */
+const prow=(n,s,def)=>`<div class="fr" style="min-height:60px"><span style="flex-direction:column;align-items:flex-start!important;gap:2px!important"><span style="display:flex;gap:8px;align-items:center;font-weight:500">${n}${def?'<span style="font-size:11px;font-weight:600;color:var(--l2);background:var(--fill);border-radius:6px;padding:1px 6px">Default</span>':''}</span><span class="g" style="font-size:12.5px">${s}</span></span><span class="v">${I('chr',13,'var(--l3)')}</span></div>`;
+const dh=(t,back)=>`<div class="shd">${back?`<div class="cap"><div class="b">${I('chl')}</div></div>`:'<span></span>'}<b>${t}</b><span></span></div>`;
+const profList=pane(520,0,dh('Compression')+fg(fr('Default compression profile','Auto','pop'))+fgh('Profiles')+
+ fg(prow('Auto','ZIP · Normal',1),prow('Client Delivery','7z · Ultra · LZMA2 · Solid · Password'),prow('DVD Backup','7z · Normal · LZMA2 · Volumes of 4.7 GB'))+
+ fg(`<div class="fr ac" style="justify-content:flex-start">${I('plus',18)}Add Profile</div>`),'background:var(--bg2)');
+const profEdit=pane(520,0,dh('Client Delivery',1)+fg(fr('Profile name','Client Delivery','txt'))+
+ fg(fr('Archive format','7z','pop'),fr('Compression level','Ultra','pop'),fr('Compression method','LZMA2','pop'),fr('Dictionary size','64 MB','pop'),fr('Solid archive','','sw'),fr('CPU threads','Automatic','pop'),fr('Split into volumes','Don’t split','pop'))+
+ fg(...pwRows,fr('Encrypt file names','','sw'))+fc('Passwords stay in memory for this session and are never saved in profiles.')+
+ fg(fr(`<span style="color:var(--ac)">Duplicate Profile</span>`,''),fr(`<span style="color:var(--red)">Delete Profile</span>`,'')),'background:var(--bg2)');
+const o3c=board([['Profile list',profList],['Profile editor',profEdit],
+ ['Delete confirmation',alertBox('Delete “Client Delivery”?','Archives created with this profile are not affected.',[['Delete Profile','red'],['Cancel']])]],{w:1500});
+
+/* ---- o3d: split volumes ---- */
+const SV=[['Photos 2026.7z.001','zip','','100 MB',SPL],['Photos 2026.7z.002','zip','','100 MB',SPL],['Photos 2026.7z.003','zip','','37.4 MB',SPL]];
+const o3d=board([
+ ['In the folder: one item per volume',pane(640,0,`<div class="nar" style="padding-bottom:8px">${listView(SV,1)}</div>`)],
+ ['Volume missing or outside the authorized locations',alertBox('“Photos 2026.7z.001” couldn’t be extracted.','The volume “Photos 2026.7z.003” of this split archive is missing. Put all of its volumes in the same folder and try again.',[['Choose Folder…','pri'],['OK']],'',340)],
+],{w:1120});
+
+/* ---- o4: add by drag and drop ---- */
+const SRC=[['Mockups','folder','Folder'],['Hero.png','img','PNG image · 1.9 MB',1],['Banner.png','img','PNG image · 2.2 MB',1],['Copy Deck.docx','doc','Document · 84 KB'],['Press Kit.zip','zip',ARC+' · 9.7 MB']];
+const INS=[['Fonts','folder','','—','Folder',0,0],['Logos','folder','','—','Folder',0,0],['Brand Guidelines.pdf','doc','','3.1 MB','PDF document'],['Palette.json','doc','','2 KB','JSON'],['Read Me.txt','doc','','1 KB','Text'],['Wallpapers.zip','zip','','14.6 MB',ARC,0,0]];
+const dragTwo=(x,y,a,b)=>`<div class="dragp" style="left:${x-8}px;top:${y-10}px;transform:rotate(-3deg)">${fi('img',24)}<span>${b}</span></div><div class="dragp" style="left:${x}px;top:${y}px">${fi('img',24)}<span>${a}</span><span class="badge">+</span><span class="badge cnt">2</span></div>${touch(x+20,y+22)}`;
+const o4=device(1210,834,`${status({w:1})}
+ ${cwin({pos:'left:26px;top:52px',h:740,title:'Launch',crumb:['Studio Handoff','Launch'],body:cl(SRC)})}
+ <div class="win" style="left:430px;top:52px;width:754px;height:740px;outline:3px solid rgba(0,122,255,.55)">
+ ${toolbar({wc:1,sidebarBtn:1,title:'Brand Kit.7z',stage:'compact',mode:'list'})}
+ <div class="body" style="margin:0 6px;border-radius:14px;box-shadow:inset 0 0 0 2.5px var(--ac);background:rgba(0,122,255,.06)">${listView(INS,1)}</div>${pathbar([...PATH,['Brand Kit.7z','zip']])}</div>
+ ${dragTwo(640,470,'Hero.png','Banner.png')}`,' wall');
+const LRD=LR1.map(r=>r[0]=='Brand Kit.7z'?[r[0],r[1],r[2],r[3],r[4],0,0,'drop']:r);
+const filesSO=`<div class="win" style="right:16px;top:50px;width:360px;height:530px"><div class="grab" style="margin-top:8px"></div>
+ <div class="tb"><div class="cap"><div class="b">${I('chl')}</div></div><div class="tt">Deliveries</div><div class="sp"></div><div class="cap"><div class="b">${I('more')}</div></div></div>
+ ${cl([['Session Photos','folder','12 items'],['Hero.png','img','1.9 MB',1],['Banner.png','img','2.2 MB',1],['Notes.txt','doc','1 KB']])}
+ <div class="sp"></div><div class="pb" style="justify-content:center;border:0">Files app in Slide Over (illustrative)</div></div>`;
+const o4s=app({h:640,side:'sh',title:'Studio Handoff',mode:'list',body:listView(LRD),path:PATH,over:filesSO+dragTwo(560,236,'Hero.png','Banner.png')});
+
+const o4b=board([
+ ['Confirmation (always)',alertBox('Modify Archive?','Add 2 items to Brand Kit.7z? The archive will be modified.',[['Add to Archive','pri'],['Cancel']],'',340)],
+ ['Progress and completion',`<div style="width:400px;display:flex;flex-direction:column;gap:18px;align-items:center">${progress('Adding to archive…','width:100%',1)}${toast('Items added to archive successfully.',1)}</div>`],
+ ['Format that cannot be updated',alertBox('Couldn’t add to “Legacy Assets.rar”.','Only ZIP and 7z archives can be updated.',[['OK','pri']])],
+ ['Moving items out (from the menu)',alertBox('Modify the Original Archive?','Moving 2 item(s) to Studio Handoff will modify the original archive Brand Kit.7z. The source entries will be removed only after the transfer succeeds.',[['Cancel'],['Move','pri']],'',340)],
+ ['Removing from inside',alertBox('Remove from Archive?','The selected items will be permanently removed from the archive.',[['Cancel'],['Remove','red']])],
+],{w:1330});
+
+const wb=`<div class="glass stc" style="width:420px"><div style="display:flex;align-items:center;gap:14px"><div style="flex:1"><div style="font-weight:600">Saving Inner Archive</div><div class="g" style="margin-top:2px">Writing “Wallpapers.zip” back into “Brand Kit.7z”…</div></div><div class="cap txt" style="height:36px">Cancel</div></div><div class="bar"><i></i></div></div>`;
+const o4c=board([
+ ['Progress',wb],
+ ['The outer archive changed',alertBox('“Brand Kit.7z” changed since “Wallpapers.zip” was opened from it.','Writing the inner archive back would replace those changes. You can save the inner archive separately or discard its changes.',[['Save Inner Archive As…','pri'],['Replace Anyway','red'],['Discard Changes','red']],'',390)],
+ ['The write failed',alertBox('“Wallpapers.zip” couldn’t be written back into “Brand Kit.7z”.','The modified inner archive is kept.',[['Try Again','pri'],['Save Inner Archive As…']],'',390)],
+ ['Read-only',alertBox('Read-Only','This archive is read-only because the archive that contains it cannot be updated.',[['OK','pri']])],
+],{w:1330});
+
+/* ---- o5: validate ---- */
+const vrow=(n,r)=>`<div class="fr" style="justify-content:flex-start;gap:12px;padding:10px 14px">${I('xoct',24,RED)}<div style="min-width:0"><div style="font-weight:500">${n}</div><div class="g" style="font-size:12.5px;line-height:1.35;margin-top:2px">${r}</div></div></div>`;
+const report=fsheet({w:440,l:'',t:'',r:'OK',body:`<div style="padding:0 26px 14px;text-align:center"><div style="display:grid;place-items:center">${I('warn',46,'#ffcc00')}</div><b style="font-size:19px;display:block;margin-top:8px">2 Invalid Archives</b><p style="margin:6px 0 0;color:var(--l2);font-size:14.5px">Every other archive is valid.</p></div>
+ ${fg(vrow('Legacy Assets.rar','The archive is damaged: “Logos/mark.svg” does not match its checksum.'),vrow('Photos 2026.7z.001','The volume “Photos 2026.7z.003” of this split archive is missing. Put all of its volumes in the same folder and try again.'))}<div style="height:6px"></div>`});
+const LRV=LR1.map(r=>r[1]=='zip'?[r[0],r[1],r[2],r[3],r[4],0,r[6],'sel']:r);
+const o5=app({h:640,side:'sh',title:'Studio Handoff',mode:'list',field:1,body:listView(LRV),path:PATH,over:over(report)});
+const o5b=board([
+ ['Progress',`<div style="width:400px">${progress('Validating archives…','',1)}</div>`],
+ ['All valid',`<div style="padding:20px 0">${toast('Archives validated successfully.',1)}</div>`],
+ ['One archive, invalid',alertBox('1 Invalid Archive','The archive is damaged: “Logos/mark.svg” does not match its checksum.',[['OK','pri']])],
+],{w:1330});
+
+mount({o1,o1b,o2,o2b,o3,o3b,o3c,o3d,o4,o4s,o4b,o4c,o5,o5b});
+</script>
+</body>
+</html>
