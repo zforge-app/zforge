@@ -661,10 +661,13 @@ User request (2026-12-08, in Portuguese): create the tasks for the iPhone/iPad p
 - [ ] Approve the final mockups ([iPhone/Duo](Documentation/Design/iPhoneMocks/README.md), [iPad](Documentation/Design/iPadMocks/README.md)) as the interface reference and record them in UI-UX-GUIDE.
 
 #### ZF-95 — 7-Zip engine for iOS
-- [ ] Parameterize `BuildSupport/SevenZip/build.sh` by SDK and deployment target (iOS device arm64, iOS Simulator arm64, macOS arm64), keeping the script sandbox and explicit inputs.
-- [ ] Package as an XCFramework or build per platform; keep `-force_load` for format/codec registration.
-- [ ] Audit sources, assembly and APIs the engine uses for iOS availability.
-- [ ] Run the engine and bridge tests on the iOS Simulator (formats, split volumes, passwords, update, validation).
+Feasibility shown 2026-12-09 on the branch `experimental-mobile-port`; evidence in REGRESSION-COVERAGE “iOS engine feasibility — ZF-95”.
+- [x] Parameterize `BuildSupport/SevenZip/build.sh` by SDK and deployment target (iOS device arm64, iOS Simulator arm64, macOS arm64), keeping the script sandbox and explicit inputs. The target comes from `PLATFORM_NAME`; macOS flags are unchanged.
+- [x] Build per platform (the Xcode phase runs once per SDK); keep `-force_load` for format/codec registration. An XCFramework is not needed while the engine builds inside the project.
+- [x] Audit sources, assembly and APIs the engine uses for iOS availability: 7-Zip builds unpatched; the bridge needed one header fallback (`sys/vnode.h`); Swift gaps are quarantine and `tagNames`.
+- [x] Run the engine and bridge tests on the iOS Simulator (formats, split volumes, passwords, update, validation): 64 tests in 5 suites passed on iOS 26.5 and 27.2 in a scratch package.
+- [ ] Run them in the project's own iOS test target, with fixtures in the test bundle (with ZF-108).
+- [ ] Link and run on a real device.
 
 #### ZF-96 — Mobile memory and execution budget
 - [ ] Resolve or bound OR-11 (≈ 940 MiB retained after the large 7z pipeline) before shipping on iPhone.
@@ -672,6 +675,7 @@ User request (2026-12-08, in Portuguese): create the tasks for the iPhone/iPad p
 - [ ] Measure on real iPhone and iPad hardware with the existing benchmark workloads; Mac numbers do not set mobile limits.
 
 #### ZF-97 — Extract the shared package without changing the Mac app
+Staging step on `experimental-mobile-port` (2026-12-09): instead of a package, the iOS target compiles the portable files where they are, through target-membership exceptions of the synchronized `Zforge`, `Shared` and `ZforgeTests` folders (no file moves, so the benchmark and diagnostic scripts that read `Zforge/Native` keep working). `AppLanguagePreference`, `ZforgeDefaults` and `BrowserItem.isNetworkEntry` moved out of files that also hold macOS-only code; quarantine, Finder tags and Spotlight metadata are behind `#if os(macOS)`. The package extraction below is still pending.
 - [ ] Characterize the contracts that move (engine, sessions, extraction and write-back coordinators, volumes, profiles, search, browser projection).
 - [ ] Create the local package (`SevenZipCore`, `SevenZipBridge`, `ZforgeCore`) and move the platform-independent code; the macOS app consumes it.
 - [ ] Full `Unit` plan, affected UI tests and the warning gate pass with no behavior change.
@@ -683,23 +687,24 @@ User request (2026-12-08, in Portuguese): create the tasks for the iPhone/iPad p
 - [ ] No behavior change on the Mac; tests as in ZF-97.
 
 #### ZF-99 — iOS/iPadOS app target
-- [ ] Universal app for iPhone and iPad (one target), bundle identifier under `io.libor.Zforge`, App Sandbox entitlements, app group if needed.
-- [ ] Share the String Catalog: the Mac's 21 languages (user decision, 2026-12-09), same keys where the text is the same.
-- [ ] App icon variants for iOS.
+- [x] Universal app for iPhone and iPad (one target), bundle identifier under `io.libor.Zforge` (2026-12-09, `ZforgeMobile` target, module `Zforge`, iOS 26, experimental branch). App group: not needed yet.
+- [x] Share the String Catalog: the Mac's 21 languages (user decision, 2026-12-09), same keys where the text is the same. The iOS app compiles `Zforge/Localizable.xcstrings`; seven new strings have all 21 translations.
+- [ ] App icon variants for iOS (the target uses the Mac's `zforge_icon.icon`; not reviewed on iOS).
 - [ ] Universal purchase with the Mac app in App Store Connect.
 
 #### ZF-100 — File access on iOS
-- [ ] “Add Location…” through the system document picker; persistent security-scoped bookmarks; stale bookmark and disconnected drive states.
+- [ ] “Add Location…” through the system document picker; persistent security-scoped bookmarks; stale bookmark and disconnected drive states. Implemented 2026-12-09 (`MobileLocationStore`), not yet exercised with a picked folder, a disconnected drive or a stale bookmark.
 - [ ] External drives and SMB shares that Files connected, reached through the picker; no volume enumeration, mount or eject.
-- [ ] Opening archives from Files (“Open in Zforge”, document types) and from other apps.
-- [ ] Recents built from what Zforge opened (no global Spotlight query).
+- [ ] Opening archives from Files (“Open in Zforge”, document types) and from other apps. Document types, open-in-place and `onOpenURL` are in place (2026-12-09); not yet exercised from Files.
+- [ ] Recents built from what Zforge opened (no global Spotlight query). Implemented 2026-12-09 (`MobileRecentsStore`); reviewed only empty.
 
 #### ZF-101 — Browser on iPhone and iPad
-- [ ] The four modes (Icons, List, Columns, Gallery), entering archives and nested archives as folders, path display.
-- [ ] Preview with Quick Look, Get Info, search, context menus, empty states.
+- [ ] The four modes (Icons, List, Columns, Gallery), entering archives and nested archives as folders, path display. 2026-12-09: List only; entering folders, archives, encrypted archives, split sets and nested archives works on the Simulator; no path display.
+- [ ] Preview with Quick Look, Get Info, search, context menus, empty states. 2026-12-09: Quick Look (files and items inside archives), context menus and empty states; no Get Info or search.
 - [ ] Touch selection mode and pointer selection on iPad.
 
 #### ZF-102 — Archive operations on iOS
+2026-12-09, experimental branch: Extract Here (folder named after the archive), Extract of items inside an archive (next to the archive), Validate, Compress to ZIP, password prompt with retry, conflict prompt (Replace/Keep/Cancel, one item at a time), progress with Cancel. Not yet: destination choice, custom compression and profiles, split volumes, adding to archives, write-back, background execution.
 - [ ] Extract (destination, conflicts, errors, cancellation), compress with profiles and split volumes, add items with confirmation, write-back of nested archives, Validate and its report, password sheet.
 - [ ] Long operations continue in the background with the iOS background APIs; progress as a Live Activity.
 - [ ] Original replaced only by a validated result, as on the Mac.
@@ -728,7 +733,7 @@ User request (2026-12-08, in Portuguese): create the tasks for the iPhone/iPad p
 - [ ] MCP server stays macOS-only; document it.
 
 #### ZF-108 — Tests and tooling for two platforms
-- [ ] `Unit` plan runs the shared code on macOS and on the iOS Simulator; snapshot references per platform.
+- [ ] `Unit` plan runs the shared code on macOS and on the iOS Simulator; snapshot references per platform. 2026-12-09: the `ZforgeMobile` scheme's `ZforgeMobileTests` target runs `NativeSevenZipTests` and `ArchiveFailureReasonTests` (27 tests) on the Simulator, with the fixtures copied into the test bundle (`TestFixtures`). `ZforgeMobile/*` is ignored by `TestPlans/ui-impact.json` until the script has a platform dimension.
 - [ ] iOS UI tests on the Simulator (no `zforge-xcuitest-sim`, which is macOS-only).
 - [ ] Platform dimension in `Scripts/affected-tests.py`, `TestPlans/ui-impact.json` and `Scripts/check-warnings.py`.
 

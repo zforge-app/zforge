@@ -135,15 +135,6 @@ enum NetworkLevelCatalog {
     }
 }
 
-nonisolated extension BrowserItem {
-    /// The Network item and the discovered servers: virtual, read-only entries without a file.
-    var isNetworkEntry: Bool {
-        switch location {
-        case .network, .networkServer: true
-        case .recents, .computer, .fileSystem, .archive: false
-        }
-    }
-}
 
 // MARK: - Bonjour discovery
 

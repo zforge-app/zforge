@@ -194,8 +194,25 @@ nonisolated struct ArchiveVolumeReplacement {
         if let permissions = attributes[.posixPermissions] { kept[.posixPermissions] = permissions }
         if let created = attributes[.creationDate] { kept[.creationDate] = created }
         if !kept.isEmpty { try FileManager.default.setAttributes(kept, ofItemAtPath: destination.path) }
+        #if os(macOS)
         if let tags = try source.resourceValues(forKeys: [.tagNamesKey]).tagNames, !tags.isEmpty {
             try (destination as NSURL).setResourceValue(tags, forKey: .tagNamesKey)
         }
+        #else
+        // iOS has no tag API; the tags live in the same extended attribute Finder writes (ZF-103).
+        try copyExtendedAttribute("com.apple.metadata:_kMDItemUserTags", from: source, to: destination)
+        #endif
     }
+
+    #if !os(macOS)
+    private static func copyExtendedAttribute(_ name: String, from source: URL, to destination: URL) throws {
+        let size = getxattr(source.path, name, nil, 0, 0, 0)
+        guard size > 0 else { return }
+        var value = [UInt8](repeating: 0, count: size)
+        guard getxattr(source.path, name, &value, size, 0, 0) == size else { return }
+        guard setxattr(destination.path, name, value, size, 0, 0) == 0 else {
+            throw CocoaError(.fileWriteUnknown, userInfo: [NSFilePathErrorKey: destination.path])
+        }
+    }
+    #endif
 }

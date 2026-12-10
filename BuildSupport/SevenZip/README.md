@@ -12,7 +12,7 @@ The app supports only **arm64** and **macOS 26.0 or later**. The `Build SevenZip
 4. Run `xcodebuild build -project Zforge.xcodeproj -scheme Zforge -configuration Release -destination 'platform=macOS' -derivedDataPath /private/tmp/ZforgeRelink CODE_SIGNING_ALLOWED=NO`. You can also select your own signing identity in Xcode.
 5. The new library will be compiled and incorporated into the executable generated in `Build/Products/Release/Zforge.app`. The distributor's signature is not required to recompile; local signing, filesystem access, and execution follow macOS policies.
 
-To compile only the engine: `bash BuildSupport/SevenZip/build.sh /private/tmp/SevenZipCore Release`.
+To compile only the engine: `bash BuildSupport/SevenZip/build.sh /private/tmp/SevenZipCore Release`. The script builds for the platform in `PLATFORM_NAME` (default `macosx`); `PLATFORM_NAME=iphoneos` or `iphonesimulator` builds the same library for iOS 26 (`IPHONEOS_DEPLOYMENT_TARGET`), as the planned iPhone and iPad apps need (ZF-95).
 
 ## Licenses
 

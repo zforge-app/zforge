@@ -1,5 +1,7 @@
 import Foundation
+#if os(macOS)
 import CoreServices
+#endif
 import UniformTypeIdentifiers
 
 nonisolated protocol FileSystemServing: Sendable {
@@ -24,7 +26,16 @@ extension FileSystemServing {
 actor FileSystemService: FileSystemServing {
     private let fileManager: FileManager
 
-    private nonisolated static let keys: Set<URLResourceKey> = [
+    private nonisolated static let keys: Set<URLResourceKey> = {
+        var keys = commonKeys
+        #if os(macOS)
+        // iOS has no tag API (ZF-103); the Mac reads Finder tags with the other values.
+        keys.insert(.tagNamesKey)
+        #endif
+        return keys
+    }()
+
+    private nonisolated static let commonKeys: Set<URLResourceKey> = [
         .nameKey,
         .isDirectoryKey,
         .isPackageKey,
@@ -34,7 +45,6 @@ actor FileSystemService: FileSystemServing {
         .creationDateKey,
         .contentModificationDateKey,
         .contentAccessDateKey,
-        .tagNamesKey,
         .contentTypeKey,
         .fileResourceIdentifierKey
     ]
@@ -136,6 +146,13 @@ actor FileSystemService: FileSystemServing {
         let isDirectory = values.isDirectory ?? false
         let isPackage = values.isPackage ?? false
         let name = values.name ?? url.lastPathComponent
+        #if os(macOS)
+        let tags = values.tagNames ?? []
+        let tagColorIndexes = tags.isEmpty ? [:] : FinderTagMetadata.colorIndexes(at: url)
+        #else
+        let tags: [String] = []
+        let tagColorIndexes: [String: Int] = [:]
+        #endif
         var item = BrowserItem(
             id: BrowserItemID(rawValue: "file:\(url.standardizedFileURL.path)"),
             name: name,
@@ -151,9 +168,8 @@ actor FileSystemService: FileSystemServing {
             creationDate: values.creationDate,
             modificationDate: values.contentModificationDate,
             accessDate: values.contentAccessDate,
-            tags: values.tagNames ?? [],
-            tagColorIndexes: values.tagNames?.isEmpty == false
-                ? FinderTagMetadata.colorIndexes(at: url) : [:],
+            tags: tags,
+            tagColorIndexes: tagColorIndexes,
             contentTypeIdentifier: values.contentType?.identifier,
             encrypted: false,
             checksum: nil,
@@ -161,6 +177,7 @@ actor FileSystemService: FileSystemServing {
         )
         item.fileIdentity = values.fileResourceIdentifier as? Data
         if item.isArchive { item.archiveVolume = ArchiveVolumeName.parse(url) }
+        #if os(macOS)
         if includeExtendedMetadata,
            let metadataItem = MDItemCreateWithURL(kCFAllocatorDefault, url as CFURL) {
             item.extendedMetadata = BrowserExtendedMetadata(
@@ -170,6 +187,7 @@ actor FileSystemService: FileSystemServing {
                 comments: MDItemCopyAttribute(metadataItem, kMDItemFinderComment) as? String
             )
         }
+        #endif
         return item
     }
 }

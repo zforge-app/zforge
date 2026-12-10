@@ -5,7 +5,7 @@ import Testing
 @Suite("Native statically linked 7-Zip")
 struct NativeSevenZipTests {
     private var fixture: URL {
-        URL(fileURLWithPath: #filePath).deletingLastPathComponent().appendingPathComponent("Fixtures/sample-root.zip")
+        TestFixtures.directory.appendingPathComponent("sample-root.zip")
     }
 
     @Test("Archive folder paper reflects files, including zero-byte nested files, not empty directories")

@@ -1,7 +1,12 @@
 #include "TagDirectoryReader.h"
 #include <sys/attr.h>
 #include <sys/stat.h>
+#if __has_include(<sys/vnode.h>)
 #include <sys/vnode.h>
+#else
+/* The iOS SDK has no <sys/vnode.h>; ATTR_CMN_OBJTYPE reports the same Darwin vtype values. */
+enum { VREG = 1, VDIR = 2, VLNK = 5 };
+#endif
 #include <fcntl.h>
 #include <unistd.h>
 #include <errno.h>

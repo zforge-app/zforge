@@ -106,7 +106,7 @@ struct ArchiveFailureReasonTests {
     @Test("A damaged compressed tar reports its outer stream's damage")
     func damagedCompressedTar() async throws {
         let folder = try Folder()
-        let fixture = URL(fileURLWithPath: #filePath).deletingLastPathComponent().appendingPathComponent("Fixtures/stream.tar.zst")
+        let fixture = TestFixtures.directory.appendingPathComponent("stream.tar.zst")
         var bytes = try Data(contentsOf: fixture)
         bytes[100] ^= 0xFF
         // 7-Zip: “Data Error : stream.tar”; the stream has no item path of its own.

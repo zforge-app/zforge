@@ -1796,13 +1796,16 @@ actor NativeSevenZipArchiveEngine: ArchiveServing {
         guard available > 536_870_912 && bytes < available - 536_870_912 else { throw ArchiveEngineError.insufficientSpace }
     }
 
+    /// Gatekeeper quarantine is macOS-only; iOS has no equivalent to propagate (ZF-95).
     private func propagateQuarantine(from source: URL, to destination: URL) {
+        #if os(macOS)
         guard let sourceValues = try? source.resourceValues(forKeys: [.quarantinePropertiesKey]),
               let properties = sourceValues.quarantineProperties else { return }
         var destinationValues = URLResourceValues()
         destinationValues.quarantineProperties = properties
         var destination = destination
         try? destination.setResourceValues(destinationValues)
+        #endif
     }
 
 }
