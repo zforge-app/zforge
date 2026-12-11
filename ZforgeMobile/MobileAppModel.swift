@@ -9,8 +9,8 @@ import Observation
 final class MobileAppModel {
     let engine = NativeSevenZipArchiveEngine()
     @ObservationIgnored let presenter: MobilePresenter
-    let folders = MobileFolderAccess()
-    let profiles = MobileCompressionProfiles()
+    let folders: MobileFolderAccess
+    let profiles: MobileCompressionProfiles
     /// Closes the window's document, which shows the launch scene again.
     @ObservationIgnored var closeDocument: () -> Void = {}
 
@@ -19,9 +19,26 @@ final class MobileAppModel {
     private(set) var rootLocation: BrowserLocation?
     private(set) var isOpening = false
     var path: [BrowserLocation] = [] {
-        didSet { closeInnerSessionsOutsidePath() }
+        didSet {
+            closeInnerSessionsOutsidePath()
+            // What the stage showed belongs to the level that was left.
+            if path != oldValue {
+                focusedItem = nil
+                editingSelection = nil
+            }
+        }
     }
     private(set) var titles: [BrowserLocation: String] = [:]
+    /// The size of the archive on disk, for the stage.
+    private(set) var archiveSize: Int64?
+    /// The folder or archive that was opened to reach each level under the root.
+    private(set) var levelItems: [BrowserLocation: BrowserItem] = [:]
+    /// The number of items each visited level lists.
+    private(set) var levelCounts: [BrowserLocation: Int] = [:]
+    /// The item a tap put on the stage (iPhone Duo, see `DuoFold`).
+    private(set) var focusedItem: BrowserItem?
+    /// The items checked on the visible level while it is in Edit mode; nil outside Edit mode.
+    var editingSelection: [BrowserItem]?
     /// Changes after every operation that can change a listing, so visible lists reload.
     private(set) var revision = 0
 
@@ -30,8 +47,11 @@ final class MobileAppModel {
     @ObservationIgnored private var accessedArchive: URL?
     @ObservationIgnored private var cancelCurrent: (() -> Void)?
 
-    init(presenter: MobilePresenter) {
+    init(presenter: MobilePresenter, folders: MobileFolderAccess = MobileFolderAccess(),
+         profiles: MobileCompressionProfiles = MobileCompressionProfiles()) {
         self.presenter = presenter
+        self.folders = folders
+        self.profiles = profiles
     }
 
     // MARK: - Archive screen
@@ -49,6 +69,7 @@ final class MobileAppModel {
             titles = [location: result.displayName]
             rootSessionID = result.address.sessionID
             archiveURL = url
+            archiveSize = (try? url.resourceValues(forKeys: [.fileSizeKey]))?.fileSize.map(Int64.init)
             rootLocation = location
             path = []
         } catch {
@@ -69,8 +90,13 @@ final class MobileAppModel {
         rootSessionID = nil
         rootLocation = nil
         archiveURL = nil
+        archiveSize = nil
         path = []
         titles = [:]
+        levelItems = [:]
+        levelCounts = [:]
+        focusedItem = nil
+        editingSelection = nil
         accessedArchive?.stopAccessingSecurityScopedResource()
         accessedArchive = nil
         for session in sessions { await engine.closeSession(session) }
@@ -85,12 +111,18 @@ final class MobileAppModel {
     func items(at location: BrowserLocation) async throws -> [BrowserItem] {
         guard case let .archive(address) = location else { return [] }
         let items = try await engine.items(at: address)
-        return BrowserSort().sorted(MobileSettings.showHiddenFiles ? items : items.filter { !$0.isHidden })
+        let listed = BrowserSort().sorted(MobileSettings.showHiddenFiles ? items : items.filter { !$0.isHidden })
+        levelCounts[location] = listed.count
+        return listed
     }
 
+    /// A tap on a row: a folder or an archive opens as the next level; a file opens in Quick
+    /// Look, or, in a window the iPhone Duo's fold divides, goes on the stage, where Quick Look
+    /// is one button away.
     func activate(_ item: BrowserItem) async {
         if item.isContainer {
             titles[item.location] = item.name
+            levelItems[item.location] = item
             path.append(item.location)
         } else if item.isArchive {
             do {
@@ -99,14 +131,53 @@ final class MobileAppModel {
                 }
                 let location = BrowserLocation.archive(result.address)
                 titles[location] = result.displayName
+                levelItems[location] = item
                 innerRoots.append((location, result.address.sessionID))
                 path.append(location)
             } catch {
                 present(error)
             }
+        } else if fold != nil {
+            focusedItem = item
         } else {
             await preview(item)
         }
+    }
+
+    // MARK: - Stage (iPhone Duo)
+
+    /// The fold dividing this window; nil on every device and in every window without one.
+    var fold: DuoFold? { presenter.foldState.fold }
+
+    /// The level the archive screen shows.
+    var currentLocation: BrowserLocation? { path.last ?? rootLocation }
+
+    /// What the stage shows: the checked items in Edit mode, else the item a tap put there,
+    /// else the folder or archive the list is in.
+    var stageContent: MobileStageContent? {
+        guard let location = currentLocation else { return nil }
+        if let editingSelection { return .selection(editingSelection) }
+        if let focusedItem { return .item(focusedItem) }
+        let count = levelCounts[location]
+        if let opened = levelItems[location] {
+            return .level(MobileLevelSummary(
+                name: title(for: location), isFolder: opened.isDirectory, kind: opened.displayKind(locale: nil),
+                size: opened.isDirectory ? nil : opened.size, date: opened.isDirectory ? opened.modificationDate : nil,
+                itemCount: count))
+        }
+        return .level(MobileLevelSummary(
+            name: title(for: location), isFolder: false, kind: AppLocalization.string("Archive"),
+            size: archiveSize, date: nil, itemCount: count))
+    }
+
+    /// The file to draw on the stage for `item`, extracted into the app's temporary directory.
+    /// Nil when the item is not previewed without being asked for: over the automatic preview
+    /// limit, or needing a password. Quick Look, an explicit action, has neither limit.
+    func stagePreview(of item: BrowserItem) async -> URL? {
+        guard let archive = archiveURL,
+              ArchivePreviewLimits.defaults.allowsAutomaticPreview(of: item, on: ArchiveVolumeKind.of(archive))
+        else { return nil }
+        return try? await engine.materialize(item: item, purpose: .preview, automaticLimit: nil, password: nil)
     }
 
     private func closeInnerSessionsOutsidePath() {
@@ -116,6 +187,7 @@ final class MobileAppModel {
         innerRoots.removeAll { !visible.contains($0.location) }
         for root in closing {
             titles.removeValue(forKey: root.location)
+            levelItems.removeValue(forKey: root.location)
             Task { await engine.closeSession(root.sessionID) }
         }
     }
@@ -154,15 +226,17 @@ final class MobileAppModel {
 
     /// Extracts items of the open archive next to the archive on disk.
     func extract(_ items: [BrowserItem]) async {
-        guard let archive = archiveURL,
-              let folder = await extractionFolder(next: archive) else { return }
-        let done = await perform(AppLocalization.string("Extracting selected items…")) { model, progress in
+        guard let archive = archiveURL else { return }
+        let done: Void? = await write(
+            into: archive.deletingLastPathComponent(), pickingEveryTime: MobileSettings.extractTo == .ask,
+            title: AppLocalization.string("Extracting selected items…")
+        ) { model, folder, progress in
             try await model.engine.extractItems(
                 items, to: folder, password: nil,
                 resolveConflict: { conflict in await model.presenter.askConflict(conflict) },
                 progress: progress)
         }
-        if done {
+        if done != nil {
             presenter.toast(AppLocalization.string("Items extracted successfully."), detail: nil)
         }
     }
@@ -175,18 +249,21 @@ final class MobileAppModel {
         for url in urls {
             let scoped = url.startAccessingSecurityScopedResource()
             defer { if scoped { url.stopAccessingSecurityScopedResource() } }
-            guard let folder = await extractionFolder(next: url) else { return }
             let name = ArchiveNaming.extractionDirectoryName(for: url.lastPathComponent, fallback: url.lastPathComponent)
-            let destination = Self.availableURL(in: folder, base: name, extension: nil)
-            let done = await perform(AppLocalization.string("Extracting “\(url.lastPathComponent)”…")) { model, progress in
+            let destination = await write(
+                into: url.deletingLastPathComponent(), pickingEveryTime: MobileSettings.extractTo == .ask,
+                title: AppLocalization.string("Extracting “\(url.lastPathComponent)”…")
+            ) { model, folder, progress in
+                let destination = Self.availableURL(in: folder, base: name, extension: nil)
                 try await model.withPassword(archiveName: url.lastPathComponent) { password in
                     try await model.engine.extractArchive(
                         at: url, to: destination, password: password,
                         resolveConflict: { conflict in await model.presenter.askConflict(conflict) },
                         progress: progress)
                 }
+                return destination
             }
-            guard done else { return }
+            guard let destination else { return }
             written.append(destination)
         }
         if let last = written.last {
@@ -227,38 +304,85 @@ final class MobileAppModel {
             name = choice.name
         }
         // The device's threads, fewer threads or a smaller dictionary when memory is short.
-        options = MobileCompressionMemory.fitting(options)
-        guard let folder = await writableFolder(first.deletingLastPathComponent()) else { return }
-        let output = Self.availableURL(in: folder, base: name, extension: options.format.fileExtension)
-        let done = await perform(AppLocalization.string("Compressing selected items…")) { model, progress in
-            try await model.engine.createArchive(from: urls, outputURL: output, options: options, password: password, progress: progress)
+        let fitted = MobileCompressionMemory.fitting(options)
+        let output = await write(
+            into: first.deletingLastPathComponent(), title: AppLocalization.string("Compressing selected items…")
+        ) { [name, password] model, folder, progress in
+            let output = Self.availableURL(in: folder, base: name, extension: fitted.format.fileExtension)
+            try await model.engine.createArchive(from: urls, outputURL: output, options: fitted, password: password, progress: progress)
+            return output
         }
-        if done {
+        if let output {
             presenter.toast(AppLocalization.string("Archive created successfully."), detail: Self.place(of: output))
         }
     }
 
     // MARK: - Writing
 
-    /// Where an extraction writes: next to the archive, or the folder the user picks each time
-    /// (Settings › Extract To).
-    private func extractionFolder(next archive: URL) async -> URL? {
-        let folder = archive.deletingLastPathComponent()
-        guard MobileSettings.extractTo == .ask else { return await writableFolder(folder) }
+    /// Runs `body` with a progress panel in the folder to write into for `folder`: that folder
+    /// when Zforge may write there, otherwise the one the user allows. Nil when it failed or
+    /// was cancelled.
+    ///
+    /// iOS gives Zforge only the items the user picked, so the first write into a folder asks
+    /// for it once in the system folder picker, already on that folder; the permission is
+    /// remembered, and picking another folder writes there instead. When the system refuses a
+    /// write in a remembered folder after all, its permission was lost: the folder is asked for
+    /// again and `body` runs once more. `pickingEveryTime` opens the picker for every write
+    /// instead (Settings › Extract To › Ask Each Time).
+    private func write<T: Sendable>(
+        into folder: URL, pickingEveryTime: Bool = false, title: String,
+        _ body: @escaping (MobileAppModel, URL, @escaping ArchiveProgressHandler) async throws -> T
+    ) async -> T? {
+        var remembered = !pickingEveryTime && folders.canWrite(into: folder)
+        var destination = folder
+        if !remembered {
+            guard let asked = pickingEveryTime ? await pickedFolder(startingAt: folder) : await allowedFolder(folder)
+            else { return nil }
+            destination = asked
+        }
+        while true {
+            let target = destination
+            switch await run(title, { model, progress in try await body(model, target, progress) }) {
+            case let .success(value):
+                return value
+            case let .failure(error):
+                guard remembered, Self.isWriteRefusal(error) else {
+                    present(error)
+                    return nil
+                }
+                guard let asked = await allowedFolder(folder) else { return nil }
+                destination = asked
+                remembered = false
+            }
+        }
+    }
+
+    /// Asks for `folder` (“Allow Zforge to Access This Folder”, then the system folder picker
+    /// opened on it) and returns where to write: `folder`, or another folder the user picked.
+    private func allowedFolder(_ folder: URL) async -> URL? {
+        // Asked because Zforge cannot write there: what was remembered around it is lost.
+        folders.forgetFolders(around: folder)
+        guard await presenter.askFolderAccess(),
+              let picked = await pickedFolder(startingAt: folder) else { return nil }
+        return MobileFolderAccess.isInside(folder, picked) ? folder : picked
+    }
+
+    /// The folder the user picks in the system folder picker opened on `folder`, remembered
+    /// unless it is already allowed.
+    private func pickedFolder(startingAt folder: URL) async -> URL? {
         guard let picked = await presenter.pickFolder(startingAt: folder) else { return nil }
-        if !folders.covers(picked) { folders.add(picked) }
+        if !folders.canWrite(into: picked) {
+            folders.forgetFolders(around: picked)
+            folders.add(picked)
+        }
         return picked
     }
 
-    /// The folder to write into. iOS gives Zforge only the items the user picked, so the first
-    /// write into a folder asks for it once in the system folder picker, already on that folder;
-    /// the permission is remembered. Picking another folder writes there instead.
-    private func writableFolder(_ folder: URL) async -> URL? {
-        if folders.covers(folder) { return folder }
-        guard await presenter.askFolderAccess(),
-              let picked = await presenter.pickFolder(startingAt: folder) else { return nil }
-        folders.add(picked)
-        return MobileFolderAccess.isInside(folder, picked) ? folder : picked
+    /// Whether the system refused a write for lack of permission.
+    private static func isWriteRefusal(_ error: Error) -> Bool {
+        if let error = error as? CocoaError { return error.code == .fileWriteNoPermission }
+        if let error = error as? POSIXError { return error.code == .EACCES || error.code == .EPERM }
+        return false
     }
 
     /// A setting that changes listings (Show hidden files) reloads the visible ones.
@@ -278,28 +402,38 @@ final class MobileAppModel {
         _ title: String,
         _ body: @escaping (MobileAppModel, @escaping ArchiveProgressHandler) async throws -> Void
     ) async -> Bool {
+        switch await run(title, body) {
+        case .success:
+            return true
+        case let .failure(error):
+            present(error)
+            return false
+        }
+    }
+
+    /// Runs `body` with a progress panel, which is closed before the result is returned, so
+    /// whatever reports the result is never shown under or over the panel.
+    private func run<T: Sendable>(
+        _ title: String,
+        _ body: @escaping (MobileAppModel, @escaping ArchiveProgressHandler) async throws -> T
+    ) async -> Result<T, Error> {
         let progress = presenter.showProgress(title) { [weak self] in self?.cancelOperation() }
         let handler: ArchiveProgressHandler = { update in
             Task { @MainActor in progress.fraction = update.fraction }
         }
-        let task = Task { () -> Error? in
+        let task = Task { () -> Result<T, Error> in
             do {
-                try await body(self, handler)
-                return nil
+                return .success(try await body(self, handler))
             } catch {
-                return error
+                return .failure(error)
             }
         }
         cancelCurrent = { task.cancel() }
-        let failure = await task.value
+        let result = await task.value
         presenter.hideProgress(progress)
         cancelCurrent = nil
         revision += 1
-        if let failure {
-            present(failure)
-            return false
-        }
-        return true
+        return result
     }
 
     /// Runs `body` without a password, then asks for one while the engine says it is required
@@ -351,64 +485,105 @@ final class MobileAppModel {
 
 /// The folders the user allowed Zforge to write into, kept as bookmarks (Settings ▸ Allowed
 /// Folders lists them and revokes them).
+///
+/// A remembered folder is not proof of a permission: a bookmark can come back without it (one
+/// stored on the user's iPad did, 2026-12-10), and the system can withdraw it. So a folder
+/// counts as allowed only while the system lets Zforge write into it.
 @MainActor
 @Observable
 final class MobileFolderAccess {
     struct Folder: Identifiable {
         let id = UUID()
         let url: URL
-        let bookmark: Data
+        /// Nil when the system gave no bookmark: the folder stays allowed until the app quits.
+        let bookmark: Data?
+        /// Whether this entry holds the folder's security scope open, to close it when revoked.
+        fileprivate let isAccessing: Bool
     }
 
     private static let defaultsKey = "mobileAllowedFolders"
     @ObservationIgnored private let defaults: UserDefaults
+    @ObservationIgnored private let isWritable: (URL) -> Bool
     /// The app's own folder (On My iPhone/iPad › Zforge), always writable and never listed.
     @ObservationIgnored private let ownFolder = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
     private(set) var folders: [Folder] = []
 
-    init(defaults: UserDefaults = ZforgeDefaults.application) {
+    init(defaults: UserDefaults = ZforgeDefaults.application,
+         isWritable: @escaping (URL) -> Bool = { FileManager.default.isWritableFile(atPath: $0.path) }) {
         self.defaults = defaults
+        self.isWritable = isWritable
+        var renewed = false
         for bookmark in defaults.array(forKey: Self.defaultsKey) as? [Data] ?? [] {
             var stale = false
-            if let url = try? URL(resolvingBookmarkData: bookmark, bookmarkDataIsStale: &stale) {
-                _ = url.startAccessingSecurityScopedResource()
-                folders.append(Folder(url: url, bookmark: bookmark))
-            }
+            guard let url = try? URL(resolvingBookmarkData: bookmark, bookmarkDataIsStale: &stale) else { continue }
+            let isAccessing = url.startAccessingSecurityScopedResource()
+            // A stale bookmark still resolves, but has to be made again to keep doing so.
+            let current = stale ? (try? url.bookmarkData()) ?? bookmark : bookmark
+            renewed = renewed || current != bookmark
+            folders.append(Folder(url: url, bookmark: current, isAccessing: isAccessing))
         }
+        if renewed { save() }
     }
 
-    func covers(_ folder: URL) -> Bool {
-        Self.isInside(folder, ownFolder) || folders.contains { Self.isInside(folder, $0.url) }
+    /// Whether Zforge can write into `folder` now: the app's own folder, or a folder inside an
+    /// allowed one whose permission still holds.
+    func canWrite(into folder: URL) -> Bool {
+        if Self.isInside(folder, ownFolder) { return true }
+        return folders.contains { Self.isInside(folder, $0.url) } && isWritable(folder)
     }
 
+    /// Remembers a folder the user just picked. Its security scope is opened first: the
+    /// bookmark made while it is open is the one that carries the permission to a later launch.
     func add(_ url: URL) {
-        guard let bookmark = try? url.bookmarkData() else { return }
-        _ = url.startAccessingSecurityScopedResource()
-        folders.append(Folder(url: url, bookmark: bookmark))
+        let isAccessing = url.startAccessingSecurityScopedResource()
+        let entry = Folder(url: url, bookmark: try? url.bookmarkData(), isAccessing: isAccessing)
+        // Picked again: the new permission replaces the entry it had.
+        let path = Self.components(url)
+        for replaced in folders where Self.components(replaced.url) == path { close(replaced) }
+        folders.removeAll { Self.components($0.url) == path }
+        folders.append(entry)
+        save()
+    }
+
+    /// Forgets the allowed folders around `folder`, after the system refused a write there:
+    /// they no longer hold a permission, and Allowed Folders must not list them.
+    func forgetFolders(around folder: URL) {
+        let lost = folders.filter { Self.isInside(folder, $0.url) }
+        guard !lost.isEmpty else { return }
+        lost.forEach(close)
+        folders.removeAll { entry in lost.contains { $0.id == entry.id } }
         save()
     }
 
     func remove(_ id: Folder.ID) {
         guard let index = folders.firstIndex(where: { $0.id == id }) else { return }
-        folders.remove(at: index).url.stopAccessingSecurityScopedResource()
+        close(folders.remove(at: index))
         save()
     }
 
     /// Revokes every folder the user allowed; the app's own folder stays writable.
     func forgetAll() {
-        for folder in folders { folder.url.stopAccessingSecurityScopedResource() }
+        folders.forEach(close)
         folders = []
         save()
     }
 
+    private func close(_ folder: Folder) {
+        if folder.isAccessing { folder.url.stopAccessingSecurityScopedResource() }
+    }
+
     private func save() {
-        defaults.set(folders.map(\.bookmark), forKey: Self.defaultsKey)
+        defaults.set(folders.compactMap(\.bookmark), forKey: Self.defaultsKey)
     }
 
     /// Whether `folder` is `root` or inside it, compared by path components.
     static func isInside(_ folder: URL, _ root: URL) -> Bool {
-        let inner = folder.resolvingSymlinksInPath().standardizedFileURL.pathComponents
-        let outer = root.resolvingSymlinksInPath().standardizedFileURL.pathComponents
+        let inner = components(folder)
+        let outer = components(root)
         return inner.count >= outer.count && Array(inner.prefix(outer.count)) == outer
+    }
+
+    private static func components(_ url: URL) -> [String] {
+        url.resolvingSymlinksInPath().standardizedFileURL.pathComponents
     }
 }

@@ -338,6 +338,17 @@ nonisolated struct BrowserItem: Identifiable, Hashable, Sendable {
     }
 }
 
+extension BrowserItem {
+    /// The Kind shown for this item, in List's Kind column and in the preview (D-104: one rule),
+    /// and on the stage of the iPhone Duo's archive screen.
+    nonisolated func displayKind(locale: Locale?) -> String {
+        if isDirectory { return AppLocalization.string("Folder", locale: locale) }
+        if archiveVolume != nil { return AppLocalization.string("Split archive", locale: locale) }
+        if isArchive { return AppLocalization.string("Archive", locale: locale) }
+        return contentType?.localizedDescription ?? AppLocalization.string("Document", locale: locale)
+    }
+}
+
 nonisolated struct VisibleBrowserItem: Identifiable, Hashable, Sendable {
     let item: BrowserItem
     let depth: Int

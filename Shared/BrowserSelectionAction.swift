@@ -19,7 +19,7 @@ nonisolated enum BrowserSelectionAction: String, CaseIterable, Codable, Hashable
         switch self {
         case .open: MenuSymbol("arrow.up.forward.app")
         case .compress: .compress
-        case .compressCustom: MenuSymbol("archivebox", badge: "gearshape.fill")
+        case .compressCustom: .compressCustom
         case .addToArchive: MenuSymbol("archivebox", badge: "plus.circle.fill")
         case .removeFromArchive: MenuSymbol("trash")
         case .extractHere: .extract
@@ -41,6 +41,7 @@ nonisolated struct MenuSymbol: Equatable, Sendable {
 
     /// Compress and extract, shared by the menus and the toolbar's archive action.
     static let compress = MenuSymbol("archivebox", badge: "arrow.down.circle.fill")
+    static let compressCustom = MenuSymbol("archivebox", badge: "gearshape.fill")
     static let extract = MenuSymbol("archivebox", badge: "arrow.up.circle.fill")
 }
 

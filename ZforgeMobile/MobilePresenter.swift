@@ -27,20 +27,94 @@ struct MobileCompressionChoice {
 
 /// Presents prompts, progress, results, previews and system pickers over whatever the window
 /// shows, the launch scene included, so browser actions and the archive screen share them.
+/// Tests of the model's flows answer its prompts with a subclass.
 @MainActor
-final class MobilePresenter: NSObject {
+class MobilePresenter: NSObject {
     private weak var window: UIWindow?
-    /// Progress panels, and whether each has finished appearing (a panel hidden before then
-    /// is dismissed as soon as it has).
-    private var progressControllers: [ObjectIdentifier: (controller: UIViewController, shown: Bool)] = [:]
-    private var hiddenEarly: Set<ObjectIdentifier> = []
+    /// The panels of the operations in progress.
+    private var progressControllers: [ObjectIdentifier: UIViewController] = [:]
+    /// Presentations and dismissals waiting for their turn (see `enqueue`).
+    private var pendingTransitions: [(_ done: @escaping () -> Void) -> Void] = []
+    private var isTransitioning = false
     private var folderPicker: FolderPickerDelegate?
     private var previewSource: PreviewSource?
     private var toastView: UIView?
+    /// The confirmation's horizontal and vertical constraints, replaced when the fold changes.
+    private var toastPlacement: [NSLayoutConstraint] = []
+    /// The fold dividing the window (iPhone Duo); the panels and the archive screen follow it.
+    let foldState = DuoFoldState()
+    /// Zforge's sheets on screen, placed around the fold, with the detents they were given.
+    private var foldPlacedSheets: [FoldPlacedSheet] = []
+
+    private struct FoldPlacedSheet {
+        weak var controller: UIViewController?
+        /// The sheet's own detents and preferred size, put back when the fold goes.
+        let detents: [UISheetPresentationController.Detent]
+        let contentSize: CGSize
+    }
 
     init(window: UIWindow) {
         self.window = window
     }
+
+    // MARK: - Fold (iPhone Duo)
+
+    /// The window's root controller reports the fold dividing it, nil without one. The sheets
+    /// and the confirmation on screen move with it; the progress panel and the archive screen
+    /// read `foldState`.
+    func foldDidChange(to fold: DuoFold?) {
+        guard fold != foldState.fold else { return }
+        foldState.fold = fold
+        foldPlacedSheets.removeAll { $0.controller?.presentingViewController == nil }
+        for sheet in foldPlacedSheets { place(sheet, animated: true) }
+        placeToast()
+    }
+
+    /// Presents one of Zforge's sheets (Settings, Compress Custom…) placed around the fold: on
+    /// the leading half when the halves are side by side, under the fold when they are stacked
+    /// and the device is partially open. Without a fold the sheet is the system's, untouched.
+    private func presentSheet(_ controller: UIViewController) {
+        guard let sheet = controller.sheetPresentationController else { return present(controller) }
+        let placed = FoldPlacedSheet(
+            controller: controller, detents: sheet.detents, contentSize: controller.preferredContentSize)
+        foldPlacedSheets.removeAll { $0.controller == nil }
+        foldPlacedSheets.append(placed)
+        if foldState.fold != nil { place(placed, animated: false) }
+        present(controller)
+    }
+
+    private func place(_ placed: FoldPlacedSheet, animated: Bool) {
+        guard let controller = placed.controller, let sheet = controller.sheetPresentationController,
+              let window else { return }
+        let rightToLeft = window.effectiveUserInterfaceLayoutDirection == .rightToLeft
+        let placement = DuoOverlayLayout.sheetPlacement(fold: foldState.fold, rightToLeft: rightToLeft)
+        let changes = {
+            var isLeading = false
+            if case let .leadingHalf(width) = placement {
+                isLeading = true
+                // The sheet takes its width from the content's preferred size; its height stays
+                // the detent's.
+                controller.preferredContentSize = CGSize(width: width, height: window.bounds.height)
+            } else {
+                controller.preferredContentSize = placed.contentSize
+            }
+            if #available(iOS 27.0, *) {
+                sheet.preferredPlacement = isLeading ? .leading : .automatic
+            }
+            if case let .belowFold(top) = placement {
+                let height = DuoOverlayLayout.sheetDetent(
+                    top: top, windowHeight: window.bounds.height, bottomSafeArea: window.safeAreaInsets.bottom)
+                sheet.detents = [.custom(identifier: Self.belowFoldDetent) { _ in height }]
+                sheet.prefersGrabberVisible = true
+            } else {
+                sheet.detents = placed.detents
+                sheet.prefersGrabberVisible = false
+            }
+        }
+        if animated { sheet.animateChanges(changes) } else { changes() }
+    }
+
+    private static let belowFoldDetent = UISheetPresentationController.Detent.Identifier("io.libor.Zforge.belowFold")
 
     private var top: UIViewController? {
         var controller = window?.rootViewController
@@ -163,7 +237,7 @@ final class MobilePresenter: NSObject {
                 sheet.detents = [.large()]
             }
             controller = host
-            present(host)
+            presentSheet(host)
         }
     }
 
@@ -173,37 +247,29 @@ final class MobilePresenter: NSObject {
         let view = MobileSettingsView { controller?.dismiss(animated: true) }.environment(model)
         let host = UIHostingController(rootView: view)
         controller = host
-        present(host)
+        presentSheet(host)
     }
 
     // MARK: - Progress and results
 
     func showProgress(_ title: String, cancel: @escaping () -> Void) -> MobileProgress {
         let progress = MobileProgress(title: title, cancel: cancel)
-        let host = UIHostingController(rootView: MobileProgressPanel(progress: progress))
+        let host = UIHostingController(rootView: MobileProgressPanel(progress: progress, foldState: foldState))
         host.view.backgroundColor = .clear
         host.modalPresentationStyle = .overFullScreen
         host.modalTransitionStyle = .crossDissolve
         let key = ObjectIdentifier(progress)
-        progressControllers[key] = (host, false)
-        present(host) { [weak self] in
-            guard let self else { return }
-            if self.hiddenEarly.remove(key) != nil {
-                host.dismiss(animated: true)
-            } else {
-                self.progressControllers[key]?.shown = true
-            }
-        }
+        progressControllers[key] = host
+        // An operation that ended before the panel's turn came never shows it.
+        present(host) { [weak self] in self?.progressControllers[key] != nil }
         return progress
     }
 
     func hideProgress(_ progress: MobileProgress) {
-        let key = ObjectIdentifier(progress)
-        guard let entry = progressControllers.removeValue(forKey: key) else { return }
-        if entry.shown {
-            entry.controller.dismiss(animated: true)
-        } else {
-            hiddenEarly.insert(key)
+        guard let host = progressControllers.removeValue(forKey: ObjectIdentifier(progress)) else { return }
+        enqueue { done in
+            guard let presenting = host.presentingViewController else { return done() }
+            presenting.dismiss(animated: true, completion: done)
         }
     }
 
@@ -215,21 +281,42 @@ final class MobilePresenter: NSObject {
         host.view.backgroundColor = .clear
         host.view.translatesAutoresizingMaskIntoConstraints = false
         window.addSubview(host.view)
-        NSLayoutConstraint.activate([
-            host.view.centerXAnchor.constraint(equalTo: window.centerXAnchor),
-            host.view.widthAnchor.constraint(lessThanOrEqualTo: window.widthAnchor, constant: -32),
-            host.view.bottomAnchor.constraint(equalTo: window.safeAreaLayoutGuide.bottomAnchor, constant: -84)
-        ])
+        host.view.widthAnchor.constraint(lessThanOrEqualTo: window.widthAnchor, constant: -32).isActive = true
         host.view.alpha = 0
         UIView.animate(withDuration: 0.25) { host.view.alpha = 1 }
         guard let shown = host.view else { return }
         toastView = shown
+        toastPlacement = []
+        placeToast()
         DispatchQueue.main.asyncAfter(deadline: .now() + 3) { [weak self] in
             UIView.animate(withDuration: 0.3, animations: { shown.alpha = 0 }) { _ in
                 shown.removeFromSuperview()
                 if self?.toastView === shown { self?.toastView = nil }
             }
         }
+    }
+
+    /// Centers the confirmation above the bottom bars; in a window the fold divides side by
+    /// side, in the list's column at the bottom of the window, where no bar is (the bar is
+    /// vertical there).
+    private func placeToast() {
+        guard let window, let toast = toastView, toast.superview === window else { return }
+        NSLayoutConstraint.deactivate(toastPlacement)
+        let rightToLeft = window.effectiveUserInterfaceLayoutDirection == .rightToLeft
+        let trailingInset = rightToLeft ? window.safeAreaInsets.left : window.safeAreaInsets.right
+        if let center = DuoOverlayLayout.toastCenter(
+            fold: foldState.fold, trailingInset: trailingInset, rightToLeft: rightToLeft) {
+            toastPlacement = [
+                toast.centerXAnchor.constraint(equalTo: window.leadingAnchor, constant: center),
+                toast.bottomAnchor.constraint(equalTo: window.safeAreaLayoutGuide.bottomAnchor)
+            ]
+        } else {
+            toastPlacement = [
+                toast.centerXAnchor.constraint(equalTo: window.centerXAnchor),
+                toast.bottomAnchor.constraint(equalTo: window.safeAreaLayoutGuide.bottomAnchor, constant: -84)
+            ]
+        }
+        NSLayoutConstraint.activate(toastPlacement)
     }
 
     func preview(_ url: URL) {
@@ -249,8 +336,55 @@ final class MobilePresenter: NSObject {
         present(controller)
     }
 
-    private func present(_ controller: UIViewController, completion: (() -> Void)? = nil) {
-        top?.present(controller, animated: true, completion: completion)
+    /// Presents `controller` over whatever the window shows when its turn comes, unless
+    /// `isStillWanted` says by then that it is no longer needed.
+    private func present(_ controller: UIViewController, if isStillWanted: @escaping () -> Bool = { true }) {
+        enqueue { [weak self] done in
+            // UIKit presents, and calls back, only over a controller that is on screen.
+            guard isStillWanted(), let top = self?.top, top.viewIfLoaded?.window != nil else { return done() }
+            top.present(controller, animated: true, completion: done)
+        }
+    }
+
+    // MARK: - One transition at a time
+
+    /// Runs `transition` after every transition asked for before it has ended, and after any
+    /// the system or the user started (an alert closing on its button, a sheet being closed).
+    /// `transition` calls `done` when its own animation has ended.
+    ///
+    /// UIKit runs one presentation or dismissal at a time on a window: one started during
+    /// another is dropped or lands on the wrong controller. An operation that failed while its
+    /// progress panel was still appearing left the panel on screen for good that way, under
+    /// the error alert (iPad, 2026-12-10).
+    private func enqueue(_ transition: @escaping (_ done: @escaping () -> Void) -> Void) {
+        pendingTransitions.append(transition)
+        runNextTransition()
+    }
+
+    private func runNextTransition() {
+        guard !isTransitioning, !pendingTransitions.isEmpty else { return }
+        isTransitioning = true
+        let transition = pendingTransitions.removeFirst()
+        whenSettled { [weak self] in
+            transition {
+                self?.isTransitioning = false
+                self?.runNextTransition()
+            }
+        }
+    }
+
+    /// Calls `body` once nothing over the window's root is being presented or dismissed.
+    private func whenSettled(_ body: @escaping () -> Void) {
+        var controller = window?.rootViewController
+        while let presented = controller?.presentedViewController {
+            if presented.isBeingPresented || presented.isBeingDismissed,
+               let coordinator = presented.transitionCoordinator,
+               coordinator.animate(alongsideTransition: nil, completion: { [weak self] _ in self?.whenSettled(body) }) {
+                return
+            }
+            controller = presented
+        }
+        body()
     }
 }
 
@@ -286,27 +420,46 @@ private final class PreviewSource: NSObject, QLPreviewControllerDataSource {
 
 private struct MobileProgressPanel: View {
     let progress: MobileProgress
+    let foldState: DuoFoldState
+    @Environment(\.layoutDirection) private var layoutDirection
 
     var body: some View {
         ZStack {
             Color.black.opacity(0.25).ignoresSafeArea()
-            VStack(spacing: 14) {
-                Text(progress.title)
-                    .font(.headline)
-                    .multilineTextAlignment(.center)
-                if let fraction = progress.fraction {
-                    ProgressView(value: fraction)
-                } else {
-                    ProgressView()
+            if let fold = foldState.fold {
+                // iPhone Duo: centered in the window over a flat fold, in one half beside an
+                // active one (`DuoOverlayLayout.progressCenter`).
+                GeometryReader { proxy in
+                    let rightToLeft = layoutDirection == .rightToLeft
+                    if let center = DuoOverlayLayout.progressCenter(fold: fold, size: proxy.size, rightToLeft: rightToLeft) {
+                        // `center` is measured from the leading edge; `position` from the left.
+                        panel.position(x: rightToLeft ? proxy.size.width - center.x : center.x, y: center.y)
+                    }
                 }
-                Button("Cancel", role: .cancel) { progress.cancel() }
-                    .buttonStyle(.glass)
+                .ignoresSafeArea()
+            } else {
+                panel
             }
-            .padding(24)
-            .frame(maxWidth: 320)
-            .glassEffect(.regular, in: .rect(cornerRadius: 28))
-            .padding(32)
         }
+    }
+
+    private var panel: some View {
+        VStack(spacing: 14) {
+            Text(progress.title)
+                .font(.headline)
+                .multilineTextAlignment(.center)
+            if let fraction = progress.fraction {
+                ProgressView(value: fraction)
+            } else {
+                ProgressView()
+            }
+            Button("Cancel", role: .cancel) { progress.cancel() }
+                .buttonStyle(.glass)
+        }
+        .padding(24)
+        .frame(maxWidth: 320)
+        .glassEffect(.regular, in: .rect(cornerRadius: 28))
+        .padding(32)
     }
 }
 

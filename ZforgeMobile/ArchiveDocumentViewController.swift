@@ -30,6 +30,16 @@ final class ArchiveDocumentViewController: UIDocumentViewController, UIDocumentB
 
     private var archiveHost: UIViewController?
 
+    private let brandMark = BrandMarkView()
+
+    /// The system lays the window out again when the iPhone Duo's fold appears in it, goes, or
+    /// changes between flat and partially open: everything that follows the fold starts here.
+    override func viewDidLayoutSubviews() {
+        super.viewDidLayoutSubviews()
+        let fold = DuoFold.current(in: view)
+        model.presenter.foldDidChange(to: fold)
+        brandMark.fold = fold
+    }
 
     /// Zforge's archive screen, shown only while an archive is open, over the document target view.
     private func showArchiveScreen() {
@@ -67,26 +77,24 @@ final class ArchiveDocumentViewController: UIDocumentViewController, UIDocumentB
         settings.accessibilityLabel = AppLocalization.string("Settings")
         browser.additionalTrailingNavigationBarButtonItems = [settings]
         launchOptions.browserViewController = browser
-        launchOptions.title = "Zforge"
-        launchOptions.foregroundAccessoryView = BrandMarkView()
+        // The system draws its title leading-aligned and white, with no way to change either, so
+        // the launch scene gets an empty title and BrandMarkView draws the name under the icon.
+        launchOptions.title = ""
+        launchOptions.foregroundAccessoryView = brandMark
+        applyLaunchBackground()
+        registerForTraitChanges([UITraitUserInterfaceStyle.self]) { (controller: Self, _: UITraitCollection) in
+            controller.applyLaunchBackground()
+        }
+    }
+
+    /// The launch scene takes its background as an image, which does not follow the appearance
+    /// by itself: the gradient is assigned again whenever the appearance changes.
+    private func applyLaunchBackground() {
         var background = UIBackgroundConfiguration.clear()
-        background.image = Self.brandGradient
+        background.image = LaunchBranding.gradient(for: traitCollection.userInterfaceStyle)
         background.imageContentMode = .scaleToFill
         launchOptions.background = background
     }
-
-    /// The two colors of the app icon's own gradient (`zforge_icon.icon`), light at the top.
-    private static let brandGradient: UIImage = {
-        let size = CGSize(width: 4, height: 256)
-        return UIGraphicsImageRenderer(size: size).image { context in
-            let colors = [
-                UIColor(displayP3Red: 1, green: 0.912, blue: 0.654, alpha: 1).cgColor,
-                UIColor(displayP3Red: 0.343, green: 0.471, blue: 0.518, alpha: 1).cgColor
-            ] as CFArray
-            let gradient = CGGradient(colorsSpace: CGColorSpace(name: CGColorSpace.displayP3), colors: colors, locations: [0, 1])!
-            context.cgContext.drawLinearGradient(gradient, start: .zero, end: CGPoint(x: 0, y: size.height), options: [])
-        }
-    }()
 
     // MARK: - Opening
 
@@ -136,14 +144,72 @@ final class ArchiveDocumentViewController: UIDocumentViewController, UIDocumentB
     }
 }
 
-/// The app icon over the top edge of the launch scene's title card. The scene lays the
-/// accessory out over the whole window, so the icon is placed from the top safe area.
-private final class BrandMarkView: UIView {
+/// The colors and measures of the launch scene's branded area (home screen revision approved on
+/// 2026-12-10).
+enum LaunchBranding {
+    static let iconSide: CGFloat = 138
+    /// From the top safe area to the icon.
+    static let iconTopInset: CGFloat = 40
+    /// From the icon to the title.
+    static let titleSpacing: CGFloat = 4
+    /// The size and weight of the system's own launch title.
+    static let titleFont = UIFont.systemFont(ofSize: 56, weight: .semibold)
+
+    /// Slate ink over the light gradient, the gradient's cream over the dark one.
+    static let titleColor = UIColor { traits in
+        traits.userInterfaceStyle == .dark
+            ? UIColor(displayP3Red: 1, green: 0.912, blue: 0.654, alpha: 1)
+            : UIColor(red: 0.114, green: 0.184, blue: 0.212, alpha: 1)
+    }
+
+    static func gradient(for style: UIUserInterfaceStyle) -> UIImage {
+        style == .dark ? darkGradient : lightGradient
+    }
+
+    /// The two colors of the app icon's own gradient (`zforge_icon.icon`), light at the top.
+    private static let lightGradient = gradient(
+        top: UIColor(displayP3Red: 1, green: 0.912, blue: 0.654, alpha: 1),
+        bottom: UIColor(displayP3Red: 0.343, green: 0.471, blue: 0.518, alpha: 1))
+
+    /// The same two hues, darkened.
+    private static let darkGradient = gradient(
+        top: UIColor(displayP3Red: 0.290, green: 0.254, blue: 0.150, alpha: 1),
+        bottom: UIColor(displayP3Red: 0.063, green: 0.108, blue: 0.125, alpha: 1))
+
+    private static func gradient(top: UIColor, bottom: UIColor) -> UIImage {
+        let size = CGSize(width: 4, height: 256)
+        return UIGraphicsImageRenderer(size: size).image { context in
+            let colors = [top.cgColor, bottom.cgColor] as CFArray
+            let gradient = CGGradient(colorsSpace: CGColorSpace(name: CGColorSpace.displayP3), colors: colors, locations: [0, 1])!
+            context.cgContext.drawLinearGradient(gradient, start: .zero, end: CGPoint(x: 0, y: size.height), options: [])
+        }
+    }
+}
+
+/// The app icon and, under it, the app's name, centered at the top of the launch scene. The
+/// scene lays the accessory out over the whole window, so both are placed from the top safe area.
+///
+/// In a window the iPhone Duo's fold divides into halves side by side, the system browser's
+/// sheet takes the trailing half and the mark is centered on the leading one (`DuoLaunchLayout`).
+final class BrandMarkView: UIView {
+    let icon = UIImageView(image: UIImage(named: "ZforgeMark"))
+    let title = UILabel()
+
+    /// The fold dividing the window; nil, the default, keeps the mark at the top.
+    var fold: DuoFold? {
+        didSet { if fold != oldValue { setNeedsUpdateConstraints() } }
+    }
+
+    /// The icon and the name as one block.
+    private let mark = UILayoutGuide()
+    private var topPlacement: [NSLayoutConstraint] = []
+    private var halfPlacement: [NSLayoutConstraint] = []
+    private var halfCenter: NSLayoutConstraint?
+
     init() {
         super.init(frame: .zero)
         backgroundColor = .clear
         isUserInteractionEnabled = false
-        let icon = UIImageView(image: UIImage(named: "ZforgeMark"))
         icon.contentMode = .scaleAspectFit
         icon.translatesAutoresizingMaskIntoConstraints = false
         icon.layer.shadowColor = UIColor.black.cgColor
@@ -151,16 +217,53 @@ private final class BrandMarkView: UIView {
         icon.layer.shadowRadius = 14
         icon.layer.shadowOffset = CGSize(width: 0, height: 8)
         addSubview(icon)
+        title.text = AppLocalization.string("Zforge")
+        title.font = LaunchBranding.titleFont
+        title.textColor = LaunchBranding.titleColor
+        title.textAlignment = .center
+        // A window narrower than the name shrinks it instead of truncating it.
+        title.adjustsFontSizeToFitWidth = true
+        title.minimumScaleFactor = 0.5
+        title.accessibilityLabel = title.text
+        title.accessibilityTraits = [.staticText, .header]
+        title.translatesAutoresizingMaskIntoConstraints = false
+        addSubview(title)
+        addLayoutGuide(mark)
         NSLayoutConstraint.activate([
-            icon.widthAnchor.constraint(equalToConstant: 92),
-            icon.heightAnchor.constraint(equalToConstant: 92),
-            icon.centerXAnchor.constraint(equalTo: centerXAnchor),
-            icon.topAnchor.constraint(equalTo: safeAreaLayoutGuide.topAnchor, constant: 4)
+            icon.widthAnchor.constraint(equalToConstant: LaunchBranding.iconSide),
+            icon.heightAnchor.constraint(equalToConstant: LaunchBranding.iconSide),
+            title.topAnchor.constraint(equalTo: icon.bottomAnchor, constant: LaunchBranding.titleSpacing),
+            title.centerXAnchor.constraint(equalTo: icon.centerXAnchor),
+            title.leadingAnchor.constraint(greaterThanOrEqualTo: layoutMarginsGuide.leadingAnchor),
+            title.trailingAnchor.constraint(lessThanOrEqualTo: layoutMarginsGuide.trailingAnchor),
+            mark.topAnchor.constraint(equalTo: icon.topAnchor),
+            mark.bottomAnchor.constraint(equalTo: title.bottomAnchor)
         ])
+        topPlacement = [
+            icon.centerXAnchor.constraint(equalTo: centerXAnchor),
+            icon.topAnchor.constraint(equalTo: safeAreaLayoutGuide.topAnchor, constant: LaunchBranding.iconTopInset)
+        ]
+        let halfCenter = icon.centerXAnchor.constraint(equalTo: leadingAnchor)
+        self.halfCenter = halfCenter
+        halfPlacement = [halfCenter, mark.centerYAnchor.constraint(equalTo: safeAreaLayoutGuide.centerYAnchor)]
+        NSLayoutConstraint.activate(topPlacement)
     }
 
     @available(*, unavailable)
     required init?(coder: NSCoder) { fatalError("init(coder:) is not supported") }
+
+    override func updateConstraints() {
+        let rightToLeft = effectiveUserInterfaceLayoutDirection == .rightToLeft
+        if let center = DuoLaunchLayout.markCenter(fold: fold, rightToLeft: rightToLeft) {
+            NSLayoutConstraint.deactivate(topPlacement)
+            halfCenter?.constant = center
+            NSLayoutConstraint.activate(halfPlacement)
+        } else {
+            NSLayoutConstraint.deactivate(halfPlacement)
+            NSLayoutConstraint.activate(topPlacement)
+        }
+        super.updateConstraints()
+    }
 }
 
 /// Zforge's actions in the system browser's menus, next to the system's own.
@@ -172,23 +275,23 @@ enum MobileBrowserActions {
     ]
 
     static func make(model: MobileAppModel) -> [UIDocumentBrowserAction] {
-        func action(_ id: String, _ title: String, _ symbol: String, types: [String],
+        func action(_ id: String, _ title: String, _ symbol: MenuSymbol, types: [String],
                     _ run: @escaping ([URL]) async -> Void) -> UIDocumentBrowserAction {
             let action = UIDocumentBrowserAction(
                 identifier: "io.libor.Zforge.\(id)",
                 localizedTitle: title,
                 availability: [.menu, .navigationBar]
             ) { urls in Task { await run(urls) } }
-            action.image = UIImage(systemName: symbol)
+            action.image = MenuSymbolUIImage.image(for: symbol)
             action.supportedContentTypes = types
             action.supportsMultipleItems = true
             return action
         }
         return [
-            action("extract-here", AppLocalization.string("Extract Here"), "arrow.up.doc", types: archiveTypes) { await model.extractHere($0) },
-            action("validate", AppLocalization.string("Validate"), "checkmark.seal", types: archiveTypes) { await model.validate($0) },
-            action("compress", AppLocalization.string("Compress"), "archivebox", types: ["public.item"]) { await model.compress($0, custom: false) },
-            action("compress-custom", AppLocalization.string("Compress Custom…"), "archivebox", types: ["public.item"]) { await model.compress($0, custom: true) }
+            action("extract-here", AppLocalization.string("Extract Here"), MenuSymbol("arrow.up.doc"), types: archiveTypes) { await model.extractHere($0) },
+            action("validate", AppLocalization.string("Validate"), MenuSymbol("checkmark.seal"), types: archiveTypes) { await model.validate($0) },
+            action("compress", AppLocalization.string("Compress"), .compress, types: ["public.item"]) { await model.compress($0, custom: false) },
+            action("compress-custom", AppLocalization.string("Compress Custom…"), .compressCustom, types: ["public.item"]) { await model.compress($0, custom: true) }
         ]
     }
 }

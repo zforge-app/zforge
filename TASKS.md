@@ -700,7 +700,9 @@ Staging step on `experimental-mobile-port` (2026-12-09): instead of a package, t
 
 #### ZF-100 — File access on iOS
 2026-12-10: the archive-centric model replaces the locations list (`MobileLocationStore`, removed). Browsing, recents, locations, drives and servers are the system document browser's, embedded in the launch scene (`ArchiveDocumentViewController`, a `UIDocumentViewController` whose `launchOptions.browserViewController` opens every item type). Writing next to a picked item needs its folder: the first write asks (“Allow Zforge to Access This Folder”) and opens the system folder picker on that folder; the grant is kept as a bookmark (`MobileFolderAccess`). The app's own folder needs no grant.
-- [ ] Folder grants exercised on a device outside the app's folder (iCloud Drive, On My iPhone folders, a drive), including a stale bookmark.
+- [x] D-119 (user report, 2026-12-10): Compress in a folder inside a remembered one failed on the iPad with “couldn’t be copied because you don’t have permission to access “Downloads””, with no folder alert. A remembered folder now counts only while the system lets Zforge write into it; otherwise Zforge forgets it, asks again and runs the operation, also after a write the system refuses (`MobileFolderAccess.canWrite(into:)`, `MobileAppModel.write(into:)`); `MobileFolderPermissionTests`; checked in the iPad Simulator.
+- [ ] Folder grants exercised on a device outside the app's folder (iCloud Drive, On My iPhone folders, a drive), including a stale bookmark. After D-119 also: Compress in the user's Downloads asks again and writes the archive; the folder stays allowed after a relaunch, also the root of On My iPad (the bookmark stored on the iPad for that root carried no permission, cause not established); a lost permission is detected before the write.
+- [ ] A remembered folder whose bookmark does not resolve at launch (a drive that is not connected) is left out and its bookmark is dropped at the next change of the list; decide whether to keep it.
 - [ ] External drives and SMB shares that Files connected, through the embedded browser.
 - [x] Opening archives from Files (“Open in Zforge”): `openURLContexts` reveals the URL in the browser and opens it (implemented 2026-12-10; not yet exercised from Files).
 - [x] Recents: the system browser's own Recents tab (2026-12-10).
@@ -709,10 +711,14 @@ Staging step on `experimental-mobile-port` (2026-12-09): instead of a package, t
 2026-12-10: the browser is the system's; Zforge's browser is the archive screen (`MobileArchiveView`): List with folders and nested archives, Quick Look, context menu (Extract, Quick Look, Share), Edit selection with Extract, a bottom bar with Extract All and a menu (Validate, Share), Close back to the launch scene.
 - [ ] Icons and Gallery inside archives, Get Info, search inside an archive.
 - [x] Zforge actions in the system browser's menus: Extract Here and Validate on archives, Compress and Compress Custom… on any item, single or multiple (`UIDocumentBrowserAction`; verified on the iOS 26.5 Simulator, 2026-12-10).
+- [x] Launch scene branding revision (user approval, 2026-12-10): icon 138 points 40 points under the top safe area, the name centered under it in Zforge's own label (the system title is empty), slate ink in light and cream in dark, a darker gradient in the dark appearance that follows appearance changes. Contract in CURRENT-STATE and UI-UX-GUIDE; `MobileLaunchSceneTests`. Not yet checked on a device or with VoiceOver.
 - [ ] Touch selection mode and pointer selection on iPad.
 
 #### ZF-102 — Archive operations on iOS
 2026-12-09/10, experimental branch: Extract Here (folder named after the archive), Extract of items inside an archive (next to the archive), Validate, Compress to ZIP, Compress Custom… (name, ZIP/7z, password with confirmation, encrypted names for 7z), password prompt with retry, conflict prompt (Replace/Keep/Cancel, one item at a time), progress with Cancel, a confirmation toast naming the result. Not yet: profiles, split volumes, adding to archives, write-back, background execution.
+- [x] D-118 (user report, 2026-12-10): on a device, tapping a file inside an archive (also Share, and opening an archive inside an archive) showed “The archive could not be read.” Corrected in the engine (`NativeSevenZipBackend.resolvedURL`); `ArchiveOutputPathSpellingTests`; reproduced and checked in the iPad Simulator with a linked temporary directory.
+- [x] D-119 (user report, 2026-12-10): after an operation's error alert was closed, its progress panel was on screen again and stayed. `MobilePresenter` now runs presentations and dismissals one at a time and the panel is closed before a result is reported; `MobilePresenterTransitionTests`; checked in the iPad Simulator. To confirm on the user's iPad.
+- [ ] D-118 on the user's iPad: preview, Share, Extract and Extract All of an archive in iCloud Drive and in On My iPad, and an archive inside an archive.
 - [ ] Extract (destination, conflicts, errors, cancellation), compress with profiles and split volumes, add items with confirmation, write-back of nested archives, Validate and its report, password sheet.
 - [ ] Long operations continue in the background with the iOS background APIs; progress as a Live Activity.
 - [ ] Original replaced only by a validated result, as on the Mac.
@@ -728,7 +734,13 @@ Staging step on `experimental-mobile-port` (2026-12-09): instead of a package, t
 - [ ] Menu bar commands and keyboard shortcuts, pointer interactions, Apple Pencil hover.
 
 #### ZF-105 — iPhone Duo
-- [ ] Layouts for the closed, open and half-folded postures, with interactive elements kept off the fold and vertical bars per the HIG.
+2026-12-11, user decisions: implement direction A “In Place” only (direction B is out of scope); gate every adaptation on the fold (`UIView.reservedRegions(kind: .division)`, iOS 27.1 or later), not on the width, idiom, model or hinge angle, so that no other iPhone and no iPad changes; the iPad's wide layout is a separate, later decision that must not share these layouts. The mock's open questions stay unanswered; the implementation does what the mock shows.
+- [x] Direction A for the open and half-folded postures (2026-12-11): archive screen with the stage on the leading or upper half and the list on the trailing or lower half; tap puts a file on the stage; Edit selection on the stage; launch mark on the leading half; Settings and Compress Custom… on the leading half or under an active fold; progress panel and confirmation placed around the fold. Closed, the outer display is unchanged. `DuoFold.swift`, `MobileArchiveStage.swift`; contract in CURRENT-STATE and UI-UX-GUIDE; `MobileDuoLayoutTests` (26 tests); Simulator review with screenshots in every reachable posture, light and dark. Differences from the mock: D-120.
+- [ ] On a real iPhone Duo: the reserved region's width and when it is active, the sheets in the laptop posture, system alerts, the keyboard and Quick Look across the fold, the vertical bar's edge in tent and closed landscape, rotation and folding with a sheet open, at the device's speed.
+- [ ] VoiceOver order between the stage and the list, Dynamic Type, Increase Contrast and a right-to-left language on the stage (right to left is covered by layout tests only).
+- [ ] Split View beside the fold and a window that the fold does not divide in two (covered by the gate's tests only).
+- [ ] The archive's opening screen with a fold: the spinner and the password prompt appear over the empty archive screen, centered in the window, as on every iPhone; decide whether they should keep to one half.
+- [ ] Add the direction A mock to `Documentation/Design/iPhoneMocks/` (it exists only as a session file) once the user approves it as the reference.
 - [ ] Two Zforge windows in Split View: archive on one side, destination on the other; drag between them if the platform allows it, otherwise an explicit action.
 - [ ] Gallery split across the fold in the half-folded portrait posture.
 

@@ -202,9 +202,24 @@ nonisolated final class NativeSevenZipBackend: @unchecked Sendable {
         }
     }
 
-    /// Equivalent to `output.resolvingSymlinksInPath().path` for the containment check,
-    /// resolving each parent directory once. Only a symbolic-link leaf can redirect a path
-    /// beyond its resolved parent, so such leaves are still resolved in full.
+    /// `url` standardized, with its symbolic links resolved, spelled the same way whether or
+    /// not its last component exists yet. Foundation resolves only a path that exists, and then
+    /// also drops the leading `/private` of `/private/var`; any other path comes back as given.
+    /// A file about to be created in a folder reached through a link, or in an iOS container
+    /// (`/private/var/mobile/…`, its temporary directory included), would therefore not be
+    /// spelled like that folder, and would not compare as contained in it (D-118). Such a file
+    /// is resolved through its folder: nothing stands at its own name to lead elsewhere.
+    static func resolvedURL(_ url: URL) -> URL {
+        let url = url.standardizedFileURL
+        var status = stat()
+        guard lstat(url.path, &status) != 0 else { return url.resolvingSymlinksInPath() }
+        return url.deletingLastPathComponent().resolvingSymlinksInPath()
+            .appendingPathComponent(url.lastPathComponent, isDirectory: false)
+    }
+
+    /// Equivalent to `resolvedURL(output).path` for the containment check, resolving each
+    /// parent directory once. Only a symbolic-link leaf can redirect a path beyond its
+    /// resolved parent, so such leaves are still resolved in full.
     private struct ContainmentResolver {
         private var parents: [String: String] = [:]
 
@@ -298,7 +313,7 @@ nonisolated final class NativeSevenZipBackend: @unchecked Sendable {
             if let outputFile, !record.directory {
                 outputFileAssigned = true
                 outputs.append((record, outputFile))
-                return outputFile.standardizedFileURL.resolvingSymlinksInPath().path
+                return NativeSevenZipBackend.resolvedURL(outputFile).path
             }
             var relative = path
             if !base.isEmpty {
@@ -342,7 +357,7 @@ nonisolated final class NativeSevenZipBackend: @unchecked Sendable {
                  lastIndex: UInt32? = nil, cancellationScope: URL? = nil,
                  verify: (@Sendable () -> Bool)? = nil) async throws {
         try await perform(resource: cancellationScope ?? url) { operation in
-            let root = destination.standardizedFileURL.resolvingSymlinksInPath()
+            let root = Self.resolvedURL(destination)
             let plan = ExtractionPlan(root: root, paths: paths, outputFile: outputFile,
                 fallback: url.deletingPathExtension().lastPathComponent, base: base)
             // One opening lists and extracts; `verify` confirms it is still the archive the
