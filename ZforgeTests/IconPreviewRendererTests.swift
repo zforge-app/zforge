@@ -195,7 +195,7 @@ struct IconPreviewRendererTests {
     }
 
     private func temporaryDirectory() throws -> URL {
-        let directory = FileManager.default.temporaryDirectory
+        let directory = TestFixtures.root
             .appendingPathComponent("IconPreviewRenderer-\(UUID().uuidString)", isDirectory: true)
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         return directory

@@ -59,7 +59,7 @@ struct ArchiveMaterializationConcurrencyTests {
     }
 
     private func makeFixture(engine: NativeSevenZipArchiveEngine) async throws -> MaterializationFixture {
-        let root = FileManager.default.temporaryDirectory.appendingPathComponent("MaterializationConcurrency-\(UUID().uuidString)")
+        let root = TestFixtures.root.appendingPathComponent("MaterializationConcurrency-\(UUID().uuidString)")
         try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
         let firstURL = root.appendingPathComponent("First.txt")
         let secondURL = root.appendingPathComponent("Second.txt")

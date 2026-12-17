@@ -65,7 +65,7 @@ struct VolumeRootRenameTests {
     @Test("An ordinary folder still starts the inline rename from the same entry points")
     func folderCanStillBeRenamed() async throws {
         let suite = "ZforgeTestSuite.VolumeRootRenameFolder-\(UUID().uuidString)"
-        let base = FileManager.default.temporaryDirectory.resolvingSymlinksInPath()
+        let base = TestFixtures.root.resolvingSymlinksInPath()
             .appendingPathComponent("VolumeRootRename-\(UUID().uuidString)", isDirectory: true)
         try FileManager.default.createDirectory(at: base.appendingPathComponent("Folder"), withIntermediateDirectories: true)
         try FileManager.default.createDirectory(at: base.appendingPathComponent("Other"), withIntermediateDirectories: true)

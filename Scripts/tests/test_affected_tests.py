@@ -4,8 +4,10 @@ the reading of an offscreen run summary and the location of the offscreen tool.
 Run: python3 -m unittest discover -s Scripts/tests -v
 """
 import importlib.util
+import os
 import subprocess
 import tempfile
+import time
 import unittest
 from pathlib import Path
 
@@ -129,6 +131,12 @@ class OffscreenRunTests(unittest.TestCase):
         self.assertNotEqual(main, worktree)
         self.assertEqual(worktree, Path("/work/builds/zforge-affected-t3-1234"))
 
+    def test_the_offscreen_build_gathers_no_code_coverage(self):
+        command = affected.offscreen_build_command(Path("/tool"), Path("/work/builds/zforge-affected-x"))
+        self.assertEqual(command[:2], ["/tool/Scripts/build-for-testing.sh", "/work/builds/zforge-affected-x"])
+        self.assertEqual(command[command.index("-enableCodeCoverage") + 1], "NO")
+        self.assertEqual(command[command.index("-testPlan") + 1], "UI-Full")
+
     def test_lanes_run_without_automation_mode_by_default(self):
         command = affected.lane_command(Path("/tool"), "run", "/results", "/products", [[A, C], [B]])
         self.assertEqual(command[command.index("--env") + 1], "XCUISIM_NO_AUTOMATION_MODE=1")
@@ -137,6 +145,67 @@ class OffscreenRunTests(unittest.TestCase):
     def test_automation_mode_goes_back_to_testmanagerd(self):
         command = affected.lane_command(Path("/tool"), "run", "/results", "/products", [[A]], automation_mode=True)
         self.assertNotIn("--env", command)
+
+
+class WorkDirectoryTests(unittest.TestCase):
+    """ZF-118: the tool's work directory keeps one build per live checkout and seven days of results."""
+
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.work = Path(self.temp.name)
+
+    def tearDown(self):
+        self.temp.cleanup()
+
+    def make(self, path, mtime=None):
+        path = self.work / path
+        path.mkdir(parents=True, exist_ok=True)
+        if mtime is not None:
+            os.utime(path, (mtime, mtime))
+        return path
+
+    def test_builds_of_removed_checkouts_are_stale(self):
+        live = self.make("builds/zforge-affected-t3-live")
+        main = self.make("builds/zforge-affected-Zforge")
+        gone = self.make("builds/zforge-affected-t3-gone")
+        manual = self.make("builds/zforge-zf55-new")
+        stale = affected.stale_builds(self.work / "builds", {"t3-live", "Zforge"})
+        self.assertEqual(stale, [gone])
+        self.assertNotIn(live, stale)
+        self.assertNotIn(main, stale)
+        self.assertNotIn(manual, stale, "Builds this script did not name are left alone")
+
+    def test_results_expire_after_seven_days_by_run_date(self):
+        now = time.mktime(time.strptime("20261217-120000", "%Y%m%d-%H%M%S"))
+        results = self.work / "affected-results"
+        recent = self.make("affected-results/affected-20261211-090000-lane1.xcresult", mtime=now - 30 * 86_400)
+        old = self.make("affected-results/affected-20261209-235959-lane2.xcresult", mtime=now)
+        (results / "affected-20261201-080000.json").write_text("{}")
+        named_old = self.make("affected-results/zf66-repro1-lane1.xcresult", mtime=now - 8 * 86_400)
+        named_recent = self.make("affected-results/zf85-rerun-lane1.xcresult", mtime=now - 86_400)
+        expired = affected.expired_results(results, now)
+        self.assertEqual([e.name for e in expired],
+                         ["affected-20261201-080000.json", old.name, named_old.name])
+        self.assertNotIn(recent, expired, "The run date counts, not the file date")
+        self.assertNotIn(named_recent, expired)
+
+    def test_without_a_work_directory_nothing_is_pruned(self):
+        self.assertEqual(affected.stale_builds(self.work / "missing", set()), [])
+        self.assertEqual(affected.expired_results(self.work / "missing", time.time()), [])
+
+    def test_pruning_deletes_expired_results_and_keeps_builds_without_the_tool(self):
+        now = time.time()
+        old = self.make("affected-results/affected-20200101-000000-lane1.xcresult")
+        (old / "Info.plist").write_text("x")
+        gone = self.make("builds/zforge-affected-t3-gone")
+        disposed, expired = affected.prune_work_directory(None, root=affected.ROOT, work=self.work, now=now)
+        self.assertEqual(disposed, [])
+        self.assertTrue(gone.exists(), "Builds are disposed of only through the tool")
+        self.assertEqual(expired, [old])
+        self.assertFalse(old.exists())
+
+    def test_this_checkout_is_live(self):
+        self.assertIn(affected.ROOT.name, affected.live_checkout_names(affected.ROOT))
 
 
 class MapTests(unittest.TestCase):

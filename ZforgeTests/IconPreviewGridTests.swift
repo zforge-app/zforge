@@ -249,7 +249,7 @@ final class IconPreviewGridFixture {
     private let ownsFiles: Bool
 
     init(language: AppLanguagePreference = .english) async throws {
-        directory = FileManager.default.temporaryDirectory
+        directory = TestFixtures.root
             .appendingPathComponent("IconPreviewGrid-\(UUID().uuidString)", isDirectory: true)
         defaultsName = "ZforgeTestSuite.IconPreviewGrid-\(UUID().uuidString)"
         defaults = try #require(UserDefaults(suiteName: defaultsName))

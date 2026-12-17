@@ -328,7 +328,7 @@ struct TagCatalogTests {
 
     @Test("Canceling a scan stops its detached worker before the next publication")
     func cancellationReachesScanner() async throws {
-        let root = FileManager.default.temporaryDirectory.appendingPathComponent("TagCancellation-\(UUID())")
+        let root = TestFixtures.root.appendingPathComponent("TagCancellation-\(UUID())")
         try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: root) }
         for index in 0..<1_001 {
@@ -362,7 +362,7 @@ struct TagCatalogTests {
         try writeTags([name + "\n6"], to: first)
         try writeTags([name + "\n6"], to: second)
         let fileSystem = FileSystemService()
-        let catalog = FinderTagCatalog(discoveryRoots: [FileManager.default.temporaryDirectory])
+        let catalog = FinderTagCatalog(discoveryRoots: [TestFixtures.root])
         catalog.observe([try await fileSystem.item(at: first), try await fileSystem.item(at: second)])
         let service = SpotlightTaggedItemsService(catalog: catalog)
         defer { service.stop(); catalog.stop() }
@@ -380,7 +380,7 @@ struct TagCatalogTests {
         let second = root.appendingPathComponent("B/second.txt")
         let name = "Zforge live \(UUID().uuidString)"
         try writeTags([name + "\n6"], to: first)
-        let catalog = FinderTagCatalog(discoveryRoots: [FileManager.default.temporaryDirectory])
+        let catalog = FinderTagCatalog(discoveryRoots: [TestFixtures.root])
         catalog.refresh(searchScopes: [root])
         defer { catalog.stop() }
         // Discovery of the fixture is finite queued work: wait for it to drain instead of
@@ -688,7 +688,7 @@ struct TagCatalogTests {
         let root = try fixtureRoot()
         defer { try? FileManager.default.removeItem(at: root) }
         let probe = CatalogWorkProbe()
-        let catalog = FinderTagCatalog(discoveryRoots: [FileManager.default.temporaryDirectory], scanner: { roots, publish in
+        let catalog = FinderTagCatalog(discoveryRoots: [TestFixtures.root], scanner: { roots, publish in
             await probe.scanned(roots)
             await publish([roots[0].appendingPathComponent("A/first.txt").path: ["Shared": 6]])
         }, monitorsFiles: false, usesSpotlight: false)
@@ -710,7 +710,7 @@ struct TagCatalogTests {
         defer { try? FileManager.default.removeItem(at: root) }
         let directory = root.appendingPathComponent("A")
         let probe = CatalogWorkProbe()
-        let catalog = FinderTagCatalog(discoveryRoots: [FileManager.default.temporaryDirectory], scanner: { roots, _ in await probe.scanned(roots) }, reader: { urls in
+        let catalog = FinderTagCatalog(discoveryRoots: [TestFixtures.root], scanner: { roots, _ in await probe.scanned(roots) }, reader: { urls in
             await probe.read(urls)
             return [directory.path: ["New Folder Tag": 4]]
         }, monitorsFiles: false, usesSpotlight: false)
@@ -732,7 +732,7 @@ struct TagCatalogTests {
         let root = try fixtureRoot()
         defer { try? FileManager.default.removeItem(at: root) }
         let probe = CatalogWorkProbe()
-        let catalog = FinderTagCatalog(discoveryRoots: [FileManager.default.temporaryDirectory], scanner: { roots, _ in await probe.scanned(roots) }, reader: { urls in
+        let catalog = FinderTagCatalog(discoveryRoots: [TestFixtures.root], scanner: { roots, _ in await probe.scanned(roots) }, reader: { urls in
             await probe.read(urls); return [:]
         }, monitorsFiles: false, usesSpotlight: false)
         defer { catalog.stop() }
@@ -761,7 +761,7 @@ struct TagCatalogTests {
         let second = try fixtureRoot()
         defer { try? FileManager.default.removeItem(at: first); try? FileManager.default.removeItem(at: second) }
         let probe = CatalogWorkProbe()
-        let catalog = FinderTagCatalog(discoveryRoots: [FileManager.default.temporaryDirectory], scanner: { roots, _ in await probe.scanned(roots) }, reader: { urls in
+        let catalog = FinderTagCatalog(discoveryRoots: [TestFixtures.root], scanner: { roots, _ in await probe.scanned(roots) }, reader: { urls in
             await probe.read(urls); return [:]
         }, monitorsFiles: false, usesSpotlight: false)
         defer { catalog.stop() }
@@ -786,7 +786,7 @@ struct TagCatalogTests {
         defer { try? FileManager.default.removeItem(at: root) }
         let gate = ScanGate()
         let probe = CatalogWorkProbe()
-        let catalog = FinderTagCatalog(discoveryRoots: [FileManager.default.temporaryDirectory], scanner: { roots, publish in
+        let catalog = FinderTagCatalog(discoveryRoots: [TestFixtures.root], scanner: { roots, publish in
             await probe.begin(roots)
             if await probe.scans.count == 1 { await gate.arriveAndWait() }
             // Intentionally attempt publication after cancellation to exercise
@@ -818,7 +818,7 @@ struct TagCatalogTests {
         let entered = ScanGate()
         let eventReady = ScanGate()
         let readReady = ScanGate()
-        let catalog = FinderTagCatalog(discoveryRoots: [FileManager.default.temporaryDirectory], scanner: { _, publish in
+        let catalog = FinderTagCatalog(discoveryRoots: [TestFixtures.root], scanner: { _, publish in
             await entered.arriveAndWait()
             // An empty production checkpoint must still drain live reads.
             await publish([:])
@@ -852,7 +852,7 @@ struct TagCatalogTests {
         let second = root.appendingPathComponent("B/second.txt")
         try writeTags(["Reference Fixture\n6"], to: first)
         try writeTags(["Reference Fixture\n6"], to: second)
-        let catalog = FinderTagCatalog(discoveryRoots: [FileManager.default.temporaryDirectory], monitorsFiles: false, usesSpotlight: false)
+        let catalog = FinderTagCatalog(discoveryRoots: [TestFixtures.root], monitorsFiles: false, usesSpotlight: false)
         defer { catalog.stop() }
         catalog.refresh(searchScopes: [root])
         await catalog.waitForIdle()
@@ -869,7 +869,7 @@ struct TagCatalogTests {
 
     @Test("Tagged output stays bounded while untagged trees still yield between work slices")
     func scannerBoundsBatchesAndYields() async throws {
-        let root = FileManager.default.temporaryDirectory.appendingPathComponent("TagBudget-\(UUID())")
+        let root = TestFixtures.root.appendingPathComponent("TagBudget-\(UUID())")
         try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: root) }
         for index in 0..<257 {
@@ -907,7 +907,7 @@ struct TagCatalogTests {
         let initial = await TaggedFileScanner.read([alias])
         #expect(initial[alias.path] == ["Linked Fixture": 6])
         #expect(initial[target.path] == nil)
-        let catalog = FinderTagCatalog(discoveryRoots: [FileManager.default.temporaryDirectory], monitorsFiles: false, usesSpotlight: false)
+        let catalog = FinderTagCatalog(discoveryRoots: [TestFixtures.root], monitorsFiles: false, usesSpotlight: false)
         defer { catalog.stop() }
         catalog.refresh(searchScopes: [root])
         await catalog.waitForIdle()
@@ -961,7 +961,7 @@ struct TagCatalogTests {
         let root = try fixtureRoot()
         defer { try? FileManager.default.removeItem(at: root) }
         let probe = CatalogWorkProbe()
-        let catalog = FinderTagCatalog(discoveryRoots: [FileManager.default.temporaryDirectory], scanner: { roots, _ in await probe.scanned(roots) },
+        let catalog = FinderTagCatalog(discoveryRoots: [TestFixtures.root], scanner: { roots, _ in await probe.scanned(roots) },
             monitorsFiles: false, usesSpotlight: false)
         defer { catalog.stop() }
         catalog.refresh(searchScopes: [root])
@@ -984,7 +984,7 @@ struct TagCatalogTests {
         let second = root.appendingPathComponent("B/second.txt")
         let folder = root.appendingPathComponent("B")
         for url in [first, second, folder] { try writeTags(["Reconcile Fixture\n6"], to: url) }
-        let catalog = FinderTagCatalog(discoveryRoots: [FileManager.default.temporaryDirectory], monitorsFiles: false, usesSpotlight: false)
+        let catalog = FinderTagCatalog(discoveryRoots: [TestFixtures.root], monitorsFiles: false, usesSpotlight: false)
         defer { catalog.stop() }
         catalog.refresh(searchScopes: [root])
         await catalog.waitForIdle()
@@ -1623,7 +1623,7 @@ struct TagCatalogTests {
     }
 
     private func fixtureRoot() throws -> URL {
-        let root = FileManager.default.temporaryDirectory.appendingPathComponent("TagCatalogue-\(UUID())")
+        let root = TestFixtures.root.appendingPathComponent("TagCatalogue-\(UUID())")
         for name in ["A", "B"] {
             let directory = root.appendingPathComponent(name)
             try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)

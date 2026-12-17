@@ -34,7 +34,7 @@ struct NetworkLevelTests {
     private static let english = Locale(identifier: "en")
 
     private func fixture(mountResult: StubNetworkMounter.Result? = nil) throws -> Fixture {
-        let root = FileManager.default.temporaryDirectory.appendingPathComponent("NetworkLevel-\(UUID().uuidString)")
+        let root = TestFixtures.root.appendingPathComponent("NetworkLevel-\(UUID().uuidString)")
         let volume = root.appendingPathComponent("Macintosh HD", isDirectory: true)
         let share = root.appendingPathComponent("Media", isDirectory: true)
         for folder in [volume, share.appendingPathComponent("Movies")] {

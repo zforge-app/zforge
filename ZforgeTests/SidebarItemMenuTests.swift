@@ -103,7 +103,7 @@ struct SidebarItemMenuActionTests {
     }
 
     private func fixture() throws -> (root: URL, folder: URL) {
-        let root = FileManager.default.temporaryDirectory.appendingPathComponent("SidebarMenu-\(UUID().uuidString)")
+        let root = TestFixtures.root.appendingPathComponent("SidebarMenu-\(UUID().uuidString)")
         let folder = root.appendingPathComponent("Pinned", isDirectory: true)
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
         try Data("sibling".utf8).write(to: root.appendingPathComponent("Sibling.txt"))
@@ -197,7 +197,7 @@ struct SidebarItemMenuActionTests {
         defer { browser.close() }
         let missingName = "Missing-\(UUID().uuidString)"
 
-        await browser.showGetInfo(forSidebarDestination: FileManager.default.temporaryDirectory
+        await browser.showGetInfo(forSidebarDestination: TestFixtures.root
             .appendingPathComponent(missingName))
 
         #expect(browser.error != nil)

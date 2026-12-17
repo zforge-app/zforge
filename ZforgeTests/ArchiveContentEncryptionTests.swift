@@ -178,7 +178,7 @@ private final class EncryptedContentsFixture {
     }
 
     static func make(format: ArchiveCompressionFormat) async throws -> EncryptedContentsFixture {
-        let root = FileManager.default.temporaryDirectory.appendingPathComponent("EncryptedContents-\(UUID().uuidString)")
+        let root = TestFixtures.root.appendingPathComponent("EncryptedContents-\(UUID().uuidString)")
         let input = root.appendingPathComponent("Input", isDirectory: true)
         try FileManager.default.createDirectory(at: input, withIntermediateDirectories: true)
         let secret = input.appendingPathComponent("Secret.txt")

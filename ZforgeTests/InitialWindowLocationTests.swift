@@ -109,7 +109,7 @@ private struct Fixture {
     let preferences: FileBrowserPreferences
 
     init() throws {
-        container = FileManager.default.temporaryDirectory
+        container = TestFixtures.root
             .appendingPathComponent("InitialWindowLocation-\(UUID().uuidString)", isDirectory: true)
         root = container.appendingPathComponent("Files", isDirectory: true)
         input = container.appendingPathComponent("Input", isDirectory: true)

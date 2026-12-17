@@ -967,7 +967,7 @@ final class FileBrowserState {
                 recentItems: UIFixtureRecentItemsService(), grants: UIFixtureAccessGrantStore(),
                 archives: ArchiveSessionClient(),
                 initialURL: finderRequest == nil
-                    ? ZforgeTemporaryStorage.root().appendingPathComponent("FinderFixture-" + UUID().uuidString) : nil,
+                    ? TestFixtureStorage.workingCopiesRoot().appendingPathComponent("FinderFixture-" + UUID().uuidString) : nil,
                 initialFinderRequest: finderRequest)
             return
         }
@@ -975,14 +975,14 @@ final class FileBrowserState {
             self.init(preferences: FileBrowserPreferences.shared, fileSystem: FileSystemService(),
                 recentItems: UIFixtureRecentItemsService(), grants: UIFixtureAccessGrantStore(),
                 archives: ArchiveSessionClient(),
-                initialURL: ZforgeTemporaryStorage.root().appendingPathComponent("IconPreviewFixture-" + UUID().uuidString))
+                initialURL: TestFixtureStorage.workingCopiesRoot().appendingPathComponent("IconPreviewFixture-" + UUID().uuidString))
             return
         }
         if ProcessInfo.processInfo.arguments.contains("--ui-archive-drag-fixtures") {
             self.init(preferences: FileBrowserPreferences.shared, fileSystem: FileSystemService(),
                 recentItems: UIFixtureRecentItemsService(), grants: UIFixtureAccessGrantStore(),
                 archives: ArchiveSessionClient(),
-                initialURL: ZforgeTemporaryStorage.root().appendingPathComponent("ArchiveDragFixture-" + UUID().uuidString))
+                initialURL: TestFixtureStorage.workingCopiesRoot().appendingPathComponent("ArchiveDragFixture-" + UUID().uuidString))
             return
         }
         if ProcessInfo.processInfo.arguments.contains("--ui-fixtures") {

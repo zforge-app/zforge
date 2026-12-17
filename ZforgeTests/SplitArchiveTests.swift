@@ -54,7 +54,7 @@ struct SplitArchiveTests {
 
     @Test("Every scheme extracts in full from its first volume", arguments: all)
     func extractsFromFirstVolume(set: SplitSet) async throws {
-        let destination = FileManager.default.temporaryDirectory.appendingPathComponent("ZforgeSplit-\(UUID().uuidString)")
+        let destination = TestFixtures.root.appendingPathComponent("ZforgeSplit-\(UUID().uuidString)")
         defer { try? FileManager.default.removeItem(at: destination) }
         let engine = NativeSevenZipArchiveEngine()
         try await engine.extractArchive(at: Self.fixtures.appendingPathComponent(set.first), to: destination,
@@ -171,7 +171,7 @@ struct SplitArchiveTests {
         for volume in set.volumes {
             let archive = Self.fixtures.appendingPathComponent(volume)
             try await engine.testArchive(at: archive, password: nil)
-            let destination = FileManager.default.temporaryDirectory.appendingPathComponent("ZforgeSplit-\(UUID().uuidString)")
+            let destination = TestFixtures.root.appendingPathComponent("ZforgeSplit-\(UUID().uuidString)")
             defer { try? FileManager.default.removeItem(at: destination) }
             try await engine.extractArchive(at: archive, to: destination, password: nil,
                 resolveConflict: { _ in .replace(applyToAll: true) }, progress: { _ in })
@@ -328,7 +328,7 @@ struct SplitArchiveTests {
 
     @Test("An encrypted .NNN set is rewritten with its password")
     func encryptedSet() async throws {
-        let folder = FileManager.default.temporaryDirectory.appendingPathComponent("ZforgeSplitEncrypted-\(UUID().uuidString)")
+        let folder = TestFixtures.root.appendingPathComponent("ZforgeSplitEncrypted-\(UUID().uuidString)")
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: folder) }
         let source = folder.appendingPathComponent("Secret.bin")
@@ -501,7 +501,7 @@ struct SplitArchiveTests {
 
     @Test("An archive inside a .NNN set is written back into the set")
     func writeBackIntoSplitOuter() async throws {
-        let folder = FileManager.default.temporaryDirectory.appendingPathComponent("ZforgeSplitOuterSet-\(UUID().uuidString)")
+        let folder = TestFixtures.root.appendingPathComponent("ZforgeSplitOuterSet-\(UUID().uuidString)")
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: folder) }
         let filler = folder.appendingPathComponent("Filler.bin")
@@ -553,7 +553,7 @@ struct SplitArchiveTests {
 
     @Test("Compressing with a volume size writes Name.7z.001, .002… that read as one archive", arguments: [ArchiveCompressionFormat.sevenZip, .zip])
     func createsSplitArchives(format: ArchiveCompressionFormat) async throws {
-        let folder = FileManager.default.temporaryDirectory.appendingPathComponent("ZforgeSplitCreate-\(UUID().uuidString)")
+        let folder = TestFixtures.root.appendingPathComponent("ZforgeSplitCreate-\(UUID().uuidString)")
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: folder) }
         let source = folder.appendingPathComponent("Big.bin")
@@ -576,7 +576,7 @@ struct SplitArchiveTests {
 
     @Test("A volume name already taken stops the creation before any volume is written")
     func creationConflict() async throws {
-        let folder = FileManager.default.temporaryDirectory.appendingPathComponent("ZforgeSplitConflict-\(UUID().uuidString)")
+        let folder = TestFixtures.root.appendingPathComponent("ZforgeSplitConflict-\(UUID().uuidString)")
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: folder) }
         let source = folder.appendingPathComponent("Big.bin")
@@ -781,7 +781,7 @@ struct SplitArchiveTests {
 
     /// `Set.7z.001`… holding "old N", and staged replacements holding "new N".
     private func replacementFixture(oldCount: Int, newCount: Int) throws -> (URL, URL, [URL], [URL]) {
-        let folder = FileManager.default.temporaryDirectory.appendingPathComponent("ZforgeSwap-\(UUID().uuidString)")
+        let folder = TestFixtures.root.appendingPathComponent("ZforgeSwap-\(UUID().uuidString)")
         let staging = folder.appendingPathComponent(ArchiveVolumeReplacement.stagingPrefix + "test")
         try FileManager.default.createDirectory(at: staging, withIntermediateDirectories: true)
         let old = try (0..<oldCount).map { index in
@@ -805,7 +805,7 @@ struct SplitArchiveTests {
 
     /// A private copy of the set's volumes, so that tests may add or remove volumes.
     private func copy(_ set: SplitSet) throws -> URL {
-        let folder = FileManager.default.temporaryDirectory.appendingPathComponent("ZforgeSplitSet-\(UUID().uuidString)")
+        let folder = TestFixtures.root.appendingPathComponent("ZforgeSplitSet-\(UUID().uuidString)")
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
         for volume in set.volumes {
             try FileManager.default.copyItem(at: Self.fixtures.appendingPathComponent(volume), to: folder.appendingPathComponent(volume))
@@ -816,7 +816,7 @@ struct SplitArchiveTests {
     /// A folder holding every fixture set, a whole ZIP and a local file, shown in List.
     @MainActor
     private func withVolumeFolder(body: (FileBrowserState, URL) async throws -> Void) async throws {
-        let folder = FileManager.default.temporaryDirectory.appendingPathComponent("ZforgeSplitFolder-\(UUID().uuidString)")
+        let folder = TestFixtures.root.appendingPathComponent("ZforgeSplitFolder-\(UUID().uuidString)")
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: folder) }
         for volume in Self.all.flatMap(\.volumes) {
@@ -845,7 +845,7 @@ struct SplitArchiveTests {
 
     /// A ZIP holding the given fixture volumes in its `Sets` folder.
     private func outerArchive(holding volumes: [String]) async throws -> (URL, URL) {
-        let folder = FileManager.default.temporaryDirectory.appendingPathComponent("ZforgeSplitOuter-\(UUID().uuidString)")
+        let folder = TestFixtures.root.appendingPathComponent("ZforgeSplitOuter-\(UUID().uuidString)")
         let sets = folder.appendingPathComponent("Sets")
         try FileManager.default.createDirectory(at: sets, withIntermediateDirectories: true)
         for volume in volumes {
@@ -892,7 +892,7 @@ struct SplitArchiveTests {
             return try #require(bitmap.tiffRepresentation)
         }
         // Whole archives of each format, in a folder of their own so that no set claims them.
-        let folder = FileManager.default.temporaryDirectory.appendingPathComponent("ZforgeVolumeIcons-\(UUID().uuidString)")
+        let folder = TestFixtures.root.appendingPathComponent("ZforgeVolumeIcons-\(UUID().uuidString)")
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: folder) }
         for (source, whole) in [("nested.7z", "whole.7z"), ("sample.zip", "whole.zip"), ("parts.part1.rar", "whole.rar")] {

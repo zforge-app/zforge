@@ -244,7 +244,7 @@ private struct FileArchiveFixture: Sendable {
     let store: AutomationGrantStore
     var query: ZforgeFileArchiveQuery { ZforgeFileArchiveQuery(service: AutomationArchiveEntities(access: store)) }
     init() throws {
-        let physicalPath = FileManager.default.temporaryDirectory.appendingPathComponent("FileArchive-" + UUID().uuidString).resolvingSymlinksInPath().path
+        let physicalPath = TestFixtures.root.appendingPathComponent("FileArchive-" + UUID().uuidString).resolvingSymlinksInPath().path
         root = URL(fileURLWithPath: physicalPath, isDirectory: true)
         archive = root.appendingPathComponent("Example.zip")
         suite = "ZforgeTestSuite.FileArchive-" + UUID().uuidString

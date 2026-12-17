@@ -769,7 +769,7 @@ struct ArchiveMutationTests {
     }
 
     private func makeDirectory() throws -> URL {
-        let url = FileManager.default.temporaryDirectory.appendingPathComponent("ArchiveMutation-\(UUID().uuidString)", isDirectory: true)
+        let url = TestFixtures.root.appendingPathComponent("ArchiveMutation-\(UUID().uuidString)", isDirectory: true)
         try FileManager.default.createDirectory(at: url, withIntermediateDirectories: true)
         return url
     }

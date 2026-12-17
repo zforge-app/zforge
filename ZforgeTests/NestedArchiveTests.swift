@@ -858,7 +858,7 @@ private struct Fixture {
     let input: URL
 
     init() throws {
-        root = FileManager.default.temporaryDirectory.appendingPathComponent("NestedArchive-\(UUID().uuidString)", isDirectory: true)
+        root = TestFixtures.root.appendingPathComponent("NestedArchive-\(UUID().uuidString)", isDirectory: true)
         input = root.appendingPathComponent("Input", isDirectory: true)
         try FileManager.default.createDirectory(at: input, withIntermediateDirectories: true)
         try Data("outer".utf8).write(to: input.appendingPathComponent("Outer.txt"))

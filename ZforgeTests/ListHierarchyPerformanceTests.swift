@@ -50,7 +50,7 @@ struct ListHierarchyPerformanceTests {
     @Test("Expanded folders refresh their contents and preserve the cursor position")
     @MainActor
     func expandedFolderRefresh() async throws {
-        let root = FileManager.default.temporaryDirectory
+        let root = TestFixtures.root
             .appendingPathComponent("ZforgeExpandedHierarchy-\(UUID().uuidString)", isDirectory: true)
         let dev = root.appendingPathComponent("dev", isDirectory: true)
         let projectOne = dev.appendingPathComponent("project1", isDirectory: true)
@@ -107,7 +107,7 @@ struct ListHierarchyPerformanceTests {
     @Test("File operations target the folder containing the active list row")
     @MainActor
     func contextualFileOperationDestination() async throws {
-        let root = FileManager.default.temporaryDirectory
+        let root = TestFixtures.root
             .appendingPathComponent("ZforgeContextualDestination-\(UUID().uuidString)", isDirectory: true)
         let dev = root.appendingPathComponent("dev", isDirectory: true)
         let uiDemo = dev.appendingPathComponent("UIDemo", isDirectory: true)
@@ -158,7 +158,7 @@ struct ListHierarchyPerformanceTests {
     @Test("Column transfers refresh both the source and destination columns")
     @MainActor
     func columnTransferRefreshesBothColumns() async throws {
-        let root = FileManager.default.temporaryDirectory
+        let root = TestFixtures.root
             .appendingPathComponent("ZforgeColumnTransfer-" + UUID().uuidString, isDirectory: true)
         let destination = root.appendingPathComponent("dev", isDirectory: true)
         let source = root.appendingPathComponent("work.zip")
@@ -229,7 +229,7 @@ struct ListHierarchyPerformanceTests {
     @Test("Deleting an expanded column folder returns to its parent and refreshes it")
     @MainActor
     func deletingExpandedColumnFolderRefreshesParent() async throws {
-        let root = FileManager.default.temporaryDirectory.resolvingSymlinksInPath()
+        let root = TestFixtures.root.resolvingSymlinksInPath()
             .appendingPathComponent("ZforgeColumnDeletion-" + UUID().uuidString, isDirectory: true)
             .standardizedFileURL
         let archiveFolder = root.appendingPathComponent("Archive", isDirectory: true)
@@ -276,7 +276,7 @@ struct ListHierarchyPerformanceTests {
     @Test("Deleting a file in a parent column refreshes it while keeping the child open")
     @MainActor
     func deletingParentColumnFileRefreshesParentWhileChildRemainsOpen() async throws {
-        let root = FileManager.default.temporaryDirectory.resolvingSymlinksInPath()
+        let root = TestFixtures.root.resolvingSymlinksInPath()
             .appendingPathComponent("ZforgeColumnFileDeletion-" + UUID().uuidString, isDirectory: true)
             .standardizedFileURL
         let archiveFolder = root.appendingPathComponent("Archive", isDirectory: true)
@@ -325,7 +325,7 @@ struct ListHierarchyPerformanceTests {
     @Test("Renaming an open column folder reloads its contents at the new URL")
     @MainActor
     func renamingOpenColumnFolderReloadsRenamedBranch() async throws {
-        let root = FileManager.default.temporaryDirectory.resolvingSymlinksInPath()
+        let root = TestFixtures.root.resolvingSymlinksInPath()
             .appendingPathComponent("ZforgeColumnRename-" + UUID().uuidString, isDirectory: true)
             .standardizedFileURL
         let original = root.appendingPathComponent("Original", isDirectory: true)

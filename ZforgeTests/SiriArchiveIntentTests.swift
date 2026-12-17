@@ -366,7 +366,7 @@ private struct SiriArchiveFixture: Sendable {
     let store: AutomationGrantStore
     let service: AutomationArchiveEntities
     init() throws {
-        container = FileManager.default.temporaryDirectory.appendingPathComponent("SiriArchive-" + UUID().uuidString)
+        container = TestFixtures.root.appendingPathComponent("SiriArchive-" + UUID().uuidString)
         root = container.appendingPathComponent("Allowed")
         archive = root.appendingPathComponent("Example.zip")
         suite = "ZforgeTestSuite.SiriArchiveTests-" + UUID().uuidString

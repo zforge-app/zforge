@@ -6,7 +6,7 @@ import Testing
 struct ContextualAutomationAccessTests {
     @Test("Missing source and destination grants prompt once per folder and continue the same archive request")
     func grantsAndContinues() async throws {
-        let root = FileManager.default.temporaryDirectory.appendingPathComponent("ContextualAccess-" + UUID().uuidString)
+        let root = TestFixtures.root.appendingPathComponent("ContextualAccess-" + UUID().uuidString)
         let sourceFolder = root.appendingPathComponent("Source", isDirectory: true)
         let outputFolder = root.appendingPathComponent("Destination", isDirectory: true)
         try FileManager.default.createDirectory(at: sourceFolder, withIntermediateDirectories: true)
@@ -173,7 +173,7 @@ private struct PermissionFixture: Sendable {
     let suite: String
     let store: AutomationGrantStore
     init() throws {
-        root = FileManager.default.temporaryDirectory.appendingPathComponent("ContextualPermission-" + UUID().uuidString)
+        root = TestFixtures.root.appendingPathComponent("ContextualPermission-" + UUID().uuidString)
         source = root.appendingPathComponent("Source", isDirectory: true)
         destination = root.appendingPathComponent("Destination", isDirectory: true)
         input = source.appendingPathComponent("Input.txt")

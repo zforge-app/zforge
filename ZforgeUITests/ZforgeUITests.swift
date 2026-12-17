@@ -498,7 +498,7 @@ final class ZforgeUITests: XCTestCase {
     /// reproduces that order. The root and history are covered by `InitialWindowLocationTests`.
     @MainActor
     func testArchiveThatLaunchesZforgeOpensInOneWindowAsColumnsRoot() throws {
-        let directory = FileManager.default.temporaryDirectory
+        let directory = UITestFixtures.root
             .appendingPathComponent("ZforgeLaunchArchive-\(UUID().uuidString)", isDirectory: true)
         let payload = directory.appendingPathComponent("Payload", isDirectory: true)
         try FileManager.default.createDirectory(at: payload, withIntermediateDirectories: true)
@@ -542,7 +542,7 @@ final class ZforgeUITests: XCTestCase {
     /// real window-server state.
     @MainActor
     func testArchiveOpenedFromFinderAsksAndExtractsWithoutWindow() throws {
-        let directory = FileManager.default.temporaryDirectory
+        let directory = UITestFixtures.root
             .appendingPathComponent("ZforgeFinderExtract-\(UUID().uuidString)", isDirectory: true)
         let payload = directory.appendingPathComponent("Payload", isDirectory: true)
         try FileManager.default.createDirectory(at: payload, withIntermediateDirectories: true)
@@ -790,7 +790,7 @@ final class ZforgeUITests: XCTestCase {
 
     @MainActor
     func testArchivePromisesPublishIntoFinderBeforeRemovingOriginal() throws {
-        let directory = FileManager.default.temporaryDirectory.appendingPathComponent("ZforgeFinderDrag-\(UUID().uuidString)", isDirectory: true)
+        let directory = UITestFixtures.root.appendingPathComponent("ZforgeFinderDrag-\(UUID().uuidString)", isDirectory: true)
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: directory) }
         let app = XCUIApplication()

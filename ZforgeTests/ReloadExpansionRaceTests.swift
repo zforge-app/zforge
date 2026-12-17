@@ -81,7 +81,7 @@ struct ReloadExpansionRaceTests {
     /// Root: Dropped/Kept.txt (expanded inline) and Sample.zip with
     /// Inside/{Payload,Survivor}.txt, in List mode.
     private func withFixture(_ body: (FileBrowserState, GatedFileSystem, URL) async throws -> Void) async throws {
-        let root = FileManager.default.temporaryDirectory
+        let root = TestFixtures.root
             .appendingPathComponent("ReloadExpansionRace-\(UUID().uuidString)", isDirectory: true)
         defer { try? FileManager.default.removeItem(at: root) }
         let staging = root.appendingPathComponent(".staging", isDirectory: true)

@@ -17,7 +17,7 @@ struct ArchivePreviewLimitTests {
         #expect(ArchiveVolumeKind.classify(isLocal: false, isInternal: false) == .network)
         #expect(ArchiveVolumeKind.classify(isLocal: false, isInternal: nil) == .network)
         #expect(ArchiveVolumeKind.classify(isLocal: nil, isInternal: nil) == .internalDisk)
-        #expect(ArchiveVolumeKind.of(FileManager.default.temporaryDirectory) == .internalDisk)
+        #expect(ArchiveVolumeKind.of(TestFixtures.root) == .internalDisk)
     }
 
     @Test("Items are measured by their size, or by their solid block; unknown sizes are never automatic")
@@ -472,7 +472,7 @@ private final class Fixture {
     }
 
     static func make() async throws -> Fixture {
-        let root = FileManager.default.temporaryDirectory.appendingPathComponent("PreviewLimits-\(UUID().uuidString)")
+        let root = TestFixtures.root.appendingPathComponent("PreviewLimits-\(UUID().uuidString)")
         let input = root.appendingPathComponent("Input", isDirectory: true)
         try FileManager.default.createDirectory(at: input, withIntermediateDirectories: true)
         let small = input.appendingPathComponent("Small.txt")

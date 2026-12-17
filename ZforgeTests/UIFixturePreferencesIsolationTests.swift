@@ -69,7 +69,7 @@ struct UIFixturePreferencesIsolationTests {
         let launch = ZforgeDefaults.resolve(arguments: ["Zforge", "--ui-archive-drag-fixtures"], environment: [:])
         try #require(launch !== UserDefaults.standard)
         defer { launch.removeTestSuite(named: ZforgeDefaults.fixtureSuite) }
-        let folder = FileManager.default.temporaryDirectory.appendingPathComponent("PinnedIsolation-\(UUID().uuidString)")
+        let folder = TestFixtures.root.appendingPathComponent("PinnedIsolation-\(UUID().uuidString)")
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: folder) }
         let store = PinnedFolderStore(defaults: launch)

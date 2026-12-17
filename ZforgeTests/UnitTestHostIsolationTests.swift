@@ -37,7 +37,7 @@ struct UnitTestHostIsolationTests {
     /// suites, which a sweep at this moment would also match.
     @Test("Test suite files left by earlier runs are deleted; this run's and other files are kept")
     func earlierRunsAreSwept() throws {
-        let directory = FileManager.default.temporaryDirectory.appendingPathComponent("TestSuiteSweep-\(UUID().uuidString)", isDirectory: true)
+        let directory = TestFixtures.root.appendingPathComponent("TestSuiteSweep-\(UUID().uuidString)", isDirectory: true)
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: directory) }
         let id = UUID().uuidString

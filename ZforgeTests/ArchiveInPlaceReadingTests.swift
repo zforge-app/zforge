@@ -647,7 +647,7 @@ private struct Workspace {
     let input: URL
 
     init() throws {
-        root = FileManager.default.temporaryDirectory.appendingPathComponent("InPlaceReading-\(UUID().uuidString)", isDirectory: true)
+        root = TestFixtures.root.appendingPathComponent("InPlaceReading-\(UUID().uuidString)", isDirectory: true)
         input = root.appendingPathComponent("Input", isDirectory: true)
         try FileManager.default.createDirectory(at: input.appendingPathComponent("Small"), withIntermediateDirectories: true)
     }

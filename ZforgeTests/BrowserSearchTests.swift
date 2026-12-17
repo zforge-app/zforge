@@ -69,7 +69,7 @@ private final class SearchFixture {
     let gate = DebounceGate()
 
     init() throws {
-        root = FileManager.default.temporaryDirectory
+        root = TestFixtures.root
             .appendingPathComponent("BrowserSearch-\(UUID().uuidString)", isDirectory: true)
         let deep = root.appendingPathComponent("Notes/Deep", isDirectory: true)
         let package = root.appendingPathComponent("Notes/Bundle.app/Contents", isDirectory: true)

@@ -53,7 +53,7 @@ struct FinderArchiveOpeningTests {
 
     @Test("Zforge is the default app only when macOS opens the file with Zforge's bundle identifier")
     func defaultApplication() throws {
-        let folder = FileManager.default.temporaryDirectory.appendingPathComponent("DefaultApp-\(UUID().uuidString)")
+        let folder = TestFixtures.root.appendingPathComponent("DefaultApp-\(UUID().uuidString)")
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: folder) }
         let text = folder.appendingPathComponent("Note.txt")
@@ -568,7 +568,7 @@ private struct ExtractionFixture {
     let presenter = RecordingPresenter()
 
     init() throws {
-        container = FileManager.default.temporaryDirectory
+        container = TestFixtures.root
             .appendingPathComponent("FinderArchiveExtraction-\(UUID().uuidString)", isDirectory: true)
         root = container.appendingPathComponent("Downloads", isDirectory: true)
         input = container.appendingPathComponent("Input", isDirectory: true)

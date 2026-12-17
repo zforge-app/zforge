@@ -991,3 +991,45 @@ Requested: adopt the recommended way to keep 7-Zip current (vendored sources, an
 - [x] `SidebarNetworkRow`, `SidebarItemMenuActions.networkMenu()`, `SidebarLocationCategory.network` and the Settings ▸ Sidebar Network toggle removed; a stored `network` hidden-category value is ignored.
 - [x] Tests: `SidebarLocationMenuTests` (no category, legacy value ignored, Go ▸ Network still opens `Computer › Network`), `NetworkLevelTests.goNetworkHistory`; sidebar-row tests and snapshots removed with the row.
 - [ ] In-app check: sidebar without Network in light/dark, Settings ▸ Sidebar, Go ▸ Network, Network from the computer level in the four modes.
+
+### ZF-115 — Coverage profiles no longer fill the app's container (2026-12-16, RNF-Q08)
+
+User report (2026-12-16, in Portuguese): `~/Library/Containers/io.libor.Zforge/Data` held about 1,000 folders of about 1.3 MB, each with one `.profraw` file, and none is ever deleted. Cause: the test plans gather code coverage (no `codeCoverage` key, Xcode's default is on), every instrumented app process writes an LLVM raw profile at the root of its sandbox container, Xcode reads it into the result bundle and never deletes it, and macOS App Data protection keeps scripts (`affected-tests.py` included) out of the container. The user chose to keep coverage and clean up from inside the unit test host.
+
+- [x] (Superseded by ZF-117: the cleanup moved into the app's test launches.) The unit test bundle's principal class (`ZforgeTestBundleObserver`) deleted, once per run before the tests start, the profile folders and loose `.profraw` files at the container root last written more than ten minutes before the host started (`ZforgeTests/Support/CoverageProfiles.swift`).
+- [x] The offscreen UI build passes `-enableCodeCoverage NO`; the lane containers (`io.libor.Zforge.laneN`) receive no new profiles.
+- [x] Tests: fixture sweep (`UnitTestHostIsolationTests`), the live container holds no profile older than the cutoff whatever its name, and the offscreen build command (`Scripts/tests/test_affected_tests.py`).
+- [ ] Profiles already left in the lane containers and in the UI test runner containers (`io.libor.ZforgeUITests.xctrunner*`, if any) are not reachable by the unit test host; delete them in Finder.
+- [x] The app container's `tmp` (3.06 GB reported, files from 2026-11-01): see ZF-116.
+
+### ZF-116 — Test fixtures no longer accumulate in the app's temporary folder (2026-12-16, RNF-Q08)
+
+User report (2026-12-16, in Portuguese): the app container's `tmp` held 3.06 GB of test fixtures, some from 2026-11-01. The app only removes `tmp/Zforge/ArchiveSessions` children older than 24 h; unit test fixtures were created directly in `tmp` under many names and UI fixtures in `tmp/Zforge`, so nothing identified them. The user approved one root for fixtures, a 24-hour sweep by test launches and a check that no fixture is created elsewhere.
+
+- [x] `TestFixtureStorage` (app): `root()` = `tmp/ZforgeTests`, `workingCopiesRoot()` = `tmp/Zforge/UITestFixtures`, and `launchSweep` (the sweep itself moved to `TestContainerCleanup` in ZF-117), started from `applicationWillFinishLaunching` in test launches only.
+- [x] Every unit test fixture uses `TestFixtures.root` (124 uses in 51 files moved); the Finder, icon preview and archive drag UI fixtures use `workingCopiesRoot()`, the contextual permission UI fixture and the fixture materialization use `root()`.
+- [x] Tests: fixture sweep and root placement (`UnitTestHostIsolationTests`), the live roots hold nothing older than 24 hours after the launch sweep, and `Scripts/tests/test_test_fixtures.py` (fails at the previous commit: 124 direct uses).
+- [ ] Fixtures that earlier runs left under the old names are not identified by the sweep; delete the container's `tmp` contents in Finder once, with Zforge closed and no tests running.
+- [ ] UI test runner containers (`io.libor.ZforgeUITests.xctrunner*`) keep the fixtures the UI tests create there (`ZforgeLaunchArchive-…`, `ZforgeFinderExtract-…`, `ZforgeFinderDrag-…`); not addressed.
+- Note: `Library/Caches/com.apple.SwiftUI.Drag-<UUID>` folders in the container (up to 170.8 MB each, 2026-07-19 to 2026-10-03) are copies SwiftUI made for drags through `draggable(containerItemID:)` with file URLs; `605d811` (2026-10-03) replaced that drag source, and the AppKit drag source used now makes no such copies. SwiftUI never deleted them; delete them in Finder.
+
+### ZF-117 — Test-only containers stop growing (2026-12-17, RNF-Q08)
+
+User request (2026-12-17, in Portuguese): the lane and runner containers (`io.libor.Zforge.lane1`–`4` at 2.9–568 MB, `io.libor.ZforgeUITests.xctrunner` and its lanes) should not keep what tests create; asked whether it can be handled rather than deleted by hand. Their number is fixed (one per lane identifier, reused); their contents grew. The user approved: the UI test runner cleans its own container, and containers only tests use are swept whole (`tmp`, `Library/Caches`) after 24 hours, while the app's own container keeps the narrow sweep.
+
+- [x] `TestContainerCleanup` (`TestCleanup/`, a folder compiled into the app and the UI test bundle): coverage profiles (moved from `ZforgeTests/Support/CoverageProfiles.swift`, removed with the unit test bundle's principal class), file-level sweep with empty-folder pruning, test-only container detection by bundle identifier.
+- [x] App test launches run it from `TestFixtureStorage.launchSweep`; the UI test runner from `ZforgeUITestBundleObserver` (`NSPrincipalClass` of `ZforgeUITests`).
+- [x] UI test fixtures in the runner use `UITestFixtures.root`; `test_test_fixtures.py` covers `ZforgeUITests`; `TestCleanup/` is in `affected-tests.py` source folders and the impact map.
+- [x] Builds: `build-for-testing` of the `UI-Full` and `Unit` plans succeeded without warnings (2026-12-17).
+- [x] Unit plan and offscreen UI tests run 2026-12-17 (REGRESSION-COVERAGE “Suite for ZF-115–ZF-118”): new tests pass; two pre-existing macOS 27.3 failures (D-121).
+- [ ] The 12 real UI tests: blocked by the Automation Mode authentication prompt; run them with the user present.
+- [ ] The containers of past experiments (`io.libor.Zforge.FolderSelectionCheck`, `LocalizationValidation`, `TagDiscoveryBench`, `io.libor.ZforgeHTMLVisual`, `ZforgeHTMLVisualFinal`, `ZforgeIntentProbe*`) are no longer created; delete them once in Finder.
+
+### ZF-118 — The offscreen tool's work directory stays bounded (2026-12-17, RNF-Q08)
+
+User report (2026-12-17, in Portuguese): `~/Library/Caches/dev.xcuitestsim` held 33.14 GB and `dev.xcuitestsim-switch` 1.37 GB. Cause: one build (~0.9 GB) per checkout that ever ran offscreen tests, never deleted when the worktree goes (28 builds, 2 of live checkouts), every run's results (248 result bundles, 6.4 GB, mostly 2026-11-01 to 11-10), and leftovers of tool experiments. The user approved pruning before each run, a seven-day retention for results and a one-time cleanup.
+
+- [x] `affected-tests.py --run` first disposes of `builds/zforge-affected-<checkout>` folders whose checkout is not in `git worktree list` (one at a time through `copy_hygiene.py dispose`; a failure is reported and keeps only that build) and deletes `affected-results` entries older than seven days.
+- [x] Script tests (`WorkDirectoryTests`): stale build detection (manual names left alone), retention by run date or modification time, no work directory, deletion without the tool, this checkout counted as live.
+- [x] One-time cleanup (2026-12-17): every build but the two live checkouts' disposed through the tool (Finder's `.DS_Store` writes in open folders failed some deletions, which a retry finished), 863 expired result entries deleted, `keyfocus-results`, `lanes-results` and `dev.xcuitestsim-switch` (its three app builds disposed first) deleted. The work directory went from 34.5 GB to 1.8 GB; free disk space from 397 GiB to 423 GiB.
+- Note: the linked worktrees whose folder is named `Zforge` (the mobile ones) share `builds/zforge-affected-Zforge` with the main checkout, so they can build over each other; not addressed here.

@@ -7,7 +7,7 @@ import Testing
 @MainActor
 struct PinnedFolderTests {
     private func fixture() throws -> (URL, UserDefaults, String) {
-        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        let root = TestFixtures.root.appendingPathComponent(UUID().uuidString)
         try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
         for name in ["A", "B", "C"] {
             try FileManager.default.createDirectory(at: root.appendingPathComponent(name), withIntermediateDirectories: true)

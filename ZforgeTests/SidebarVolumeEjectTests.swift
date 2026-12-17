@@ -181,7 +181,7 @@ struct SidebarVolumeEjectTests {
     // MARK: - Fixtures
 
     private func withBrowser(_ body: (FileBrowserState, URL) async throws -> Void) async throws {
-        let volume = FileManager.default.temporaryDirectory
+        let volume = TestFixtures.root
             .appendingPathComponent("EjectVolume-\(UUID().uuidString)", isDirectory: true)
         try FileManager.default.createDirectory(at: volume.appendingPathComponent("Folder"), withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: volume) }

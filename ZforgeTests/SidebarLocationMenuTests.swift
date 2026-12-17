@@ -277,7 +277,7 @@ struct SidebarLocationMenuTests {
     /// Zforge no longer renames volumes, but one renamed by Finder or Disk Utility is still followed.
     @Test("A window inside a renamed volume follows it to the same folder at the new mount point")
     func followsRenamedVolume() async throws {
-        let base = FileManager.default.temporaryDirectory.resolvingSymlinksInPath()
+        let base = TestFixtures.root.resolvingSymlinksInPath()
             .appendingPathComponent("SidebarRename-\(UUID())")
         let old = base.appendingPathComponent("OldName", isDirectory: true)
         let new = base.appendingPathComponent("NewName", isDirectory: true)

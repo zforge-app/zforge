@@ -31,7 +31,7 @@ struct ArchiveIndexTests {
     @Test("Contextual grants notify already-open observers after successful persistence")
     func grantChangeNotification() async throws {
         let suite = "ZforgeTestSuite.ArchiveIndexNotification-" + UUID().uuidString
-        let root = FileManager.default.temporaryDirectory.appendingPathComponent(suite)
+        let root = TestFixtures.root.appendingPathComponent(suite)
         try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
         defer { UserDefaults(suiteName: suite)?.removeTestSuite(named: suite); try? FileManager.default.removeItem(at: root) }
         let count = Mutex(0)
@@ -337,7 +337,7 @@ private struct IndexFixture: Sendable {
     let store: AutomationGrantStore
     let discovery: AutomationArchiveEntities
     init() throws {
-        container = FileManager.default.temporaryDirectory.appendingPathComponent("ArchiveIndex-" + UUID().uuidString).resolvingSymlinksInPath()
+        container = TestFixtures.root.appendingPathComponent("ArchiveIndex-" + UUID().uuidString).resolvingSymlinksInPath()
         root = container.appendingPathComponent("Allowed")
         archive = root.appendingPathComponent("Example.zip")
         suite = "ZforgeTestSuite.ArchiveIndex-" + UUID().uuidString

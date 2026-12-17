@@ -205,7 +205,7 @@ struct RefactoringCharacterizationTests {
     @Test("Recents keeps distinct same-named files and discards duplicate URLs")
     @MainActor
     func recentItemsByIdentity() async throws {
-        let root = FileManager.default.temporaryDirectory
+        let root = TestFixtures.root
             .appendingPathComponent("ZF08-Recents-\(UUID().uuidString)", isDirectory: true)
         let firstDirectory = root.appendingPathComponent("A", isDirectory: true)
         let secondDirectory = root.appendingPathComponent("B", isDirectory: true)
@@ -242,7 +242,7 @@ struct RefactoringCharacterizationTests {
 
     @Test("Spotlight identity filter deduplicates symlinks and hard links before its limit")
     func spotlightIdentityFilter() throws {
-        let root = FileManager.default.temporaryDirectory
+        let root = TestFixtures.root
             .appendingPathComponent("ZF08-Identity-\(UUID().uuidString)", isDirectory: true)
         try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: root) }
@@ -268,11 +268,9 @@ struct RefactoringCharacterizationTests {
     func stagedArchivesStayOutOfRecents() async throws {
         let fileManager = FileManager.default
         let fixtureID = UUID().uuidString
-        let originalDirectory = fileManager.temporaryDirectory
+        let originalDirectory = TestFixtures.root
             .appendingPathComponent("ZF-Recents-Original-\(fixtureID)", isDirectory: true)
-        let sessionsRoot = fileManager.temporaryDirectory
-            .appendingPathComponent("Zforge", isDirectory: true)
-            .appendingPathComponent("ArchiveSessions", isDirectory: true)
+        let sessionsRoot = ZforgeTemporaryStorage.archiveSessionsRoot(fileManager: fileManager)
         let sessionDirectory = sessionsRoot
             .appendingPathComponent(fixtureID, isDirectory: true)
         let nestedSessionDirectory = sessionsRoot
@@ -368,7 +366,7 @@ struct RefactoringCharacterizationTests {
     @Test("A stale expanded-folder load cannot replace the newer hierarchy")
     @MainActor
     func delayedExpandedHierarchyIsDiscarded() async throws {
-        let root = FileManager.default.temporaryDirectory.appendingPathComponent(
+        let root = TestFixtures.root.appendingPathComponent(
             "ZF08-Hierarchy-\(UUID().uuidString)", isDirectory: true
         )
         let folderURL = root.appendingPathComponent("Folder", isDirectory: true)

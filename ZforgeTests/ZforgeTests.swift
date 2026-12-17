@@ -6,7 +6,7 @@ import Testing
 struct ZforgeTests {
     @Test("Folder icons distinguish empty directories from directories with contents")
     func folderContentsDetection() throws {
-        let root = FileManager.default.temporaryDirectory
+        let root = TestFixtures.root
             .appendingPathComponent("ZforgeFolderIcon-\(UUID().uuidString)", isDirectory: true)
         let empty = root.appendingPathComponent("Empty", isDirectory: true)
         let nonEmpty = root.appendingPathComponent("NonEmpty", isDirectory: true)
@@ -31,7 +31,7 @@ struct ZforgeTests {
 
     @Test("Get Info calculates the recursive size of folders")
     func getInfoCalculatesRecursiveFolderSize() async throws {
-        let root = FileManager.default.temporaryDirectory
+        let root = TestFixtures.root
             .appendingPathComponent("ZforgeFolderSize-\(UUID().uuidString)", isDirectory: true)
         let nested = root.appendingPathComponent("Nested", isDirectory: true)
         defer { try? FileManager.default.removeItem(at: root) }
@@ -504,7 +504,7 @@ struct ZforgeTests {
     @Test("Column compression creates the archive beside the selected folder")
     @MainActor
     func columnCompressionUsesSelectedItemParent() async throws {
-        let root = FileManager.default.temporaryDirectory
+        let root = TestFixtures.root
             .appendingPathComponent("ZforgeColumnCompression-\(UUID().uuidString)", isDirectory: true)
         let sourceDirectory = root.appendingPathComponent("7z2602-mac", isDirectory: true)
         try FileManager.default.createDirectory(at: sourceDirectory, withIntermediateDirectories: true)
@@ -545,7 +545,7 @@ struct ZforgeTests {
     @Test("Quick compression uses the selected default profile")
     @MainActor
     func quickCompressionUsesProfile() async throws {
-        let root = FileManager.default.temporaryDirectory
+        let root = TestFixtures.root
             .appendingPathComponent("ZforgeCompressionProfile-\(UUID().uuidString)", isDirectory: true)
         try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: root) }
@@ -580,7 +580,7 @@ struct ZforgeTests {
     @Test("Extracting an internal folder refreshes its destination column")
     @MainActor
     func columnInternalExtractionRefreshesDestination() async throws {
-        let root = FileManager.default.temporaryDirectory
+        let root = TestFixtures.root
             .appendingPathComponent("ZforgeColumnExtraction-\(UUID().uuidString)", isDirectory: true)
         let archiveURL = root.appendingPathComponent("work_zipped.zip")
         let destination = root.appendingPathComponent("work_zipped", isDirectory: true)
@@ -626,9 +626,9 @@ struct ZforgeTests {
     @MainActor
     func columnNestedArchiveExtractionPreservesHierarchy() async throws {
         let fileManager = FileManager.default
-        let buildRoot = fileManager.temporaryDirectory
+        let buildRoot = TestFixtures.root
             .appendingPathComponent("ZforgeNestedArchiveBuild-\(UUID().uuidString)", isDirectory: true)
-        let browsingRoot = fileManager.temporaryDirectory
+        let browsingRoot = TestFixtures.root
             .appendingPathComponent("ZforgeNestedArchiveExtraction-\(UUID().uuidString)", isDirectory: true)
         let sourceFolder = buildRoot
             .appendingPathComponent("Payload", isDirectory: true)
@@ -736,7 +736,7 @@ struct ZforgeTests {
     @Test("Deleting an open archive removes its virtual column and refreshes its parent")
     @MainActor
     func deletingOpenColumnArchiveRefreshesParent() async throws {
-        let root = FileManager.default.temporaryDirectory
+        let root = TestFixtures.root
             .appendingPathComponent("ZforgeColumnArchiveDeletion-\(UUID().uuidString)", isDirectory: true)
         let archiveURL = root.appendingPathComponent("Codex.zip")
         try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
@@ -918,7 +918,7 @@ struct ZforgeTests {
     @Test("Column navigation replaces the obsolete right branch")
     @MainActor
     func columnNavigationReplacesRightBranch() async throws {
-        let rootURL = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString, isDirectory: true)
+        let rootURL = TestFixtures.root.appendingPathComponent(UUID().uuidString, isDirectory: true)
         let oldURL = rootURL.appendingPathComponent("Old", isDirectory: true)
         let oldNestedURL = oldURL.appendingPathComponent("Nested", isDirectory: true)
         let replacementURL = rootURL.appendingPathComponent("Replacement", isDirectory: true)
@@ -970,7 +970,7 @@ struct ZforgeTests {
     @Test("Entering a right column activates and opens its first item")
     @MainActor
     func enteringRightColumnActivatesFirstItem() async throws {
-        let rootURL = FileManager.default.temporaryDirectory
+        let rootURL = TestFixtures.root
             .appendingPathComponent(UUID().uuidString, isDirectory: true)
         let containerURL = rootURL.appendingPathComponent("Archive 3", isDirectory: true)
         let firstItemURL = containerURL.appendingPathComponent("dev", isDirectory: true)
@@ -1161,7 +1161,7 @@ struct ZforgeTests {
     @Test("Entering column view opens the selected folder without changing history")
     @MainActor
     func enteringColumnViewOpensSelectedFolder() async throws {
-        let rootURL = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString, isDirectory: true)
+        let rootURL = TestFixtures.root.appendingPathComponent(UUID().uuidString, isDirectory: true)
         let selectedURL = rootURL.appendingPathComponent("Selected", isDirectory: true)
         let childURL = selectedURL.appendingPathComponent("Child.txt")
         try FileManager.default.createDirectory(at: selectedURL, withIntermediateDirectories: true)
@@ -1202,7 +1202,7 @@ struct ZforgeTests {
 
     @Test("Filesystem metadata handles hidden files and packages")
     func fileSystemMetadata() async throws {
-        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString, isDirectory: true)
+        let root = TestFixtures.root.appendingPathComponent(UUID().uuidString, isDirectory: true)
         try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: root) }
         try Data("visible".utf8).write(to: root.appendingPathComponent("visible.txt"))
@@ -1249,7 +1249,7 @@ struct ZforgeTests {
     @MainActor
     func archiveAdditionAfterDialogDismissal(format: ArchiveCompressionFormat, internalPath: String) async throws {
         let engine = NativeSevenZipArchiveEngine()
-        let root = FileManager.default.temporaryDirectory
+        let root = TestFixtures.root
             .appendingPathComponent("ZforgeArchiveConfirmation-\(UUID().uuidString)", isDirectory: true)
         try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: root) }
@@ -1328,7 +1328,7 @@ struct ZforgeTests {
     @MainActor
     func archiveAdditionPreservesInlineHierarchy(format: ArchiveCompressionFormat) async throws {
         let engine = NativeSevenZipArchiveEngine()
-        let root = FileManager.default.temporaryDirectory
+        let root = TestFixtures.root
             .appendingPathComponent("ZforgeInlineUpdate-\(UUID().uuidString)", isDirectory: true)
         let sources = root.appendingPathComponent("Sources", isDirectory: true)
         let folder = sources.appendingPathComponent("Inside/Deep", isDirectory: true)
@@ -1410,7 +1410,7 @@ struct ZforgeTests {
     @Test("Archive engine adds files to existing ZIP and 7z, including an internal folder")
     func addsToExistingArchives() async throws {
         let engine = NativeSevenZipArchiveEngine()
-        let root = FileManager.default.temporaryDirectory
+        let root = TestFixtures.root
             .appendingPathComponent("ZforgeArchiveUpdate-\(UUID().uuidString)", isDirectory: true)
         try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: root) }
@@ -1471,7 +1471,7 @@ struct ZforgeTests {
     @Test("Updating encrypted archives needs the password and preserves the original on failure")
     func addsToEncryptedArchives() async throws {
         let engine = NativeSevenZipArchiveEngine()
-        let root = FileManager.default.temporaryDirectory
+        let root = TestFixtures.root
             .appendingPathComponent("ZforgeEncryptedUpdate-\(UUID().uuidString)", isDirectory: true)
         try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: root) }
@@ -1524,7 +1524,7 @@ struct ZforgeTests {
         #expect(ArchiveCompressionFormat.gzip.fileExtension == "gz")
 
         let engine = NativeSevenZipArchiveEngine()
-        let root = FileManager.default.temporaryDirectory
+        let root = TestFixtures.root
             .appendingPathComponent("ZforgeArchiveFormats-\(UUID().uuidString)", isDirectory: true)
         let folder = root.appendingPathComponent("Folder", isDirectory: true)
         let file = root.appendingPathComponent("hello.txt")
@@ -1576,7 +1576,7 @@ struct ZforgeTests {
     @Test("Archive engine creates encrypted 7z and ZIP with advanced options")
     func createsEncryptedArchives() async throws {
         let engine = NativeSevenZipArchiveEngine()
-        let root = FileManager.default.temporaryDirectory
+        let root = TestFixtures.root
             .appendingPathComponent("ZforgeEncryptedCreation-\(UUID().uuidString)", isDirectory: true)
         try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: root) }
@@ -1613,7 +1613,7 @@ struct ZforgeTests {
     @Test("Archive engine extracts external archives and selected virtual items")
     func extractsArchivesAndSelectedItems() async throws {
         let engine = NativeSevenZipArchiveEngine()
-        let root = FileManager.default.temporaryDirectory
+        let root = TestFixtures.root
             .appendingPathComponent("ZforgeArchiveExtraction-\(UUID().uuidString)", isDirectory: true)
         let externalDestination = root.appendingPathComponent("External", isDirectory: true)
         let selectedDestination = root.appendingPathComponent("Selected", isDirectory: true)
@@ -1697,7 +1697,7 @@ struct ZforgeTests {
     @Test("Encrypted archive requires and accepts an in-memory password")
     func encryptedArchive() async throws {
         let engine = NativeSevenZipArchiveEngine()
-        let destination = FileManager.default.temporaryDirectory
+        let destination = TestFixtures.root
             .appendingPathComponent("ZforgeEncryptedExtraction-\(UUID().uuidString)", isDirectory: true)
         defer {
             Task { await engine.closeAllSessions() }
@@ -1777,7 +1777,7 @@ struct ZforgeTests {
     private func assertColumnExternalArchiveExtraction(
         nestedInDirectory: Bool
     ) async throws {
-        let root = FileManager.default.temporaryDirectory
+        let root = TestFixtures.root
             .appendingPathComponent("ZforgeColumnExternalExtraction-\(UUID().uuidString)", isDirectory: true)
         let archiveDirectory = nestedInDirectory
             ? root.appendingPathComponent("Nested", isDirectory: true)

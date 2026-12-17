@@ -17,7 +17,8 @@ checkout (so linked worktrees, such as ~/.t3/worktrees/..., find it), unless
 ZFORGE_XCUISIM names it. Offscreen runs do not use macOS Automation Mode: the
 tool answers XCTest's UI-automation requests from inside the app
 (--automation-mode goes back to testmanagerd). Each checkout builds into its own
-directory in the tool's work directory.
+directory in the tool's work directory. Before a run, the builds of checkouts that no longer exist
+are disposed of through the tool and results older than seven days are deleted.
 
 Usage:
   Scripts/affected-tests.py                 # list the selection for uncommitted changes
@@ -36,6 +37,7 @@ import fnmatch
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import time
@@ -45,11 +47,13 @@ ROOT = Path(__file__).resolve().parent.parent
 MAP = ROOT / "TestPlans" / "ui-impact.json"
 SMOKE_PLAN = ROOT / "TestPlans" / "UI-Smoke.xctestplan"
 UI_DIR = ROOT / "ZforgeUITests"
-SOURCE_DIRS = ["Zforge", "Shared", "ZforgeFinderExtension"]
+SOURCE_DIRS = ["Zforge", "Shared", "ZforgeFinderExtension", "TestCleanup"]
 XCUISIM_NAME = "zforge-xcuitest-sim"
 XCUISIM_WORK = Path(os.environ.get("XCUISIM_WORK", Path.home() / "Library/Caches/dev.xcuitestsim"))
 XCUISIM_BUILT = ["libXCUISimAgent.dylib", "libXCUISimRunnerShim.dylib", "ScreenGuard"]
 DEFAULT_DURATION = 30
+RESULTS_RETENTION_DAYS = 7
+BUILD_PREFIX = "zforge-affected-"
 
 
 def load_map():
@@ -200,12 +204,82 @@ def lane_command(xcuisim, name, results, products, plan, automation_mode=False):
     return command
 
 
+def offscreen_build_command(xcuisim, derived):
+    """The offscreen build is not instrumented for code coverage: the tool drops the coverage entries
+    from its xctestruns, and every lane app would otherwise leave an LLVM profile in its sandbox
+    container, which macOS keeps this script out of (ZF-115)."""
+    return [str(xcuisim / "Scripts" / "build-for-testing.sh"), str(derived), "-project", "Zforge.xcodeproj",
+            "-scheme", "Zforge", "-testPlan", "UI-Full", "-configuration", "Debug",
+            "-destination", "platform=macOS,arch=arm64", "-enableCodeCoverage", "NO"]
+
+
+def live_checkout_names(root):
+    """Folder names of every checkout of this repository (the main one and its linked worktrees), which
+    name their offscreen builds."""
+    output = subprocess.run(["git", "worktree", "list", "--porcelain"], cwd=root, check=True,
+                            capture_output=True, text=True).stdout
+    return {Path(line[len("worktree "):]).name for line in output.splitlines() if line.startswith("worktree ")}
+
+
+def stale_builds(builds, live):
+    """Offscreen builds whose checkout no longer exists (ZF-118). Builds named otherwise are not this
+    script's and are left alone."""
+    if not builds.is_dir():
+        return []
+    return sorted(d for d in builds.iterdir()
+                  if d.is_dir() and d.name.startswith(BUILD_PREFIX) and d.name[len(BUILD_PREFIX):] not in live)
+
+
+RUN_DATE = re.compile(r"^affected-(\d{8})-\d{6}")
+
+
+def expired_results(results, now, days=RESULTS_RETENTION_DAYS):
+    """Offscreen results older than `days` (ZF-118), dated by the run name this script gives them
+    (`affected-YYYYMMDD-HHMMSS`), or by modification time for entries named otherwise."""
+    if not results.is_dir():
+        return []
+    cutoff = now - days * 86_400
+    expired = []
+    for entry in results.iterdir():
+        match = RUN_DATE.match(entry.name)
+        when = (time.mktime(time.strptime(match.group(1), "%Y%m%d")) + 86_400 if match
+                else entry.lstat().st_mtime)
+        if when < cutoff:
+            expired.append(entry)
+    return sorted(expired)
+
+
+def prune_work_directory(xcuisim, root=ROOT, work=None, now=None):
+    """Before a run: disposes of the offscreen builds of checkouts that no longer exist (through the
+    tool, which unregisters them and refuses while one of their processes is alive) and deletes
+    results older than the retention. Returns (builds disposed, results deleted)."""
+    work = Path(work or XCUISIM_WORK)
+    stale = stale_builds(work / "builds", live_checkout_names(root))
+    disposed = []
+    for build in stale if xcuisim else []:
+        # One at a time: the tool stops at the first failure (Finder writing a .DS_Store into a folder
+        # being deleted), and one build must not keep the others.
+        command = [sys.executable, str(xcuisim / "Scripts" / "copy_hygiene.py"), "dispose", str(build)]
+        report = subprocess.run(command, capture_output=True, text=True)
+        if build.exists():
+            output = (report.stdout + report.stderr).strip().splitlines()
+            print(f"warning: kept the offscreen build of a removed checkout, {build.name}: "
+                  + (output[-1] if output else f"exit {report.returncode}"))
+        else:
+            disposed.append(build)
+    expired = expired_results(work / "affected-results", now if now is not None else time.time())
+    for entry in expired:
+        if entry.is_dir() and not entry.is_symlink():
+            shutil.rmtree(entry, ignore_errors=True)
+        else:
+            entry.unlink(missing_ok=True)
+    return disposed, expired
+
+
 def run_offscreen(xcuisim, tests, lanes, durations, automation_mode=False):
     """Builds into the tool's work directory and runs the tests in offscreen lanes. Returns failures."""
     derived = offscreen_build_dir(ROOT)
-    build = [str(xcuisim / "Scripts" / "build-for-testing.sh"), str(derived), "-project", "Zforge.xcodeproj",
-             "-scheme", "Zforge", "-testPlan", "UI-Full", "-configuration", "Debug",
-             "-destination", "platform=macOS,arch=arm64"]
+    build = offscreen_build_command(xcuisim, derived)
     print("$ " + " ".join(build), flush=True)
     if subprocess.run(build, cwd=ROOT).returncode != 0:
         return list(tests)
@@ -318,6 +392,10 @@ def main():
         print(f"Offscreen: {len(offscreen)}, real (takes over the screen): {len(real)}")
     if not args.run:
         return 0
+    disposed, expired = prune_work_directory(None if missing else xcuisim)
+    if disposed or expired:
+        print(f"Work directory: disposed of {len(disposed)} offscreen builds of removed checkouts, "
+              f"deleted {len(expired)} results older than {RESULTS_RETENTION_DAYS} days.")
     status = xcodebuild("Unit")
     if status != 0 or args.no_ui or not selected:
         return status

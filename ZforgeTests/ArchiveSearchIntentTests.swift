@@ -253,7 +253,7 @@ private struct ArchiveSearchFixture: Sendable {
     let search: AuthorizedArchiveSearch
 
     init() throws {
-        container = FileManager.default.temporaryDirectory.appendingPathComponent("ArchiveSearch-" + UUID().uuidString)
+        container = TestFixtures.root.appendingPathComponent("ArchiveSearch-" + UUID().uuidString)
         root = container.appendingPathComponent("Allowed")
         archive = root.appendingPathComponent("Vega Demo.zip")
         suite = "ZforgeTestSuite.ArchiveSearchTests-" + UUID().uuidString

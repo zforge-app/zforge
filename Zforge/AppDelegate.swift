@@ -33,6 +33,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         UITestLaunchIsolation.startIfNeeded()
         // The unit test host stays out of the Dock and the app switcher (RNF-Q08).
         UnitTestHostPresentation.applyIfNeeded(to: NSApplication.shared)
+        // Test launches delete the fixtures earlier runs left in the temporary folder (ZF-116).
+        TestFixtureStorage.sweepIfTestLaunch()
     }
 
     func applicationDidFinishLaunching(_ notification: Notification) {
