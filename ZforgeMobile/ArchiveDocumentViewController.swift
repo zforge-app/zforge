@@ -125,7 +125,8 @@ final class ArchiveDocumentViewController: UIDocumentViewController, UIDocumentB
         }
     }
 
-    private func openArchive(at url: URL) {
+    /// Also used by UI test launches to open their fixture (`MobileUITestFixture`).
+    func openArchive(at url: URL) {
         document = ArchiveDocument(fileURL: url)
     }
 
@@ -224,6 +225,9 @@ final class BrandMarkView: UIView {
         // A window narrower than the name shrinks it instead of truncating it.
         title.adjustsFontSizeToFitWidth = true
         title.minimumScaleFactor = 0.5
+        // Stated, not left to UILabel's default: once UIKit's accessibility bundle is loaded the
+        // default depends on the label being on screen.
+        title.isAccessibilityElement = true
         title.accessibilityLabel = title.text
         title.accessibilityTraits = [.staticText, .header]
         title.translatesAutoresizingMaskIntoConstraints = false

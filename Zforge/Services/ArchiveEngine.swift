@@ -1295,20 +1295,18 @@ actor NativeSevenZipArchiveEngine: ArchiveServing {
             password: password
         )
         progress(ArchiveProgress(phase: .staging, fraction: 1))
-        let replacements = try await conflictFilesToReplace(
+        // The files the user chose to replace stay until the extraction succeeded (D-121).
+        let replacements = try await conflictPathsToReplace(
             entries: archive.entries,
             selectedPaths: [],
             destinationURL: destinationURL,
             resolveConflict: resolveConflict
         )
-        for replacement in replacements {
-            try fileManager.removeItem(at: replacement)
-        }
 
         try ensureUnchanged(archive)
         progress(ArchiveProgress(phase: .extracting, fraction: 0))
         try await nativeBackend.extract(at: url, password: password,
-            paths: [], destination: destinationURL, verify: archive.unchanged)
+            paths: [], destination: destinationURL, replacing: replacements, verify: archive.unchanged)
 
         progress(ArchiveProgress(phase: .extracting, fraction: 1))
     }
@@ -1337,15 +1335,13 @@ actor NativeSevenZipArchiveEngine: ArchiveServing {
         }
         try ensureUnchanged(archive)
         try fileManager.createDirectory(at: destinationURL, withIntermediateDirectories: true)
-        let replacements = try await conflictFilesToReplace(
+        // The files the user chose to replace stay until the extraction succeeded (D-121).
+        let replacements = try await conflictPathsToReplace(
             entries: archive.entries,
             selectedPaths: paths,
             destinationURL: destinationURL,
             resolveConflict: resolveConflict
         )
-        for replacement in replacements {
-            try fileManager.removeItem(at: replacement)
-        }
         progress(ArchiveProgress(phase: .extracting, fraction: 0))
         let effectivePassword = password ?? session.password
         let selection = archive.isRawStream ? [] : paths
@@ -1353,7 +1349,7 @@ actor NativeSevenZipArchiveEngine: ArchiveServing {
         try await nativeBackend.extract(at: archive.fileURL, password: effectivePassword,
             paths: selection, destination: destinationURL,
             lastIndex: lastNativeIndex(in: archive, selecting: selection), cancellationScope: session.readScope,
-            verify: archive.unchanged)
+            replacing: replacements, verify: archive.unchanged)
         try ensureUnchanged(archive)
 
         if let password {
@@ -1703,19 +1699,21 @@ actor NativeSevenZipArchiveEngine: ArchiveServing {
         return URL(fileURLWithPath: displayName).deletingPathExtension().lastPathComponent
     }
 
-    private func conflictFilesToReplace(
+    /// Asks about each item whose name is taken in the destination and returns the archive
+    /// paths the user chose to replace.
+    private func conflictPathsToReplace(
         entries: [String: Entry],
         selectedPaths: [String],
         destinationURL: URL,
         resolveConflict: @escaping ArchiveConflictResolver
-    ) async throws -> [URL] {
+    ) async throws -> Set<String> {
         let selected = selectedPaths.compactMap { try? safeArchivePath($0) }
         let selection = ArchivePathSelection(selected)
         let relevantEntries = entries.values
             .filter { entry in selected.isEmpty || selection.contains(entry.path) }
             .sorted { $0.path.localizedStandardCompare($1.path) == .orderedAscending }
 
-        var replacements: [URL] = []
+        var replacements = Set<String>()
         var applyToAll: ArchiveConflictDecision?
         for entry in relevantEntries where !entry.isDirectory {
             let destination = destinationURL.appendingPathComponent(entry.path)
@@ -1740,7 +1738,7 @@ actor NativeSevenZipArchiveEngine: ArchiveServing {
 
             switch decision {
             case .replace:
-                replacements.append(destination)
+                replacements.insert(entry.path)
             case .keep:
                 continue
             case .cancel:

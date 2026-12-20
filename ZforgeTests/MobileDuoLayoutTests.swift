@@ -584,7 +584,7 @@ struct MobileDuoLayoutTests {
         let model = MobileAppModel(presenter: presenter)
 
         presenter.showSettings(model: model)
-        #expect(await Self.eventually { Self.presentedSheet(in: window) != nil })
+        #expect(await MobilePresentationWait.until(window, presenter: presenter) { Self.presentedSheet(in: window) != nil })
         let (settings, sheet) = try #require(Self.presentedSheet(in: window))
         let systemDetents = sheet.detents.map(\.identifier)
         let systemSize = settings.preferredContentSize
@@ -627,7 +627,7 @@ struct MobileDuoLayoutTests {
         presenter.foldDidChange(to: try Self.wideFold())
 
         presenter.showSettings(model: MobileAppModel(presenter: presenter))
-        #expect(await Self.eventually { Self.presentedSheet(in: window) != nil })
+        #expect(await MobilePresentationWait.until(window, presenter: presenter) { Self.presentedSheet(in: window) != nil })
         let (settings, sheet) = try #require(Self.presentedSheet(in: window))
         if #available(iOS 27.0, *) { #expect(sheet.preferredPlacement == .leading) }
         #expect(settings.preferredContentSize.width == 459.5)

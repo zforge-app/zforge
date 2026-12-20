@@ -29,6 +29,28 @@ class NeedsBuildTests(unittest.TestCase):
             self.assertTrue(gate.needs_build(["README.md", path]), path)
 
 
+class PlatformTests(unittest.TestCase):
+    """ZF-108: a commit builds the platforms whose builds read its paths."""
+    MEMBERS = {"Zforge/Services/ArchiveEngine.swift"}
+
+    def test_each_commit_builds_the_platforms_its_paths_reach(self):
+        self.assertEqual(gate.platforms_to_build(["ZforgeMobile/DuoFold.swift"], self.MEMBERS), {"ios"})
+        self.assertEqual(gate.platforms_to_build(["Zforge/Views/ContentView.swift"], self.MEMBERS), {"macos"})
+        self.assertEqual(gate.platforms_to_build(["Zforge/Services/ArchiveEngine.swift"], self.MEMBERS),
+                         {"macos", "ios"})
+        self.assertEqual(gate.platforms_to_build(["Scripts/check-warnings.py"], self.MEMBERS), {"macos"},
+                         "paths no build reads keep the macOS build, as before")
+
+    def test_the_ios_build_uses_its_scheme_on_the_generic_simulator(self):
+        command = gate.build_command(Path("/mirror"), Path("/derived"), "ios")
+        self.assertEqual(command[command.index("-scheme") + 1], "ZforgeMobile")
+        self.assertEqual(command[command.index("-destination") + 1], "generic/platform=iOS Simulator")
+        self.assertEqual(command[1], "build-for-testing")
+        mac = gate.build_command(Path("/mirror"), Path("/derived"), "macos")
+        self.assertEqual(mac[mac.index("-scheme") + 1], "Zforge")
+        self.assertEqual(mac[mac.index("-destination") + 1], "platform=macOS")
+
+
 class DiagnosticsTests(unittest.TestCase):
     mirror = Path("/gate/src")
 

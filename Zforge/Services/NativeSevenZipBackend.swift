@@ -299,10 +299,16 @@ nonisolated final class NativeSevenZipBackend: @unchecked Sendable {
         private(set) var outputs: [(ZFSevenZipEntry, URL)] = []
         /// Folders this extraction created, outermost first.
         private var createdDirectories: [URL] = []
+        /// Paths below `root` whose existing files are to be replaced.
+        let replacing: Set<String>
+        /// Each replacement written beside the file it replaces, in the order they were planned.
+        private var replacements: [(staged: URL, final: URL)] = []
+        private var replacedPaths = Set<String>()
 
-        init(root: URL, paths: [String], outputFile: URL?, fallback: String, base: String) {
+        init(root: URL, paths: [String], outputFile: URL?, fallback: String, base: String, replacing: Set<String>) {
             self.root = root; self.paths = paths; selection = ArchivePathSelection(paths)
             self.outputFile = outputFile; self.fallback = fallback; self.base = base
+            self.replacing = replacing
         }
 
         /// Destination path for the record, or nil when nothing is written for it.
@@ -325,6 +331,9 @@ nonisolated final class NativeSevenZipBackend: @unchecked Sendable {
                 if path.hasPrefix(base + "/") { relative = String(path.dropFirst(base.count + 1)) }
             }
             let output = root.appendingPathComponent(relative).standardizedFileURL
+            if !record.directory, replacing.contains(relative), Self.exists(output) {
+                return try replacement(for: record, replacing: output)
+            }
             guard resolver.resolvedPath(of: output).hasPrefix(root.path + "/") else { throw ArchiveEngineError.unsafePath }
             if record.directory {
                 if preparedDirectories.insert(output.path).inserted { createdDirectories += try NativeSevenZipBackend.prepareDirectory(output, under: root) }
@@ -339,6 +348,54 @@ nonisolated final class NativeSevenZipBackend: @unchecked Sendable {
             return output.path
         }
 
+        /// The existing file the user chose to replace stays untouched while the record is
+        /// written to a hidden name in the same folder; `commitReplacements` swaps them once the
+        /// extraction succeeded. A second record with the same path is skipped, as when the
+        /// first one had been written at the name (D-121).
+        private func replacement(for record: ZFSevenZipEntry, replacing output: URL) throws -> String? {
+            guard replacedPaths.insert(output.path).inserted else { return nil }
+            let staged = output.deletingLastPathComponent()
+                .appendingPathComponent(".zforge-replacing-\(UUID().uuidString)", isDirectory: false)
+            // The containment check reads the staged name, which nothing stands at yet: an
+            // existing file that is a link is replaced, never followed.
+            guard resolver.resolvedPath(of: staged).hasPrefix(root.path + "/") else { throw ArchiveEngineError.unsafePath }
+            if record.symbolicLink && (record.size?.uint64Value ?? 0) > 4096 { throw ArchiveEngineError.unsafePath }
+            replacements.append((staged, output))
+            outputs.append((record, staged))
+            return staged.path
+        }
+
+        /// Puts each replacement in place of the file it replaces. A folder in its way is
+        /// removed first, as the user chose Replace for that name.
+        func commitReplacements() throws {
+            var committed = 0
+            defer { replacements.removeFirst(committed) }
+            for next in replacements {
+                var status = stat()
+                if lstat(next.final.path, &status) == 0 && (status.st_mode & S_IFMT) == S_IFDIR {
+                    try fileManager.removeItem(at: next.final)
+                }
+                guard rename(next.staged.path, next.final.path) == 0 else {
+                    let code = errno
+                    throw code == ENOSPC ? ArchiveEngineError.insufficientSpace
+                        : POSIXError(POSIXErrorCode(rawValue: code) ?? .EIO)
+                }
+                committed += 1
+            }
+        }
+
+        /// After a failed extraction, removes every replacement not yet in place; the files
+        /// they were to replace are still there.
+        func discardReplacements() {
+            for replacement in replacements { unlink(replacement.staged.path) }
+            replacements.removeAll()
+        }
+
+        private static func exists(_ url: URL) -> Bool {
+            var status = stat()
+            return lstat(url.path, &status) == 0
+        }
+
         /// After a failed extraction, removes the folders it created that are still empty, so
         /// one that stopped at the password leaves nothing (D-117). Folders that were already
         /// there, or that hold anything, stay.
@@ -351,54 +408,72 @@ nonisolated final class NativeSevenZipBackend: @unchecked Sendable {
     /// archive path from the outputs, so a selected folder's contents land in `destination`.
     /// `lastIndex` bounds a sequential pass: decompression stops after that native index.
     /// `verify` runs once the archive is open, before anything is written: false fails with
-    /// `archiveChangedSinceOpening`.
+    /// `archiveChangedSinceOpening`. `replacing` names the archive paths (below `base`) whose
+    /// existing files the user chose to replace: each is extracted beside the existing file and
+    /// takes its place only when the whole extraction succeeded, so a failure keeps it (D-121).
     func extract(at url: URL, password: String?, paths: [String], destination: URL,
                  outputFile: URL? = nil, byteLimit: UInt64 = .max, base: String = "",
                  lastIndex: UInt32? = nil, cancellationScope: URL? = nil,
+                 replacing: Set<String> = [],
                  verify: (@Sendable () -> Bool)? = nil) async throws {
         try await perform(resource: cancellationScope ?? url) { operation in
             let root = Self.resolvedURL(destination)
             let plan = ExtractionPlan(root: root, paths: paths, outputFile: outputFile,
-                fallback: url.deletingPathExtension().lastPathComponent, base: base)
-            // One opening lists and extracts; `verify` confirms it is still the archive the
-            // caller listed before anything is written (D-73: never items of a replaced archive).
-            var plannerError: Error?
+                fallback: url.deletingPathExtension().lastPathComponent, base: base, replacing: replacing)
             do {
-                try ZFSevenZipBridge.extractPlanned(atPath: url.path, password: password, rootPath: root.path,
-                    byteLimit: byteLimit, last: lastIndex ?? UInt32.max, planner: { record, abort in
-                        do { return try plan.destination(for: record) } catch {
-                            plannerError = error; abort.pointee = true; return nil
-                        }
-                    }, ready: verify.map { check in { check() } }, operation: operation)
+                try Self.extract(at: url, password: password, plan: plan, byteLimit: byteLimit,
+                    lastIndex: lastIndex, verify: verify, operation: operation)
+                try plan.commitReplacements()
             } catch {
-                plan.removeEmptyCreatedDirectories()
-                throw plannerError ?? error
-            }
-            var links: [(URL, String)] = []
-            for (record, output) in plan.outputs where record.symbolicLink && outputFile == nil {
-                let data = try Data(contentsOf: output)
-                guard let target = String(data: data, encoding: .utf8), !target.hasPrefix("/"),
-                      !target.utf8.contains(0) else { throw ArchiveEngineError.unsafePath }
-                let resolved = output.deletingLastPathComponent().appendingPathComponent(target)
-                    .standardizedFileURL.resolvingSymlinksInPath()
-                guard resolved.path.hasPrefix(root.path + "/") else { throw ArchiveEngineError.unsafePath }
-                links.append((output, target))
-            }
-            var installed: [URL] = []
-            do {
-                for (output, target) in links {
-                    try Self.changeLink(at: output, under: root, target: target)
-                    installed.append(output)
-                }
-                for output in installed {
-                    guard output.resolvingSymlinksInPath().path.hasPrefix(root.path + "/") else {
-                        throw ArchiveEngineError.unsafePath
-                    }
-                }
-            } catch {
-                for output in installed { try? Self.changeLink(at: output, under: root, target: nil) }
+                plan.discardReplacements()
                 throw error
             }
+        }
+    }
+
+    private static func extract(at url: URL, password: String?, plan: ExtractionPlan, byteLimit: UInt64,
+                                lastIndex: UInt32?, verify: (@Sendable () -> Bool)?,
+                                operation: ZFSevenZipOperation) throws {
+        let root = plan.root
+        let outputFile = plan.outputFile
+        // One opening lists and extracts; `verify` confirms it is still the archive the
+        // caller listed before anything is written (D-73: never items of a replaced archive).
+        var plannerError: Error?
+        do {
+            try ZFSevenZipBridge.extractPlanned(atPath: url.path, password: password, rootPath: root.path,
+                byteLimit: byteLimit, last: lastIndex ?? UInt32.max, planner: { record, abort in
+                    do { return try plan.destination(for: record) } catch {
+                        plannerError = error; abort.pointee = true; return nil
+                    }
+                }, ready: verify.map { check in { check() } }, operation: operation)
+        } catch {
+            plan.removeEmptyCreatedDirectories()
+            throw plannerError ?? error
+        }
+        var links: [(URL, String)] = []
+        for (record, output) in plan.outputs where record.symbolicLink && outputFile == nil {
+            let data = try Data(contentsOf: output)
+            guard let target = String(data: data, encoding: .utf8), !target.hasPrefix("/"),
+                  !target.utf8.contains(0) else { throw ArchiveEngineError.unsafePath }
+            let resolved = output.deletingLastPathComponent().appendingPathComponent(target)
+                .standardizedFileURL.resolvingSymlinksInPath()
+            guard resolved.path.hasPrefix(root.path + "/") else { throw ArchiveEngineError.unsafePath }
+            links.append((output, target))
+        }
+        var installed: [URL] = []
+        do {
+            for (output, target) in links {
+                try Self.changeLink(at: output, under: root, target: target)
+                installed.append(output)
+            }
+            for output in installed {
+                guard output.resolvingSymlinksInPath().path.hasPrefix(root.path + "/") else {
+                    throw ArchiveEngineError.unsafePath
+                }
+            }
+        } catch {
+            for output in installed { try? Self.changeLink(at: output, under: root, target: nil) }
+            throw error
         }
     }
 

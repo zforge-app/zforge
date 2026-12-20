@@ -86,7 +86,13 @@ private struct MobileArchiveLevelView: View {
         List(items, selection: $selection) { item in
             Group {
                 if isEditing {
+                    // Without its button the row is not combined on its own: VoiceOver reads it
+                    // as one element, labeled as outside Edit mode, with its check as a trait (D-123).
                     MobileItemRow(item: item)
+                        .accessibilityElement(children: .combine)
+                        .accessibilityAddTraits(selection.contains(item.id) ? .isSelected : [])
+                        // A double tap checks or unchecks the row, as a tap does.
+                        .accessibilityAction { toggleSelection(of: item) }
                 } else {
                     Button {
                         Task { await model.activate(item) }
@@ -121,6 +127,10 @@ private struct MobileArchiveLevelView: View {
         .refreshable { await load() }
         .onChange(of: isEditing) { publishSelection() }
         .onChange(of: selection) { publishSelection() }
+    }
+
+    private func toggleSelection(of item: BrowserItem) {
+        if selection.remove(item.id) == nil { selection.insert(item.id) }
     }
 
     /// What Edit mode has checked, for the stage.
@@ -217,10 +227,13 @@ private struct MobileItemRow: View {
 
     var body: some View {
         HStack(spacing: 12) {
+            // The kind's symbol and the chevron are decorative: VoiceOver would read their system
+            // names (`folder.fill` as “Move”, the chevron as “Forward”; D-123).
             Image(systemName: symbol)
                 .font(.title2)
                 .foregroundStyle(item.isContainer ? Color.accentColor : Color.secondary)
                 .frame(width: 32)
+                .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 2) {
                 Text(item.name)
                     .foregroundStyle(Color.primary)
@@ -242,6 +255,7 @@ private struct MobileItemRow: View {
                 Image(systemName: "chevron.forward")
                     .font(.footnote.weight(.semibold))
                     .foregroundStyle(Color(uiColor: .tertiaryLabel))
+                    .accessibilityHidden(true)
             }
         }
         .contentShape(.rect)

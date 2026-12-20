@@ -12,7 +12,13 @@ throwaway copies of a build without taking over the screen. The tests listed
 under `offscreen.realOnly` in the map leave the app process (Finder, drag and
 drop through the window server, out-of-process open panels); they run as real
 XCUITests afterwards and take over the screen. Without the tool, every UI test
-runs real. The tool is looked up next to this checkout, then next to the main
+runs real.
+
+Two platforms (ZF-108). `Scripts/zforge_platforms.py` tells which platforms build each
+changed path, from the iOS targets' membership in `project.pbxproj`. A change the iOS
+targets build also runs the whole `ZforgeMobileTests` target and the iOS UI tests mapped
+in the map's `ios` section, on its Simulator destinations (the screen stays free); a
+change that only the iOS targets build skips the macOS plans. The tool is looked up next to this checkout, then next to the main
 checkout (so linked worktrees, such as ~/.t3/worktrees/..., find it), unless
 ZFORGE_XCUISIM names it. Offscreen runs do not use macOS Automation Mode: the
 tool answers XCTest's UI-automation requests from inside the app
@@ -29,10 +35,13 @@ Usage:
   Scripts/affected-tests.py --run --lanes 2        # offscreen lanes (default 3)
   Scripts/affected-tests.py --run --automation-mode  # offscreen through testmanagerd (Automation Mode on)
   Scripts/affected-tests.py --check         # validate the map against the sources and UI tests
+  Scripts/affected-tests.py --run --platform ios   # only the iOS tests (macos, ios, all; default: auto)
+  Scripts/affected-tests.py --run --ios-destination 'platform=iOS Simulator,name=iPhone Air,OS=latest'
 """
 
 import argparse
 import fnmatch
+import hashlib
 import json
 import os
 import re
@@ -41,10 +50,15 @@ import sys
 import time
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import zforge_platforms as platforms  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent
 MAP = ROOT / "TestPlans" / "ui-impact.json"
 SMOKE_PLAN = ROOT / "TestPlans" / "UI-Smoke.xctestplan"
 UI_DIR = ROOT / "ZforgeUITests"
+IOS_UI_DIR = ROOT / "ZforgeMobileUITests"
+IOS_SOURCE_DIRS = ["ZforgeMobile"]
 SOURCE_DIRS = ["Zforge", "Shared", "ZforgeFinderExtension"]
 XCUISIM_NAME = "zforge-xcuitest-sim"
 XCUISIM_WORK = Path(os.environ.get("XCUISIM_WORK", Path.home() / "Library/Caches/dev.xcuitestsim"))
@@ -60,10 +74,11 @@ def matches(path, patterns):
     return any(fnmatch.fnmatchcase(path, pattern) for pattern in patterns)
 
 
-def ui_tests():
-    """Every UI test as `ZforgeUITests/Class/testMethod`."""
+def ui_tests(directory=None):
+    """Every UI test of a UI test folder (default: the macOS one) as `Target/Class/testMethod`."""
+    directory = directory or UI_DIR
     found = {}
-    for file in sorted(UI_DIR.glob("*.swift")):
+    for file in sorted(directory.glob("*.swift")):
         current = None
         for line in file.read_text().splitlines():
             declared = re.match(r"\s*(?:final\s+)?class\s+(\w+)\s*:\s*XCTestCase", line)
@@ -71,7 +86,7 @@ def ui_tests():
                 current = declared.group(1)
             method = re.match(r"\s*func\s+(test\w*)\s*\(", line)
             if method and current:
-                found[f"ZforgeUITests/{current}/{method.group(1)}"] = file.relative_to(ROOT).as_posix()
+                found[f"{directory.name}/{current}/{method.group(1)}"] = file.relative_to(ROOT).as_posix()
     return found
 
 
@@ -91,12 +106,14 @@ def changed_files(base):
     return sorted(f for f in files if f)
 
 
-def select(files):
+def select(files, members=None):
+    """The macOS UI tests for the changed paths, and the paths no rule maps."""
     impact = load_map()
     tests = ui_tests()
+    members = platforms.load_ios_members(ROOT) if members is None else members
     selected, unmapped = set(), []
     for path in files:
-        if matches(path, impact["ignore"]):
+        if matches(path, impact["ignore"]) or platforms.platforms(path, members, ROOT) == {platforms.IOS}:
             continue
         if path.startswith("ZforgeUITests/"):
             # A changed UI test file reruns the tests it declares.
@@ -112,6 +129,50 @@ def select(files):
     if unmapped:
         selected |= set(smoke_tests())
     return sorted(selected), unmapped
+
+
+def select_ios(files, members=None):
+    """The iOS UI tests for the changed paths the iOS targets build, and the paths no rule maps."""
+    ios = load_map()["ios"]
+    tests = ui_tests(IOS_UI_DIR)
+    members = platforms.load_ios_members(ROOT) if members is None else members
+    selected, unmapped = set(), []
+    for path in files:
+        if platforms.IOS not in platforms.platforms(path, members, ROOT) or matches(path, ios["ignore"]):
+            continue
+        if path.startswith(IOS_UI_DIR.name + "/"):
+            selected |= {test for test, file in tests.items() if file == path}
+            continue
+        if path.startswith("ZforgeTests/"):
+            continue  # Covered by the whole ZforgeMobileTests target.
+        rules = [rule for rule in ios["rules"] if matches(path, rule["paths"])]
+        if not rules:
+            unmapped.append(path)
+        for rule in rules:
+            selected |= set(rule["tests"])
+    if unmapped:
+        selected |= set(ios["smoke"])
+    return sorted(selected), unmapped
+
+
+def unit_platforms(files, members=None, requested="auto"):
+    """Which unit test runs a change needs: the macOS `Unit` plan unless the change only touches
+    iOS (documentation-only changes keep running it), the iOS tests when iOS builds a path."""
+    if requested != "auto":
+        return {platforms.MACOS, platforms.IOS} if requested == "all" else {requested}
+    members = platforms.load_ios_members(ROOT) if members is None else members
+    found = platforms.affected_platforms(files, members, ROOT)
+    return found or {platforms.MACOS}
+
+
+def ios_command(destinations, ui_tests_selected):
+    """xcodebuild for the whole iOS unit test target and the selected iOS UI tests."""
+    command = ["xcodebuild", "test", "-project", "Zforge.xcodeproj", "-scheme", "ZforgeMobile"]
+    for destination in destinations:
+        command += ["-destination", destination]
+    command += ["-only-testing:ZforgeMobileTests"]
+    command += [f"-only-testing:{test}" for test in ui_tests_selected]
+    return command
 
 
 def partition(selected, impact):
@@ -182,7 +243,10 @@ def xcuisim_missing(location, searched=()):
 def offscreen_build_dir(root, work=None):
     """Each checkout builds into its own directory: concurrent worktrees would otherwise build over each
     other and test each other's code."""
-    return Path(work or XCUISIM_WORK) / "builds" / f"zforge-affected-{root.name}"
+    # T3 worktrees end in the repository's own name (…/worktrees/Zforge/<branch>/Zforge), like
+    # the main checkout, so the name alone is not enough: a digest of the full path tells them apart.
+    digest = hashlib.sha256(str(Path(root).resolve()).encode()).hexdigest()[:8]
+    return Path(work or XCUISIM_WORK) / "builds" / f"zforge-affected-{root.name}-{digest}"
 
 
 def lane_command(xcuisim, name, results, products, plan, automation_mode=False):
@@ -264,10 +328,64 @@ def check():
             path = file.relative_to(ROOT).as_posix()
             if not matches(path, impact["ignore"]) and not any(matches(path, r["paths"]) for r in impact["rules"]):
                 problems.append(f"Source file mapped by no rule: {path}")
+    problems += check_ios(impact)
     for problem in problems:
         print(problem)
-    print(f"{len(tests)} UI tests, {len(impact['rules'])} rules, {len(problems)} problems")
+    ios = impact.get("ios", {})
+    print(f"{len(tests)} UI tests, {len(impact['rules'])} rules; iOS: {len(ui_tests(IOS_UI_DIR))} UI tests, "
+          f"{len(ios.get('rules', []))} rules; {len(problems)} problems")
     return 1 if problems else 0
+
+
+def ios_sources(members):
+    """Every file the iOS targets build outside the test folders: `ZforgeMobile/` and the
+    macOS app's files the iOS app compiles."""
+    sources = set()
+    for directory in IOS_SOURCE_DIRS:
+        sources |= {f.relative_to(ROOT).as_posix() for f in (ROOT / directory).rglob("*") if f.is_file()}
+    for member in members:
+        if member.startswith("ZforgeTests/"):
+            continue
+        path = ROOT / member
+        if path.is_dir():
+            sources |= {f.relative_to(ROOT).as_posix() for f in path.rglob("*") if f.is_file()}
+        elif path.is_file():
+            sources.add(member)
+    return sources
+
+
+def check_ios(impact):
+    ios = impact.get("ios")
+    if not ios:
+        return ["the map has no ios section"]
+    problems = []
+    for key in ("destinations", "ignore", "smoke", "rules"):
+        if key not in ios:
+            problems.append(f"the ios section has no {key}")
+    if problems:
+        return problems
+    tests = ui_tests(IOS_UI_DIR)
+    members = platforms.load_ios_members(ROOT)
+    referenced = set(ios["smoke"])
+    for test in ios["smoke"]:
+        if test not in tests:
+            problems.append(f"iOS smoke names a missing UI test: {test}")
+    for rule in ios["rules"]:
+        for test in rule["tests"]:
+            referenced.add(test)
+            if test not in tests:
+                problems.append(f"iOS rule '{rule['name'][:40]}' names a missing UI test: {test}")
+        for pattern in rule["paths"]:
+            if not any(fnmatch.fnmatchcase(path, pattern) for path in ios_sources(members) | set(platforms.SHARED_INPUTS)
+                       | {f"Zforge.xcodeproj/xcshareddata/xcschemes/{f.name}" for f in
+                          (ROOT / "Zforge.xcodeproj/xcshareddata/xcschemes").glob("*.xcscheme")}):
+                problems.append(f"iOS rule '{rule['name'][:40]}' path matches nothing the iOS targets build: {pattern}")
+    for test in sorted(set(tests) - referenced):
+        problems.append(f"iOS UI test reached by no rule: {test}")
+    for path in sorted(ios_sources(members)):
+        if not matches(path, ios["ignore"]) and not any(matches(path, r["paths"]) for r in ios["rules"]):
+            problems.append(f"iOS source file mapped by no rule: {path}")
+    return problems
 
 
 def xcodebuild(plan, only=()):
@@ -290,19 +408,38 @@ def main():
     parser.add_argument("--lanes", type=int, default=3, help="offscreen lanes (default 3)")
     parser.add_argument("--automation-mode", action="store_true",
                         help="offscreen through testmanagerd's accessibility (turns macOS Automation Mode on)")
+    parser.add_argument("--platform", choices=["auto", "macos", "ios", "all"], default="auto",
+                        help="auto: the platforms whose builds read the changed paths")
+    parser.add_argument("--ios-destination", action="append",
+                        help="iOS Simulator destination (repeatable); default: the map's ios.destinations")
     args = parser.parse_args()
     if args.check:
         return check()
     files = args.files or changed_files(args.base)
-    selected, unmapped = select(files)
+    members = platforms.load_ios_members(ROOT)
+    runs = unit_platforms(files, members, args.platform)
+    selected, unmapped = select(files, members) if platforms.MACOS in runs else ([], [])
+    ios_selected, ios_unmapped = select_ios(files, members) if platforms.IOS in runs else ([], [])
+    impact = load_map()
+    destinations = args.ios_destination or impact["ios"]["destinations"]
     print(f"Changed files: {len(files)}")
     for path in unmapped:
         print(f"warning: no UI impact rule maps {path}; selecting UI-Smoke. Update TestPlans/ui-impact.json.")
-    print("Unit plan: all tests")
-    print(f"UI tests ({len(selected)}):" + ("" if selected else " none"))
-    for test in selected:
-        print(f"  {test}")
-    impact = load_map()
+    for path in ios_unmapped:
+        print(f"warning: no iOS UI impact rule maps {path}; selecting the iOS smoke tests. Update TestPlans/ui-impact.json.")
+    if platforms.MACOS in runs:
+        print("Unit plan: all tests")
+        print(f"UI tests ({len(selected)}):" + ("" if selected else " none"))
+        for test in selected:
+            print(f"  {test}")
+    else:
+        print("macOS: not run (--platform)" if args.platform != "auto"
+              else "macOS: not affected (only iOS builds the changed paths)")
+    if platforms.IOS in runs:
+        print(f"iOS: ZforgeMobileTests (all) on {'; '.join(destinations)}")
+        print(f"iOS UI tests ({len(ios_selected)}):" + ("" if ios_selected else " none"))
+        for test in ios_selected:
+            print(f"  {test}")
     offscreen, real = partition(selected, impact)
     xcuisim = locate_xcuisim(ROOT, os.environ)
     searched = [] if os.environ.get("ZFORGE_XCUISIM") else xcuisim_candidates(ROOT)
@@ -318,9 +455,16 @@ def main():
         print(f"Offscreen: {len(offscreen)}, real (takes over the screen): {len(real)}")
     if not args.run:
         return 0
+    ios_status = 0
+    if platforms.IOS in runs:
+        command = ios_command(destinations, [] if args.no_ui else ios_selected)
+        print("$ " + " ".join(command), flush=True)
+        ios_status = subprocess.run(command, cwd=ROOT).returncode
+    if platforms.MACOS not in runs:
+        return ios_status
     status = xcodebuild("Unit")
     if status != 0 or args.no_ui or not selected:
-        return status
+        return status or ios_status
     failures = run_offscreen(xcuisim, offscreen, args.lanes, impact["offscreen"]["durations"],
                              args.automation_mode) if offscreen else []
     real_status = 0
@@ -331,7 +475,7 @@ def main():
         print(f"Offscreen failures ({len(failures)}):")
         for test in failures:
             print(f"  {test}")
-    return 1 if failures or real_status else 0
+    return 1 if failures or real_status or ios_status else 0
 
 
 if __name__ == "__main__":

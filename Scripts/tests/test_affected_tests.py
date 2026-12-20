@@ -1,5 +1,6 @@
 """Tests for Scripts/affected-tests.py: the split between offscreen and real UI tests, the lane plan,
-the reading of an offscreen run summary and the location of the offscreen tool.
+the reading of an offscreen run summary, the location of the offscreen tool and the platform
+dimension (ZF-108).
 
 Run: python3 -m unittest discover -s Scripts/tests -v
 """
@@ -127,7 +128,16 @@ class OffscreenRunTests(unittest.TestCase):
         main = affected.offscreen_build_dir(Path("/dev/Zforge"), "/work")
         worktree = affected.offscreen_build_dir(Path("/worktrees/Zforge/t3-1234"), "/work")
         self.assertNotEqual(main, worktree)
-        self.assertEqual(worktree, Path("/work/builds/zforge-affected-t3-1234"))
+        self.assertEqual(worktree.parent, Path("/work/builds"))
+        self.assertTrue(worktree.name.startswith("zforge-affected-t3-1234-"), worktree.name)
+
+    def test_a_worktree_named_like_the_main_checkout_still_builds_apart(self):
+        # T3 worktrees end in the repository's own folder name (2026-12-15: a shared directory
+        # kept a stale xctestrun of the main checkout and broke the lanes).
+        main = affected.offscreen_build_dir(Path("/dev/zforge/Zforge"), "/work")
+        worktree = affected.offscreen_build_dir(Path("/.t3/worktrees/Zforge/branch/Zforge"), "/work")
+        self.assertNotEqual(main, worktree)
+        self.assertEqual(main, affected.offscreen_build_dir(Path("/dev/zforge/Zforge"), "/work"), "stable per path")
 
     def test_lanes_run_without_automation_mode_by_default(self):
         command = affected.lane_command(Path("/tool"), "run", "/results", "/products", [[A, C], [B]])
@@ -137,6 +147,52 @@ class OffscreenRunTests(unittest.TestCase):
     def test_automation_mode_goes_back_to_testmanagerd(self):
         command = affected.lane_command(Path("/tool"), "run", "/results", "/products", [[A]], automation_mode=True)
         self.assertNotIn("--env", command)
+
+
+IOS_EDIT = "ZforgeMobileUITests/ZforgeMobileUITests/testEditModeChecksRowsByTouchAndExtractsThem"
+IOS_SETTINGS = "ZforgeMobileUITests/ZforgeMobileUITests/testSettingsGearInTheSystemBrowserOpensZforgeSettings"
+MEMBERS = {"Zforge/Services/ArchiveEngine.swift", "ZforgeTests/NativeSevenZipTests.swift"}
+
+
+class PlatformSelectionTests(unittest.TestCase):
+    """ZF-108: the iOS targets' paths run the iOS tests; a change only iOS builds skips macOS."""
+
+    def test_an_ios_only_change_runs_only_the_ios_tests(self):
+        files = ["ZforgeMobile/MobileSettingsView.swift"]
+        self.assertEqual(affected.unit_platforms(files, MEMBERS), {"ios"})
+        self.assertEqual(affected.select(files, MEMBERS), ([], []), "no macOS rule is asked about an iOS file")
+        self.assertEqual(affected.select_ios(files, MEMBERS), ([IOS_SETTINGS], []))
+
+    def test_a_shared_engine_change_runs_both_platforms(self):
+        files = ["Zforge/Services/ArchiveEngine.swift"]
+        self.assertEqual(affected.unit_platforms(files, MEMBERS), {"macos", "ios"})
+        self.assertIn(IOS_EDIT, affected.select_ios(files, MEMBERS)[0])
+
+    def test_documentation_keeps_running_the_macos_plan_only(self):
+        self.assertEqual(affected.unit_platforms(["TASKS.md"], MEMBERS), {"macos"})
+        self.assertEqual(affected.select_ios(["TASKS.md"], MEMBERS), ([], []))
+
+    def test_an_unmapped_ios_file_selects_the_ios_smoke_tests_and_is_reported(self):
+        selected, unmapped = affected.select_ios(["ZforgeMobile/Unmapped.swift"], MEMBERS)
+        self.assertEqual(unmapped, ["ZforgeMobile/Unmapped.swift"])
+        self.assertEqual(selected, sorted(affected.load_map()["ios"]["smoke"]))
+
+    def test_shared_unit_tests_run_through_the_ios_unit_target_without_ui_tests(self):
+        files = ["ZforgeTests/NativeSevenZipTests.swift"]
+        self.assertEqual(affected.unit_platforms(files, MEMBERS), {"macos", "ios"})
+        self.assertEqual(affected.select_ios(files, MEMBERS), ([], []))
+
+    def test_the_requested_platform_overrides_the_change(self):
+        self.assertEqual(affected.unit_platforms(["TASKS.md"], MEMBERS, "ios"), {"ios"})
+        self.assertEqual(affected.unit_platforms(["TASKS.md"], MEMBERS, "all"), {"macos", "ios"})
+
+    def test_the_ios_command_runs_the_unit_target_and_the_selected_ui_tests_on_each_destination(self):
+        command = affected.ios_command(["platform=iOS Simulator,name=A", "platform=iOS Simulator,name=B"], [IOS_EDIT])
+        self.assertEqual(command[command.index("-scheme") + 1], "ZforgeMobile")
+        self.assertEqual([command[i + 1] for i, part in enumerate(command) if part == "-destination"],
+                         ["platform=iOS Simulator,name=A", "platform=iOS Simulator,name=B"])
+        self.assertEqual([part for part in command if part.startswith("-only-testing:")],
+                         ["-only-testing:ZforgeMobileTests", f"-only-testing:{IOS_EDIT}"])
 
 
 class MapTests(unittest.TestCase):
@@ -149,6 +205,13 @@ class MapTests(unittest.TestCase):
         self.assertEqual(set(offscreen["realOnly"]) | set(offscreen["durations"]), tests,
                          "every UI test is either real-only or has a lane duration")
         self.assertFalse(set(offscreen["realOnly"]) & set(offscreen["durations"]))
+
+    def test_every_ios_ui_test_is_reached_and_the_smoke_set_is_known(self):
+        ios = affected.load_map()["ios"]
+        tests = set(affected.ui_tests(affected.IOS_UI_DIR))
+        self.assertTrue(tests)
+        self.assertLessEqual(set(ios["smoke"]), tests)
+        self.assertEqual(affected.check_ios(affected.load_map()), [])
 
 
 if __name__ == "__main__":

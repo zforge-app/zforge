@@ -36,6 +36,9 @@ class MobilePresenter: NSObject {
     /// Presentations and dismissals waiting for their turn (see `enqueue`).
     private var pendingTransitions: [(_ done: @escaping () -> Void) -> Void] = []
     private var isTransitioning = false
+    /// Whether no presentation or dismissal it was asked for is waiting or running. Tests wait
+    /// on it instead of a fixed time: under load a transition takes longer, which is no failure.
+    var isIdle: Bool { !isTransitioning && pendingTransitions.isEmpty }
     private var folderPicker: FolderPickerDelegate?
     private var previewSource: PreviewSource?
     private var toastView: UIView?

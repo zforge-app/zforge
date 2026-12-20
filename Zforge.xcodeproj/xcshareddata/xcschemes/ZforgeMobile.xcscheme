@@ -38,6 +38,16 @@
                ReferencedContainer = "container:Zforge.xcodeproj">
             </BuildableReference>
          </TestableReference>
+         <TestableReference
+            skipped = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "D10000000000000000000060"
+               BuildableName = "ZforgeMobileUITests.xctest"
+               BlueprintName = "ZforgeMobileUITests"
+               ReferencedContainer = "container:Zforge.xcodeproj">
+            </BuildableReference>
+         </TestableReference>
       </Testables>
    </TestAction>
    <LaunchAction
