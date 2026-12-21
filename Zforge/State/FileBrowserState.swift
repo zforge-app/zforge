@@ -624,15 +624,10 @@ final class FileBrowserState {
                 } else {
                     password = nil
                 }
-                let format = options.format
-                let containsDirectory = sources.contains { isDirectory(at: $0) }
-                let outputExtension = format.isStream && (sources.count != 1 || containsDirectory)
-                    ? "tar.\(format.fileExtension)" : format.fileExtension
-                let basename = archiveBaseName(selection.name)
-                outputURL = selection.directory
-                    .appendingPathComponent("\(basename).\(outputExtension)")
+                outputURL = ArchiveOutputNaming.customURL(
+                    named: selection.name, in: selection.directory, format: options.format, sources: sources)
                 // A split archive takes `Name.7z.001`… (ZF-83 stage 5).
-                if FileManager.default.fileExists(atPath: options.volumeSize == nil ? outputURL.path : outputURL.path + ".001") {
+                if ArchiveOutputNaming.exists(outputURL, options: options) {
                     self.error = .unavailable(AppLocalization.string(
                         "An archive with that name already exists.", locale: preferences.language.locale
                     ))
@@ -2858,28 +2853,7 @@ final class FileBrowserState {
     }
 
     private func promptForCompressionPassword() -> String? {
-        let locale = preferences.language.locale
-        let alert = NSAlert()
-        alert.messageText = AppLocalization.string("Password for Compression", locale: locale)
-        alert.informativeText = AppLocalization.string(
-            "Enter and confirm a password. It remains in memory for this session.", locale: locale
-        )
-        alert.addButton(withTitle: AppLocalization.string("Continue", locale: locale))
-        alert.addButton(withTitle: AppLocalization.string("Cancel", locale: locale))
-        let passwordField = NSSecureTextField(frame: NSRect(x: 0, y: 32, width: 300, height: 24))
-        passwordField.placeholderString = AppLocalization.string("Password", locale: locale)
-        let confirmationField = NSSecureTextField(frame: NSRect(x: 0, y: 0, width: 300, height: 24))
-        confirmationField.placeholderString = AppLocalization.string("Confirm password", locale: locale)
-        let fields = NSView(frame: NSRect(x: 0, y: 0, width: 300, height: 56))
-        fields.addSubview(passwordField)
-        fields.addSubview(confirmationField)
-        alert.accessoryView = fields
-        while alert.runModal() == .alertFirstButtonReturn {
-            let value = passwordField.stringValue
-            if !value.isEmpty && value == confirmationField.stringValue { return value }
-            NSSound.beep()
-        }
-        return nil
+        CompressionPasswordAlert.run(locale: preferences.language.locale)
     }
 
     private func processNextArchiveExtraction(password: String?) async -> String? {
@@ -3136,38 +3110,13 @@ final class FileBrowserState {
         in directory: URL,
         format: ArchiveCompressionFormat
     ) -> URL {
-        let baseName = sourceURLs.count == 1
-            ? sourceURLs[0].deletingPathExtension().lastPathComponent
-            : "Archive"
-        let containsDirectory = sourceURLs.contains { isDirectory(at: $0) }
-        let usesTar = format.isStream && (sourceURLs.count != 1 || containsDirectory)
-        let extensionName = usesTar
-            ? "tar.\(format.fileExtension)"
-            : format.fileExtension
-
-        var candidate = directory.appendingPathComponent("\(baseName).\(extensionName)")
-        var index = 2
-        // A split archive's first volume takes the name as well (ZF-83).
-        while FileManager.default.fileExists(atPath: candidate.path)
-                || FileManager.default.fileExists(atPath: candidate.path + ".001") {
-            candidate = directory.appendingPathComponent("\(baseName) \(index).\(extensionName)")
-            index += 1
-        }
-        return candidate
-    }
-
-    private func archiveBaseName(_ name: String) -> String {
-        ArchiveNaming.baseName(name)
+        ArchiveOutputNaming.uniqueURL(for: sourceURLs, in: directory, format: format)
     }
 
     private func archiveExtractionDirectoryName(for archiveName: String) -> String {
         ArchiveNaming.extractionDirectoryName(
             for: archiveName, fallback: AppLocalization.string("Archive", locale: preferences.language.locale)
         )
-    }
-
-    private func isDirectory(at url: URL) -> Bool {
-        (try? url.resourceValues(forKeys: [.isDirectoryKey]).isDirectory) == true
     }
 
     private func archiveCreationDirectory(for sourceURLs: [URL]) -> URL? {

@@ -1,5 +1,5 @@
-// SPDX-License-Identifier: LGPL-2.1-or-later
-// Zforge native adapter; see Vendor/7zip/DOC/copying.txt.
+// SPDX-License-Identifier: MIT
+// Zforge's own adapter to 7-Zip, which keeps its licenses (Vendor/7zip/DOC/License.txt).
 #import <Foundation/Foundation.h>
 
 NS_ASSUME_NONNULL_BEGIN

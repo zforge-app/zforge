@@ -1,2 +1,3 @@
 "Acknowledgments" = "Colofon";
 "Version" = "Versie";
+"acknowledgments.7zip.note" = "Zforge bevat 7-Zip, statisch gekoppeld. 7-Zip en het gebruik ervan in Zforge vallen onder de GNU LGPL 2.1 of later. De broncode van elke versie van Zforge, inclusief de 7-Zip-bronnen die ermee worden gebouwd en instructies om Zforge opnieuw te bouwen met een gewijzigde 7-Zip, is gepubliceerd in de Zforge-repository. Tot minstens drie jaar nadat je een versie van Zforge hebt gekregen, kun je de broncode ervan ook gratis aanvragen via github.com/zforge-app/zforge/issues.";

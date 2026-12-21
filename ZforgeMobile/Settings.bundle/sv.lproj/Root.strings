@@ -1,2 +1,3 @@
 "Acknowledgments" = "Tillkännagivanden";
 "Version" = "Version";
+"acknowledgments.7zip.note" = "Zforge innehåller 7-Zip, statiskt länkat. 7-Zip och dess användning i Zforge omfattas av GNU LGPL 2.1 eller senare. Källkoden för varje version av Zforge, inklusive de 7-Zip-källor den bygger och instruktioner för att bygga om den med ett ändrat 7-Zip, publiceras i Zforges kodförråd. I minst tre år efter att du har fått en version av Zforge kan du också kostnadsfritt begära dess källkod på github.com/zforge-app/zforge/issues.";

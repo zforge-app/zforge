@@ -875,7 +875,7 @@ actor NativeSevenZipArchiveEngine: ArchiveServing {
         progress(ArchiveProgress(phase: .staging, fraction: 0))
         var stagedNames: [String] = []
         for (index, sourceURL) in sourceURLs.enumerated() {
-            let baseName = sourceURL.lastPathComponent.isEmpty ? "Item (index + 1)" : sourceURL.lastPathComponent
+            let baseName = sourceURL.lastPathComponent.isEmpty ? "Item \(index + 1)" : sourceURL.lastPathComponent
             let stagedName = uniqueStagedName(baseName, in: stagedNames)
             try fileManager.copyItem(
                 at: sourceURL,

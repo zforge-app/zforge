@@ -1,2 +1,3 @@
 "Acknowledgments" = "Reconhecimentos";
 "Version" = "Versão";
+"acknowledgments.7zip.note" = "O Zforge contém o 7-Zip, vinculado estaticamente. O 7-Zip e seu uso no Zforge são cobertos pela GNU LGPL 2.1 ou posterior. O código-fonte de cada versão do Zforge, incluindo os fontes do 7-Zip que ele compila e as instruções para recompilá-lo com um 7-Zip modificado, é publicado no repositório do Zforge. Por pelo menos três anos depois de obter uma versão do Zforge, você também pode solicitar o código-fonte dela, sem custo, em github.com/zforge-app/zforge/issues.";

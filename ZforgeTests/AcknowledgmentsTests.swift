@@ -68,6 +68,38 @@ struct AcknowledgmentsTests {
         #expect(components.first?.files.map(\.source) == ["LICENSE"])
     }
 
+    /// LGPL 2.1, section 6: the notice that 7-Zip and its use are covered by the LGPL, where the
+    /// source and the rebuilding instructions are, and the offer to give them on request.
+    @Test("7-Zip's note states its license, the published source and the offer of it, in every language")
+    func sevenZipNoteOffersTheSource() throws {
+        let languages = Bundle.main.localizations.filter { $0 != "Base" }
+        #expect(languages.count == 21)
+        for language in languages {
+            let note = try note(in: language)
+            for text in ["7-Zip", "GNU LGPL 2.1", "github.com/zforge-app/zforge/issues"] {
+                #expect(note.contains(text), "\(language): \(text) is missing")
+            }
+        }
+        let english = try note(in: "en")
+        #expect(english.contains("7-Zip and its use in Zforge are covered by the GNU LGPL 2.1 or later."))
+        #expect(english.contains("For at least three years after you get a version of Zforge"))
+        #expect(!english.contains("bridge"), "The bridge is Zforge's own code, under the MIT license")
+    }
+
+    private func note(in language: String) throws -> String {
+        let path = try #require(Bundle.main.path(forResource: language, ofType: "lproj"))
+        let strings = try #require(Bundle(path: path))
+        return strings.localizedString(forKey: "acknowledgments.7zip.note", value: nil, table: nil)
+    }
+
+    @Test("The bridge to 7-Zip is Zforge's own code, under the MIT license")
+    func bridgeIsUnderTheMITLicense() throws {
+        for file in ["SevenZipBridge.h", "SevenZipBridge.mm"] {
+            let source = try String(contentsOf: Self.repository.appendingPathComponent("Zforge/Native/\(file)"), encoding: .utf8)
+            #expect(source.hasPrefix("// SPDX-License-Identifier: MIT\n"), "\(file)")
+        }
+    }
+
     @Test("A bundle without the list shows no component instead of failing")
     func missingListIsEmpty() {
         #expect(Acknowledgments.components(in: Bundle(for: BundleMarker.self)).isEmpty)

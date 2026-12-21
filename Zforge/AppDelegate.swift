@@ -27,12 +27,23 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     /// Open-or-extract questions are asked one at a time.
     private var archiveChoice: Task<Void, Never>?
     lazy var archiveOpening = FinderArchiveOpeningEnvironment.live
+    /// Zforge was launched by a request from Finder and has shown no browser window since:
+    /// once the windowless work ends, it quits (ZF-114).
+    private(set) var quitsAfterWindowlessWork = false
+    /// Whether any window is on screen or in the Dock; tests replace it.
+    var hasVisibleWindow: @MainActor () -> Bool = {
+        NSApp.windows.contains { $0.isVisible || $0.isMiniaturized }
+    }
+    var terminate: @MainActor () -> Void = { NSApp.terminate(nil) }
 
     func applicationWillFinishLaunching(_ notification: Notification) {
         // UI test launches keep window frames out of the user's preferences (D-63).
         UITestLaunchIsolation.startIfNeeded()
         // The unit test host stays out of the Dock and the app switcher (RNF-Q08).
         UnitTestHostPresentation.applyIfNeeded(to: NSApplication.shared)
+        // A click on a completion notification can launch Zforge.
+        WindowlessNotifications.shared.start()
+        WindowlessOperationCoordinator.shared.onIdle = { [weak self] in self?.windowlessWorkDidEnd() }
     }
 
     func applicationDidFinishLaunching(_ notification: Notification) {
@@ -57,10 +68,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     /// Quitting waits for archives inside archives to be written back (D-98): the windows
     /// close, releasing them innermost first, and the write-backs run with visible progress.
-    /// An extraction started from Finder is cancelled first (ZF-78).
+    /// An operation started from Finder is cancelled first (ZF-78, ZF-114).
     func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
         let coordinator = ArchiveWriteBackCoordinator.shared
-        let extraction = ArchiveExtractionCoordinator.shared
+        let extraction = WindowlessOperationCoordinator.shared
         guard ArchiveWindowRegistry.shared.showsInnerArchives || !coordinator.isIdle || !extraction.isIdle else {
             return .terminateNow
         }
@@ -94,6 +105,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     /// Zforge opens the archive's type by default, the Settings choice decides: ask,
     /// open, or extract showing only the progress (ZF-78); the others open.
     func receiveOpenedArchives(_ archives: [URL]) {
+        noteExternalRequest()
         let routing = FinderArchiveRouting.route(
             archives, choice: archiveOpening.preferences.finderArchiveOpening,
             opensByDefault: archiveOpening.opensByDefault)
@@ -101,6 +113,23 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         if !routing.extract.isEmpty { archiveOpening.extract(routing.extract) }
         if !routing.ask.isEmpty { askOpenOrExtract(routing.ask) }
     }
+
+    /// A request that arrives while Zforge launches launched it.
+    private func noteExternalRequest() {
+        if !hasFinishedLaunching { quitsAfterWindowlessWork = true }
+    }
+
+    /// Windowless work ended (or a question ended with nothing to do): Zforge quits when a
+    /// request from Finder launched it and no window is open; with a window, the user is
+    /// using Zforge and it stays open from then on (ZF-114).
+    func windowlessWorkDidEnd() {
+        guard quitsAfterWindowlessWork, openQuestions == 0, pendingArchives.isEmpty, archiveOpening.isIdle() else { return }
+        quitsAfterWindowlessWork = false
+        if !hasVisibleWindow() { terminate() }
+    }
+
+    /// Open-or-extract questions asked and not answered yet.
+    private var openQuestions = 0
 
     private func openArchives(_ archives: [URL]) {
         guard !archives.isEmpty else { return }
@@ -110,6 +139,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     private func askOpenOrExtract(_ archives: [URL]) {
         let previous = archiveChoice
+        openQuestions += 1
         archiveChoice = Task { [weak self] in
             await previous?.value
             guard let self else { return }
@@ -120,6 +150,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             case .extract: archiveOpening.extract(archives)
             default: break
             }
+            // Cancel leaves nothing to do; Extract quits when its extraction ends.
+            openQuestions -= 1
+            windowlessWorkDidEnd()
         }
     }
 
@@ -162,6 +195,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     /// Records a browser window, so requests go to the open ones.
     func registerBrowserWindow(_ window: NSWindow) {
         browserWindows.add(window)
+        // Zforge now shows a window: it stays open as when launched from the Dock.
+        quitsAfterWindowlessWork = false
     }
 
     func receiveAutomationArchive(_ url: URL, lease: AutomationAccessLease) {
@@ -170,8 +205,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         announcePendingRequests()
     }
 
-    /// Each action chosen in Finder's Zforge submenu opens a window that shows its
-    /// items and runs the action there. The wake URL carries no request itself.
+    /// Open, chosen in Finder's Zforge submenu, opens a window that shows the archive's
+    /// folder and opens it there; every other action runs without a window, showing only
+    /// its progress, questions and outcome (ZF-114). The wake URL carries no request itself.
     func receiveFinderRequests(from inbox: FinderRequestInbox?) {
         guard let inbox else {
             Logger(subsystem: "io.libor.Zforge", category: "Finder").error("The Finder request inbox is unavailable.")
@@ -179,7 +215,17 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
         let requests = inbox.drain()
         guard !requests.isEmpty else { return }
-        pendingArchives.append(contentsOf: requests.map { BrowserWindowRequest(finderRequest: $0) })
+        noteExternalRequest()
+        var windowRequests: [BrowserWindowRequest] = []
+        for request in requests {
+            if let operation = WindowlessOperation(request) {
+                archiveOpening.perform(operation)
+            } else {
+                windowRequests.append(BrowserWindowRequest(finderRequest: request))
+            }
+        }
+        guard !windowRequests.isEmpty else { return }
+        pendingArchives.append(contentsOf: windowRequests)
         announcePendingRequests()
     }
 

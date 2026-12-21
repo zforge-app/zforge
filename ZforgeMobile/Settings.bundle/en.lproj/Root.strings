@@ -1,2 +1,3 @@
 "Acknowledgments" = "Acknowledgments";
 "Version" = "Version";
+"acknowledgments.7zip.note" = "Zforge contains 7-Zip, linked statically. 7-Zip and its use in Zforge are covered by the GNU LGPL 2.1 or later. The source code of each Zforge version, including the 7-Zip sources it builds and instructions for rebuilding it with a modified 7-Zip, is published in the Zforge repository. For at least three years after you get a version of Zforge, you can also request its source code, free of charge, at github.com/zforge-app/zforge/issues.";

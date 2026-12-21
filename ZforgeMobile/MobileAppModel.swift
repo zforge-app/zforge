@@ -39,7 +39,8 @@ final class MobileAppModel {
     private(set) var focusedItem: BrowserItem?
     /// The items checked on the visible level while it is in Edit mode; nil outside Edit mode.
     var editingSelection: [BrowserItem]?
-    /// Changes after every operation that can change a listing, so visible lists reload.
+    /// Changes when something changes what listings show, so visible lists reload. Operations
+    /// do not change it: none of them changes the open archive.
     private(set) var revision = 0
 
     @ObservationIgnored private var rootSessionID: UUID?
@@ -413,14 +414,16 @@ final class MobileAppModel {
 
     /// Runs `body` with a progress panel, which is closed before the result is returned, so
     /// whatever reports the result is never shown under or over the panel.
+    ///
+    /// The panel shows no fraction: the engine reports none while 7-Zip works, only the start
+    /// and end of its phases, which left the bar at 0% through an extraction and full through a
+    /// compression (2026-12-14). Those reports are ignored.
     private func run<T: Sendable>(
         _ title: String,
         _ body: @escaping (MobileAppModel, @escaping ArchiveProgressHandler) async throws -> T
     ) async -> Result<T, Error> {
         let progress = presenter.showProgress(title) { [weak self] in self?.cancelOperation() }
-        let handler: ArchiveProgressHandler = { update in
-            Task { @MainActor in progress.fraction = update.fraction }
-        }
+        let handler: ArchiveProgressHandler = { _ in }
         let task = Task { () -> Result<T, Error> in
             do {
                 return .success(try await body(self, handler))
@@ -432,7 +435,6 @@ final class MobileAppModel {
         let result = await task.value
         presenter.hideProgress(progress)
         cancelCurrent = nil
-        revision += 1
         return result
     }
 

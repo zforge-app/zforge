@@ -1,6 +1,399 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "Adding items to “%@”…" : {
+      "comment" : "Progress panel sentence while Add to Archive… from Finder adds items without a window; %@ is the archive's name.",
+      "localizations" : {
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@”-এ আইটেম যোগ করা হচ্ছে…"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Přidávání položek do „%@“…"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Føjer emner til “%@”…"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Objekte werden zu „%@“ hinzugefügt…"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adding items to “%@”…"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Añadiendo ítems a “%@”…"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajout d’éléments à « %@ »…"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@” में आइटम जोड़े जा रहे हैं…"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aggiunta di elementi a “%@”…"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@”に項目を追加中…"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@”에 항목 추가 중…"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Onderdelen toevoegen aan ‘%@’…"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dodawanie rzeczy do „%@”…"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adicionando itens a “%@”…"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Добавление объектов в «%@»…"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lägger till objekt i ”%@”…"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "กำลังเพิ่มรายการไปยัง “%@”…"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öğeler “%@” arşivine ekleniyor…"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Додавання об’єктів до «%@»…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在将项目添加到“%@”…"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在將項目加入「%@」…"
+          }
+        }
+      }
+    },
+    "Adding to Archive" : {
+      "comment" : "Title of the progress panel shown while Add to Archive… from Finder's Zforge submenu adds items without a browser window.",
+      "localizations" : {
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "আর্কাইভে যোগ করা হচ্ছে"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Přidávání do archivu"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Føjer til arkiv"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zum Archiv hinzufügen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adding to Archive"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Añadiendo al archivo comprimido"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajout à l’archive"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आर्काइव में जोड़ा जा रहा है"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aggiunta all’archivio"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "アーカイブに追加中"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "압축 파일에 추가하는 중"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toevoegen aan archief"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dodawanie do archiwum"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adicionando ao Arquivo Compactado"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Добавление в архив"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lägger till i arkiv"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "กำลังเพิ่มไปยังไฟล์บีบอัด"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arşive Ekleniyor"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Додавання до архіву"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在添加到压缩文件"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在加入壓縮檔案"
+          }
+        }
+      }
+    },
+    "Another profile already has this name." : {
+      "comment" : "Compression profile editor (Mac Settings and iPhone/iPad Settings): shown under the name field while the typed name is already used by another profile; such a name is not saved.",
+      "localizations" : {
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "অন্য একটি প্রোফাইলের এই নাম আছে।"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tento název už má jiný profil."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En anden profil har allerede dette navn."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein anderes Profil hat bereits diesen Namen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Another profile already has this name."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ya hay otro perfil con este nombre."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un autre profil porte déjà ce nom."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "यह नाम पहले से किसी दूसरी प्रोफ़ाइल का है।"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un altro profilo ha già questo nome."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "この名前はほかのプロファイルで使用されています。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "다른 프로파일이 이미 이 이름을 사용하고 있습니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Een ander profiel heeft deze naam al."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inny profil ma już tę nazwę."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Outro perfil já tem este nome."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Другой профиль уже называется так."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En annan profil har redan det här namnet."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "มีโปรไฟล์อื่นใช้ชื่อนี้แล้ว"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Başka bir profil zaten bu adı kullanıyor."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Інший профіль уже має цю назву."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "另一个配置已使用此名称。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "另一個設定檔已使用此名稱。"
+          }
+        }
+      }
+    },
     "Compressing uses up to %@ of memory." : {
       "comment" : "iPhone/iPad compression profile editor: footer with 7-Zip's memory estimate for the options; %@ is a size such as “1.3 GB”.",
       "localizations" : {
@@ -128,6 +521,661 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "壓縮最多使用 %@ 記憶體。"
+          }
+        }
+      }
+    },
+    "Creating Archive" : {
+      "comment" : "Title of the progress panel shown while Compress or Compress Custom… from Finder's Zforge submenu creates an archive without a browser window.",
+      "localizations" : {
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "আর্কাইভ তৈরি করা হচ্ছে"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vytváření archivu"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opretter arkiv"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Archiv wird erstellt"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Creating Archive"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Creando archivo comprimido"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Création de l’archive"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आर्काइव बनाया जा रहा है"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Creazione dell’archivio"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "アーカイブを作成中"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "압축 파일 생성 중"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Archief aanmaken"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tworzenie archiwum"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Criando Arquivo Compactado"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Создание архива"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skapar arkiv"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "กำลังสร้างไฟล์บีบอัด"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arşiv Oluşturuluyor"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Створення архіву"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在创建压缩文件"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在建立壓縮檔案"
+          }
+        }
+      }
+    },
+    "Creating “%@”…" : {
+      "comment" : "Progress panel sentence while Compress from Finder creates an archive without a window; %@ is the new archive's name.",
+      "localizations" : {
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@” তৈরি করা হচ্ছে…"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vytváření „%@“…"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opretter “%@”…"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "„%@“ wird erstellt…"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Creating “%@”…"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Creando “%@”…"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Création de « %@ »…"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@” बनाया जा रहा है…"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Creazione di “%@”…"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@”を作成中…"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@” 생성 중…"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "‘%@’ aanmaken…"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tworzenie „%@”…"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Criando “%@”…"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Создание «%@»…"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skapar ”%@”…"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "กำลังสร้าง “%@”…"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@” oluşturuluyor…"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Створення «%@»…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在创建“%@”…"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在建立「%@」…"
+          }
+        }
+      }
+    },
+    "Items couldn’t be added to “%@”." : {
+      "comment" : "Alert title when Add to Archive… from Finder fails or the chosen archive cannot be updated; %@ is the archive's name.",
+      "localizations" : {
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@”-এ আইটেম যোগ করা যায়নি।"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Položky se nepodařilo přidat do „%@“."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Emnerne kunne ikke føjes til “%@”."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Objekte konnten nicht zu „%@“ hinzugefügt werden."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Items couldn’t be added to “%@”."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se han podido añadir los ítems a “%@”."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossible d’ajouter les éléments à « %@ »."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@” में आइटम नहीं जोड़े जा सके।"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossibile aggiungere gli elementi a “%@”."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@”に項目を追加できませんでした。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@”에 항목을 추가할 수 없습니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De onderdelen konden niet aan ‘%@’ worden toegevoegd."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nie można dodać rzeczy do „%@”."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível adicionar os itens a “%@”."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось добавить объекты в «%@»."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Objekten kunde inte läggas till i ”%@”."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ไม่สามารถเพิ่มรายการไปยัง “%@” ได้"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öğeler “%@” arşivine eklenemedi."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не вдалося додати об’єкти до «%@»."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法将项目添加到“%@”。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無法將項目加入「%@」。"
+          }
+        }
+      }
+    },
+    "Validating Archive" : {
+      "comment" : "Title of the progress panel shown while an archive chosen in Finder's Zforge submenu is validated without a browser window.",
+      "localizations" : {
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "আর্কাইভ যাচাই করা হচ্ছে"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ověřování archivu"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Validerer arkiv"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Archiv wird geprüft"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Validating Archive"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verificando archivo comprimido"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vérification de l’archive"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आर्काइव सत्यापित हो रहा है"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verifica dell’archivio"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "アーカイブを検証中"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "압축 파일 검증 중"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Archief controleren"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sprawdzanie archiwum"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Validando Arquivo Compactado"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Проверка архива"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kontrollerar arkiv"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "กำลังตรวจสอบไฟล์บีบอัด"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arşiv Doğrulanıyor"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перевірка архіву"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在验证压缩文件"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在驗證壓縮檔案"
+          }
+        }
+      }
+    },
+    "Validating “%@”…" : {
+      "comment" : "Progress panel sentence while an archive chosen in Finder is validated without a window; %@ is the archive's name.",
+      "localizations" : {
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@” যাচাই করা হচ্ছে…"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ověřování „%@“…"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Validerer “%@”…"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "„%@“ wird geprüft…"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Validating “%@”…"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verificando “%@”…"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vérification de « %@ »…"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@” सत्यापित हो रहा है…"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verifica di “%@”…"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@”を検証中…"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@” 검증 중…"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "‘%@’ controleren…"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sprawdzanie „%@”…"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Validando “%@”…"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Проверка «%@»…"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kontrollerar ”%@”…"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "กำลังตรวจสอบ “%@”…"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@” doğrulanıyor…"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перевірка «%@»…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在验证“%@”…"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在驗證「%@」…"
           }
         }
       }
@@ -3799,6 +4847,137 @@
         }
       }
     },
+    "“%@” couldn’t be created." : {
+      "comment" : "Alert title when Compress from Finder fails; %@ is the name of the archive it was creating.",
+      "localizations" : {
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@” তৈরি করা যায়নি।"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "„%@“ se nepodařilo vytvořit."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@” kunne ikke oprettes."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "„%@“ konnte nicht erstellt werden."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@” couldn’t be created."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se ha podido crear “%@”."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossible de créer « %@ »."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@” नहीं बनाया जा सका।"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossibile creare “%@”."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@”を作成できませんでした。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@”을(를) 생성할 수 없습니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "‘%@’ kon niet worden aangemaakt."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nie można utworzyć „%@”."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível criar “%@”."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось создать «%@»."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "”%@” kunde inte skapas."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ไม่สามารถสร้าง “%@” ได้"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@” oluşturulamadı."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не вдалося створити «%@»."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法创建“%@”。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無法建立「%@」。"
+          }
+        }
+      }
+    },
     "“%@” couldn’t be extracted." : {
       "localizations" : {
         "bn" : {
@@ -3925,6 +5104,137 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "無法解壓縮「%@」。"
+          }
+        }
+      }
+    },
+    "“%@” couldn’t be validated." : {
+      "comment" : "Alert title when Validate from Finder cannot run on an archive, for example when access to its folder fails; %@ is the archive's name.",
+      "localizations" : {
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@” যাচাই করা যায়নি।"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "„%@“ se nepodařilo ověřit."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@” kunne ikke valideres."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "„%@“ konnte nicht geprüft werden."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@” couldn’t be validated."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se ha podido verificar “%@”."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossible de vérifier « %@ »."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@” को सत्यापित नहीं किया जा सका।"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossibile verificare “%@”."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@”を検証できませんでした。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@”을(를) 검증할 수 없습니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "‘%@’ kon niet worden gecontroleerd."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nie można sprawdzić „%@”."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível validar “%@”."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось проверить «%@»."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "”%@” kunde inte kontrolleras."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ไม่สามารถตรวจสอบ “%@” ได้"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@” doğrulanamadı."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не вдалося перевірити «%@»."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法验证“%@”。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無法驗證「%@」。"
           }
         }
       }
@@ -7173,127 +8483,127 @@
         "bn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zforge-এ 7-Zip স্ট্যাটিকভাবে লিঙ্ক করা আছে। 7-Zip-এর সঙ্গে Zforge-এর সংযোগকারী কোড GNU LGPL 2.1 বা পরবর্তী সংস্করণের অধীনে লাইসেন্সপ্রাপ্ত। Zforge-এর প্রতিটি সংস্করণের সোর্স কোড, তার তৈরি করা 7-Zip সোর্স এবং পরিবর্তিত 7-Zip দিয়ে আবার তৈরি করার নির্দেশনাসহ, Zforge রিপোজিটরিতে প্রকাশিত।"
+            "value" : "Zforge-এ 7-Zip স্ট্যাটিকভাবে লিঙ্ক করা আছে। 7-Zip এবং Zforge-এ এর ব্যবহার GNU LGPL 2.1 বা পরবর্তী সংস্করণের আওতাভুক্ত। Zforge-এর প্রতিটি সংস্করণের সোর্স কোড, তার তৈরি করা 7-Zip সোর্স এবং পরিবর্তিত 7-Zip দিয়ে আবার তৈরি করার নির্দেশনাসহ, Zforge রিপোজিটরিতে প্রকাশিত। Zforge-এর কোনো সংস্করণ পাওয়ার পর অন্তত তিন বছর পর্যন্ত আপনি বিনামূল্যে সেটির সোর্স কোড চাইতেও পারেন: github.com/zforge-app/zforge/issues।"
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zforge obsahuje staticky připojený 7-Zip. Propojení Zforge se 7-Zipem je licencováno pod GNU LGPL 2.1 nebo novější. Zdrojový kód každé verze Zforge, včetně zdrojových kódů 7-Zipu, které sestavuje, a pokynů pro opětovné sestavení s upraveným 7-Zipem, je zveřejněn v repozitáři Zforge."
+            "value" : "Zforge obsahuje staticky připojený 7-Zip. Na 7-Zip a jeho použití v Zforge se vztahuje licence GNU LGPL 2.1 nebo novější. Zdrojový kód každé verze Zforge, včetně zdrojových kódů 7-Zipu, které sestavuje, a pokynů pro opětovné sestavení s upraveným 7-Zipem, je zveřejněn v repozitáři Zforge. Nejméně tři roky od získání verze Zforge si můžete její zdrojový kód také bezplatně vyžádat na github.com/zforge-app/zforge/issues."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zforge indeholder 7-Zip, statisk linket. Zforges bro til 7-Zip er licenseret under GNU LGPL 2.1 eller nyere. Kildekoden til hver version af Zforge, inklusive de 7-Zip-kilder, den bygger, og vejledning i at bygge den igen med en ændret 7-Zip, er offentliggjort i Zforges kodelager."
+            "value" : "Zforge indeholder 7-Zip, statisk linket. 7-Zip og brugen af det i Zforge er omfattet af GNU LGPL 2.1 eller nyere. Kildekoden til hver version af Zforge, inklusive de 7-Zip-kilder, den bygger, og vejledning i at bygge den igen med en ændret 7-Zip, er offentliggjort i Zforges kodelager. I mindst tre år efter at du har fået en version af Zforge, kan du også gratis anmode om dens kildekode på github.com/zforge-app/zforge/issues."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zforge enthält 7-Zip, statisch gelinkt. Die Anbindung von Zforge an 7-Zip steht unter der GNU LGPL 2.1 oder neuer. Der Quellcode jeder Zforge-Version, einschließlich der 7-Zip-Quellen, aus denen sie erstellt wird, und einer Anleitung, sie mit einem geänderten 7-Zip neu zu erstellen, ist im Zforge-Repository veröffentlicht."
+            "value" : "Zforge enthält 7-Zip, statisch gelinkt. 7-Zip und seine Verwendung in Zforge unterliegen der GNU LGPL 2.1 oder neuer. Der Quellcode jeder Zforge-Version, einschließlich der 7-Zip-Quellen, aus denen sie erstellt wird, und einer Anleitung, sie mit einem geänderten 7-Zip neu zu erstellen, ist im Zforge-Repository veröffentlicht. Mindestens drei Jahre lang, nachdem du eine Version von Zforge erhalten hast, kannst du ihren Quellcode auch kostenlos unter github.com/zforge-app/zforge/issues anfordern."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zforge contains 7-Zip, linked statically. Zforge’s bridge to 7-Zip is licensed under the GNU LGPL 2.1 or later. The source code of each Zforge version, including the 7-Zip sources it builds and instructions for rebuilding it with a modified 7-Zip, is published in the Zforge repository."
+            "value" : "Zforge contains 7-Zip, linked statically. 7-Zip and its use in Zforge are covered by the GNU LGPL 2.1 or later. The source code of each Zforge version, including the 7-Zip sources it builds and instructions for rebuilding it with a modified 7-Zip, is published in the Zforge repository. For at least three years after you get a version of Zforge, you can also request its source code, free of charge, at github.com/zforge-app/zforge/issues."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zforge contiene 7-Zip, enlazado de forma estática. El puente de Zforge con 7-Zip está bajo la licencia GNU LGPL 2.1 o posterior. El código fuente de cada versión de Zforge, incluido el código fuente de 7-Zip que compila y las instrucciones para volver a compilarlo con un 7-Zip modificado, está publicado en el repositorio de Zforge."
+            "value" : "Zforge contiene 7-Zip, enlazado de forma estática. 7-Zip y su uso en Zforge están sujetos a la licencia GNU LGPL 2.1 o posterior. El código fuente de cada versión de Zforge, incluido el código fuente de 7-Zip que compila y las instrucciones para volver a compilarlo con un 7-Zip modificado, está publicado en el repositorio de Zforge. Durante al menos tres años después de obtener una versión de Zforge, también puedes solicitar su código fuente, sin costo, en github.com/zforge-app/zforge/issues."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zforge contient 7-Zip, lié statiquement. La passerelle entre Zforge et 7-Zip est distribuée sous licence GNU LGPL 2.1 ou ultérieure. Le code source de chaque version de Zforge, y compris les sources de 7-Zip qu’il compile et les instructions pour le recompiler avec un 7-Zip modifié, est publié dans le dépôt de Zforge."
+            "value" : "Zforge contient 7-Zip, lié statiquement. 7-Zip et son utilisation dans Zforge sont couverts par la licence GNU LGPL 2.1 ou ultérieure. Le code source de chaque version de Zforge, y compris les sources de 7-Zip qu’il compile et les instructions pour le recompiler avec un 7-Zip modifié, est publié dans le dépôt de Zforge. Pendant au moins trois ans après avoir obtenu une version de Zforge, vous pouvez aussi demander gratuitement son code source sur github.com/zforge-app/zforge/issues."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zforge में 7-Zip स्टैटिक रूप से लिंक है। Zforge को 7-Zip से जोड़ने वाला कोड GNU LGPL 2.1 या बाद के संस्करण के तहत लाइसेंस प्राप्त है। Zforge के हर संस्करण का सोर्स कोड, उसके द्वारा बनाए गए 7-Zip सोर्स और बदले हुए 7-Zip के साथ उसे दोबारा बनाने के निर्देशों सहित, Zforge रिपॉज़िटरी में प्रकाशित है।"
+            "value" : "Zforge में 7-Zip स्टैटिक रूप से लिंक है। 7-Zip और Zforge में उसका उपयोग GNU LGPL 2.1 या बाद के संस्करण के अंतर्गत आते हैं। Zforge के हर संस्करण का सोर्स कोड, उसके द्वारा बनाए गए 7-Zip सोर्स और बदले हुए 7-Zip के साथ उसे दोबारा बनाने के निर्देशों सहित, Zforge रिपॉज़िटरी में प्रकाशित है। Zforge का कोई संस्करण पाने के बाद कम से कम तीन साल तक आप उसका सोर्स कोड निःशुल्क माँग भी सकते हैं: github.com/zforge-app/zforge/issues।"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zforge contiene 7-Zip, collegato staticamente. Il collegamento tra Zforge e 7-Zip è distribuito con licenza GNU LGPL 2.1 o successiva. Il codice sorgente di ogni versione di Zforge, inclusi i sorgenti di 7-Zip che compila e le istruzioni per ricompilarlo con un 7-Zip modificato, è pubblicato nel repository di Zforge."
+            "value" : "Zforge contiene 7-Zip, collegato staticamente. 7-Zip e il suo utilizzo in Zforge sono coperti dalla licenza GNU LGPL 2.1 o successiva. Il codice sorgente di ogni versione di Zforge, inclusi i sorgenti di 7-Zip che compila e le istruzioni per ricompilarlo con un 7-Zip modificato, è pubblicato nel repository di Zforge. Per almeno tre anni dopo aver ottenuto una versione di Zforge, puoi anche richiederne gratuitamente il codice sorgente su github.com/zforge-app/zforge/issues."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zforge には 7-Zip が静的にリンクされています。Zforge と 7-Zip を接続するコードは GNU LGPL 2.1 以降でライセンスされています。各バージョンの Zforge のソースコードは、ビルドに使う 7-Zip のソースと、変更した 7-Zip で再ビルドする手順を含めて、Zforge リポジトリで公開されています。"
+            "value" : "Zforge には 7-Zip が静的にリンクされています。7-Zip と Zforge でのその使用には、GNU LGPL 2.1 以降が適用されます。各バージョンの Zforge のソースコードは、ビルドに使う 7-Zip のソースと、変更した 7-Zip で再ビルドする手順を含めて、Zforge リポジトリで公開されています。Zforge の各バージョンを入手してから少なくとも 3 年間は、github.com/zforge-app/zforge/issues でそのソースコードを無償で請求することもできます。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zforge에는 7-Zip이 정적으로 링크되어 있습니다. Zforge와 7-Zip을 연결하는 코드는 GNU LGPL 2.1 이상으로 라이선스가 부여됩니다. 각 Zforge 버전의 소스 코드는 빌드에 사용하는 7-Zip 소스와 수정한 7-Zip으로 다시 빌드하는 방법을 포함하여 Zforge 저장소에 공개되어 있습니다."
+            "value" : "Zforge에는 7-Zip이 정적으로 링크되어 있습니다. 7-Zip과 Zforge에서의 7-Zip 사용에는 GNU LGPL 2.1 이상이 적용됩니다. 각 Zforge 버전의 소스 코드는 빌드에 사용하는 7-Zip 소스와 수정한 7-Zip으로 다시 빌드하는 방법을 포함하여 Zforge 저장소에 공개되어 있습니다. Zforge의 특정 버전을 받은 후 최소 3년 동안 github.com/zforge-app/zforge/issues 에서 해당 소스 코드를 무료로 요청할 수도 있습니다."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zforge bevat 7-Zip, statisch gekoppeld. De koppeling tussen Zforge en 7-Zip valt onder de GNU LGPL 2.1 of later. De broncode van elke versie van Zforge, inclusief de 7-Zip-bronnen die ermee worden gebouwd en instructies om Zforge opnieuw te bouwen met een gewijzigde 7-Zip, is gepubliceerd in de Zforge-repository."
+            "value" : "Zforge bevat 7-Zip, statisch gekoppeld. 7-Zip en het gebruik ervan in Zforge vallen onder de GNU LGPL 2.1 of later. De broncode van elke versie van Zforge, inclusief de 7-Zip-bronnen die ermee worden gebouwd en instructies om Zforge opnieuw te bouwen met een gewijzigde 7-Zip, is gepubliceerd in de Zforge-repository. Tot minstens drie jaar nadat je een versie van Zforge hebt gekregen, kun je de broncode ervan ook gratis aanvragen via github.com/zforge-app/zforge/issues."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zforge zawiera statycznie dołączony 7-Zip. Warstwa łącząca Zforge z 7-Zip jest objęta licencją GNU LGPL 2.1 lub nowszą. Kod źródłowy każdej wersji Zforge, wraz ze źródłami 7-Zip, z których jest budowany, i instrukcją ponownego zbudowania z własną wersją 7-Zip, jest opublikowany w repozytorium Zforge."
+            "value" : "Zforge zawiera statycznie dołączony 7-Zip. 7-Zip i jego użycie w Zforge są objęte licencją GNU LGPL 2.1 lub nowszą. Kod źródłowy każdej wersji Zforge, wraz ze źródłami 7-Zip, z których jest budowany, i instrukcją ponownego zbudowania z własną wersją 7-Zip, jest opublikowany w repozytorium Zforge. Przez co najmniej trzy lata od otrzymania danej wersji Zforge możesz też bezpłatnie poprosić o jej kod źródłowy na stronie github.com/zforge-app/zforge/issues."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O Zforge contém o 7-Zip, vinculado estaticamente. A ponte entre o Zforge e o 7-Zip é licenciada sob a GNU LGPL 2.1 ou posterior. O código-fonte de cada versão do Zforge, incluindo os fontes do 7-Zip que ele compila e as instruções para recompilá-lo com um 7-Zip modificado, é publicado no repositório do Zforge."
+            "value" : "O Zforge contém o 7-Zip, vinculado estaticamente. O 7-Zip e seu uso no Zforge são cobertos pela GNU LGPL 2.1 ou posterior. O código-fonte de cada versão do Zforge, incluindo os fontes do 7-Zip que ele compila e as instruções para recompilá-lo com um 7-Zip modificado, é publicado no repositório do Zforge. Por pelo menos três anos depois de obter uma versão do Zforge, você também pode solicitar o código-fonte dela, sem custo, em github.com/zforge-app/zforge/issues."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zforge содержит 7-Zip, скомпонованный статически. Связующий код Zforge и 7-Zip распространяется по лицензии GNU LGPL 2.1 или более поздней версии. Исходный код каждой версии Zforge, включая исходники 7-Zip, из которых он собирается, и инструкции по пересборке с изменённым 7-Zip, опубликован в репозитории Zforge."
+            "value" : "Zforge содержит 7-Zip, скомпонованный статически. На 7-Zip и его использование в Zforge распространяется лицензия GNU LGPL 2.1 или более поздней версии. Исходный код каждой версии Zforge, включая исходники 7-Zip, из которых он собирается, и инструкции по пересборке с изменённым 7-Zip, опубликован в репозитории Zforge. В течение как минимум трёх лет после получения версии Zforge вы также можете бесплатно запросить её исходный код на странице github.com/zforge-app/zforge/issues."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zforge innehåller 7-Zip, statiskt länkat. Zforges brygga till 7-Zip är licensierad under GNU LGPL 2.1 eller senare. Källkoden för varje version av Zforge, inklusive de 7-Zip-källor den bygger och instruktioner för att bygga om den med ett ändrat 7-Zip, publiceras i Zforges kodförråd."
+            "value" : "Zforge innehåller 7-Zip, statiskt länkat. 7-Zip och dess användning i Zforge omfattas av GNU LGPL 2.1 eller senare. Källkoden för varje version av Zforge, inklusive de 7-Zip-källor den bygger och instruktioner för att bygga om den med ett ändrat 7-Zip, publiceras i Zforges kodförråd. I minst tre år efter att du har fått en version av Zforge kan du också kostnadsfritt begära dess källkod på github.com/zforge-app/zforge/issues."
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zforge มี 7-Zip ที่ลิงก์แบบสแตติก ส่วนเชื่อมต่อระหว่าง Zforge กับ 7-Zip ใช้สัญญาอนุญาต GNU LGPL 2.1 หรือใหม่กว่า ซอร์สโค้ดของ Zforge ทุกเวอร์ชัน รวมถึงซอร์สของ 7-Zip ที่ใช้สร้างและวิธีสร้างใหม่ด้วย 7-Zip ที่แก้ไขแล้ว เผยแพร่อยู่ในคลังของ Zforge"
+            "value" : "Zforge มี 7-Zip ที่ลิงก์แบบสแตติก 7-Zip และการใช้งานใน Zforge อยู่ภายใต้สัญญาอนุญาต GNU LGPL 2.1 หรือใหม่กว่า ซอร์สโค้ดของ Zforge ทุกเวอร์ชัน รวมถึงซอร์สของ 7-Zip ที่ใช้สร้างและวิธีสร้างใหม่ด้วย 7-Zip ที่แก้ไขแล้ว เผยแพร่อยู่ในคลังของ Zforge ภายในเวลาอย่างน้อยสามปีหลังจากที่คุณได้รับ Zforge เวอร์ชันหนึ่ง คุณยังขอซอร์สโค้ดของเวอร์ชันนั้นได้โดยไม่มีค่าใช้จ่ายที่ github.com/zforge-app/zforge/issues"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zforge, statik olarak bağlanmış 7-Zip içerir. Zforge'un 7-Zip köprüsü GNU LGPL 2.1 veya sonraki sürümleri kapsamında lisanslanmıştır. Her Zforge sürümünün kaynak kodu, derlediği 7-Zip kaynakları ve değiştirilmiş bir 7-Zip ile yeniden derleme yönergeleri dahil olmak üzere, Zforge deposunda yayımlanır."
+            "value" : "Zforge, statik olarak bağlanmış 7-Zip içerir. 7-Zip ve Zforge içindeki kullanımı GNU LGPL 2.1 veya sonraki sürümleri kapsamındadır. Her Zforge sürümünün kaynak kodu, derlediği 7-Zip kaynakları ve değiştirilmiş bir 7-Zip ile yeniden derleme yönergeleri dahil olmak üzere, Zforge deposunda yayımlanır. Bir Zforge sürümünü edindikten sonra en az üç yıl boyunca kaynak kodunu github.com/zforge-app/zforge/issues adresinden ücretsiz olarak da isteyebilirsiniz."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zforge містить 7-Zip, скомпонований статично. Сполучний код Zforge і 7-Zip поширюється за ліцензією GNU LGPL 2.1 або новішою. Вихідний код кожної версії Zforge, разом із вихідниками 7-Zip, з яких він збирається, та інструкціями з перезбирання зі зміненим 7-Zip, опубліковано в репозиторії Zforge."
+            "value" : "Zforge містить 7-Zip, скомпонований статично. На 7-Zip і його використання в Zforge поширюється ліцензія GNU LGPL 2.1 або новіша. Вихідний код кожної версії Zforge, разом із вихідниками 7-Zip, з яких він збирається, та інструкціями з перезбирання зі зміненим 7-Zip, опубліковано в репозиторії Zforge. Щонайменше три роки після отримання версії Zforge ви також можете безкоштовно запросити її вихідний код на сторінці github.com/zforge-app/zforge/issues."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zforge 静态链接了 7-Zip。Zforge 与 7-Zip 之间的桥接代码采用 GNU LGPL 2.1 或更高版本授权。每个 Zforge 版本的源代码，包括其构建所用的 7-Zip 源代码以及使用修改后的 7-Zip 重新构建的说明，均发布在 Zforge 代码仓库中。"
+            "value" : "Zforge 静态链接了 7-Zip。7-Zip 及其在 Zforge 中的使用受 GNU LGPL 2.1 或更高版本约束。每个 Zforge 版本的源代码，包括其构建所用的 7-Zip 源代码以及使用修改后的 7-Zip 重新构建的说明，均发布在 Zforge 代码仓库中。在您获得某个 Zforge 版本后的至少三年内，您还可以通过 github.com/zforge-app/zforge/issues 免费索取其源代码。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zforge 以靜態方式連結 7-Zip。Zforge 與 7-Zip 之間的橋接程式碼採用 GNU LGPL 2.1 或更新版本授權。每個 Zforge 版本的原始碼，包括其建置所用的 7-Zip 原始碼，以及使用修改後的 7-Zip 重新建置的說明，皆發布於 Zforge 儲存庫。"
+            "value" : "Zforge 以靜態方式連結 7-Zip。7-Zip 及其在 Zforge 中的使用受 GNU LGPL 2.1 或更新版本規範。每個 Zforge 版本的原始碼，包括其建置所用的 7-Zip 原始碼，以及使用修改後的 7-Zip 重新建置的說明，皆發布於 Zforge 儲存庫。在您取得某個 Zforge 版本後的至少三年內，您還可以透過 github.com/zforge-app/zforge/issues 免費索取其原始碼。"
           }
         }
       }

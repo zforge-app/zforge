@@ -21,10 +21,11 @@ LICENSES = ROOT / "Zforge/Resources/ThirdPartyLicenses"
 BUNDLE = ROOT / "ZforgeMobile/Settings.bundle"
 
 # Components linked into the iOS app (the Mac's MCP, EventSource and swift-log/system
-# packages are not), with their license files in the order shown.
+# packages are not), with the String Catalog key of the note above their licenses (the Mac's
+# Acknowledgments window shows the same one) and their license files in the order shown.
 COMPONENTS = [
-    ("Zforge", ["Zforge-LICENSE.txt"]),
-    ("7-Zip", ["7-Zip-License.txt", "7-Zip-LGPL.txt", "7-Zip-unRAR.txt"]),
+    ("Zforge", None, ["Zforge-LICENSE.txt"]),
+    ("7-Zip", "acknowledgments.7zip.note", ["7-Zip-License.txt", "7-Zip-LGPL.txt", "7-Zip-unRAR.txt"]),
 ]
 
 def root_specifiers():
@@ -38,7 +39,7 @@ def root_specifiers():
 
 
 def localizable_titles():
-    titles = set()
+    titles = {note for _, note, _ in COMPONENTS if note}
     for spec in root_specifiers():
         titles.update(t for t in [spec.get("Title"), spec.get("FooterText")] if t)
         titles.update(spec.get("Titles", []))
@@ -65,11 +66,12 @@ def write_bundle(target):
     target.mkdir(parents=True)
     plist = lambda specifiers: plistlib.dumps({"StringsTable": "Root", "PreferenceSpecifiers": specifiers}, sort_keys=False)
     (target / "Root.plist").write_bytes(plist(root_specifiers()))
-    panes = [{"Type": "PSChildPaneSpecifier", "Title": name, "File": f"License-{name}"} for name, _ in COMPONENTS]
+    panes = [{"Type": "PSChildPaneSpecifier", "Title": name, "File": f"License-{name}"} for name, _, _ in COMPONENTS]
     (target / "Acknowledgments.plist").write_bytes(plistlib.dumps({"PreferenceSpecifiers": panes}, sort_keys=False))
-    for name, files in COMPONENTS:
-        groups = [{"Type": "PSGroupSpecifier", "FooterText": license_text(LICENSES / file)} for file in files]
-        (target / f"License-{name}.plist").write_bytes(plistlib.dumps({"PreferenceSpecifiers": groups}, sort_keys=False))
+    for name, note, files in COMPONENTS:
+        # A license text is not in the strings table, so Settings shows it as it is.
+        texts = ([note] if note else []) + [license_text(LICENSES / file) for file in files]
+        (target / f"License-{name}.plist").write_bytes(plist([{"Type": "PSGroupSpecifier", "FooterText": text} for text in texts]))
     for language in languages:
         folder = target / f"{language}.lproj"
         folder.mkdir()

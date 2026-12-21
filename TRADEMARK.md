@@ -19,6 +19,10 @@ You are welcome to fork, modify, build, and redistribute the MIT-licensed source
 - **Make it unmistakably clear that your project is unofficial.** You may not use the Zforge name, icon, or other branding in your own projects without being explicitly and prominently clear that your project is unofficial and is not affiliated with, endorsed by, or maintained by Felipe Libório or the Zforge project.
 - **Keep references strictly factual.** You may include a truthful, plain-text attribution statement noting that your project is derived from this repository (for example, "An unofficial fork based on the Zforge source code"), provided you do not use Zforge icons or artwork, do not adopt "Zforge" as or within your project's name, domain, or bundle identifier, and prominently state that your project is unofficial.
 
+## Builds for your own use
+
+You may build Zforge from this source, modified or not (for example, with a modified 7-Zip), and run it on your own devices with its name, icons and artwork. The branding rules above apply when you publish or distribute a build.
+
 ## Prohibited uses and enforcement
 
 Using the Zforge name, icon, or branding in your own projects without being explicitly clear that they are unofficial, or in any way that suggests official status, sponsorship, or affiliation, is not permitted and constitutes trademark infringement, unfair competition, or passing off.

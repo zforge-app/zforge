@@ -53,11 +53,18 @@ final class MobileCompressionProfiles {
         return create(name: profile.name, options: profile.options)
     }
 
+    /// Whether no other profile is named `name` (trimmed, ignoring case): profile names are unique.
+    func isNameAvailable(_ name: String, for id: UUID) -> Bool {
+        let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
+        return !profiles.contains { $0.id != id && $0.name.localizedCaseInsensitiveCompare(trimmed) == .orderedSame }
+    }
+
+    /// An empty name, or one another profile already has, is not saved.
     func update(_ id: UUID, name: String? = nil, options: CompressionOptions? = nil) {
         guard let index = profiles.firstIndex(where: { $0.id == id }) else { return }
         if let name {
             let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
-            if !trimmed.isEmpty { profiles[index].name = trimmed }
+            if !trimmed.isEmpty, isNameAvailable(trimmed, for: id) { profiles[index].name = trimmed }
         }
         if let options { profiles[index].options = Self.fitted(options) }
         save()

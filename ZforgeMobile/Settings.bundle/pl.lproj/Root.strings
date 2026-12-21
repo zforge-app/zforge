@@ -1,2 +1,3 @@
 "Acknowledgments" = "Podziękowania";
 "Version" = "Wersja";
+"acknowledgments.7zip.note" = "Zforge zawiera statycznie dołączony 7-Zip. 7-Zip i jego użycie w Zforge są objęte licencją GNU LGPL 2.1 lub nowszą. Kod źródłowy każdej wersji Zforge, wraz ze źródłami 7-Zip, z których jest budowany, i instrukcją ponownego zbudowania z własną wersją 7-Zip, jest opublikowany w repozytorium Zforge. Przez co najmniej trzy lata od otrzymania danej wersji Zforge możesz też bezpłatnie poprosić o jej kod źródłowy na stronie github.com/zforge-app/zforge/issues.";

@@ -1,2 +1,3 @@
 "Acknowledgments" = "版權宣告";
 "Version" = "版本";
+"acknowledgments.7zip.note" = "Zforge 以靜態方式連結 7-Zip。7-Zip 及其在 Zforge 中的使用受 GNU LGPL 2.1 或更新版本規範。每個 Zforge 版本的原始碼，包括其建置所用的 7-Zip 原始碼，以及使用修改後的 7-Zip 重新建置的說明，皆發布於 Zforge 儲存庫。在您取得某個 Zforge 版本後的至少三年內，您還可以透過 github.com/zforge-app/zforge/issues 免費索取其原始碼。";

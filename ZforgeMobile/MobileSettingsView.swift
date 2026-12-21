@@ -220,6 +220,7 @@ private struct MobileProfileEditorPage: View {
     @State private var options = CompressionOptions()
     @State private var loaded = false
     @State private var confirmDeletion = false
+    @FocusState private var nameFocused: Bool
 
     var body: some View {
         Form {
@@ -227,6 +228,14 @@ private struct MobileProfileEditorPage: View {
                 LabeledContent("Profile name") {
                     TextField("Profile name", text: $name)
                         .multilineTextAlignment(.trailing)
+                        .focused($nameFocused)
+                        .onSubmit(restoreUnsavedName)
+                }
+            } footer: {
+                if loaded && !model.profiles.isNameAvailable(name, for: id) {
+                    Text("Another profile already has this name.")
+                        .foregroundStyle(.red)
+                        .accessibilityIdentifier("mobile-profile-name-taken")
                 }
             }
             MobileCompressionFields(options: $options)
@@ -240,7 +249,7 @@ private struct MobileProfileEditorPage: View {
                 }
             }
         }
-        .navigationTitle(name)
+        .navigationTitle(model.profiles.profile(id)?.name ?? name)
         .navigationBarTitleDisplayMode(.inline)
         .onAppear {
             guard !loaded, let profile = model.profiles.profile(id) else { return }
@@ -248,7 +257,13 @@ private struct MobileProfileEditorPage: View {
             options = profile.options
             loaded = true
         }
-        .onChange(of: name) { _, value in if loaded { model.profiles.update(id, name: value) } }
+        .onChange(of: name) { _, value in
+            guard loaded else { return }
+            model.profiles.update(id, name: value)
+            // The field's last edit can arrive after it lost focus.
+            if !nameFocused { restoreUnsavedName() }
+        }
+        .onChange(of: nameFocused) { _, focused in if !focused { restoreUnsavedName() } }
         .onChange(of: options) { _, value in if loaded { model.profiles.update(id, options: value) } }
         .confirmationDialog(
             AppLocalization.string("Delete “\(name)”?"),
@@ -262,6 +277,15 @@ private struct MobileProfileEditorPage: View {
         } message: {
             Text("Archives created with this profile are not affected.")
         }
+    }
+
+    /// An emptied name, or one another profile already has, is never saved; once editing ends
+    /// the field shows the saved name again (as on the Mac).
+    private func restoreUnsavedName() {
+        guard loaded,
+              name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || !model.profiles.isNameAvailable(name, for: id),
+              let saved = model.profiles.profile(id)?.name else { return }
+        name = saved
     }
 }
 

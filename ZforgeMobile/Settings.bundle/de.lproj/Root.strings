@@ -1,2 +1,3 @@
 "Acknowledgments" = "Danksagungen";
 "Version" = "Version";
+"acknowledgments.7zip.note" = "Zforge enthält 7-Zip, statisch gelinkt. 7-Zip und seine Verwendung in Zforge unterliegen der GNU LGPL 2.1 oder neuer. Der Quellcode jeder Zforge-Version, einschließlich der 7-Zip-Quellen, aus denen sie erstellt wird, und einer Anleitung, sie mit einem geänderten 7-Zip neu zu erstellen, ist im Zforge-Repository veröffentlicht. Mindestens drei Jahre lang, nachdem du eine Version von Zforge erhalten hast, kannst du ihren Quellcode auch kostenlos unter github.com/zforge-app/zforge/issues anfordern.";

@@ -1,2 +1,3 @@
 "Acknowledgments" = "謝辞";
 "Version" = "バージョン";
+"acknowledgments.7zip.note" = "Zforge には 7-Zip が静的にリンクされています。7-Zip と Zforge でのその使用には、GNU LGPL 2.1 以降が適用されます。各バージョンの Zforge のソースコードは、ビルドに使う 7-Zip のソースと、変更した 7-Zip で再ビルドする手順を含めて、Zforge リポジトリで公開されています。Zforge の各バージョンを入手してから少なくとも 3 年間は、github.com/zforge-app/zforge/issues でそのソースコードを無償で請求することもできます。";

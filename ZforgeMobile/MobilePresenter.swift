@@ -1,15 +1,12 @@
-import Observation
 import QuickLook
 import SwiftUI
 import UIKit
 import UniformTypeIdentifiers
 
-/// The progress of one operation, shown in a panel with Cancel.
+/// One operation in progress, shown in a panel with an indeterminate indicator and Cancel.
 @MainActor
-@Observable
 final class MobileProgress {
     let title: String
-    var fraction: Double?
     let cancel: () -> Void
 
     init(title: String, cancel: @escaping () -> Void) {
@@ -53,8 +50,21 @@ class MobilePresenter: NSObject {
         let contentSize: CGSize
     }
 
-    init(window: UIWindow) {
+    /// Speaks a result to VoiceOver, which also shows it on a braille display.
+    private let announce: @MainActor (String) -> Void
+
+    init(window: UIWindow, announce: @escaping @MainActor (String) -> Void = MobilePresenter.postAnnouncement) {
         self.window = window
+        self.announce = announce
+    }
+
+    /// Posts `text` as an announcement no other speech interrupts, so the speech that follows a
+    /// panel closing does not cut it off.
+    static func postAnnouncement(_ text: String) {
+        let announcement = NSAttributedString(string: text, attributes: [
+            .accessibilitySpeechAnnouncementPriority: UIAccessibilityPriority.high.rawValue
+        ])
+        UIAccessibility.post(notification: .announcement, argument: announcement)
     }
 
     // MARK: - Fold (iPhone Duo)
@@ -273,8 +283,15 @@ class MobilePresenter: NSObject {
         }
     }
 
-    /// A short confirmation above the bottom bars, gone after a few seconds.
+    /// A short confirmation above the bottom bars, gone after a few seconds. VoiceOver announces
+    /// it once every presentation asked for before it, the operation's progress panel closing
+    /// included, has ended: the confirmation itself is gone before a VoiceOver user could reach it.
     func toast(_ title: String, detail: String?) {
+        let spoken = [title, detail].compactMap { $0 }.joined(separator: "\n")
+        enqueue { [weak self] done in
+            self?.announce(spoken)
+            done()
+        }
         guard let window else { return }
         toastView?.removeFromSuperview()
         let host = UIHostingController(rootView: MobileToast(title: title, detail: detail))
@@ -448,11 +465,7 @@ private struct MobileProgressPanel: View {
             Text(progress.title)
                 .font(.headline)
                 .multilineTextAlignment(.center)
-            if let fraction = progress.fraction {
-                ProgressView(value: fraction)
-            } else {
-                ProgressView()
-            }
+            ProgressView()
             Button("Cancel", role: .cancel) { progress.cancel() }
                 .buttonStyle(.glass)
         }
@@ -472,6 +485,7 @@ private struct MobileToast: View {
             Image(systemName: "checkmark.circle.fill")
                 .font(.title2)
                 .foregroundStyle(.green)
+                .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 2) {
                 Text(title).font(.subheadline.weight(.semibold))
                 if let detail {
@@ -482,6 +496,8 @@ private struct MobileToast: View {
         .padding(.horizontal, 18)
         .padding(.vertical, 12)
         .glassEffect(.regular, in: .capsule)
+        // One element read as a whole; the check mark is decoration.
+        .accessibilityElement(children: .combine)
     }
 }
 

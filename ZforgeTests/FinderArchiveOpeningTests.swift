@@ -248,7 +248,7 @@ struct FinderArchiveOpeningTests {
 
     @Test("Extract writes a folder named after the archive next to it, showing only progress")
     func extraction() async throws {
-        let fixture = try ExtractionFixture()
+        let fixture = try WindowlessFixture()
         defer { fixture.cleanUp() }
         let archive = try await fixture.zip(named: "Vega Demo.zip")
         let coordinator = fixture.coordinator(grants: FixedGrants(granted: [fixture.root]))
@@ -257,15 +257,16 @@ struct FinderArchiveOpeningTests {
         let output = fixture.root.appendingPathComponent("Vega Demo", isDirectory: true)
         #expect(try String(contentsOf: output.appendingPathComponent("Readme.txt"), encoding: .utf8) == "readme")
         #expect(try String(contentsOf: output.appendingPathComponent("Folder/Inner.txt"), encoding: .utf8) == "inner")
-        #expect(fixture.presenter.events.first == "show Vega Demo.zip")
-        #expect(fixture.presenter.events.last == "hide")
+        // Since ZF-114 a completed extraction is reported in a notification, after the panel hides.
+        #expect(fixture.presenter.events == ["show Vega Demo.zip", "hide", "success Vega Demo.zip"])
+        #expect(fixture.presenter.successes.first?.reveal == [output])
         #expect(!fixture.presenter.events.contains { $0.hasPrefix("access") || $0.hasPrefix("failure") })
         #expect(coordinator.isIdle)
     }
 
     @Test("Without access to the archive's folder the user grants it, or nothing is extracted", arguments: [true, false])
     func folderAccess(grants: Bool) async throws {
-        let fixture = try ExtractionFixture()
+        let fixture = try WindowlessFixture()
         defer { fixture.cleanUp() }
         let archive = try await fixture.zip(named: "Locked.zip")
         let store = FixedGrants(granted: [])
@@ -282,7 +283,7 @@ struct FinderArchiveOpeningTests {
 
     @Test("A password is asked, asked again when wrong, and cancelling leaves nothing behind", arguments: [true, false])
     func password(completes: Bool) async throws {
-        let fixture = try ExtractionFixture()
+        let fixture = try WindowlessFixture()
         defer { fixture.cleanUp() }
         let archive = try await fixture.encrypted7z(named: "Secret.7z", password: "right")
         fixture.presenter.passwords = completes ? ["wrong", "right"] : ["wrong"]
@@ -304,7 +305,7 @@ struct FinderArchiveOpeningTests {
     @Test("Existing items ask Replace or Keep; Cancel stops without an error; Cancel All drops waiting archives",
           arguments: ["keep", "replace", "cancel", "cancelAll"])
     func conflicts(decision: String) async throws {
-        let fixture = try ExtractionFixture()
+        let fixture = try WindowlessFixture()
         defer { fixture.cleanUp() }
         let archive = try await fixture.zip(named: "Vega Demo.zip")
         let second = try await fixture.zip(named: "Second.zip")
@@ -332,7 +333,7 @@ struct FinderArchiveOpeningTests {
 
     @Test("A damaged archive reports a failure")
     func failure() async throws {
-        let fixture = try ExtractionFixture()
+        let fixture = try WindowlessFixture()
         defer { fixture.cleanUp() }
         let archive = try await fixture.zip(named: "Broken.zip", payloadSize: 256 * 1024)
         // Damage the compressed data of the first entry, past its local header.
@@ -353,14 +354,17 @@ struct FinderArchiveOpeningTests {
         let parts = ArchiveWriteBackPanelPresenter.makePanel(title: "Extracting Archive", locale: english, target: nil, action: nil)
         defer { parts.panel.close() }
         #expect(parts.panel.title == "Extracting Archive")
-        #expect(ArchiveExtractionPanelPresenter.progressText(archive: "Vega Demo.zip", locale: english)
+        #expect(WindowlessOperationPanelPresenter.progressText(.extracting("Vega Demo.zip"), locale: english)
             == "Extracting “Vega Demo.zip”…")
-        let password = ArchiveExtractionPanelPresenter.makePasswordAlert(archive: "Secret.7z", retry: false, locale: english)
+        let password = WindowlessOperationPanelPresenter.makePasswordAlert(
+            archive: "Secret.7z", purpose: .extract, retry: false, locale: english)
         #expect(password.alert.informativeText == "Enter the password of “Secret.7z” to extract it.")
-        #expect(ArchiveExtractionPanelPresenter.makePasswordAlert(archive: "Secret.7z", retry: true, locale: english)
+        #expect(WindowlessOperationPanelPresenter.makePasswordAlert(
+            archive: "Secret.7z", purpose: .extract, retry: true, locale: english)
             .alert.informativeText == "Incorrect password. Try again.")
-        let failure = ArchiveExtractionPanelPresenter.makeFailureAlert(
-            archive: "Broken.zip", error: ArchiveEngineError.invalidPassword, locale: english)
+        let failure = WindowlessOperationPanelPresenter.makeFailureAlert(WindowlessFailure(
+            kind: .extract, subject: "Broken.zip", reason: ArchiveEngineError.invalidPassword.localizedDescription),
+            locale: english)
         #expect(failure.messageText == "“Broken.zip” couldn’t be extracted.")
         let conflict = ArchiveConflictAlert.make(
             ArchiveConflict(path: "Readme.txt", destinationURL: URL(fileURLWithPath: "/Out/Readme.txt"), isDirectory: false),
@@ -416,8 +420,8 @@ struct FinderArchiveOpeningTests {
         let parts = ArchiveWriteBackPanelPresenter.makePanel(
             title: AppLocalization.string("Extracting Archive", locale: english), locale: english, target: nil, action: nil)
         defer { parts.panel.close() }
-        parts.label.stringValue = ArchiveExtractionPanelPresenter.progressText(archive: "Vega Demo.zip", locale: english)
-        ArchiveExtractionPanelPresenter.setProgress(0.4, on: parts.indicator)
+        parts.label.stringValue = WindowlessOperationPanelPresenter.progressText(.extracting("Vega Demo.zip"), locale: english)
+        WindowlessOperationPanelPresenter.setProgress(0.4, on: parts.indicator)
         #expect(!parts.indicator.isIndeterminate)
         #expect(parts.indicator.doubleValue / parts.indicator.maxValue == 0.4)
         let appearance: NSAppearance.Name = name == "dark" ? .darkAqua : .aqua
@@ -443,6 +447,11 @@ private final class Harness {
     var askGate: AsyncGate?
     private(set) var asked: [[String]] = []
     private(set) var extracted: [[URL]] = []
+    private(set) var performed: [WindowlessOperation] = []
+    /// Whether the windowless operations are done; and whether a window is on screen.
+    var windowlessIdle = true
+    var windowVisible = false
+    private(set) var terminations = 0
 
     init(launched: Bool = true) throws {
         preferences = FileBrowserPreferences(defaults: try #require(UserDefaults(suiteName: suite)))
@@ -457,7 +466,11 @@ private final class Harness {
                 askGate = nil
                 return answer
             },
-            extract: { [unowned self] in extracted.append($0) })
+            extract: { [unowned self] in extracted.append($0) },
+            perform: { [unowned self] in performed.append($0) },
+            isIdle: { [unowned self] in windowlessIdle })
+        delegate.hasVisibleWindow = { [unowned self] in windowVisible }
+        delegate.terminate = { [unowned self] in terminations += 1 }
     }
 
     func cleanUp() {
@@ -510,109 +523,6 @@ private actor AsyncGate {
         opened = true
         openWaiters.forEach { $0.resume() }
         openWaiters.removeAll()
-    }
-}
-
-private actor FixedGrants: AccessGrantStoring {
-    private var granted: [URL]
-    private(set) var stored: [URL] = []
-    init(granted: [URL]) { self.granted = granted.map(\.standardizedFileURL) }
-    func hasGrant(for url: URL) -> Bool {
-        let path = url.standardizedFileURL.path
-        return granted.contains { path == $0.path || path.hasPrefix($0.path + "/") }
-    }
-    func storeGrant(for url: URL) {
-        stored.append(url.standardizedFileURL)
-        granted.append(url.standardizedFileURL)
-    }
-    func activateGrant(for url: URL) throws -> URL {
-        guard hasGrant(for: url) else { throw BrowserError.permissionDenied(url) }
-        return url
-    }
-    func removeGrant(for url: URL) {}
-    func stopAll() {}
-}
-
-@MainActor
-private final class RecordingPresenter: ArchiveExtractionPresenting {
-    private(set) var events: [String] = []
-    var accessAnswer: URL?
-    var passwords: [String] = []
-    var conflictDecision: ArchiveConflictDecision = .keep(applyToAll: true)
-    var onConflict: (() -> Void)?
-
-    func showProgress(archive: String, cancel: @escaping @MainActor () -> Void) { events.append("show \(archive)") }
-    func updateProgress(_ fraction: Double?) {}
-    func hideProgress() { events.append("hide") }
-    func folderAccess(for folder: URL) async -> URL? {
-        events.append("access \(folder.lastPathComponent)")
-        return accessAnswer
-    }
-    func password(archive: String, retry: Bool) async -> String? {
-        events.append("password \(archive) retry=\(retry)")
-        return passwords.isEmpty ? nil : passwords.removeFirst()
-    }
-    func resolveConflict(_ conflict: ArchiveConflict) async -> ArchiveConflictDecision {
-        events.append("conflict \(conflict.path)")
-        onConflict?()
-        return conflictDecision
-    }
-    func reportFailure(archive: String, error: any Error) async { events.append("failure \(archive)") }
-}
-
-@MainActor
-private struct ExtractionFixture {
-    let container: URL
-    let root: URL
-    let input: URL
-    let presenter = RecordingPresenter()
-
-    init() throws {
-        container = FileManager.default.temporaryDirectory
-            .appendingPathComponent("FinderArchiveExtraction-\(UUID().uuidString)", isDirectory: true)
-        root = container.appendingPathComponent("Downloads", isDirectory: true)
-        input = container.appendingPathComponent("Input", isDirectory: true)
-        try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
-        try FileManager.default.createDirectory(at: input, withIntermediateDirectories: true)
-    }
-
-    func coordinator(grants: any AccessGrantStoring) -> ArchiveExtractionCoordinator {
-        ArchiveExtractionCoordinator(archives: ArchiveSessionClient(engine: NativeSevenZipArchiveEngine()),
-            grants: grants, presenter: presenter)
-    }
-
-    /// A ZIP holding `Readme.txt` and `Folder/Inner.txt`; `payloadSize` makes `Readme.txt`
-    /// that many pseudo-random bytes instead.
-    func zip(named name: String, payloadSize: Int? = nil) async throws -> URL {
-        let source = input.appendingPathComponent(UUID().uuidString, isDirectory: true)
-        let folder = source.appendingPathComponent("Folder", isDirectory: true)
-        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
-        var generator = SystemRandomNumberGenerator()
-        let readme = payloadSize.map { Data((0..<$0).map { _ in UInt8.random(in: 0...255, using: &generator) }) }
-            ?? Data("readme".utf8)
-        try readme.write(to: source.appendingPathComponent("Readme.txt"))
-        try Data("inner".utf8).write(to: folder.appendingPathComponent("Inner.txt"))
-        let archive = root.appendingPathComponent(name)
-        try await NativeSevenZipArchiveEngine().createArchive(
-            from: [source.appendingPathComponent("Readme.txt"), folder], outputURL: archive,
-            options: CompressionOptions(format: .zip), password: nil, progress: { _ in })
-        return archive
-    }
-
-    func encrypted7z(named name: String, password: String) async throws -> URL {
-        let payload = input.appendingPathComponent("Secret.txt")
-        try Data("secret".utf8).write(to: payload)
-        var options = CompressionOptions(format: .sevenZip)
-        options.requiresPassword = true
-        options.encryptFileNames = true
-        let archive = root.appendingPathComponent(name)
-        try await NativeSevenZipArchiveEngine().createArchive(from: [payload], outputURL: archive, options: options,
-            password: password, progress: { _ in })
-        return archive
-    }
-
-    func cleanUp() {
-        try? FileManager.default.removeItem(at: container)
     }
 }
 

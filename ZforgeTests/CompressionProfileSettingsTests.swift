@@ -70,6 +70,27 @@ struct CompressionProfileSettingsTests {
         #expect(preferences.duplicateCompressionProfile(UUID()) == nil)
     }
 
+    @Test("Renaming keeps names unique: a name another profile has, in any case, is not saved")
+    func renameKeepsNamesUnique() throws {
+        let (preferences, cleanup) = try makePreferences()
+        defer { cleanup() }
+        let auto = preferences.defaultCompressionProfileID
+        let other = preferences.addCompressionProfile()
+
+        preferences.updateCompressionProfile(other, name: "Auto")
+        preferences.updateCompressionProfile(other, name: "  aUTO ")
+        #expect(preferences.compressionProfiles.map(\.name) == ["Auto", "New Profile"])
+        #expect(!preferences.isCompressionProfileNameAvailable("auto", for: other))
+
+        // A profile may keep its own name, change its case or take a free one.
+        #expect(preferences.isCompressionProfileNameAvailable("AUTO", for: auto))
+        preferences.updateCompressionProfile(auto, name: "AUTO")
+        preferences.updateCompressionProfile(other, name: "Archive")
+        #expect(preferences.compressionProfiles.map(\.name) == ["AUTO", "Archive"])
+        // The name another profile gave up becomes free.
+        #expect(preferences.isCompressionProfileNameAvailable("New Profile", for: auto))
+    }
+
     @Test("The session password is kept once both fields match, and cleared when both are empty")
     func sessionPasswordPairs() {
         #expect(CompressionProfileDetailView.sessionPassword(password: "secret", confirmation: "secret") == "secret")

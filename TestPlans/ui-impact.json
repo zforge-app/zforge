@@ -134,7 +134,8 @@
         "Zforge/ContentView.swift",
         "Zforge/State/FileBrowserState.swift",
         "Zforge/Models/FinderArchiveOpening.swift",
-        "Zforge/State/ArchiveExtractionCoordinator.swift",
+        "Zforge/State/WindowlessOperationCoordinator.swift",
+        "Zforge/Views/WindowlessOperationPanelPresenter.swift",
         "Zforge/State/ArchiveWriteBackCoordinator.swift",
         "Zforge/Models/FileBrowserPreferences.swift"
       ],
@@ -294,6 +295,7 @@
       "paths": [
         "Zforge/Views/CompressionSaveDialog.swift",
         "Zforge/Views/CompressionProfileEditor.swift",
+        "Zforge/Models/ArchiveOutputNaming.swift",
         "Zforge/Models/CompressionOptions.swift"
       ],
       "tests": [
@@ -450,7 +452,9 @@
         "ZforgeFinderExtension/*",
         "Shared/FinderMenuRequest.swift",
         "Shared/MenuSymbolImage.swift",
-        "Zforge/Views/FinderExtensionSettingsSection.swift"
+        "Zforge/Views/FinderExtensionSettingsSection.swift",
+        "Zforge/State/WindowlessOperationCoordinator.swift",
+        "Zforge/Views/WindowlessOperationPanelPresenter.swift"
       ],
       "tests": [
         "ZforgeUITests/FinderExtensionUITests/testFinderSubmenuOffersArchiveActionsAndExtractsInZforge"

@@ -78,7 +78,8 @@ struct CompressionProfileRow: View {
 }
 
 /// The settings of one profile. Every change is saved as it is made, as in System Settings;
-/// an emptied name returns to the saved one when the field loses focus. The password stays in
+/// an emptied name, or one another profile already has, returns to the saved one when the field
+/// loses focus. The password stays in
 /// memory for the session and is kept only once both fields match.
 struct CompressionProfileDetailView: View {
     @Bindable var preferences: FileBrowserPreferences
@@ -124,12 +125,19 @@ struct CompressionProfileDetailView: View {
                         .onChange(of: name) { _, name in
                             preferences.updateCompressionProfile(id, name: name)
                             // The field's last edit can arrive after it lost focus.
-                            if !nameFocused { restoreEmptyName() }
+                            if !nameFocused { restoreUnsavedName() }
                         }
                         .onChange(of: nameFocused) { _, focused in
-                            if !focused { restoreEmptyName() }
+                            if !focused { restoreUnsavedName() }
                         }
-                        .onSubmit(restoreEmptyName)
+                        .onSubmit(restoreUnsavedName)
+                } footer: {
+                    if !preferences.isCompressionProfileNameAvailable(name, for: id) {
+                        Text("Another profile already has this name.")
+                            .font(.caption)
+                            .foregroundStyle(.red)
+                            .accessibilityIdentifier("settings-profile-name-taken")
+                    }
                 }
                 Section {
                     CompressionOptionsFields(options: options)
@@ -182,9 +190,12 @@ struct CompressionProfileDetailView: View {
         }
     }
 
-    /// An emptied name is never saved; once editing ends the field shows the saved name again.
-    private func restoreEmptyName() {
-        guard name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty, let saved = profile?.name else { return }
+    /// An emptied name, or one another profile already has, is never saved; once editing ends
+    /// the field shows the saved name again.
+    private func restoreUnsavedName() {
+        guard name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+                || !preferences.isCompressionProfileNameAvailable(name, for: id),
+              let saved = profile?.name else { return }
         name = saved
     }
 

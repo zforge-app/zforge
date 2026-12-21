@@ -245,15 +245,27 @@ struct FinderIntegrationTests {
         #expect(inbox.drain().isEmpty)
     }
 
-    @Test("The wake URL queues one browser window per request")
-    func appDelegateQueuesRequests() throws {
+    /// ZF-114 (user request, 2026-12-16): only Open needs a browser window; every other
+    /// action runs without one. Until then every request queued a window (ZF-44).
+    @Test("The wake URL queues a browser window for Open and runs every other action without one")
+    func appDelegateRoutesRequests() throws {
         let inbox = FinderRequestInbox(directory: try temporaryFolder("ZforgeFinderDelegate"))
         defer { try? FileManager.default.removeItem(at: inbox.directory) }
-        let first = FinderMenuRequest(action: .extractHere, urls: [URL(fileURLWithPath: "/a/A.zip")], createdAt: Date().addingTimeInterval(-1))
-        let second = FinderMenuRequest(action: .compress, urls: [URL(fileURLWithPath: "/a/B.txt")])
-        try inbox.submit(first)
-        try inbox.submit(second)
+        let now = Date()
+        let extract = FinderMenuRequest(action: .extractHere, urls: [URL(fileURLWithPath: "/a/A.zip")], createdAt: now.addingTimeInterval(-2))
+        let open = FinderMenuRequest(action: .open, urls: [URL(fileURLWithPath: "/a/A.zip")], createdAt: now.addingTimeInterval(-1))
+        let compress = FinderMenuRequest(action: .compress, urls: [URL(fileURLWithPath: "/a/B.txt")], createdAt: now)
+        for request in [extract, open, compress] { try inbox.submit(request) }
         let delegate = AppDelegate()
+        delegate.launchDidFinish()
+        let suite = "ZforgeTestSuite.FinderDelegate-\(UUID().uuidString)"
+        defer { UserDefaults(suiteName: suite)?.removeTestSuite(named: suite) }
+        var performed: [WindowlessOperation] = []
+        delegate.archiveOpening = FinderArchiveOpeningEnvironment(
+            preferences: FileBrowserPreferences(defaults: try #require(UserDefaults(suiteName: suite))),
+            opensByDefault: { _ in false }, ask: { _ in nil }, extract: { _ in },
+            perform: { performed.append($0) }, isIdle: { true })
+        delegate.terminate = { Issue.record("Zforge was running before the requests: it does not quit") }
         var notified = 0
         let observer = NotificationCenter.default.addObserver(forName: AppDelegate.archiveURLsReceived, object: delegate, queue: nil) { _ in
             MainActor.assumeIsolated { notified += 1 }
@@ -262,12 +274,15 @@ struct FinderIntegrationTests {
 
         delegate.receiveFinderRequests(from: inbox)
         let queued = delegate.takePendingArchiveRequests()
-        #expect(queued.map(\.finderRequest) == [first, second])
+        #expect(queued.map(\.finderRequest) == [open])
         #expect(queued.allSatisfy { $0.initialURL == nil && $0.automationAccess == nil })
         #expect(notified == 1)
+        #expect(performed == [.extract([URL(fileURLWithPath: "/a/A.zip")], to: .here),
+                              .compress([URL(fileURLWithPath: "/a/B.txt")], custom: false)])
 
         delegate.receiveFinderRequests(from: inbox)
         #expect(delegate.takePendingArchiveRequests().isEmpty)
+        #expect(performed.count == 2)
         #expect(notified == 1)
     }
 

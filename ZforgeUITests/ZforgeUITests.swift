@@ -432,6 +432,21 @@ final class ZforgeUITests: XCTestCase {
         return nil
     }
 
+    /// The Zforge under test (not an installed copy in /Applications).
+    nonisolated private static func zforgeProcesses() -> [NSRunningApplication] {
+        NSRunningApplication.runningApplications(withBundleIdentifier: "io.libor.Zforge")
+            .filter { $0.bundleURL?.path != "/Applications/Zforge.app" }
+    }
+
+    /// Zforge, launched by a request from Finder with no window open, quits after its work (ZF-114).
+    private func waitForZforgeToQuit(file: StaticString = #filePath, line: UInt = #line) {
+        let quit = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
+            Self.zforgeProcesses().allSatisfy(\.isTerminated)
+        }, object: nil)
+        XCTAssertEqual(XCTWaiter.wait(for: [quit], timeout: 15), .completed, "Zforge quits after its windowless work",
+                       file: file, line: line)
+    }
+
     /// Normal-level windows of the Zforge under test that draw on screen (alpha above zero);
     /// the user's own Zforge in /Applications is not counted. A veiled launch window is still
     /// an accessibility window, so only the window server tells whether it shows (ZF-78).
@@ -600,38 +615,34 @@ final class ZforgeUITests: XCTestCase {
         XCTAssertEqual(XCTWaiter.wait(for: [extracted], timeout: 15), .completed)
         XCTAssertEqual(try String(contentsOf: firstOutput, encoding: .utf8), "readme")
         XCTAssertEqual(visibleZforgeWindowCount(), 0, "Extracting shows no browser window")
+        // The archive launched Zforge and no window is open: it quits once done (ZF-114).
+        let bundleURL = try XCTUnwrap(Self.zforgeProcesses().first?.bundleURL)
+        waitForZforgeToQuit()
 
         // The saved choice extracts the next archive without asking; the folder is granted.
-        // `XCUIApplication.open` would relaunch the app, so the running instance gets the file
-        // through LaunchServices, as from Finder.
-        let running = try XCTUnwrap(NSRunningApplication.runningApplications(withBundleIdentifier: "io.libor.Zforge")
-            .first { $0.bundleURL?.path != "/Applications/Zforge.app" })
-        let handedOver = expectation(description: "LaunchServices hands the archive to the running Zforge")
+        // LaunchServices launches Zforge for it, as from Finder, and it quits again after it.
         let configuration = NSWorkspace.OpenConfiguration()
         configuration.activates = false
-        NSWorkspace.shared.open([second], withApplicationAt: try XCTUnwrap(running.bundleURL),
-                                configuration: configuration) { _, error in
+        let handedOver = expectation(description: "LaunchServices hands the archive to Zforge")
+        NSWorkspace.shared.open([second], withApplicationAt: bundleURL, configuration: configuration) { _, error in
             XCTAssertNil(error)
             handedOver.fulfill()
         }
         wait(for: [handedOver], timeout: 10)
-        XCTAssertEqual(NSRunningApplication.runningApplications(withBundleIdentifier: "io.libor.Zforge")
-            .filter { $0.bundleURL?.path != "/Applications/Zforge.app" }.map(\.processIdentifier),
-            [running.processIdentifier], "The same instance receives it")
         let secondOutput = directory.appendingPathComponent("Second/Readme.txt")
         let extractedAgain = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
             FileManager.default.fileExists(atPath: secondOutput.path) }, object: nil)
         XCTAssertEqual(XCTWaiter.wait(for: [extractedAgain], timeout: 15), .completed)
         XCTAssertFalse(app.staticTexts["Open or extract “Second.arj”?"].exists)
         XCTAssertEqual(visibleZforgeWindowCount(), 0)
+        waitForZforgeToQuit()
 
-        // With no window open, an archive Zforge only opens (ZIP's default app is another one,
-        // or Open With) gets one window of its own, and SwiftUI adds no other.
+        // An archive Zforge only opens (ZIP's default app is another one, or Open With) gets
+        // one window of its own, and SwiftUI adds no other.
         let zip = directory.appendingPathComponent("Third.zip")
         try FileManager.default.copyItem(at: first, to: zip)
-        let opened = expectation(description: "LaunchServices hands the ZIP to the running Zforge")
-        NSWorkspace.shared.open([zip], withApplicationAt: try XCTUnwrap(running.bundleURL),
-                                configuration: configuration) { _, error in
+        let opened = expectation(description: "LaunchServices hands the ZIP to Zforge")
+        NSWorkspace.shared.open([zip], withApplicationAt: bundleURL, configuration: configuration) { _, error in
             XCTAssertNil(error)
             opened.fulfill()
         }

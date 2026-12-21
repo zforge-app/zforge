@@ -206,12 +206,21 @@ final class FileBrowserPreferences {
         return copy
     }
 
+    /// Whether no other profile is named `name` (trimmed, ignoring case): profile names are unique.
+    func isCompressionProfileNameAvailable(_ name: String, for id: UUID) -> Bool {
+        let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
+        return !compressionProfiles.contains {
+            $0.id != id && $0.name.localizedCaseInsensitiveCompare(trimmed) == .orderedSame
+        }
+    }
+
+    /// An empty name, or one another profile already has, is not saved.
     func updateCompressionProfile(_ id: UUID, name: String? = nil, options: CompressionOptions? = nil) {
         guard let index = compressionProfiles.firstIndex(where: { $0.id == id }) else { return }
         var profile = compressionProfiles[index]
         if let name {
             let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
-            if !trimmed.isEmpty { profile.name = trimmed }
+            if !trimmed.isEmpty, isCompressionProfileNameAvailable(trimmed, for: id) { profile.name = trimmed }
         }
         if let options { profile.options = options.normalized() }
         compressionProfiles[index] = profile

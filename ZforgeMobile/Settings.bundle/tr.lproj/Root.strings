@@ -1,2 +1,3 @@
 "Acknowledgments" = "Teşekkürler";
 "Version" = "Sürüm";
+"acknowledgments.7zip.note" = "Zforge, statik olarak bağlanmış 7-Zip içerir. 7-Zip ve Zforge içindeki kullanımı GNU LGPL 2.1 veya sonraki sürümleri kapsamındadır. Her Zforge sürümünün kaynak kodu, derlediği 7-Zip kaynakları ve değiştirilmiş bir 7-Zip ile yeniden derleme yönergeleri dahil olmak üzere, Zforge deposunda yayımlanır. Bir Zforge sürümünü edindikten sonra en az üç yıl boyunca kaynak kodunu github.com/zforge-app/zforge/issues adresinden ücretsiz olarak da isteyebilirsiniz.";

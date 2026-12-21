@@ -406,6 +406,33 @@ struct MobileFolderPermissionTests {
         fixture.model.close()
     }
 
+    /// The archive screen reloads its listing when `revision` changes. No operation of the iOS
+    /// app changes the open archive, so none of them may reload it (2026-12-14); a setting that
+    /// changes listings does.
+    @Test("Operations on the open archive and next to it do not reload its listing; Show hidden files does")
+    func operationsLeaveTheListingAlone() async throws {
+        let fixture = try Fixture()
+        defer { fixture.cleanUp() }
+        let archive = fixture.downloads.appendingPathComponent("sample.zip")
+        try FileManager.default.copyItem(at: TestFixtures.directory.appendingPathComponent("sample.zip"), to: archive)
+        await fixture.model.openDocument(archive)
+        let root = try #require(fixture.model.rootLocation)
+        let item = try #require(try await fixture.model.items(at: root).first)
+        let revision = fixture.model.revision
+
+        await fixture.model.extract([item])
+        await fixture.model.extractAll()
+        await fixture.model.validate([archive])
+        await fixture.model.compress([fixture.items[0]], custom: false)
+        let events = fixture.presenter.takeEvents()
+        #expect(events.filter { if case .toast = $0 { true } else { false } }.count == 4, "Events: \(events)")
+        #expect(fixture.model.revision == revision, "An operation reloaded the open archive's listing")
+
+        fixture.model.settingsChanged()
+        #expect(fixture.model.revision == revision + 1)
+        fixture.model.close()
+    }
+
     @Test("Extract Here in a remembered folder whose permission was lost asks for it again")
     func extractHereAfterLostPermission() async throws {
         let fixture = try Fixture()

@@ -126,7 +126,9 @@
 			membershipExceptions = (
 				ArchiveFailureReasonTests.swift,
 				ArchiveOutputPathSpellingTests.swift,
+				MobileAcknowledgmentsTests.swift,
 				MobileCompressionMemoryTests.swift,
+				MobileCompressionProfilesTests.swift,
 				MobileDuoLayoutTests.swift,
 				MobileFolderPermissionTests.swift,
 				MobileLaunchSceneTests.swift,

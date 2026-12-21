@@ -43,24 +43,28 @@ final class CompressionSaveDialogSession {
         draft: CompressionDraft,
         preferences: FileBrowserPreferences,
         name: String,
-        directory: URL
+        directory: URL,
+        attachesToKeyWindow: Bool = true
     ) async -> CompressionSaveRequest? {
         let session = CompressionSaveDialogSession(
             draft: draft, preferences: preferences, name: name, directory: directory
         )
         return await withCheckedContinuation { continuation in
             session.continuation = continuation
-            session.show()
+            session.show(attachesToKeyWindow: attachesToKeyWindow)
         }
     }
 
-    private func show() {
+    /// A sheet on the key window, or a centered panel of its own when there is none or the
+    /// operation belongs to no window (Compress Custom… from Finder).
+    private func show(attachesToKeyWindow: Bool) {
         let panel = makePanel()
-        parentWindow = NSApp.keyWindow ?? NSApp.mainWindow
+        parentWindow = attachesToKeyWindow ? NSApp.keyWindow ?? NSApp.mainWindow : nil
         if let parentWindow {
             parentWindow.beginSheet(panel)
         } else {
             panel.center()
+            NSApp.activate()
             panel.makeKeyAndOrderFront(nil)
         }
     }

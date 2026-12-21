@@ -111,6 +111,10 @@ struct FinderArchiveOpeningEnvironment {
     /// Asks whether to open or extract the named archives; nil when cancelled.
     var ask: @MainActor ([String]) async -> FinderArchiveChoiceAnswer?
     var extract: @MainActor ([URL]) -> Void
+    /// Runs an action from Finder's Zforge submenu without a window (ZF-114).
+    var perform: @MainActor (WindowlessOperation) -> Void = { WindowlessOperationCoordinator.shared.perform($0) }
+    /// Whether no windowless operation is running or waiting.
+    var isIdle: @MainActor () -> Bool = { WindowlessOperationCoordinator.shared.isIdle }
 
     static var live: FinderArchiveOpeningEnvironment {
         FinderArchiveOpeningEnvironment(
@@ -124,6 +128,6 @@ struct FinderArchiveOpeningEnvironment {
                 return FinderArchiveChoiceAlert.answer(
                     for: response, suppressed: alert.suppressionButton?.state == .on)
             },
-            extract: { ArchiveExtractionCoordinator.shared.extract($0) })
+            extract: { WindowlessOperationCoordinator.shared.extract($0) })
     }
 }

@@ -562,12 +562,15 @@ struct MobileDuoLayoutTests {
         #expect(DuoOverlayLayout.toastCenter(fold: try Self.tallFold(active: true), trailingInset: 0) == nil)
     }
 
-    /// A window of its own in the test host's scene, with a plain root, and its presenter.
+    /// A window of its own in the test host's scene, with a plain root, and its presenter. The
+    /// window is made key, as the app's window is when the presenter shows something there: left
+    /// out of key, every transition waits on the launch scene's document browser
+    /// (`MobilePresenterTransitionTests.makeWindow`).
     private static func presentingWindow(size: CGSize) throws -> (UIWindow, MobilePresenter) {
         let window = UIWindow(windowScene: try hostScene())
         window.frame = CGRect(origin: .zero, size: size)
         window.rootViewController = UIViewController()
-        window.isHidden = false
+        window.makeKeyAndVisible()
         return (window, MobilePresenter(window: window))
     }
 

@@ -71,6 +71,17 @@ In Xcode, open Signing & Capabilities for the `Zforge` and `ZforgeFinderExtensio
 
 The first build also compiles 7-Zip, so it takes longer than later builds. Xcode fetches the two Swift packages on its own, and nothing else needs to be installed.
 
+To build Zforge with a modified 7-Zip, see [Recompile and relink](./BuildSupport/SevenZip/README.md#recompile-and-relink).
+
+### iPhone and iPad
+
+The same project builds the iPhone and iPad app, for iOS and iPadOS 26 or later. The steps differ from the Mac's in these points:
+
+- Use the `ZforgeMobile` target and scheme. In Signing & Capabilities, choose your team and replace the `io.libor` prefix of its bundle identifier. A free Apple Account works: Xcode lists it as a Personal Team.
+- Connect your iPhone or iPad, choose it as the run destination, and run. The first time, turn on Settings ▸ Privacy & Security ▸ Developer Mode on the device. With a free account, also trust your developer certificate in Settings ▸ General ▸ VPN & Device Management.
+- With a free account, the app stops opening after 7 days. Run it from Xcode again to renew it; your files and settings stay.
+- To try it without a device, choose an iPhone or iPad Simulator as the destination. No signing is needed.
+
 To run the unit tests:
 
 ```bash

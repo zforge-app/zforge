@@ -1,2 +1,3 @@
 "Acknowledgments" = "Tak til";
 "Version" = "Version";
+"acknowledgments.7zip.note" = "Zforge indeholder 7-Zip, statisk linket. 7-Zip og brugen af det i Zforge er omfattet af GNU LGPL 2.1 eller nyere. Kildekoden til hver version af Zforge, inklusive de 7-Zip-kilder, den bygger, og vejledning i at bygge den igen med en ændret 7-Zip, er offentliggjort i Zforges kodelager. I mindst tre år efter at du har fået en version af Zforge, kan du også gratis anmode om dens kildekode på github.com/zforge-app/zforge/issues.";

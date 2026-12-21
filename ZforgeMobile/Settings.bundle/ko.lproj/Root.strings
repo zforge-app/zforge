@@ -1,2 +1,3 @@
 "Acknowledgments" = "감사의 글";
 "Version" = "버전";
+"acknowledgments.7zip.note" = "Zforge에는 7-Zip이 정적으로 링크되어 있습니다. 7-Zip과 Zforge에서의 7-Zip 사용에는 GNU LGPL 2.1 이상이 적용됩니다. 각 Zforge 버전의 소스 코드는 빌드에 사용하는 7-Zip 소스와 수정한 7-Zip으로 다시 빌드하는 방법을 포함하여 Zforge 저장소에 공개되어 있습니다. Zforge의 특정 버전을 받은 후 최소 3년 동안 github.com/zforge-app/zforge/issues 에서 해당 소스 코드를 무료로 요청할 수도 있습니다.";

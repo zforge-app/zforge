@@ -52,13 +52,14 @@ final class FinderExtensionUITests: XCTestCase {
 
         submenu.menuItems["Extract Here"].click()
 
-        // Zforge comes forward with the archive's folder and the extracted folder beside it.
-        let extracted = app.descendants(matching: .any).matching(identifier: "browser-item-Payload").firstMatch
-        XCTAssertTrue(extracted.waitForExistence(timeout: 20), app.debugDescription)
-        let source = app.descendants(matching: .any).matching(identifier: "browser-item-Sample.zip").firstMatch
-        XCTAssertTrue(source.exists)
-        let result = XCTAttachment(screenshot: app.screenshot())
-        result.name = "Zforge after Extract Here from Finder"
+        // Only Open needs a window (ZF-114): Zforge extracts beside the archive showing only its
+        // progress, so Finder lists the extracted folder and Zforge opens no window for it.
+        let extracted = finderWindow.outlines["ListView"].textFields["Payload"].firstMatch
+        XCTAssertTrue(extracted.waitForExistence(timeout: 20), finderWindow.debugDescription)
+        XCTAssertEqual(app.windows.matching(NSPredicate(format: "identifier BEGINSWITH %@", "browser-")).count, 1,
+                       "Extract Here opens no browser window")
+        let result = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        result.name = "Finder after Extract Here from the Zforge submenu"
         result.lifetime = .keepAlways
         add(result)
 
