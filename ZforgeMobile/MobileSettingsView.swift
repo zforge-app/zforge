@@ -1,103 +1,116 @@
 import SwiftUI
 import UIKit
 
-/// Zforge's Settings on iPhone and iPad, opened by the gear in the browser's bar as a sheet
-/// (the launch scene's root is the system browser, which the app cannot push onto). Changes
+/// Zforge's Settings on iPhone and iPad: a page of the Zforge button's sheet, pushed from its
+/// last row and left with Back (user decision, 2026-12-21), or, given `close`, a sheet of its
+/// own with a Close button (the launch scene's root is the system browser, which the app cannot
+/// push onto). Changes
 /// apply as they are made. Language, Version and Acknowledgments are in Zforge's page of the
 /// iOS Settings app (System Options). Design: Documentation/Design/iPhoneMocks/in-app-settings-iphone-mock.html.
 struct MobileSettingsView: View {
     @Environment(MobileAppModel.self) private var model
-    let close: () -> Void
+    /// Closes the sheet of its own; nil for the page of the Zforge button's sheet.
+    var close: (() -> Void)?
 
     @State private var openFromOtherApps = MobileSettings.openFromOtherApps
     @State private var extractTo = MobileSettings.extractTo
 
     var body: some View {
-        NavigationStack {
-            Form {
-                Section {
-                    NavigationLink {
-                        MobileViewOptionsPage()
-                    } label: {
-                        SettingsTileLabel("View Options", symbol: "eye.fill", color: .blue)
+        if let close {
+            NavigationStack {
+                form.toolbar {
+                    // Leading, like the close button of Zforge's other sheets (user decision, 2026-12-21).
+                    ToolbarItem(placement: .cancellationAction) {
+                        Button(role: .close, action: close)
                     }
-                    NavigationLink {
-                        MobileCompressionPage()
-                    } label: {
-                        LabeledContent {
-                            Text(model.profiles.defaultProfile.name)
-                        } label: {
-                            SettingsTileLabel("Compression", symbol: "doc.zipper", color: .orange)
-                        }
-                    }
-                    NavigationLink {
-                        MobileAllowedFoldersPage()
-                    } label: {
-                        LabeledContent {
-                            Text(verbatim: "\(model.folders.folders.count)")
-                        } label: {
-                            SettingsTileLabel("Allowed Folders", symbol: "key.fill", color: .teal)
-                        }
-                    }
-                }
-
-                Section {
-                    Picker(selection: $openFromOtherApps) {
-                        ForEach(MobileSettings.OpenFromOtherApps.allCases, id: \.self) { choice in
-                            Text(verbatim: AppLocalization.string(choice.titleKey)).tag(choice)
-                        }
-                    } label: {
-                        EmptyView()
-                    }
-                    .pickerStyle(.inline)
-                    .labelsHidden()
-                } header: {
-                    Text("Archives from Other Apps")
-                } footer: {
-                    Text("When you open an archive in Zforge from Files, Mail or another app, Zforge asks, opens it, or extracts it into a folder named after it, next to it.")
-                }
-
-                Section {
-                    Picker(selection: $extractTo) {
-                        ForEach(MobileSettings.ExtractTo.allCases, id: \.self) { choice in
-                            Text(verbatim: AppLocalization.string(choice.titleKey)).tag(choice)
-                        }
-                    } label: {
-                        EmptyView()
-                    }
-                    .pickerStyle(.inline)
-                    .labelsHidden()
-                } header: {
-                    Text("Extract To")
-                } footer: {
-                    Text("Extract Here writes next to the archive. Ask Each Time opens the folder picker for every extraction.")
-                }
-
-                Section {
-                    Button {
-                        if let url = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(url) }
-                    } label: {
-                        LabeledContent {
-                            Image(systemName: "arrow.up.forward")
-                                .foregroundStyle(.tertiary)
-                        } label: {
-                            Text("System Options")
-                        }
-                    }
-                } footer: {
-                    Text("Language, Version and Acknowledgments are in Zforge’s page of the Settings app.")
                 }
             }
-            .navigationTitle("Settings")
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button(role: .close, action: close)
-                }
-            }
-            .onChange(of: openFromOtherApps) { _, value in MobileSettings.openFromOtherApps = value }
-            .onChange(of: extractTo) { _, value in MobileSettings.extractTo = value }
+        } else {
+            form
         }
+    }
+
+    private var form: some View {
+        Form {
+            Section {
+                NavigationLink {
+                    MobileViewOptionsPage()
+                } label: {
+                    SettingsTileLabel("View Options", symbol: "eye.fill", color: .blue)
+                }
+                NavigationLink {
+                    MobileCompressionPage()
+                } label: {
+                    LabeledContent {
+                        Text(model.profiles.defaultProfile.name)
+                    } label: {
+                        SettingsTileLabel("Compression", symbol: "doc.zipper", color: .orange)
+                    }
+                }
+                NavigationLink {
+                    MobileAllowedFoldersPage()
+                } label: {
+                    LabeledContent {
+                        Text(verbatim: "\(model.folders.folders.count)")
+                    } label: {
+                        SettingsTileLabel("Allowed Folders", symbol: "key.fill", color: .teal)
+                    }
+                }
+            }
+
+            Section {
+                Picker(selection: $openFromOtherApps) {
+                    ForEach(MobileSettings.OpenFromOtherApps.allCases, id: \.self) { choice in
+                        Text(verbatim: AppLocalization.string(choice.titleKey)).tag(choice)
+                    }
+                } label: {
+                    EmptyView()
+                }
+                .pickerStyle(.inline)
+                .labelsHidden()
+            } header: {
+                Text("Archives from Other Apps")
+            } footer: {
+                Text("When you open an archive in Zforge from Files, Mail or another app, Zforge asks, opens it, or extracts it into a folder named after it, next to it.")
+            }
+
+            Section {
+                Picker(selection: $extractTo) {
+                    ForEach(MobileSettings.ExtractTo.allCases, id: \.self) { choice in
+                        Text(verbatim: AppLocalization.string(choice.titleKey)).tag(choice)
+                    }
+                } label: {
+                    EmptyView()
+                }
+                .pickerStyle(.inline)
+                .labelsHidden()
+            } header: {
+                Text("Extract To")
+            } footer: {
+                Text("Extract Here writes next to the archive. Ask Each Time opens the folder picker for every extraction.")
+            }
+
+            Section {
+                Button {
+                    if let url = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(url) }
+                } label: {
+                    LabeledContent {
+                        Image(systemName: "arrow.up.forward")
+                            .foregroundStyle(.tertiary)
+                    } label: {
+                        Text("System Options")
+                    }
+                }
+            } footer: {
+                Text("Language, Version and Acknowledgments are in Zforge’s page of the Settings app.")
+            }
+        }
+        .navigationTitle("Settings")
+        .navigationBarTitleDisplayMode(.inline)
+        // The form's color behind it too, so no white of the container shows at its edges.
+        .containerBackground(Color(uiColor: .systemGroupedBackground), for: .navigation)
+        .onChange(of: openFromOtherApps) { _, value in MobileSettings.openFromOtherApps = value }
+        .onChange(of: extractTo) { _, value in MobileSettings.extractTo = value }
     }
 }
 

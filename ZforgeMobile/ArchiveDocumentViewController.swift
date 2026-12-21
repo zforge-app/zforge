@@ -70,12 +70,7 @@ final class ArchiveDocumentViewController: UIDocumentViewController, UIDocumentB
         browser.allowsDocumentCreation = false
         browser.allowsPickingMultipleItems = false
         browser.customActions = MobileBrowserActions.make(model: model)
-        // The gear opens Zforge's Settings (the browser's ⋯ menu takes no app items).
-        let settings = UIBarButtonItem(
-            image: UIImage(systemName: "gear"),
-            primaryAction: UIAction { [model] _ in model.presenter.showSettings(model: model) })
-        settings.accessibilityLabel = AppLocalization.string("Settings")
-        browser.additionalTrailingNavigationBarButtonItems = [settings]
+        browser.additionalTrailingNavigationBarButtonItems = MobileBrowserActions.navigationBarItems(model: model)
         launchOptions.browserViewController = browser
         // The system draws its title leading-aligned and white, with no way to change either, so
         // the launch scene gets an empty title and BrandMarkView draws the name under the icon.
@@ -156,11 +151,13 @@ enum LaunchBranding {
     /// The size and weight of the system's own launch title.
     static let titleFont = UIFont.systemFont(ofSize: 56, weight: .semibold)
 
-    /// Slate ink over the light gradient, the gradient's cream over the dark one.
+    /// Over the light gradient, the app icon's gradient extended down to the middle of the name,
+    /// as if the icon went on to there (user request, 2026-12-21; the name's middle lies 1.51
+    /// icon heights below the icon's top); the gradient's cream over the dark one.
     static let titleColor = UIColor { traits in
         traits.userInterfaceStyle == .dark
             ? UIColor(displayP3Red: 1, green: 0.912, blue: 0.654, alpha: 1)
-            : UIColor(red: 0.114, green: 0.184, blue: 0.212, alpha: 1)
+            : UIColor(displayP3Red: 0.008, green: 0.246, blue: 0.449, alpha: 1)
     }
 
     static func gradient(for style: UIUserInterfaceStyle) -> UIImage {
@@ -270,7 +267,11 @@ final class BrandMarkView: UIView {
     }
 }
 
-/// Zforge's actions in the system browser's menus, next to the system's own.
+/// Zforge's commands in the system browser, next to the system's own (ZF-119, user decisions
+/// 2026-12-21): native items of the long-press menu, and one Zforge button in the top bar, in
+/// and out of Select mode, that opens the actions sheet (Settings last). One bar action only:
+/// with several, the system shows the last as a button and gathers the others in a second “…”
+/// beside its own.
 enum MobileBrowserActions {
     static let archiveTypes: [String] = [
         "public.zip-archive", "org.7-zip.7-zip-archive", "com.rarlab.rar-archive", "public.tar-archive",
@@ -279,23 +280,56 @@ enum MobileBrowserActions {
     ]
 
     static func make(model: MobileAppModel) -> [UIDocumentBrowserAction] {
-        func action(_ id: String, _ title: String, _ symbol: MenuSymbol, types: [String],
-                    _ run: @escaping ([URL]) async -> Void) -> UIDocumentBrowserAction {
+        let menu = MobileSelectionAction.menuActions.map { selectionAction in
             let action = UIDocumentBrowserAction(
-                identifier: "io.libor.Zforge.\(id)",
-                localizedTitle: title,
-                availability: [.menu, .navigationBar]
-            ) { urls in Task { await run(urls) } }
-            action.image = MenuSymbolUIImage.image(for: symbol)
-            action.supportedContentTypes = types
+                identifier: "io.libor.Zforge.\(selectionAction.rawValue)",
+                localizedTitle: selectionAction.title,
+                availability: [.menu]
+            ) { urls in Task { await selectionAction.perform(on: urls, model: model) } }
+            action.image = selectionAction.image
+            action.supportedContentTypes = selectionAction.isForArchivesOnly ? archiveTypes : ["public.item"]
             action.supportsMultipleItems = true
             return action
         }
-        return [
-            action("extract-here", AppLocalization.string("Extract Here"), MenuSymbol("arrow.up.doc"), types: archiveTypes) { await model.extractHere($0) },
-            action("validate", AppLocalization.string("Validate"), MenuSymbol("checkmark.seal"), types: archiveTypes) { await model.validate($0) },
-            action("compress", AppLocalization.string("Compress"), .compress, types: ["public.item"]) { await model.compress($0, custom: false) },
-            action("compress-custom", AppLocalization.string("Compress Custom…"), .compressCustom, types: ["public.item"]) { await model.compress($0, custom: true) }
-        ]
+        // The system leaves Select mode as soon as a bar action runs, so the sheet names the
+        // items it acts on.
+        let bar = UIDocumentBrowserAction(
+            identifier: "io.libor.Zforge.actions",
+            localizedTitle: AppLocalization.string("Zforge"),
+            availability: [.navigationBar]
+        ) { urls in Task { @MainActor in model.presenter.showSelectionActions(for: urls, model: model) } }
+        bar.image = forgePressImage
+        bar.supportedContentTypes = ["public.item"]
+        bar.supportsMultipleItems = true
+        return menu + [bar]
+    }
+
+    /// The top bar's items outside Select mode: the Zforge button, which opens the same sheet
+    /// with nothing selected (Settings among its rows). The system hides them in Select mode,
+    /// where the bar action takes their place, so one Zforge button shows in either mode.
+    static func navigationBarItems(model: MobileAppModel) -> [UIBarButtonItem] {
+        let button = UIBarButtonItem(
+            image: forgePressImage,
+            primaryAction: UIAction { [model] _ in model.presenter.showSelectionActions(for: [], model: model) })
+        button.accessibilityLabel = AppLocalization.string("Zforge")
+        return [button]
+    }
+
+    /// The Forge press, the app icon's press on a Z, as a template glyph drawn into an sRGB
+    /// bitmap the size of the Compress glyph, centered at its height. On iOS 27 the system's
+    /// browser, in another process, leaves out of Select mode's bar an action whose image it does
+    /// not take (iOS 27.2 Simulator, 2026-12-21): the asset catalog's image, which only names the
+    /// asset; the glyph drawn at its own 20 × 20 points, in the grayscale bitmap the renderer
+    /// picks for black-only content and in sRGB alike. The same glyph on the Compress glyph's
+    /// canvas (23.7 × 19 points, sRGB) shows, as the badged glyphs and system symbols do.
+    static var forgePressImage: UIImage? {
+        guard let glyph = UIImage(named: "ZforgeActions"),
+              let canvas = MenuSymbolUIImage.image(for: .compress)?.size else { return nil }
+        let format = UIGraphicsImageRendererFormat.preferred()
+        format.preferredRange = .standard
+        let side = canvas.height
+        return UIGraphicsImageRenderer(size: canvas, format: format).image { _ in
+            glyph.withTintColor(.black).draw(in: CGRect(x: (canvas.width - side) / 2, y: 0, width: side, height: side))
+        }.withRenderingMode(.alwaysTemplate)
     }
 }

@@ -147,6 +147,7 @@
 				MobileLaunchSceneTests.swift,
 				MobilePresenterTransitionTests.swift,
 				MobileSelectedItemsPasswordTests.swift,
+				MobileSelectionActionsTests.swift,
 				MobileUITestFixtureTests.swift,
 				NativeSevenZipTests.swift,
 				Support/MobilePresentationWait.swift,
