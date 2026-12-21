@@ -150,11 +150,13 @@ enum LaunchBranding {
     /// The size and weight of the system's own launch title.
     static let titleFont = UIFont.systemFont(ofSize: 56, weight: .semibold)
 
-    /// Slate ink over the light gradient, the gradient's cream over the dark one.
+    /// Over the light gradient, the app icon's gradient extended down to the middle of the name,
+    /// as if the icon went on to there (user request, 2026-12-21; the name's middle lies 1.51
+    /// icon heights below the icon's top); the gradient's cream over the dark one.
     static let titleColor = UIColor { traits in
         traits.userInterfaceStyle == .dark
             ? UIColor(displayP3Red: 1, green: 0.912, blue: 0.654, alpha: 1)
-            : UIColor(red: 0.114, green: 0.184, blue: 0.212, alpha: 1)
+            : UIColor(displayP3Red: 0.008, green: 0.246, blue: 0.449, alpha: 1)
     }
 
     static func gradient(for style: UIUserInterfaceStyle) -> UIImage {

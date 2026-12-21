@@ -711,7 +711,7 @@ Staging step on `experimental-mobile-port` (2026-12-09): instead of a package, t
 2026-12-10: the browser is the system's; Zforge's browser is the archive screen (`MobileArchiveView`): List with folders and nested archives, Quick Look, context menu (Extract, Quick Look, Share), Edit selection with Extract, a bottom bar with Extract All and a menu (Validate, Share), Close back to the launch scene.
 - [ ] Icons and Gallery inside archives, Get Info, search inside an archive.
 - [x] Zforge actions in the system browser's menus: Extract Here and Validate on archives, Compress and Compress Custom… on any item, single or multiple (`UIDocumentBrowserAction`; verified on the iOS 26.5 Simulator, 2026-12-10).
-- [x] Launch scene branding revision (user approval, 2026-12-10): icon 138 points 40 points under the top safe area, the name centered under it in Zforge's own label (the system title is empty), slate ink in light and cream in dark, a darker gradient in the dark appearance that follows appearance changes. Contract in CURRENT-STATE and UI-UX-GUIDE; `MobileLaunchSceneTests`. Not yet checked on a device or with VoiceOver.
+- [x] Launch scene branding revision (user approval, 2026-12-10): icon 138 points 40 points under the top safe area, the name centered under it in Zforge's own label (the system title is empty), slate ink in light (since 2026-12-21 the icon's gradient extended to the name's middle, Display P3 0.008 0.246 0.449) and cream in dark, a darker gradient in the dark appearance that follows appearance changes. Contract in CURRENT-STATE and UI-UX-GUIDE; `MobileLaunchSceneTests`. Not yet checked on a device or with VoiceOver.
 - [ ] Touch selection mode and pointer selection on iPad.
 
 #### ZF-102 — Archive operations on iOS

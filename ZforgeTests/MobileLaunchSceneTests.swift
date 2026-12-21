@@ -64,12 +64,14 @@ struct MobileLaunchSceneTests {
         #expect(LaunchBranding.gradient(for: .dark) !== LaunchBranding.gradient(for: .light))
     }
 
-    @Test("The title is slate ink in light and the gradient's cream in dark")
+    /// The light title continues the icon's gradient down to the name's middle (user request,
+    /// 2026-12-21; it was the slate ink sRGB 0.114, 0.184, 0.212).
+    @Test("The title is the icon's gradient extended to it in light, and the gradient's cream in dark")
     func titleColor() throws {
         let view = BrandMarkView()
         let color = try #require(view.title.textColor)
-        let ink = try Self.components(color.resolvedColor(with: Self.light), in: CGColorSpace.sRGB)
-        #expect(Self.isClose(ink, [0.114, 0.184, 0.212], tolerance: 0.001), "Light title is \(ink)")
+        let ink = try Self.components(color.resolvedColor(with: Self.light), in: CGColorSpace.displayP3)
+        #expect(Self.isClose(ink, [0.008, 0.246, 0.449], tolerance: 0.001), "Light title is \(ink)")
         let cream = try Self.components(color.resolvedColor(with: Self.dark), in: CGColorSpace.displayP3)
         #expect(Self.isClose(cream, [1.000, 0.912, 0.654], tolerance: 0.001), "Dark title is \(cream)")
     }
