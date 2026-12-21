@@ -86,13 +86,15 @@ private struct MobileArchiveLevelView: View {
         List(items, selection: $selection) { item in
             Group {
                 if isEditing {
-                    // Without its button the row is not combined on its own: VoiceOver reads it
-                    // as one element, labeled as outside Edit mode, with its check as a trait (D-123).
-                    MobileItemRow(item: item)
-                        .accessibilityElement(children: .combine)
-                        .accessibilityAddTraits(selection.contains(item.id) ? .isSelected : [])
-                        // A double tap checks or unchecks the row, as a tap does.
-                        .accessibilityAction { toggleSelection(of: item) }
+                    // Let the button handle both touch and VoiceOver activation. On iPad the
+                    // list alone can leave a checked row selected after a second tap (D-128).
+                    Button {
+                        toggleSelection(of: item)
+                    } label: {
+                        MobileItemRow(item: item)
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityAddTraits(selection.contains(item.id) ? .isSelected : [])
                 } else {
                     Button {
                         Task { await model.activate(item) }

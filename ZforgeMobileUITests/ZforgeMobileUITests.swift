@@ -44,6 +44,11 @@ final class ZforgeMobileUITests: XCTestCase {
         XCTAssertFalse(extract.isEnabled, "nothing is checked yet")
 
         app.staticTexts["Alpha.txt"].tap()
+        XCTAssertTrue(waitUntil(extract, "enabled == true"))
+        app.staticTexts["Alpha.txt"].tap()
+        XCTAssertTrue(waitUntil(row("Alpha.txt", in: app), "selected == false"))
+        XCTAssertTrue(waitUntil(extract, "enabled == false"), "unchecking the last row disables Extract")
+        app.staticTexts["Alpha.txt"].tap()
         app.staticTexts["Beta.txt"].tap()
         XCTAssertTrue(waitUntil(row("Alpha.txt", in: app), "selected == true"))
         XCTAssertTrue(waitUntil(row("Beta.txt", in: app), "selected == true"))
@@ -54,8 +59,25 @@ final class ZforgeMobileUITests: XCTestCase {
         XCTAssertTrue(row("Alpha.txt", in: app).isSelected)
 
         extract.tap()
-        XCTAssertTrue(app.staticTexts["Items extracted successfully."].waitForExistence(timeout: 30))
+        let success = app.staticTexts["Items extracted successfully."]
+        XCTAssertTrue(success.waitForExistence(timeout: 30))
         XCTAssertFalse(app.alerts.firstMatch.exists, "the app's own folder asks for no permission")
+
+        // The runner cannot read the app's folder. Extract every row into it again:
+        // only Alpha should conflict, and a new success must follow Keep without another prompt.
+        XCTAssertTrue(success.waitForNonExistence(timeout: 10))
+        app.buttons["Edit"].tap()
+        for name in ["Alpha.txt", "Beta.txt", "Docs"] {
+            app.staticTexts[name].tap()
+            XCTAssertTrue(waitUntil(row(name, in: app), "selected == true"))
+        }
+        extract.tap()
+        let conflict = app.alerts["Replace existing item?"]
+        XCTAssertTrue(conflict.waitForExistence(timeout: 15))
+        XCTAssertTrue(conflict.staticTexts["Alpha.txt"].exists)
+        conflict.buttons["Keep"].tap()
+        XCTAssertTrue(success.waitForExistence(timeout: 30), "Beta and Docs must not already be on disk")
+        XCTAssertFalse(app.alerts.firstMatch.exists)
     }
 
     /// The password alert takes typing: a wrong password asks again, the right one extracts.
