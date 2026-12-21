@@ -1257,7 +1257,8 @@ User report (2026-12-21, in Portuguese, with a screen recording): after opening 
 
 - [x] Tests first (`ArchiveWindowFolderAccessTests`, 3 tests failing before the change): a stored grant is activated on opening and before Extract Selected; without one the access panel is requested, nothing is written, and the extraction continues after access; a cancelled panel lets Extract ask again.
 - [x] `FileBrowserState`: folder grant activated for a window opened for an archive; `activateFolderAccess` before Extract Selected with the `extractSelected` authorization purpose; `authorizationPanelDidCancel`, called by `ContentView` when the panel is cancelled.
-- [ ] Edits (add, rename, delete inside the archive) without a stored grant for the archive's folder still fail instead of asking.
+- [x] Edits (add, remove, move or copy inside the archive, move out) without access to the archive's folder ask for it and continue (D-131); tests failed first.
+- [ ] Confirm the D-131 question on the installed app, in a folder without a stored grant (for example on an external drive).
 - [x] Confirmed by the user on the installed app (Release build 28, 2026-12-21): double-click a ZIP in Downloads, Open, Extract, no permission error.
 - [ ] Confirm on the installed app that a folder without a stored grant shows the access panel.
 
