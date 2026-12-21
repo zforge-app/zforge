@@ -122,6 +122,23 @@ class LocateToolTests(unittest.TestCase):
         self.assertEqual(affected.xcuisim_candidates(plain), [plain.parent / affected.XCUISIM_NAME])
 
 
+class FullSuiteSelectionTests(unittest.TestCase):
+    def test_full_suite_selects_every_ui_test_and_maps_nothing_missing(self):
+        selected, unmapped = affected.select_all()
+        self.assertEqual(selected, sorted(affected.ui_tests()))
+        self.assertEqual(unmapped, [])
+
+    def test_full_suite_runs_everything_but_real_only_tests_offscreen(self):
+        impact = affected.load_map()
+        real_only = set(impact["offscreen"]["realOnly"])
+        selected, _ = affected.select_all()
+        offscreen, real = affected.partition(selected, impact)
+        self.assertEqual(set(real), real_only, "every real-only test is selected and runs real")
+        self.assertTrue(offscreen, "the full suite keeps offscreen tests")
+        self.assertFalse(real_only & set(offscreen))
+        self.assertEqual(sorted(offscreen + real), selected)
+
+
 class OffscreenRunTests(unittest.TestCase):
     def test_each_checkout_builds_into_its_own_directory(self):
         main = affected.offscreen_build_dir(Path("/dev/Zforge"), "/work")
