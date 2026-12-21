@@ -36,7 +36,8 @@ class MobilePresenter: NSObject {
     /// Presentations and dismissals waiting for their turn (see `enqueue`).
     private var pendingTransitions: [(_ done: @escaping () -> Void) -> Void] = []
     private var isTransitioning = false
-    private var folderPicker: FolderPickerDelegate?
+    /// Answers each open prompt as cancelled and closes it.
+    private var openPrompts: [UUID: () -> Void] = [:]
     private var previewSource: PreviewSource?
     private var toastView: UIView?
     /// The confirmation's horizontal and vertical constraints, replaced when the fold changes.
@@ -74,13 +75,17 @@ class MobilePresenter: NSObject {
     /// the leading half when the halves are side by side, under the fold when they are stacked
     /// and the device is partially open. Without a fold the sheet is the system's, untouched.
     private func presentSheet(_ controller: UIViewController) {
-        guard let sheet = controller.sheetPresentationController else { return present(controller) }
+        placeAroundFold(controller)
+        present(controller)
+    }
+
+    private func placeAroundFold(_ controller: UIViewController) {
+        guard let sheet = controller.sheetPresentationController else { return }
         let placed = FoldPlacedSheet(
             controller: controller, detents: sheet.detents, contentSize: controller.preferredContentSize)
         foldPlacedSheets.removeAll { $0.controller == nil }
         foldPlacedSheets.append(placed)
         if foldState.fold != nil { place(placed, animated: false) }
-        present(controller)
     }
 
     private func place(_ placed: FoldPlacedSheet, animated: Bool) {
@@ -126,8 +131,9 @@ class MobilePresenter: NSObject {
 
     // MARK: - Prompts
 
+    /// Cancelling the task that asks closes the prompt, answered as cancelled.
     func askPassword(archiveName: String, isRetry: Bool) async -> String? {
-        await withCheckedContinuation { continuation in
+        await ask(cancelled: nil) { answer in
             let alert = UIAlertController(
                 title: AppLocalization.string("Encrypted Archive"),
                 message: isRetry ? AppLocalization.string("Incorrect password. Try again.") : archiveName,
@@ -137,68 +143,68 @@ class MobilePresenter: NSObject {
                 field.placeholder = AppLocalization.string("Archive Password")
             }
             alert.addAction(UIAlertAction(title: AppLocalization.string("Cancel"), style: .cancel) { _ in
-                continuation.resume(returning: nil)
+                answer(nil)
             })
             let unlock = UIAlertAction(title: AppLocalization.string("Unlock"), style: .default) { [weak alert] _ in
-                continuation.resume(returning: alert?.textFields?.first?.text ?? "")
+                answer(alert?.textFields?.first?.text ?? "")
             }
             alert.addAction(unlock)
             alert.preferredAction = unlock
-            present(alert)
+            return alert
         }
     }
 
     func askConflict(_ conflict: ArchiveConflict) async -> ArchiveConflictDecision {
-        await withCheckedContinuation { continuation in
+        await ask(cancelled: .cancel) { answer in
             let alert = UIAlertController(
                 title: AppLocalization.string("Replace existing item?"),
                 message: conflict.path,
                 preferredStyle: .alert)
             alert.addAction(UIAlertAction(title: AppLocalization.string("Replace"), style: .destructive) { _ in
-                continuation.resume(returning: .replace(applyToAll: false))
+                answer(.replace(applyToAll: false))
             })
             alert.addAction(UIAlertAction(title: AppLocalization.string("Keep"), style: .default) { _ in
-                continuation.resume(returning: .keep(applyToAll: false))
+                answer(.keep(applyToAll: false))
             })
             alert.addAction(UIAlertAction(title: AppLocalization.string("Cancel"), style: .cancel) { _ in
-                continuation.resume(returning: .cancel)
+                answer(.cancel)
             })
-            present(alert)
+            return alert
         }
     }
 
     func askFolderAccess() async -> Bool {
-        await withCheckedContinuation { continuation in
+        await ask(cancelled: false) { answer in
             let alert = UIAlertController(
                 title: AppLocalization.string("Allow Zforge to Access This Folder"),
                 message: AppLocalization.string("Zforge needs your permission to access a folder."),
                 preferredStyle: .alert)
             alert.addAction(UIAlertAction(title: AppLocalization.string("Cancel"), style: .cancel) { _ in
-                continuation.resume(returning: false)
+                answer(false)
             })
             let allow = UIAlertAction(title: AppLocalization.string("Allow Folder…"), style: .default) { _ in
-                continuation.resume(returning: true)
+                answer(true)
             }
             alert.addAction(allow)
             alert.preferredAction = allow
-            present(alert)
+            return alert
         }
     }
 
     /// Settings › Archives from Other Apps › Ask Each Time; `.ask` means cancelled.
     func askOpenOrExtract(_ archiveName: String) async -> MobileSettings.OpenFromOtherApps {
-        await withCheckedContinuation { continuation in
+        await ask(cancelled: .ask) { answer in
             let alert = UIAlertController(title: archiveName, message: nil, preferredStyle: .alert)
             alert.addAction(UIAlertAction(title: AppLocalization.string("Open in Zforge"), style: .default) { _ in
-                continuation.resume(returning: .open)
+                answer(.open)
             })
             alert.addAction(UIAlertAction(title: AppLocalization.string("Extract"), style: .default) { _ in
-                continuation.resume(returning: .extract)
+                answer(.extract)
             })
             alert.addAction(UIAlertAction(title: AppLocalization.string("Cancel"), style: .cancel) { _ in
-                continuation.resume(returning: .ask)
+                answer(.ask)
             })
-            present(alert)
+            return alert
         }
     }
 
@@ -210,26 +216,24 @@ class MobilePresenter: NSObject {
 
     /// The system folder picker, opened on `folder`.
     func pickFolder(startingAt folder: URL) async -> URL? {
-        await withCheckedContinuation { continuation in
+        await ask(cancelled: nil) { answer in
             let picker = UIDocumentPickerViewController(forOpeningContentTypes: [.folder])
             picker.directoryURL = folder
-            let delegate = FolderPickerDelegate { [weak self] url in
-                self?.folderPicker = nil
-                continuation.resume(returning: url)
-            }
-            folderPicker = delegate
+            let delegate = FolderPickerDelegate(completion: answer)
             picker.delegate = delegate
-            present(picker)
+            // The picker holds its delegate weakly; this one has to live as long as the picker.
+            objc_setAssociatedObject(picker, &FolderPickerDelegate.key, delegate, .OBJC_ASSOCIATION_RETAIN_NONATOMIC)
+            return picker
         }
     }
 
     /// Compress Custom…: a profile to start from, its options for this archive, a password.
     func compressionChoice(suggestedName: String, profiles: MobileCompressionProfiles) async -> MobileCompressionChoice? {
-        await withCheckedContinuation { continuation in
-            var controller: UIViewController?
+        await ask(cancelled: nil) { answer in
+            weak var controller: UIViewController?
             let view = MobileCompressOptionsView(suggestedName: suggestedName, profiles: profiles) { choice in
                 controller?.dismiss(animated: true)
-                continuation.resume(returning: choice)
+                answer(choice)
             }
             let host = UIHostingController(rootView: view)
             host.isModalInPresentation = true
@@ -237,8 +241,44 @@ class MobilePresenter: NSObject {
                 sheet.detents = [.large()]
             }
             controller = host
-            presentSheet(host)
+            placeAroundFold(host)
+            return host
         }
+    }
+
+    /// Presents the controller `prompt` makes, which passes the user's answer on, and returns
+    /// that answer. It always returns: with `cancelled`, the answer of the prompt's own Cancel,
+    /// when the prompt cannot be shown, the window closes, the task that asks is cancelled, or
+    /// the prompt goes without an answer.
+    private func ask<Answer: Sendable>(
+        cancelled: Answer, _ prompt: (_ answer: @escaping (Answer) -> Void) -> UIViewController
+    ) async -> Answer {
+        guard window != nil, !Task.isCancelled else { return cancelled }
+        let id = UUID()
+        defer { openPrompts[id] = nil }
+        return await withTaskCancellationHandler {
+            await withCheckedContinuation { continuation in
+                let pending = PendingAnswer(continuation, cancelled: cancelled)
+                let controller = prompt { pending.give($0) }
+                // Only the prompt itself keeps its answer pending: see `PendingAnswer.deinit`.
+                openPrompts[id] = { [weak self, weak pending, weak controller] in
+                    guard let pending, pending.isPending else { return }
+                    pending.cancel()
+                    if let controller { self?.dismiss(controller) }
+                }
+                present(controller, if: { pending.isPending }, otherwise: { pending.cancel() })
+            }
+        } onCancel: {
+            Task { @MainActor in self.openPrompts[id]?() }
+        }
+    }
+
+    /// The window is gone: the prompts still open, or waiting for their turn, are answered as
+    /// cancelled, and nothing more is presented.
+    func windowDidClose() {
+        window = nil
+        pendingTransitions = []
+        for cancel in Array(openPrompts.values) { cancel() }
     }
 
     /// Zforge's Settings, as a sheet over whatever the window shows.
@@ -267,8 +307,13 @@ class MobilePresenter: NSObject {
 
     func hideProgress(_ progress: MobileProgress) {
         guard let host = progressControllers.removeValue(forKey: ObjectIdentifier(progress)) else { return }
+        dismiss(host)
+    }
+
+    /// Dismisses `controller`, when its turn comes, if it is presented by then.
+    private func dismiss(_ controller: UIViewController) {
         enqueue { done in
-            guard let presenting = host.presentingViewController else { return done() }
+            guard let presenting = controller.presentingViewController else { return done() }
             presenting.dismiss(animated: true, completion: done)
         }
     }
@@ -337,11 +382,16 @@ class MobilePresenter: NSObject {
     }
 
     /// Presents `controller` over whatever the window shows when its turn comes, unless
-    /// `isStillWanted` says by then that it is no longer needed.
-    private func present(_ controller: UIViewController, if isStillWanted: @escaping () -> Bool = { true }) {
+    /// `isStillWanted` says by then that it is no longer needed. `notShown` runs when it is not
+    /// presented.
+    private func present(_ controller: UIViewController, if isStillWanted: @escaping () -> Bool = { true },
+                         otherwise notShown: @escaping () -> Void = {}) {
         enqueue { [weak self] done in
             // UIKit presents, and calls back, only over a controller that is on screen.
-            guard isStillWanted(), let top = self?.top, top.viewIfLoaded?.window != nil else { return done() }
+            guard isStillWanted(), let top = self?.top, top.viewIfLoaded?.window != nil else {
+                notShown()
+                return done()
+            }
             top.present(controller, animated: true, completion: done)
         }
     }
@@ -388,7 +438,35 @@ class MobilePresenter: NSObject {
     }
 }
 
+/// The answer a prompt owes the operation waiting on it. The first answer counts.
+///
+/// The prompt's buttons hold it, so it goes with the prompt: a prompt that is gone without an
+/// answer, dismissed with what it was presented over or with its window, was cancelled.
+@MainActor
+private final class PendingAnswer<Answer: Sendable> {
+    private var continuation: CheckedContinuation<Answer, Never>?
+    private let cancelled: Answer
+
+    init(_ continuation: CheckedContinuation<Answer, Never>, cancelled: Answer) {
+        self.continuation = continuation
+        self.cancelled = cancelled
+    }
+
+    deinit { continuation?.resume(returning: cancelled) }
+
+    var isPending: Bool { continuation != nil }
+
+    func give(_ answer: Answer) {
+        continuation?.resume(returning: answer)
+        continuation = nil
+    }
+
+    func cancel() { give(cancelled) }
+}
+
 private final class FolderPickerDelegate: NSObject, UIDocumentPickerDelegate {
+    /// Its address names the association with the picker.
+    static var key: UInt8 = 0
     private let completion: (URL?) -> Void
 
     init(completion: @escaping (URL?) -> Void) {

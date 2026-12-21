@@ -170,5 +170,105 @@ struct MobilePresenterTransitionTests {
         }
         #expect(await Self.comesToRest(window, showingAlerts: []), "Presented: \(Self.describe(window))")
     }
+
+    // MARK: - Prompts that go without an answer (D-121, D-122)
+
+    /// What a prompt asked for in a task of its own was answered with, once it was.
+    @MainActor
+    private final class Asked<Answer: Sendable> {
+        private(set) var answer: Answer?
+        private(set) var task: Task<Void, Never>!
+
+        init(_ ask: @escaping @MainActor () async -> Answer) {
+            task = Task { self.answer = await ask() }
+        }
+
+        /// Whether the answer came; `timeout` only bounds a failure.
+        func isAnswered(timeout: Duration = .seconds(5)) async -> Bool {
+            let deadline = ContinuousClock.now + timeout
+            while answer == nil, ContinuousClock.now < deadline {
+                try? await Task.sleep(for: .milliseconds(20))
+            }
+            return answer != nil
+        }
+    }
+
+    private static let encryptedTitle = AppLocalization.string("Encrypted Archive")
+    private static let folderTitle = AppLocalization.string("Allow Zforge to Access This Folder")
+
+    @Test("A password prompt on screen closes, answered as cancelled, when its operation is cancelled")
+    func cancellingTheOperationClosesItsPrompt() async throws {
+        let window = try Self.makeWindow()
+        let presenter = MobilePresenter(window: window)
+        let asked = Asked { await presenter.askPassword(archiveName: "Secret.7z", isRetry: false) ?? "cancelled" }
+        try #require(await Self.comesToRest(window, showingAlerts: [Self.encryptedTitle]),
+                     "Presented: \(Self.describe(window))")
+
+        asked.task.cancel()
+
+        #expect(await asked.isAnswered())
+        #expect(asked.answer == "cancelled")
+        #expect(await Self.comesToRest(window, showingAlerts: []), "Presented: \(Self.describe(window))")
+    }
+
+    @Test("A prompt dismissed without any of its buttons is answered as cancelled")
+    func promptDismissedWithoutAnAnswer() async throws {
+        let window = try Self.makeWindow()
+        let presenter = MobilePresenter(window: window)
+        let asked = Asked { await presenter.askFolderAccess() }
+        try #require(await Self.comesToRest(window, showingAlerts: [Self.folderTitle]),
+                     "Presented: \(Self.describe(window))")
+
+        // As when what it was presented over is dismissed.
+        window.rootViewController?.dismiss(animated: false)
+
+        #expect(await asked.isAnswered())
+        #expect(asked.answer == false)
+    }
+
+    @Test("Closing the window answers the prompt on screen and the one waiting for its turn as cancelled")
+    func closingTheWindowAnswersItsPrompts() async throws {
+        let window = try Self.makeWindow()
+        let presenter = MobilePresenter(window: window)
+        let shown = Asked { await presenter.askFolderAccess() }
+        try #require(await Self.comesToRest(window, showingAlerts: [Self.folderTitle]),
+                     "Presented: \(Self.describe(window))")
+        let waiting = Asked { await presenter.askOpenOrExtract("Archive.zip") }
+        await Task.yield()
+
+        presenter.windowDidClose()
+
+        #expect(await shown.isAnswered())
+        #expect(shown.answer == false)
+        #expect(await waiting.isAnswered())
+        #expect(waiting.answer == .ask)
+        window.rootViewController?.dismiss(animated: false)
+    }
+
+    @Test("A second archive from another app closes the first one's password prompt and is the one shown")
+    func secondArchiveClosesTheFirstPrompt() async throws {
+        let window = try Self.makeWindow()
+        let suite = "ZforgeTestSuite.MobilePresenterTransition"
+        let defaults = try #require(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let model = MobileAppModel(
+            presenter: MobilePresenter(window: window), folders: MobileFolderAccess(defaults: defaults),
+            profiles: MobileCompressionProfiles(defaults: defaults))
+        var documentClosings = 0
+        model.closeDocument = { documentClosings += 1 }
+        let second = TestFixtures.directory.appendingPathComponent("sample.zip")
+        let first = Asked { await model.openDocument(TestFixtures.directory.appendingPathComponent("encrypted.7z")) }
+        try #require(await Self.comesToRest(window, showingAlerts: [Self.encryptedTitle]),
+                     "Presented: \(Self.describe(window))")
+
+        await model.openDocument(second)
+
+        #expect(await first.isAnswered(), "The first opening is still waiting")
+        #expect(await Self.comesToRest(window, showingAlerts: []), "Presented: \(Self.describe(window))")
+        #expect(model.archiveURL == second)
+        #expect(!model.isOpening)
+        #expect(documentClosings == 0)
+        model.close()
+    }
 }
 #endif
