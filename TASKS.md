@@ -897,6 +897,12 @@ User request (2026-11-19, in Portuguese): the magnifying glass should expand int
 - [x] The user's check in the real window (resizing and dragging the sidebar), 2026-11-19: “OK, isso resolveu os problemas da toolbar”.
 - [x] Runs: Unit 820/820, 9 offscreen UI tests and 2 of 3 real UI tests passed. The real Finder question test failed twice because a WhatsApp window covering the screen interrupted XCTest (that flow has no toolbar). It still needs a clean real run.
 
+### ZF-89 — Count the lines of code (2026-11-19, user request)
+
+**Implemented; results in REGRESSION-COVERAGE “Line counter — ZF-89”.** The user asked (in Portuguese) for a script that counts how many lines of code Zforge has.
+- [x] `Scripts/count-lines.py`: working tree (tracked plus untracked, not ignored), by area and group and by language; code, comment and blank lines from a lexer per language; `--vendor`, `--files`, `--json`.
+- [x] Script tests: `Scripts/tests/test_count_lines.py`; requirement in PRODUCT-REQUIREMENTS “Size of the code base”.
+
 ### ZF-87 — Connect to servers inside Zforge and eject shares from Shared (2026-11-18, D-111)
 
 User report (2026-11-18, in Portuguese): connecting to an SMB server opened Finder instead of Zforge, the Remote sheet stayed open, Cancel left the share connected, and Shared had no eject button.
