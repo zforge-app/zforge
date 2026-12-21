@@ -51,6 +51,18 @@ final class MobileAppModel {
     /// changing the process's setting, which suites running alongside would also read.
     @ObservationIgnored private let extractTo: () -> MobileSettings.ExtractTo
 
+    /// The opening whose archive the window shows or is about to show; nil once it was closed.
+    @ObservationIgnored private var currentOpening: Opening?
+    /// The window is gone: nothing more is opened or started for it.
+    @ObservationIgnored private var windowIsClosed = false
+
+    /// One opening of a document. Another archive can arrive from another app while one is
+    /// still opening, so each opening checks that it is the current one before it changes
+    /// what the window shows.
+    private final class Opening {
+        var task: Task<Void, Never>?
+    }
+
     init(presenter: MobilePresenter, folders: MobileFolderAccess = MobileFolderAccess(),
          profiles: MobileCompressionProfiles = MobileCompressionProfiles(),
          extractTo: @escaping () -> MobileSettings.ExtractTo = { MobileSettings.extractTo }) {
@@ -62,15 +74,34 @@ final class MobileAppModel {
 
     // MARK: - Archive screen
 
+    /// Opens the window's document, in place of the archive shown and of any still opening: that
+    /// one is cancelled, its password prompt included, and changes nothing here any more.
     func openDocument(_ url: URL) async {
-        await closeSessions()
-        if url.startAccessingSecurityScopedResource() { accessedArchive = url }
+        let sessions = leaveArchive()
+        guard !windowIsClosed else { return await closeSessions(sessions) }
+        let opening = Opening()
+        currentOpening = opening
         isOpening = true
-        defer { isOpening = false }
+        let task = Task {
+            await closeSessions(sessions)
+            await open(url, as: opening)
+        }
+        opening.task = task
+        await task.value
+    }
+
+    private func open(_ url: URL, as opening: Opening) async {
+        // The opening holds the archive's security scope until the window shows it.
+        var scoped = url.startAccessingSecurityScopedResource()
+        defer { if scoped { url.stopAccessingSecurityScopedResource() } }
         do {
             let result = try await withPassword(archiveName: url.lastPathComponent) { password in
                 try await self.engine.openArchive(at: url, password: password)
             }
+            guard opening === currentOpening else { return await closeSessions([result.address.sessionID]) }
+            if scoped { accessedArchive = url }
+            scoped = false
+            isOpening = false
             let location = BrowserLocation.archive(result.address)
             titles = [location: result.displayName]
             rootSessionID = result.address.sessionID
@@ -79,6 +110,7 @@ final class MobileAppModel {
             rootLocation = location
             path = []
         } catch {
+            guard opening === currentOpening else { return }
             present(error)
             close()
         }
@@ -86,11 +118,26 @@ final class MobileAppModel {
 
     /// Back to the launch scene.
     func close() {
-        Task { await closeSessions() }
+        let sessions = leaveArchive()
+        Task { await closeSessions(sessions) }
         closeDocument()
     }
 
-    private func closeSessions() async {
+    /// The window closed (its scene was disconnected): every prompt still waiting is answered as
+    /// cancelled, the operation in progress is cancelled, and the archive is closed.
+    func windowDidClose() {
+        windowIsClosed = true
+        presenter.windowDidClose()
+        cancelOperation()
+        close()
+    }
+
+    /// Cancels the opening in progress and forgets the archive the window shows, at once, so
+    /// that nothing opened afterwards is affected. Returns the engine sessions to close.
+    private func leaveArchive() -> [UUID] {
+        currentOpening?.task?.cancel()
+        currentOpening = nil
+        isOpening = false
         let sessions = innerRoots.map(\.sessionID) + [rootSessionID].compactMap { $0 }
         innerRoots = []
         rootSessionID = nil
@@ -105,7 +152,15 @@ final class MobileAppModel {
         editingSelection = nil
         accessedArchive?.stopAccessingSecurityScopedResource()
         accessedArchive = nil
-        for session in sessions { await engine.closeSession(session) }
+        return sessions
+    }
+
+    /// Closes engine sessions in a task of its own: the caller's may have been cancelled.
+    private func closeSessions(_ sessions: [UUID]) async {
+        guard !sessions.isEmpty else { return }
+        await Task { [engine] in
+            for session in sessions { await engine.closeSession(session) }
+        }.value
     }
 
     func title(for location: BrowserLocation) -> String {
@@ -131,16 +186,20 @@ final class MobileAppModel {
             levelItems[item.location] = item
             path.append(item.location)
         } else if item.isArchive {
+            let opening = currentOpening
             do {
                 let result = try await withPassword(archiveName: item.name) { password in
                     try await self.engine.openInnerArchive(item: item, password: password)
                 }
+                // Another archive took the window meanwhile, or it was closed.
+                guard opening === currentOpening else { return await closeSessions([result.address.sessionID]) }
                 let location = BrowserLocation.archive(result.address)
                 titles[location] = result.displayName
                 levelItems[location] = item
                 innerRoots.append((location, result.address.sessionID))
                 path.append(location)
             } catch {
+                guard opening === currentOpening else { return }
                 present(error)
             }
         } else if fold != nil {
@@ -436,6 +495,7 @@ final class MobileAppModel {
         _ title: String,
         _ body: @escaping (MobileAppModel, @escaping ArchiveProgressHandler) async throws -> T
     ) async -> Result<T, Error> {
+        guard !windowIsClosed else { return .failure(CancellationError()) }
         let progress = presenter.showProgress(title) { [weak self] in self?.cancelOperation() }
         let handler: ArchiveProgressHandler = { _ in }
         let task = Task { () -> Result<T, Error> in

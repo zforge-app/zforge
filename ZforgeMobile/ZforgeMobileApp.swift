@@ -42,6 +42,14 @@ final class ZforgeSceneDelegate: UIResponder, UIWindowSceneDelegate {
         }
     }
 
+    /// The window closed, or the system let it go in the background: what it was doing ends.
+    func sceneDidDisconnect(_ scene: UIScene) {
+        model?.windowDidClose()
+        model = nil
+        documentController = nil
+        window = nil
+    }
+
     /// An archive opened from Files or another app ("Open in Zforge").
     func scene(_ scene: UIScene, openURLContexts URLContexts: Set<UIOpenURLContext>) {
         if let url = URLContexts.first?.url { documentController?.openExternal(url) }
