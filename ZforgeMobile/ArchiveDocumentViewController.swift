@@ -263,7 +263,7 @@ final class BrandMarkView: UIView {
     }
 }
 
-/// Zforge's commands in the system browser, next to the system's own (ZF-111, user decisions
+/// Zforge's commands in the system browser, next to the system's own (ZF-119, user decisions
 /// 2026-12-21): native items of the long-press menu, and one Zforge button in the top bar, in
 /// and out of Select mode, that opens the actions sheet (Settings last). One bar action only:
 /// with several, the system shows the last as a button and gathers the others in a second “…”

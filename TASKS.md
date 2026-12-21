@@ -767,7 +767,7 @@ Staging step on `experimental-mobile-port` (2026-12-09): instead of a package, t
 - [ ] Corresponding source tag for every store build; About link to the repository (ZF-93).
 - [ ] Store listing for the universal purchase; add it to the official channels in `TRADEMARK.md`.
 
-### ZF-111 — iPhone and iPad interface review (2026-12-15, branch `mobile-ui-review`)
+### ZF-119 — iPhone and iPad interface review (2026-12-15, branch `mobile-ui-review`)
 
 User request (2026-12-15, in Portuguese, after testing build `121478f` on an iPhone 15 Pro): review and refine the whole mobile interface; start with the problems and proposals, and let the user choose the direction before anything is implemented. **Review delivered. The browser-bar decision is implemented on `mobile-ui-review` (2026-12-21, uncommitted); the other findings wait for the user's decisions.** Evidence: iPhone 17 Pro and iPad Pro 11-inch Simulators (iOS 26.5, Debug), compared with the Files app in the same Simulator, and the user's device screenshots.
 
@@ -796,7 +796,7 @@ Findings (proposals in the review page):
 - [ ] iPad: the Compress and Compress Custom… icons are nearly identical in the icon-only bar; the share popover points at a fixed spot instead of its button or row.
 - [ ] Bug: at accessibility text sizes the archive screen's row icon overflows the row's leading edge (fixed 32-point frame with a scaled font) and the row does not stack.
 - [ ] Not checked in this review: a real device, VoiceOver, the right-to-left pseudolanguage, Split View and Slide Over, iOS 27. VoiceOver in Edit mode is D-123 (another thread).
-- [ ] Test flake (found 2026-12-21, predates this review): on the iOS 27.2 Simulator the full `ZforgeMobile` run fails `MobilePresenterTransitionTests` (the immediate-failure test, sometimes also the delayed one: `comesToRest` misses its deadline); the suite alone passes, and iOS 26.5 passes everything. Reproduced on base commit `121478f`. Details in REGRESSION-COVERAGE (ZF-111 section).
+- [ ] Test flake (found 2026-12-21, predates this review): on the iOS 27.2 Simulator the full `ZforgeMobile` run fails `MobilePresenterTransitionTests` (the immediate-failure test, sometimes also the delayed one: `comesToRest` misses its deadline); the suite alone passes, and iOS 26.5 passes everything. Reproduced on base commit `121478f`. Details in REGRESSION-COVERAGE (ZF-119 section).
 
 ### ZF-93 — Repository link in About and Acknowledgments (2026-12-08)
 

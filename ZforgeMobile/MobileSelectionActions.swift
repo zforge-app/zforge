@@ -2,7 +2,7 @@ import SwiftUI
 import UIKit
 import UniformTypeIdentifiers
 
-/// Zforge's commands in the document browser (user decisions, 2026-12-21, ZF-111). The actions
+/// Zforge's commands in the document browser (user decisions, 2026-12-21, ZF-119). The actions
 /// on items appear as native items of the browser's long-press menu and in the sheet of the
 /// single Zforge button (`MobileSelectionActionsView`), which replaces every Zforge command of
 /// the top bar, the Settings gear included, and lists Settings last. Both run them through
