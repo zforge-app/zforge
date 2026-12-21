@@ -793,6 +793,7 @@ User request (2026-12-14, in Portuguese): create correction tasks for findings o
 - [ ] `MobilePresenter.swift:229–250`: the `UIHostingController` keeps the SwiftUI view, whose `finish`/dismiss closure captures the variable holding that same controller, a retain cycle. Every time Settings or Compress Custom… is opened and closed, the controller, its view and its state stay in memory, including the password typed in Compress Custom….
 - [ ] Capture the controller weakly (or clear the reference when the sheet closes) so it is released on dismissal; clear the password state on dismissal.
 - [ ] Test: open and close each sheet; a weak reference to the controller and to the view's state is nil afterwards (`MobilePresenterTransitionTests` hosts the presenter).
+- Note (integration into `experimental-mobile-port`, 2026-12-21): the captures are weak now: Settings and the Zforge button's sheet (ZF-119) and Compress Custom… (D-125, `compressionChoice`). Still open: the release test and clearing the password state on dismissal.
 
 ##### ZF-112 — Several iPad windows share profiles and allowed folders
 - [ ] `ZforgeMobileApp.swift:22–33`, `MobileAppModel.swift:511–525`: each scene builds its own `MobileAppModel` with its own `MobileCompressionProfiles` and `MobileFolderAccess`, and each writes its whole list to the same `UserDefaults` keys. With two windows, a change made in one is overwritten by the other's next save, and a folder revoked in one window comes back from the other. Security scopes opened for remembered folders are not closed when a scene's model goes away.
@@ -834,6 +835,8 @@ Findings (proposals in the review page):
 - [ ] Bug: at accessibility text sizes the archive screen's row icon overflows the row's leading edge (fixed 32-point frame with a scaled font) and the row does not stack.
 - [ ] Not checked in this review: a real device, VoiceOver, the right-to-left pseudolanguage, Split View and Slide Over, iOS 27. VoiceOver in Edit mode is D-123 (another thread).
 - [ ] Test flake (found 2026-12-21, predates this review): on the iOS 27.2 Simulator the full `ZforgeMobile` run fails `MobilePresenterTransitionTests` (the immediate-failure test, sometimes also the delayed one: `comesToRest` misses its deadline); the suite alone passes, and iOS 26.5 passes everything. Reproduced on base commit `121478f`. Details in REGRESSION-COVERAGE (ZF-119 section).
+  - Note (2026-12-21, after integrating `mobile-missing-tests` and its presenter waits): the suite passed in the full run on iOS 27.2 (REGRESSION-COVERAGE “Integration of the mobile branches”); not yet confirmed over repeated runs.
+- [ ] iPad Edit mode (found 2026-12-21 by the first iPad run of the iOS UI tests; predates the integration): `testEditModeChecksRowsByTouchAndExtractsThem` fails on the iPad Pro 11-inch (M5) Simulator, iOS 26.5, because a second tap on a checked row does not uncheck it. Same failure at `mobile-missing-tests` alone. Find whether the app or the test is wrong on iPad.
 
 ### ZF-93 — Repository link in About and Acknowledgments (2026-12-08)
 

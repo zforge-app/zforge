@@ -201,9 +201,18 @@ struct MobileSelectionActionsTests {
         return false
     }
 
+    /// A compact-width window, as on iPhone, whatever device runs the tests (the iPad
+    /// Simulator's window is regular width).
+    private static func makeCompactModel() throws -> (MobileAppModel, UIWindow) {
+        let (model, window) = try makeModel()
+        window.traitOverrides.horizontalSizeClass = .compact
+        window.updateTraitsIfNeeded()
+        return (model, window)
+    }
+
     @Test("The Zforge button opens the actions sheet, which can grow to full height")
     func presentsSheet() async throws {
-        let (model, window) = try Self.makeModel()
+        let (model, window) = try Self.makeCompactModel()
         defer { window.isHidden = true }
         let (root, items) = try Self.makeItems(["nested.7z", "Notes.zip"])
         defer { try? FileManager.default.removeItem(at: root) }
@@ -298,7 +307,7 @@ struct MobileSelectionActionsTests {
         #expect(MobileSelectionAction.settings.opensPage)
         #expect(!MobileSelectionAction.menuActions.contains { $0.opensPage })
 
-        let (model, window) = try Self.makeModel()
+        let (model, window) = try Self.makeCompactModel()
         defer { window.isHidden = true }
         model.presenter.showSelectionActions(for: [], model: model)
         #expect(await Self.settles(window) { $0.count == 1 })
@@ -316,6 +325,31 @@ struct MobileSelectionActionsTests {
         #expect(Self.presented(in: window).count == 1, "No second sheet")
         host.rootView.pageDidHide()
         #expect(await Self.eventually { sheet.selectedDetentIdentifier == nil }, "Back to the height of the actions")
+    }
+
+    /// On iPad the sheet is Settings' own size already, so the page is pushed with nothing to
+    /// change (user's iPad, 2026-12-21).
+    @Test("In a regular-width window Settings opens as a page and the sheet keeps its size")
+    func settingsPageInRegularWidth() async throws {
+        let (model, window) = try Self.makeModel()
+        defer { window.isHidden = true }
+        window.traitOverrides.horizontalSizeClass = .regular
+        window.updateTraitsIfNeeded()
+        model.presenter.showSelectionActions(for: [], model: model)
+        #expect(await Self.settles(window) { $0.count == 1 })
+        let host = try #require(Self.presented(in: window).first as? UIHostingController<MobileSelectionActionsView>)
+        let sheet = try #require(host.sheetPresentationController)
+        let detents = sheet.detents.map(\.identifier)
+        let selected = sheet.selectedDetentIdentifier
+
+        var pushed = false
+        host.rootView.pageWillShow { pushed = true }
+        #expect(pushed)
+        #expect(sheet.detents.map(\.identifier) == detents)
+        #expect(sheet.selectedDetentIdentifier == selected)
+        #expect(Self.presented(in: window).count == 1, "No second sheet")
+        host.rootView.pageDidHide()
+        #expect(sheet.selectedDetentIdentifier == selected)
     }
 
     /// After Settings and Back, a one-pixel strip at the sheet's bottom showed the hosting
