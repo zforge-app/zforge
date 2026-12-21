@@ -34,6 +34,15 @@ struct WindowlessOperationTests {
         #expect(windowless == FinderMenuPolicy.offeredActions.subtracting([.open]))
     }
 
+    @Test("The Finder fixture launch uses the fixture grants, like its windows; every other launch the stored ones")
+    func grantStoreForLaunch() {
+        #expect(WindowlessOperationCoordinator.grantStore(arguments: ["Zforge", "--ui-finder-fixtures"])
+            is UIFixtureAccessGrantStore, "The fixture folder is in Zforge's own container, which needs no grant")
+        #expect(WindowlessOperationCoordinator.grantStore(arguments: ["Zforge"]) is AccessGrantStore)
+        #expect(WindowlessOperationCoordinator.grantStore(arguments: ["Zforge", "--ui-finder-archive-opening", "ask"])
+            is AccessGrantStore, "The archive-opening UI test answers the real folder question")
+    }
+
     // MARK: Extract
 
     @Test("Extract Here writes beside the archive, shows only progress and reports the result")
@@ -352,10 +361,35 @@ struct WindowlessOperationTests {
         #expect(harness.terminations == 1, "Only once")
     }
 
-    @Test("Zforge stays open when it was already running, or when a window is open")
+    @Test("A request delivered after launching ends still quits Zforge when it never showed a browser window")
+    func quitsAfterLateRequest() throws {
+        // macOS may deliver the request that launched Zforge after launching ends.
+        let late = try QuitHarness(launched: true)
+        defer { late.cleanUp() }
+        try late.submit(.compress)
+        late.delegate.windowlessWorkDidEnd()
+        #expect(late.terminations == 1)
+
+        // Another window (Settings) was open when the first operation ended; it was then closed.
+        let settings = try QuitHarness(launched: false)
+        defer { settings.cleanUp() }
+        try settings.submit(.compress)
+        settings.delegate.launchDidFinish()
+        settings.visible = true
+        settings.delegate.windowlessWorkDidEnd()
+        #expect(settings.terminations == 0)
+        settings.visible = false
+        try settings.submit(.validate)
+        settings.delegate.windowlessWorkDidEnd()
+        #expect(settings.terminations == 1, "Still no browser window: the next windowless operation quits")
+    }
+
+    @Test("Zforge stays open when it was already running with a window, or when a window is open")
     func staysOpen() throws {
         let running = try QuitHarness(launched: true)
         defer { running.cleanUp() }
+        // A launch from the Dock shows a window; the user then closed it.
+        running.delegate.registerBrowserWindow(NSWindow())
         try running.submit(.validate)
         running.delegate.windowlessWorkDidEnd()
         #expect(running.terminations == 0)

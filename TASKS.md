@@ -836,7 +836,7 @@ Findings (proposals in the review page):
 - [ ] Not checked in this review: a real device, VoiceOver, the right-to-left pseudolanguage, Split View and Slide Over, iOS 27. VoiceOver in Edit mode is D-123 (another thread).
 - [ ] Test flake (found 2026-12-21, predates this review): on the iOS 27.2 Simulator the full `ZforgeMobile` run fails `MobilePresenterTransitionTests` (the immediate-failure test, sometimes also the delayed one: `comesToRest` misses its deadline); the suite alone passes, and iOS 26.5 passes everything. Reproduced on base commit `121478f`. Details in REGRESSION-COVERAGE (ZF-119 section).
   - Note (2026-12-21, after integrating `mobile-missing-tests` and its presenter waits): the suite passed in the full run on iOS 27.2 (REGRESSION-COVERAGE “Integration of the mobile branches”); not yet confirmed over repeated runs.
-- [ ] iPad Edit mode (found 2026-12-21 by the first iPad run of the iOS UI tests; predates the integration): `testEditModeChecksRowsByTouchAndExtractsThem` fails on the iPad Pro 11-inch (M5) Simulator, iOS 26.5, because a second tap on a checked row does not uncheck it. Same failure at `mobile-missing-tests` alone. Find whether the app or the test is wrong on iPad.
+- [x] iPad Edit mode (2026-12-21, D-128). Fixed the app’s second-tap behavior on checked archive rows. The expanded UI test verifies deselection, toolbar state and extraction output on iPad and both iPhone Simulators. See REGRESSION-COVERAGE for the separate manual session limitation.
 
 ### ZF-93 — Repository link in About and Acknowledgments (2026-12-08)
 
@@ -1250,3 +1250,19 @@ User report (2026-12-17, in Portuguese): `~/Library/Caches/dev.xcuitestsim` held
 - [x] Script tests (`WorkDirectoryTests`): stale build detection (manual names left alone), retention by run date or modification time, no work directory, deletion without the tool, this checkout counted as live.
 - [x] One-time cleanup (2026-12-17): every build but the two live checkouts' disposed through the tool (Finder's `.DS_Store` writes in open folders failed some deletions, which a retry finished), 863 expired result entries deleted, `keyfocus-results`, `lanes-results` and `dev.xcuitestsim-switch` (its three app builds disposed first) deleted. The work directory went from 34.5 GB to 1.8 GB; free disk space from 397 GiB to 423 GiB.
 - Note: the linked worktrees whose folder is named `Zforge` (the mobile ones) share `builds/zforge-affected-Zforge` with the main checkout, so they can build over each other; not addressed here.
+
+### ZF-120 — Extract in an archive window opened from Finder failed with a permission error (2026-12-21, D-129)
+
+User report (2026-12-21, in Portuguese, with a screen recording): after opening an archive from Finder with Open, Extract inside the window failed with a permission error for the archive's folder until the folder was opened in Zforge itself.
+
+- [x] Tests first (`ArchiveWindowFolderAccessTests`, 3 tests failing before the change): a stored grant is activated on opening and before Extract Selected; without one the access panel is requested, nothing is written, and the extraction continues after access; a cancelled panel lets Extract ask again.
+- [x] `FileBrowserState`: folder grant activated for a window opened for an archive; `activateFolderAccess` before Extract Selected with the `extractSelected` authorization purpose; `authorizationPanelDidCancel`, called by `ContentView` when the panel is cancelled.
+- [ ] Edits (add, rename, delete inside the archive) without a stored grant for the archive's folder still fail instead of asking.
+- [x] Confirmed by the user on the installed app (Release build 28, 2026-12-21): double-click a ZIP in Downloads, Open, Extract, no permission error.
+- [ ] Confirm on the installed app that a folder without a stored grant shows the access panel.
+
+### Finder UI tests after ZF-114 (2026-12-21)
+
+- [x] `testFinderSubmenuOffersArchiveActionsAndExtractsInZforge`: the windowless coordinator takes the fixture grants in the Finder fixture launch; passed on screen.
+- [x] `testArchiveOpenedFromFinderAsksAndExtractsWithoutWindow`: `XCUIApplication.open` delivers the archive after the launch. The user chose to change the quit rule to “never showed a browser window” (D-130). The test's three launches now all use `XCUIApplication` with a suite of its own (`ZFORGE_UI_PREFERENCES_SUITE`), so none uses the user's preferences; passed on screen.
+- [x] Confirmed by the user on the installed app (Release build 28, 2026-12-21): Finder submenu Extract and a double-click answered Extract quit Zforge; Open and extracting inside the window keeps it open.

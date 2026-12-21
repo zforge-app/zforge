@@ -14,6 +14,7 @@ final class FileBrowserState {
         case reveal(target: URL)
         case finderRequest(FinderMenuRequest)
         case openInNewTab
+        case extractSelected([BrowserItem], destination: URL)
     }
 
     private struct HistoryEntry {
@@ -776,6 +777,10 @@ final class FileBrowserState {
                         isDirectory: true
                     )
                 }
+                guard try await activateFolderAccess(
+                    for: rootURL.deletingLastPathComponent(),
+                    purpose: .extractSelected(virtualItems, destination: destination)
+                ) else { return nil }
                 return await executeInternalExtraction(
                     items: virtualItems,
                     destination: destination,
@@ -1153,6 +1158,10 @@ final class FileBrowserState {
                 // The window was opened for this folder or archive: it is the root of the
                 // window's hierarchy (path bar, Columns), with no history behind it.
                 if item.isArchive {
+                    // Finder gives access to the archive file only; extracting and editing
+                    // write beside it, in its folder (D-129).
+                    let folder = initialURL.deletingLastPathComponent()
+                    if await grants.hasGrant(for: folder) { _ = try? await grants.activateGrant(for: folder) }
                     await openArchive(item, asWindowRoot: true)
                 } else if item.isContainer {
                     await navigate(to: .fileSystem(initialURL), named: item.name, resetPath: true, recordsHistory: false)
@@ -1196,6 +1205,10 @@ final class FileBrowserState {
                 await performFinderRequest(request)
             case .openInNewTab:
                 openTabHandler?(intendedURL)
+            case let .extractSelected(items, destination):
+                contextualFeedbackMessage = await executeInternalExtraction(
+                    items: items, destination: destination, password: nil
+                )
             case nil:
                 let name = intendedURL.lastPathComponent
                 await navigate(to: .fileSystem(intendedURL), named: name, resetPath: true)
@@ -5805,6 +5818,27 @@ final class FileBrowserState {
         if let error = error as? ArchiveEngineError { return .archive(error.localizedDescription) }
         if error is CancellationError { return .cancelled }
         return .unavailable(error.localizedDescription)
+    }
+
+    /// Writing beside an archive needs its folder's grant: a window opened for the archive
+    /// from Finder only holds access to the archive file itself (D-129). Returns `false`
+    /// after asking for the folder; the purpose resumes the operation once access is given.
+    private func activateFolderAccess(for folder: URL, purpose: AuthorizationPurpose) async throws -> Bool {
+        let folder = folder.standardizedFileURL
+        guard await grants.hasGrant(for: folder) else {
+            requestAuthorization(for: folder, purpose: purpose)
+            return false
+        }
+        _ = try await grants.activateGrant(for: folder)
+        return true
+    }
+
+    /// A cancelled folder question leaves nothing pending while the window shows content, so
+    /// the same action can ask again; an empty window keeps its Choose Folder… placeholder.
+    func authorizationPanelDidCancel() {
+        guard !items.isEmpty else { return }
+        pendingAuthorizationURL = nil
+        pendingAuthorizationPurpose = nil
     }
 
     private func requestAuthorization(for url: URL, purpose: AuthorizationPurpose) {

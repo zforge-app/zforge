@@ -1151,3 +1151,23 @@ Cause not investigated: the operating system update is the only difference seen 
 
 **Resolution (2026-12-21, approved by the user).** `publishedReplacement` compares `entityIdentifierString` for the removed and the current identity; the scenario and its three checks are unchanged. The `noResults.light` reference was re-recorded on macOS 27.3 (`ZFORGE_RECORD_SNAPSHOTS=1`, exported with `Scripts/export-snapshots.py`) after the user viewed it. Both pass; see REGRESSION-COVERAGE “D-127 and the ZF-116 sweep fix — 2026-12-21”.
 
+
+### D-128 — A second tap leaves an archive row checked on iPad (2026-12-21)
+
+- **Reproduction.** On the iPad Pro 11-inch (M5) Simulator, iOS 26.5, open Sample.zip, enter Edit, then tap Alpha.txt, Beta.txt and Beta.txt again. Both blue checks remained on screen while XCUITest waited for Beta’s cell to lose its selected trait. This predates the mobile integration (also reported at `ec32951`).
+- **Cause and correction.** D-123 gave the row an explicit accessibility action, but ordinary touches relied on SwiftUI list selection. That path did not reliably toggle a checked row on iPad. A plain button now uses the same toggle for touch and accessibility activation. The list still draws its native checks from the selection used by Extract. Normal browsing and the extraction engine are unchanged.
+- **Coverage.** See REGRESSION-COVERAGE under D-128 for the touch, accessibility and output checks.
+
+### D-129 — Extracting from an archive window opened from Finder failed with a permission error (corrected 2026-12-21, ZF-120)
+
+- **Reproduction (user report and screen recording, 2026-12-21, installed build 28).** Double-click a ZIP in Downloads, choose Open, select a folder inside the archive, Extract: “You don't have permission to save the file “stitch_reclamaprocon_nas_ofc” in the folder “Downloads”.” After clicking Downloads in Zforge's sidebar and going back into the archive, the same Extract succeeds. Extract from Finder's submenu and archives opened from inside Zforge never failed.
+- **Cause.** The sandbox gives Zforge access to the file Finder opens, not to its folder. A window opened for an archive (D-95) opened it without activating any folder grant, and Extract Selected wrote next to the archive without checking access. The sidebar activates the stored grant for Downloads, which then stays active for the process; the windowless extraction checks the folder's grant and asks for it (`WindowlessOperationCoordinator`). Present since D-95 (2026-11-10).
+- **Correction.** The window activates the stored grant of the archive's folder when it opens the archive, which also covers edits that rewrite the archive beside it. Extract Selected activates the grant of the folder holding the outermost archive before writing and, when none is stored, shows “Allow Zforge to Access This Folder” and continues after the folder is chosen. Cancelling the panel leaves nothing pending in a window showing content, so a later Extract asks again (before, an identical pending URL never showed the panel again).
+- **Not covered.** Edits of an archive opened from Finder whose folder has no stored grant still fail with the system's error instead of asking. The UI fixtures grant everything (`UIFixtureAccessGrantStore`) and live inside the app's container, so the UI tests cannot reproduce the sandbox refusal.
+
+### D-130 — Whether a Finder request launched Zforge depended on when macOS delivered it (corrected 2026-12-21)
+
+- **Reproduction.** `ZforgeUITests.testArchiveOpenedFromFinderAsksAndExtractsWithoutWindow`: `XCUIApplication.open(url)` finishes Zforge's launch and delivers the archive 38 ms later. Zforge extracted it with no window and stayed open.
+- **Cause.** ZF-114 decided that a request launched Zforge when it arrived before `applicationDidFinishLaunching`. Finder usually delivers the file during launch, but nothing guarantees it, so the same double-click could leave Zforge open with no window.
+- **Correction (user decision, 2026-12-21).** The rule is now “Zforge has never shown a browser window”: a request that reaches such an instance quits it once the windowless work ends, if no window is open. A launch from the Dock or a notification always shows a window, so it stays open as before. One case changed on purpose: an instance launched by Finder that stayed open only because another window (Settings) was on screen when its work ended now quits after its next windowless operation.
+- **Coverage.** See REGRESSION-COVERAGE under D-130.
