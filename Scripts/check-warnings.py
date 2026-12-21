@@ -2,9 +2,12 @@
 """Blocks a commit whose content builds with warnings (RNF-Q07).
 
 Builds exactly what the commit will contain (the git index, not the working
-tree) with `xcodebuild build-for-testing` on the Zforge scheme, Debug: the app,
-the Finder extension, the unit tests and the UI tests. Any warning or error
-blocks the commit. Warnings located in third-party Swift packages
+tree) with `xcodebuild build-for-testing`, Debug: on the Zforge scheme for
+macOS (the app, the Finder extension, the unit tests and the UI tests) and on
+the ZforgeMobile scheme for the iOS Simulator (the iOS app, its unit tests and
+its UI tests). A commit builds the platforms whose builds read its paths
+(`Scripts/zforge_platforms.py`, ZF-108); a check run by hand builds both. Any
+warning or error blocks the commit. Warnings located in third-party Swift packages
 (SourcePackages) are listed but do not block.
 
 The index is mirrored into a private copy in the checkout's git directory
@@ -26,6 +29,7 @@ Usage:
   Scripts/check-warnings.py           # check the index (what the next commit contains)
   Scripts/check-warnings.py --hook    # as the git hooks run it
   Scripts/check-warnings.py --clean   # discard the cached build first
+  Scripts/check-warnings.py --platform ios   # build one platform only (macos, ios)
 """
 import argparse
 import fcntl
@@ -37,6 +41,9 @@ import subprocess
 import sys
 import time
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import zforge_platforms as platforms  # noqa: E402
 
 GATE_DIR_NAME = "zforge-warning-gate"
 THIRD_PARTY_MARKER = "/SourcePackages/"
@@ -51,6 +58,12 @@ def git(*args, cwd, capture=True):
 def needs_build(paths):
     """Whether a commit touching these paths can change the build's diagnostics."""
     return any(not (path.endswith(".md") or path.startswith("Documentation/")) for path in paths)
+
+
+def platforms_to_build(paths, members):
+    """The platforms a commit's paths need built: those whose builds read them; macOS for
+    paths no build reads, as before the iOS targets existed."""
+    return platforms.affected_platforms(paths, members) or {platforms.MACOS}
 
 
 def staged_paths(root):
@@ -142,12 +155,23 @@ def parse_diagnostics(output, mirror):
     return blocking, list(third_party), list(errors)
 
 
-def build(mirror, derived_data, log_path):
+BUILDS = {
+    platforms.MACOS: ("Zforge", "platform=macOS"),
+    platforms.IOS: ("ZforgeMobile", "generic/platform=iOS Simulator"),
+}
+
+
+def build_command(mirror, derived_data, platform):
+    scheme, destination = BUILDS[platform]
+    return ["xcodebuild", "build-for-testing", "-project", str(mirror / "Zforge.xcodeproj"),
+            "-scheme", scheme, "-configuration", "Debug", "-destination", destination,
+            "-derivedDataPath", str(derived_data), "-skipPackagePluginValidation",
+            "-skipMacroValidation", "COMPILER_INDEX_STORE_ENABLE=NO"]
+
+
+def build(mirror, derived_data, log_path, platform=platforms.MACOS):
     env = {key: value for key, value in os.environ.items() if not key.startswith("GIT_")}
-    command = ["xcodebuild", "build-for-testing", "-project", str(mirror / "Zforge.xcodeproj"),
-               "-scheme", "Zforge", "-configuration", "Debug", "-destination", "platform=macOS",
-               "-derivedDataPath", str(derived_data), "-skipPackagePluginValidation",
-               "-skipMacroValidation", "COMPILER_INDEX_STORE_ENABLE=NO"]
+    command = build_command(mirror, derived_data, platform)
     with open(log_path, "w") as log:
         status = subprocess.run(command, cwd=mirror, env=env, stdout=log, stderr=subprocess.STDOUT).returncode
     return status, log_path.read_text(errors="replace")
@@ -166,7 +190,9 @@ def invalidate(mirror, derived_data, blocking):
             os.utime(target, (now, now))
 
 
-def check(root, gate, clean):
+def check(root, gate, clean, paths=None, only=None):
+    """Builds the staged snapshot. `paths` (the hook's staged paths) chooses the platforms;
+    without them both are built. `only` forces one platform."""
     mirror, derived_data = gate / "src", gate / "DerivedData"
     mirror.mkdir(parents=True, exist_ok=True)
     if clean:
@@ -175,9 +201,21 @@ def check(root, gate, clean):
     started = time.monotonic()
     written, removed = sync_mirror(root, entries, mirror, gate / "manifest.json")
     first = not (derived_data / "Build").exists()
-    print(f"warning gate: building the staged snapshot ({written} files updated, {removed} removed"
-          f"{'; first build, a few minutes' if first else ''})...", flush=True)
-    status, output = build(mirror, derived_data, gate / "build.log")
+    if only:
+        targets = {only}
+    elif paths is None:
+        targets = {platforms.MACOS, platforms.IOS}
+    else:
+        targets = platforms_to_build(paths, platforms.load_ios_members(mirror))
+    ordered = [p for p in (platforms.MACOS, platforms.IOS) if p in targets]
+    print(f"warning gate: building the staged snapshot for {' and '.join(ordered)} ({written} files updated, "
+          f"{removed} removed{'; first build, a few minutes' if first else ''})...", flush=True)
+    status, output = 0, ""
+    for platform in ordered:
+        log = gate / ("build.log" if platform == platforms.MACOS else f"build-{platform}.log")
+        platform_status, platform_output = build(mirror, derived_data, log, platform)
+        status = status or platform_status
+        output += platform_output + "\n"
     blocking, third_party, errors = parse_diagnostics(output, mirror)
     elapsed = time.monotonic() - started
     for line in third_party:
@@ -198,7 +236,7 @@ def check(root, gate, clean):
     if status != 0:
         problems.append("a failed build")
     print(f"warning gate: commit blocked by {' and '.join(problems)} ({elapsed:.0f} s). "
-          f"Fix them and stage the fix (RNF-Q07). Full log: {gate / 'build.log'}")
+          f"Fix them and stage the fix (RNF-Q07). Full logs: {gate / 'build.log'}, {gate / 'build-ios.log'}")
     return 1
 
 
@@ -206,16 +244,18 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--hook", action="store_true", help="skip commits that only touch documentation")
     parser.add_argument("--clean", action="store_true", help="discard the cached build before checking")
+    parser.add_argument("--platform", choices=[platforms.MACOS, platforms.IOS], help="build only this platform")
     args = parser.parse_args()
     root = Path(git("rev-parse", "--show-toplevel", cwd=os.getcwd()).decode().strip())
-    if args.hook and not needs_build(staged_paths(root)):
+    staged = staged_paths(root) if args.hook else None
+    if args.hook and not needs_build(staged):
         print("warning gate: documentation-only commit, build skipped.")
         return 0
     gate = Path(git("rev-parse", "--path-format=absolute", "--git-path", GATE_DIR_NAME, cwd=root).decode().strip())
     gate.mkdir(parents=True, exist_ok=True)
     with open(gate / "lock", "w") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
-        return check(root, gate, args.clean)
+        return check(root, gate, args.clean, staged, args.platform)
 
 
 if __name__ == "__main__":

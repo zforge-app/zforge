@@ -31,6 +31,15 @@ final class ZforgeSceneDelegate: UIResponder, UIWindowSceneDelegate {
         self.window = window
         documentController = controller
         if let url = options.urlContexts.first?.url { controller.openExternal(url) }
+        if let fixture = MobileUITestFixture.requested() {
+            Task {
+                do {
+                    controller.openArchive(at: try await fixture.make(with: model.engine))
+                } catch {
+                    preconditionFailure("The UI test fixture \(fixture.fileName) could not be made: \(error)")
+                }
+            }
+        }
     }
 
     /// An archive opened from Files or another app ("Open in Zforge").

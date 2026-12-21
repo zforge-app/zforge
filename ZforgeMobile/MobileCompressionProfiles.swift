@@ -19,14 +19,20 @@ final class MobileCompressionProfiles {
         didSet { defaults.set(defaultID.uuidString, forKey: Self.defaultKey) }
     }
     @ObservationIgnored private let defaults: UserDefaults
+    /// The memory compressing may use (`MobileCompressionMemory.budget()`); tests give a
+    /// device's, since the Simulator reports the Mac's memory.
+    @ObservationIgnored private let memoryBudget: @MainActor () -> UInt64
 
-    init(defaults: UserDefaults = ZforgeDefaults.application) {
+    init(defaults: UserDefaults = ZforgeDefaults.application,
+         memoryBudget: @escaping @MainActor () -> UInt64 = MobileCompressionMemory.budget) {
         self.defaults = defaults
+        self.memoryBudget = memoryBudget
+        let budget = memoryBudget()
         let stored = defaults.data(forKey: Self.profilesKey)
             .flatMap { try? JSONDecoder().decode([CompressionProfile].self, from: $0) } ?? []
         let initial = stored.isEmpty
             ? [CompressionProfile(name: AppLocalization.string("Auto"), options: CompressionOptions())]
-            : stored.map { CompressionProfile(id: $0.id, name: $0.name, options: Self.fitted($0.options)) }
+            : stored.map { CompressionProfile(id: $0.id, name: $0.name, options: Self.fitted($0.options, budget: budget)) }
         profiles = initial
         let storedID = UUID(uuidString: defaults.string(forKey: Self.defaultKey) ?? "")
         defaultID = initial.contains { $0.id == storedID } ? storedID! : initial[0].id
@@ -66,7 +72,7 @@ final class MobileCompressionProfiles {
             let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
             if !trimmed.isEmpty, isNameAvailable(trimmed, for: id) { profiles[index].name = trimmed }
         }
-        if let options { profiles[index].options = Self.fitted(options) }
+        if let options { profiles[index].options = Self.fitted(options, budget: memoryBudget()) }
         save()
     }
 
@@ -83,11 +89,11 @@ final class MobileCompressionProfiles {
     /// The Mac's normalization, then iOS's rules: no thread count (Compress uses the device's,
     /// `MobileCompressionMemory`), and a dictionary that fits this device's memory with one
     /// thread, or the largest that does.
-    static func fitted(_ options: CompressionOptions) -> CompressionOptions {
+    static func fitted(_ options: CompressionOptions,
+                       budget: UInt64 = MobileCompressionMemory.budget()) -> CompressionOptions {
         var result = options.normalized()
         result.threads = nil
         if let dictionary = result.dictionaryMB {
-            let budget = MobileCompressionMemory.budget()
             if !MobileCompressionMemory.allows(dictionaryMB: dictionary, in: result, budget: budget) {
                 result.dictionaryMB = CompressionOptions.dictionaryChoices.last {
                     $0 < dictionary && MobileCompressionMemory.allows(dictionaryMB: $0, in: result, budget: budget)
@@ -104,7 +110,7 @@ final class MobileCompressionProfiles {
             unique = "\(name) \(suffix)"
             suffix += 1
         }
-        let profile = CompressionProfile(name: unique, options: Self.fitted(options))
+        let profile = CompressionProfile(name: unique, options: Self.fitted(options, budget: memoryBudget()))
         profiles.append(profile)
         save()
         return profile.id

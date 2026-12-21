@@ -94,7 +94,9 @@ struct MobileFolderPermissionTests {
         let presenter: ScriptedPresenter
         let model: MobileAppModel
 
-        init(isWritable: ((URL) -> Bool)? = nil) throws {
+        /// - Parameter extractTo: Settings › Extract To for this model alone; the process's
+        ///   setting is never changed, since suites running alongside read it.
+        init(isWritable: ((URL) -> Bool)? = nil, extractTo: MobileSettings.ExtractTo = .nextToArchive) throws {
             let root = FileManager.default.temporaryDirectory
                 .appendingPathComponent("MobileFolderPermission-\(UUID().uuidString)", isDirectory: true)
             let downloads = root.appendingPathComponent("Downloads", isDirectory: true)
@@ -113,7 +115,7 @@ struct MobileFolderPermissionTests {
             let scene = try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
             let presenter = ScriptedPresenter(window: UIWindow(windowScene: scene))
             model = MobileAppModel(presenter: presenter, folders: folders,
-                                   profiles: MobileCompressionProfiles(defaults: defaults))
+                                   profiles: MobileCompressionProfiles(defaults: defaults), extractTo: { extractTo })
             self.root = root
             self.downloads = downloads
             self.defaults = defaults
@@ -349,13 +351,8 @@ struct MobileFolderPermissionTests {
 
     @Test("Extract To › Ask Each Time opens the folder picker for every extraction, without the permission alert")
     func extractToAskEachTime() async throws {
-        let fixture = try Fixture()
-        let setting = MobileSettings.extractTo
-        MobileSettings.extractTo = .ask
-        defer {
-            MobileSettings.extractTo = setting
-            fixture.cleanUp()
-        }
+        let fixture = try Fixture(extractTo: .ask)
+        defer { fixture.cleanUp() }
         let archive = fixture.downloads.appendingPathComponent("sample.zip")
         try FileManager.default.copyItem(at: TestFixtures.directory.appendingPathComponent("sample.zip"), to: archive)
         let other = fixture.root.appendingPathComponent("Other", isDirectory: true)

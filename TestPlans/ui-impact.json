@@ -1,5 +1,5 @@
 {
-  "description": "Maps changed paths to the UI tests they can affect. Scripts/affected-tests.py applies it; the Unit plan always runs in full. Paths are fnmatch globs relative to the project root ('*' also matches '/').",
+  "description": "Maps changed paths to the UI tests they can affect. Scripts/affected-tests.py applies it; the Unit plan always runs in full unless a change only touches iOS. 'rules', 'ignore' and 'offscreen' are the macOS UI tests (ZforgeUITests); 'ios' maps the paths the iOS targets build (Scripts/zforge_platforms.py) to the iOS UI tests (ZforgeMobileUITests). Paths are fnmatch globs relative to the project root ('*' also matches '/').",
   "ignore": [
     "*.md",
     "Documentation/*",
@@ -14,7 +14,6 @@
     ".gitignore",
     ".githooks/*",
     "BuildSupport/SevenZip/Benchmarks/*",
-    "ZforgeMobile/*",
     "*.DS_Store"
   ],
   "offscreen": {
@@ -475,5 +474,89 @@
         "ZforgeUITests/ZforgeUITests/testViewModeIsPerWindowAndLastClosedWindowRestoresIt"
       ]
     }
-  ]
+  ],
+  "ios": {
+    "description": "iOS: a change that the iOS targets build runs the whole ZforgeMobileTests target and the iOS UI tests mapped here, on every destination below (Simulators; the screen stays free). A path the iOS targets build that no rule maps selects 'smoke' and is reported. 'OS=latest' takes the newest installed iOS runtime.",
+    "destinations": [
+      "platform=iOS Simulator,name=iPhone Air,OS=latest",
+      "platform=iOS Simulator,name=iPad Pro 11-inch (M5),OS=latest"
+    ],
+    "ignore": [
+      "ZforgeMobile/Info.plist",
+      "ZforgeMobile/Settings.bundle/*",
+      "ZforgeMobile/MobileAssets.xcassets/*",
+      "Zforge/Assets.xcassets/*",
+      "Zforge/zforge_icon.icon/*",
+      "*.DS_Store"
+    ],
+    "smoke": [
+      "ZforgeMobileUITests/ZforgeMobileUITests/testEditModeChecksRowsByTouchAndExtractsThem",
+      "ZforgeMobileUITests/ZforgeMobileUITests/testPasswordAlertTakesTypingAndAsksAgainAfterAWrongPassword",
+      "ZforgeMobileUITests/ZforgeMobileUITests/testSettingsGearInTheSystemBrowserOpensZforgeSettings"
+    ],
+    "rules": [
+      {
+        "name": "Archive screen: Edit mode, the bar's Extract and the password alert. Selection, extraction, password retry, Cancel and accessibility are proven by ZforgeMobileTests; the UI tests prove system touches on rows and typing into the real alert",
+        "paths": [
+          "ZforgeMobile/MobileArchiveView.swift",
+          "ZforgeMobile/MobileArchiveStage.swift",
+          "ZforgeMobile/MobileAppModel.swift",
+          "ZforgeMobile/MobilePresenter.swift",
+          "ZforgeMobile/DuoFold.swift",
+          "ZforgeMobile/MenuSymbolUIImage.swift",
+          "ZforgeMobile/MobileUITestFixtures.swift",
+          "Zforge/Services/ArchiveEngine.swift",
+          "Zforge/Services/ArchiveEntry.swift",
+          "Zforge/Services/NativeSevenZipBackend.swift",
+          "Zforge/Services/ArchiveVolumeReplacement.swift",
+          "Zforge/Services/ZforgeTemporaryStorage.swift",
+          "Zforge/Native/SevenZipBridge.mm",
+          "Zforge/Models/ArchivePreviewPolicy.swift",
+          "Zforge/Models/ArchiveValidationReport.swift",
+          "Shared/ArchiveVolumeSet.swift",
+          "Shared/BrowserSelectionAction.swift"
+        ],
+        "tests": [
+          "ZforgeMobileUITests/ZforgeMobileUITests/testEditModeChecksRowsByTouchAndExtractsThem",
+          "ZforgeMobileUITests/ZforgeMobileUITests/testPasswordAlertTakesTypingAndAsksAgainAfterAWrongPassword"
+        ]
+      },
+      {
+        "name": "Launch scene and Settings: the gear Zforge adds to the system browser's bar opens Zforge's Settings sheet",
+        "paths": [
+          "ZforgeMobile/ArchiveDocumentViewController.swift",
+          "ZforgeMobile/ZforgeMobileApp.swift",
+          "ZforgeMobile/MobileSettings.swift",
+          "ZforgeMobile/MobileSettingsView.swift",
+          "ZforgeMobile/MobileCompressionProfiles.swift",
+          "ZforgeMobile/MobileCompressionMemory.swift",
+          "Zforge/Models/CompressionOptions.swift"
+        ],
+        "tests": [
+          "ZforgeMobileUITests/ZforgeMobileUITests/testSettingsGearInTheSystemBrowserOpensZforgeSettings"
+        ]
+      },
+      {
+        "name": "Shared foundations, strings, the project and the 7-Zip build: every iOS UI test",
+        "paths": [
+          "ZforgeMobile/ZforgeMobileApp.swift",
+          "ZforgeMobile/ArchiveDocumentViewController.swift",
+          "Zforge/Localizable.xcstrings",
+          "Zforge/Models/AppLanguagePreference.swift",
+          "Zforge/Models/BrowserModels.swift",
+          "Zforge/Services/AppLocalization.swift",
+          "Zforge/Services/FileSystemService.swift",
+          "Zforge/Services/ZforgeDefaults.swift",
+          "Zforge.xcodeproj/project.pbxproj",
+          "Zforge.xcodeproj/xcshareddata/xcschemes/ZforgeMobile.xcscheme",
+          "BuildSupport/*"
+        ],
+        "tests": [
+          "ZforgeMobileUITests/ZforgeMobileUITests/testEditModeChecksRowsByTouchAndExtractsThem",
+          "ZforgeMobileUITests/ZforgeMobileUITests/testPasswordAlertTakesTypingAndAsksAgainAfterAWrongPassword",
+          "ZforgeMobileUITests/ZforgeMobileUITests/testSettingsGearInTheSystemBrowserOpensZforgeSettings"
+        ]
+      }
+    ]
+  }
 }

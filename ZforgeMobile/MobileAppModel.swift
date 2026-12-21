@@ -47,12 +47,17 @@ final class MobileAppModel {
     @ObservationIgnored private var innerRoots: [(location: BrowserLocation, sessionID: UUID)] = []
     @ObservationIgnored private var accessedArchive: URL?
     @ObservationIgnored private var cancelCurrent: (() -> Void)?
+    /// Settings › Extract To, read at each extraction. Tests give their own instead of
+    /// changing the process's setting, which suites running alongside would also read.
+    @ObservationIgnored private let extractTo: () -> MobileSettings.ExtractTo
 
     init(presenter: MobilePresenter, folders: MobileFolderAccess = MobileFolderAccess(),
-         profiles: MobileCompressionProfiles = MobileCompressionProfiles()) {
+         profiles: MobileCompressionProfiles = MobileCompressionProfiles(),
+         extractTo: @escaping () -> MobileSettings.ExtractTo = { MobileSettings.extractTo }) {
         self.presenter = presenter
         self.folders = folders
         self.profiles = profiles
+        self.extractTo = extractTo
     }
 
     // MARK: - Archive screen
@@ -225,17 +230,26 @@ final class MobileAppModel {
         await extractHere([url])
     }
 
-    /// Extracts items of the open archive next to the archive on disk.
+    /// Extracts items of the open archive next to the archive on disk. Encrypted contents ask
+    /// for the password of the archive that holds them, as Extract All does; the engine keeps
+    /// the one that worked for the session (D-122).
     func extract(_ items: [BrowserItem]) async {
         guard let archive = archiveURL else { return }
+        var archiveName = archive.lastPathComponent
+        if case let .archive(address) = items.first?.location,
+           let name = try? await engine.archiveHierarchy(for: address).last {
+            archiveName = name
+        }
         let done: Void? = await write(
-            into: archive.deletingLastPathComponent(), pickingEveryTime: MobileSettings.extractTo == .ask,
+            into: archive.deletingLastPathComponent(), pickingEveryTime: extractTo() == .ask,
             title: AppLocalization.string("Extracting selected items…")
-        ) { model, folder, progress in
-            try await model.engine.extractItems(
-                items, to: folder, password: nil,
-                resolveConflict: { conflict in await model.presenter.askConflict(conflict) },
-                progress: progress)
+        ) { [archiveName] model, folder, progress in
+            try await model.withPassword(archiveName: archiveName) { password in
+                try await model.engine.extractItems(
+                    items, to: folder, password: password,
+                    resolveConflict: { conflict in await model.presenter.askConflict(conflict) },
+                    progress: progress)
+            }
         }
         if done != nil {
             presenter.toast(AppLocalization.string("Items extracted successfully."), detail: nil)
@@ -252,7 +266,7 @@ final class MobileAppModel {
             defer { if scoped { url.stopAccessingSecurityScopedResource() } }
             let name = ArchiveNaming.extractionDirectoryName(for: url.lastPathComponent, fallback: url.lastPathComponent)
             let destination = await write(
-                into: url.deletingLastPathComponent(), pickingEveryTime: MobileSettings.extractTo == .ask,
+                into: url.deletingLastPathComponent(), pickingEveryTime: extractTo() == .ask,
                 title: AppLocalization.string("Extracting “\(url.lastPathComponent)”…")
             ) { model, folder, progress in
                 let destination = Self.availableURL(in: folder, base: name, extension: nil)

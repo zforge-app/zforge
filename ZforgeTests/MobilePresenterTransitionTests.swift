@@ -29,43 +29,25 @@ struct MobilePresenterTransitionTests {
         return window
     }
 
-    /// The controllers presented over the window's root, bottom to top.
     private static func presented(in window: UIWindow) -> [UIViewController] {
-        var chain: [UIViewController] = []
-        var controller = window.rootViewController
-        while let next = controller?.presentedViewController {
-            chain.append(next)
-            controller = next
-        }
-        return chain
+        MobilePresentationWait.presented(in: window)
     }
 
     private static func isSettled(_ window: UIWindow) -> Bool {
-        presented(in: window).allSatisfy { !$0.isBeingPresented && !$0.isBeingDismissed }
+        MobilePresentationWait.isSettled(window)
     }
 
     /// Whether the window comes to rest showing exactly the alerts titled `titles`, bottom to
-    /// top, and nothing else. Polls the presentation state; `timeout` only bounds a failure.
-    private static func comesToRest(_ window: UIWindow, showingAlerts titles: [String],
-                                    timeout: Duration = .seconds(5)) async -> Bool {
-        let deadline = ContinuousClock.now + timeout
-        var restingSince: ContinuousClock.Instant?
-        while ContinuousClock.now < deadline {
+    /// top, and nothing else, and stays so. The wait lasts while a transition is waiting or
+    /// running, however slow (`MobilePresentationWait`); it fails once everything is at rest
+    /// showing something else.
+    private static func comesToRest(_ window: UIWindow, presenter: MobilePresenter,
+                                    showingAlerts titles: [String]) async -> Bool {
+        await MobilePresentationWait.comesToRest(window, presenter: presenter) {
             let chain = presented(in: window)
-            let matches = isSettled(window)
-                && chain.count == titles.count
+            return chain.count == titles.count
                 && zip(chain, titles).allSatisfy { ($0 as? UIAlertController)?.title == $1 }
-            if matches {
-                // The state has to hold: a transition queued behind this one would change it.
-                let since = restingSince ?? ContinuousClock.now
-                restingSince = since
-                if ContinuousClock.now - since >= .milliseconds(700) { return true }
-            } else {
-                restingSince = nil
-            }
-            try? await Task.sleep(for: .milliseconds(20))
         }
-        return false
     }
 
     private static func describe(_ window: UIWindow) -> String {
@@ -89,10 +71,10 @@ struct MobilePresenterTransitionTests {
         presenter.hideProgress(progress)
         presenter.showMessage("Not permitted")
 
-        #expect(await Self.comesToRest(window, showingAlerts: ["Not permitted"]),
+        #expect(await Self.comesToRest(window, presenter: presenter, showingAlerts: ["Not permitted"]),
                 "Presented: \(Self.describe(window))")
         try Self.closeTopAlert(in: window)
-        #expect(await Self.comesToRest(window, showingAlerts: []),
+        #expect(await Self.comesToRest(window, presenter: presenter, showingAlerts: []),
                 "Presented after OK: \(Self.describe(window))")
     }
 
@@ -103,18 +85,17 @@ struct MobilePresenterTransitionTests {
         let presenter = MobilePresenter(window: window)
 
         let progress = presenter.showProgress("Compressing…") {}
-        let deadline = ContinuousClock.now + .seconds(5)
-        while Self.presented(in: window).count != 1 || !Self.isSettled(window), ContinuousClock.now < deadline {
-            try await Task.sleep(for: .milliseconds(20))
+        _ = await MobilePresentationWait.until(window, presenter: presenter) {
+            Self.presented(in: window).count == 1 && Self.isSettled(window)
         }
         try #require(Self.presented(in: window).count == 1, "The progress panel did not appear")
         presenter.hideProgress(progress)
         presenter.showMessage("Not permitted")
 
-        #expect(await Self.comesToRest(window, showingAlerts: ["Not permitted"]),
+        #expect(await Self.comesToRest(window, presenter: presenter, showingAlerts: ["Not permitted"]),
                 "Presented: \(Self.describe(window))")
         try Self.closeTopAlert(in: window)
-        #expect(await Self.comesToRest(window, showingAlerts: []),
+        #expect(await Self.comesToRest(window, presenter: presenter, showingAlerts: []),
                 "Presented after OK: \(Self.describe(window))")
     }
 
@@ -127,7 +108,7 @@ struct MobilePresenterTransitionTests {
         let progress = presenter.showProgress("Compressing…") {}
         presenter.hideProgress(progress)
 
-        #expect(await Self.comesToRest(window, showingAlerts: []), "Presented: \(Self.describe(window))")
+        #expect(await Self.comesToRest(window, presenter: presenter, showingAlerts: []), "Presented: \(Self.describe(window))")
     }
 
     @Test("A prompt during an operation sits over the progress panel, which still closes afterwards")
@@ -139,9 +120,8 @@ struct MobilePresenterTransitionTests {
         let progress = presenter.showProgress("Extracting…") {}
         presenter.showMessage("Replace existing item?")
 
-        let deadline = ContinuousClock.now + .seconds(5)
-        while !(Self.presented(in: window).count == 2 && Self.isSettled(window)), ContinuousClock.now < deadline {
-            try await Task.sleep(for: .milliseconds(20))
+        _ = await MobilePresentationWait.until(window, presenter: presenter) {
+            Self.presented(in: window).count == 2 && Self.isSettled(window)
         }
         let chain = Self.presented(in: window)
         try #require(chain.count == 2, "Presented: \(Self.describe(window))")
@@ -150,7 +130,7 @@ struct MobilePresenterTransitionTests {
 
         try Self.closeTopAlert(in: window)
         presenter.hideProgress(progress)
-        #expect(await Self.comesToRest(window, showingAlerts: []), "Presented: \(Self.describe(window))")
+        #expect(await Self.comesToRest(window, presenter: presenter, showingAlerts: []), "Presented: \(Self.describe(window))")
     }
 
     @Test("A message shown while another alert is closing is still presented")
@@ -160,11 +140,11 @@ struct MobilePresenterTransitionTests {
         let presenter = MobilePresenter(window: window)
 
         presenter.showMessage("First")
-        try #require(await Self.comesToRest(window, showingAlerts: ["First"]), "Presented: \(Self.describe(window))")
+        try #require(await Self.comesToRest(window, presenter: presenter, showingAlerts: ["First"]), "Presented: \(Self.describe(window))")
         try Self.closeTopAlert(in: window)
         presenter.showMessage("Second")
 
-        #expect(await Self.comesToRest(window, showingAlerts: ["Second"]), "Presented: \(Self.describe(window))")
+        #expect(await Self.comesToRest(window, presenter: presenter, showingAlerts: ["Second"]), "Presented: \(Self.describe(window))")
         try Self.closeTopAlert(in: window, animated: false)
     }
 
@@ -178,10 +158,10 @@ struct MobilePresenterTransitionTests {
             let progress = presenter.showProgress("Validating…") {}
             presenter.hideProgress(progress)
             presenter.showMessage(title)
-            #expect(await Self.comesToRest(window, showingAlerts: [title]), "Presented: \(Self.describe(window))")
+            #expect(await Self.comesToRest(window, presenter: presenter, showingAlerts: [title]), "Presented: \(Self.describe(window))")
             try Self.closeTopAlert(in: window)
         }
-        #expect(await Self.comesToRest(window, showingAlerts: []), "Presented: \(Self.describe(window))")
+        #expect(await Self.comesToRest(window, presenter: presenter, showingAlerts: []), "Presented: \(Self.describe(window))")
     }
 
     // MARK: - VoiceOver announcement of the confirmation
