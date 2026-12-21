@@ -11,7 +11,7 @@ import UIKit
 /// expects the operation to end as if that prompt had been cancelled: nothing more is written,
 /// the archive is let go, and nothing keeps running.
 ///
-/// D-122: `MobilePresenter.present` dropped a controller when no window showed one, without
+/// D-125: `MobilePresenter.present` dropped a controller when no window showed one, without
 /// resolving the continuation the prompt was waiting on, so the operation stayed suspended for
 /// good and never reached the code that releases the archive's security scope.
 ///

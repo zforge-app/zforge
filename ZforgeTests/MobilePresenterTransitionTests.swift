@@ -171,7 +171,7 @@ struct MobilePresenterTransitionTests {
         #expect(await Self.comesToRest(window, showingAlerts: []), "Presented: \(Self.describe(window))")
     }
 
-    // MARK: - Prompts that go without an answer (D-121, D-122)
+    // MARK: - Prompts that go without an answer (D-124, D-125)
 
     /// What a prompt asked for in a task of its own was answered with, once it was.
     @MainActor

@@ -637,7 +637,7 @@ Cause: the offscreen sidebar starts at 144 pt with two-line rows until `SidebarS
 
 Correction (test only; scenario and the 28 pt assertion unchanged): the fixture's wait lays out the whole window between polls (`window.layoutIfNeeded()`, which updates constraints first, as the display cycle does), and the sidebar test waits until the rows exist, the table is 206 pt wide and neither the table nor any ancestor needs a constraint update or layout (`isLaidOut`). With the same `Task.yield()` injection the suite passed 50/50.
 
-### D-122 — A window closed during an operation left the operation suspended for good (corrected 2026-12-20; reproduced 2026-12-14)
+### D-125 — A window closed during an operation left the operation suspended for good (corrected 2026-12-20; reproduced 2026-12-14)
 
 - **Source.** A code review (2026-12-14), reproduced in the test host; not seen on a device.
 - **Expected.** When a prompt an operation needs (password, conflict, “Allow Zforge to Access This Folder”, the folder picker, Open or Extract, Compress Custom…) can no longer be shown or answered because its window closed (iPad: the scene was disconnected), the operation ends as if that prompt had been cancelled: nothing more is written, the archive's security scope is released, and nothing keeps running.
@@ -645,7 +645,7 @@ Correction (test only; scenario and the 28 pt assertion unchanged): the fixture'
 - **Correction.** Every prompt goes through `MobilePresenter.ask(cancelled:_:)`, which always returns: with the answer of the prompt's own Cancel when the presenter has no window, when the prompt is dropped instead of presented, when the task that asks is cancelled (the prompt is then dismissed), when the window closes, and when the prompt goes without an answer (its answer, `PendingAnswer`, is held by the prompt's buttons and resolves as cancelled when the prompt is released). The folder picker keeps its delegate for as long as the picker lives, and Compress Custom… no longer holds its own sheet. `ZforgeSceneDelegate.sceneDidDisconnect` calls `MobileAppModel.windowDidClose()`: open prompts are answered as cancelled, the operation in progress is cancelled, the archive and its sessions are closed, and nothing more is opened or run for that window.
 - **Evidence.** `MobileClosedWindowPromptTests` (the known issues removed, one test added) and four tests added to `MobilePresenterTransitionTests`; every one of them failed against the uncorrected code. iPad Simulator: a window waiting on a password prompt, closed from the window switcher, released its alert and its controller. REGRESSION-COVERAGE “Concurrent external openings and prompts after the window closed — correction, 2026-12-20”.
 
-### D-121 — A second archive opened from another app while the first was still opening was replaced or closed by the first (corrected 2026-12-20; reproduced 2026-12-14)
+### D-124 — A second archive opened from another app while the first was still opening was replaced or closed by the first (corrected 2026-12-20; reproduced 2026-12-14)
 
 - **Source.** A code review (2026-12-14), reproduced in the test host; not seen on a device.
 - **Expected.** Files or “Open in” hands Zforge a second archive while the first is still opening (here: waiting on its password prompt). The window's document is then the second archive, and the window keeps showing it whatever the first opening does afterwards.

@@ -45,7 +45,7 @@ final class HeldPasswordPresenter: MobilePresenter {
 /// second, a plain ZIP, opens. The window's document is then the second archive, and the user
 /// expects to see it, whatever happens to the first.
 ///
-/// D-121: the openings had no identity and were not cancelled, so the first one, ending last,
+/// D-124: the openings had no identity and were not cancelled, so the first one, ending last,
 /// published its result over the second archive, or closed the second document when it failed.
 /// `MobilePresenterTransitionTests` covers the first archive's password prompt leaving the screen.
 @MainActor
