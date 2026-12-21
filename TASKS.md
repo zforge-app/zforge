@@ -1022,7 +1022,7 @@ User request (2026-12-17, in Portuguese): the lane and runner containers (`io.li
 - [x] App test launches run it from `TestFixtureStorage.launchSweep`; the UI test runner from `ZforgeUITestBundleObserver` (`NSPrincipalClass` of `ZforgeUITests`).
 - [x] UI test fixtures in the runner use `UITestFixtures.root`; `test_test_fixtures.py` covers `ZforgeUITests`; `TestCleanup/` is in `affected-tests.py` source folders and the impact map.
 - [x] Builds: `build-for-testing` of the `UI-Full` and `Unit` plans succeeded without warnings (2026-12-17).
-- [x] Unit plan and offscreen UI tests run 2026-12-17 (REGRESSION-COVERAGE “Suite for ZF-115–ZF-118”): new tests pass; two pre-existing macOS 27.3 failures (D-121).
+- [x] Unit plan and offscreen UI tests run 2026-12-17 (REGRESSION-COVERAGE “Suite for ZF-115–ZF-118”): new tests pass; two pre-existing macOS 27.3 failures (D-127).
 - [ ] The 12 real UI tests: blocked by the Automation Mode authentication prompt; run them with the user present.
 - [ ] The containers of past experiments (`io.libor.Zforge.FolderSelectionCheck`, `LocalizationValidation`, `TagDiscoveryBench`, `io.libor.ZforgeHTMLVisual`, `ZforgeHTMLVisualFinal`, `ZforgeIntentProbe*`) are no longer created; delete them once in Finder.
 
