@@ -11,9 +11,9 @@ import Foundation
 /// - in containers only tests use (the offscreen lanes' app copies and every UI test runner),
 ///   anything else a test or a system framework left in `tmp` or `Library/Caches`.
 ///
-/// Every sweep deletes files last modified before a cutoff and then the folders the sweep
-/// emptied, so a fixture still in use (a run in another checkout shares the container) keeps
-/// every file it wrote recently.
+/// Every sweep deletes files last changed before a cutoff and then the folders the sweep
+/// emptied, so a fixture still in use (a run in another checkout shares the container, and
+/// tests run while the launch cleanup does) keeps every file it wrote recently.
 nonisolated enum TestContainerCleanup {
     /// The app's own bundle identifier. Its container is also the user's app's, so only the
     /// test fixture roots and the coverage profiles are swept there.
@@ -46,6 +46,14 @@ nonisolated enum TestContainerCleanup {
         bundleIdentifier != appBundleIdentifier
     }
 
+    /// When an item last changed: its content modification date or, if later, its status
+    /// change time. A copy keeps the original's modification (and creation) date, so a fixture
+    /// copied now from an older resource would look old by its modification date alone; its
+    /// status change time is always the copy's, and cannot be set back.
+    static func lastChange(_ values: URLResourceValues) -> Date? {
+        [values.contentModificationDate, values.attributeModificationDate].compactMap { $0 }.max()
+    }
+
     /// What one cleanup deleted.
     struct Report: Sendable, Equatable {
         var coverageProfiles = 0
@@ -63,7 +71,8 @@ nonisolated enum TestContainerCleanup {
         launchDate: Date = Date(),
         container: URL? = containerDirectory(),
         temporaryDirectory: URL = FileManager.default.temporaryDirectory,
-        fileManager: FileManager = .default
+        fileManager: FileManager = .default,
+        changedAt: (URLResourceValues) -> Date? = lastChange
     ) -> Report {
         let cutoff = launchDate.addingTimeInterval(-maximumAge)
         var report = Report()
@@ -79,40 +88,45 @@ nonisolated enum TestContainerCleanup {
                      container.appendingPathComponent("Library/Caches", isDirectory: true)]
         }
         for root in roots {
-            let swept = sweepFiles(olderThan: cutoff, under: root, fileManager: fileManager)
+            let swept = sweepFiles(olderThan: cutoff, under: root, fileManager: fileManager, changedAt: changedAt)
             report.files += swept.files
             report.bytes += swept.bytes
         }
         return report
     }
 
-    /// Deletes every file (or symbolic link) under `root` last modified before `date`, then
-    /// every folder under `root` that is empty afterwards and was last modified before `date`
+    /// Deletes every file (or symbolic link) under `root` last changed before `date`, then
+    /// every folder under `root` that is empty afterwards and was last changed before `date`
     /// when the sweep began.
-    /// `root` itself stays. Symbolic links are deleted, never followed.
+    /// `root` itself stays. Symbolic links are deleted, never followed. `changedAt` reads when
+    /// an item last changed (`lastChange`, unless a test needs dates it can set).
     @discardableResult
-    static func sweepFiles(olderThan date: Date, under root: URL, fileManager: FileManager = .default) -> (files: Int, bytes: Int64) {
-        let keys: [URLResourceKey] = [.isDirectoryKey, .isSymbolicLinkKey, .contentModificationDateKey, .fileSizeKey]
+    static func sweepFiles(
+        olderThan date: Date, under root: URL, fileManager: FileManager = .default,
+        changedAt: (URLResourceValues) -> Date? = lastChange
+    ) -> (files: Int, bytes: Int64) {
+        let keys: [URLResourceKey] = [.isDirectoryKey, .isSymbolicLinkKey, .contentModificationDateKey,
+                                      .attributeModificationDateKey, .fileSizeKey]
         guard let enumerator = fileManager.enumerator(at: root, includingPropertiesForKeys: keys, options: [],
                                                       errorHandler: { _, _ in true }) else { return (0, 0) }
         var files = 0
         var bytes: Int64 = 0
         // Folder dates are read before anything is deleted: deleting a file dates its folder now.
-        var folders: [(url: URL, modified: Date)] = []
+        var folders: [(url: URL, changed: Date)] = []
         for case let url as URL in enumerator {
             guard let values = try? url.resourceValues(forKeys: Set(keys)) else { continue }
             if values.isDirectory == true && values.isSymbolicLink != true {
-                if let modified = values.contentModificationDate { folders.append((url, modified)) }
+                if let changed = changedAt(values) { folders.append((url, changed)) }
                 continue
             }
-            guard let modified = values.contentModificationDate, modified < date,
+            guard let changed = changedAt(values), changed < date,
                   (try? fileManager.removeItem(at: url)) != nil else { continue }
             files += 1
             bytes += Int64(values.fileSize ?? 0)
         }
         // Deepest first, so a folder emptied by deleting its subfolders goes too.
         for folder in folders.sorted(by: { $0.url.pathComponents.count > $1.url.pathComponents.count })
-        where folder.modified < date && (try? fileManager.contentsOfDirectory(atPath: folder.url.path))?.isEmpty == true {
+        where folder.changed < date && (try? fileManager.contentsOfDirectory(atPath: folder.url.path))?.isEmpty == true {
             try? fileManager.removeItem(at: folder.url)
         }
         return (files, bytes)

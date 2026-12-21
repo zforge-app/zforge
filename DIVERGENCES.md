@@ -1056,7 +1056,7 @@ Status after the classification: the reorder regression was open in Zforge; the 
 
 Tool correction (2026-11-10, `zforge-xcuitest-sim` `509ba38`, merged into the tool's `main` and rebuilt): in runs without Automation Mode, the default for Zforge, the agent ran `-[NSWindow accessibilityHitTest:]` outside any accessibility request. SwiftUI's hosting view hit-tests as the accessibility server only while a client is making a request; outside one it returned the AppKit `PlatformSwitch`, which is not in the accessibility tree. The agent now identifies the runner as the requesting client for the hit test (`_AXSetClientIdentificationOverride`), as the accessibility server does. The cause was confirmed with lldb in the tool's sample app, and a sample regression test (`testCompactSwitchToggles`) failed before and passes after. With both corrections, `fix/settings-list-column-drag` passed the full `Unit` plan (703/703) and the offscreen UI-Full set **18/18**, including both D-85 tests (REGRESSION-COVERAGE “List Columns drag regression — ZF-67”).
 
-### D-121 — Two unit tests fail on macOS 27.3 before any change of this branch (found 2026-12-17, ZF-117/ZF-118 run; open)
+### D-121 — Two unit tests fail on macOS 27.3 before any change of this branch (found 2026-12-17, ZF-117/ZF-118 run; resolved 2026-12-21)
 
 The `Unit` plan run for ZF-115–ZF-118 on macOS 27.3 (Darwin 27.3.0; the earlier runs of 2026-12-16, all green, were on 27.2) failed in two tests every time, alone or in the full plan, and both fail the same way on the base commit `10c4458` without any change of this branch (built in a separate worktree, same machine, 2026-12-17):
 
@@ -1064,4 +1064,11 @@ The `Unit` plan run for ZF-115–ZF-118 on macOS 27.3 (Darwin 27.3.0; the earlie
 - `KeyboardShortcutsSnapshotTests.noResults` (“A search without matches shows No Results”): the `light` snapshot no longer matches its reference.
 
 Cause not investigated: the operating system update is the only difference seen between the green run and these. Not a regression of ZF-115–ZF-118. The snapshot reference must not be re-recorded before the visual difference is viewed and approved.
+
+**Diagnosis (2026-12-21, macOS 27.3, build 26C62).** Both still fail when run alone; the intermittent toolbar stage test of the same run passed. Both causes are in the operating system, not in Zforge:
+
+- `publishedReplacement`: a standalone probe shows that `FileEntityIdentifier.file(url:)` still produces a new identity after `replaceItemAt` (the `fileReference` in `entityIdentifierString` carries the new file number), but `FileEntityIdentifier`'s `==` and `hashValue` now compare only the URL, so `current != previous` is false for two different identities. The publication behaves as specified: it removed the previous identity (`writer.removed == [previous]` passed) and published the new one. Zforge code never compares `FileEntityIdentifier` values (it keys them by path). Proposed fix: compare `entityIdentifierString` in the test, for both the removed and the current identity, which keeps the contract and is stricter than the URL-only equality.
+- `noResults`: the only difference is that `ContentUnavailableView.search` is drawn 9 pt lower; the rest of the window is identical. Measured in the detail area below the header (2x pixels): the reference leaves 388 px above the empty state and 419 px below it, the 27.3 rendering 406 px and 401 px, so 27.3 centers it where 27.2 drew it 15.5 pt above center. Zforge lays it out with `.frame(maxWidth: .infinity, maxHeight: .infinity)` and does not set its position. Proposed fix: re-record the reference after the user views and approves the new rendering.
+
+**Resolution (2026-12-21, approved by the user).** `publishedReplacement` compares `entityIdentifierString` for the removed and the current identity; the scenario and its three checks are unchanged. The `noResults.light` reference was re-recorded on macOS 27.3 (`ZFORGE_RECORD_SNAPSHOTS=1`, exported with `Scripts/export-snapshots.py`) after the user viewed it. Both pass; see REGRESSION-COVERAGE “D-121 and the ZF-116 sweep fix — 2026-12-21”.
 

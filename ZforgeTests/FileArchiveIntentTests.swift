@@ -216,9 +216,11 @@ struct FileArchiveIntentTests {
         try Data("Published replacement fixture".utf8).write(to: replacement)
         _ = try FileManager.default.replaceItemAt(fixture.archive, withItemAt: replacement)
         try await publication.upsert([archive])
-        #expect(await writer.removed == [previous])
+        // Compare the wire representation: since macOS 27.3, FileEntityIdentifier's ==
+        // compares only the URL, so it cannot tell the replaced file's identity apart.
+        #expect(await writer.removed.map(\.entityIdentifierString) == [previous.entityIdentifierString])
         let current = try #require(await writer.entities.first?.id)
-        #expect(current != previous)
+        #expect(current.entityIdentifierString != previous.entityIdentifierString)
         #expect(try await publication.contextIdentifiers(for: [archive])[archive.id]?.identifier == current.entityIdentifierString)
     }
 

@@ -11,6 +11,9 @@ struct TestContainerCleanupTests {
     private let cutoff = Date()
     private var old: Date { cutoff.addingTimeInterval(-2 * TestContainerCleanup.maximumAge) }
     private var recent: Date { cutoff.addingTimeInterval(60) }
+    /// The sweeps' own rule counts from the status change time, which a test cannot set back;
+    /// the cases that need old items date them by modification and sweep by that date.
+    private let byModification: (URLResourceValues) -> Date? = { $0.contentModificationDate }
 
     /// Writes a file (creating its folders) and dates it.
     @discardableResult
@@ -84,7 +87,7 @@ struct TestContainerCleanupTests {
         for folder in [oldFixture.appendingPathComponent("Docs"), oldFixture, emptyOldFolder] { try date(folder, old) }
         try date(mixedFixture, old)
 
-        let swept = TestContainerCleanup.sweepFiles(olderThan: cutoff, under: root)
+        let swept = TestContainerCleanup.sweepFiles(olderThan: cutoff, under: root, changedAt: byModification)
         #expect(swept.files == 3)
         #expect(swept.bytes >= 550)
         #expect(!exists(oldFixture), "A fixture whose files are all old goes with its folders")
@@ -96,6 +99,28 @@ struct TestContainerCleanupTests {
         #expect((try? fileManager.destinationOfSymbolicLink(atPath: link.path)) != nil, "A recent link stays")
         #expect(exists(kept), "A link is never followed out of the root, so the old file it reaches stays")
         #expect(exists(root), "The root stays")
+    }
+
+    @Test("A fixture copied now from an older file counts as recent, so a cleanup running alongside the tests keeps it")
+    func copiedFixturesCountFromTheirCopy() throws {
+        let base = try TestFixtureStorage.uniqueDirectory("CopiedFixture")
+        defer { try? fileManager.removeItem(at: base) }
+        let resource = try file("Resources/Sample.zip", in: base, modified: old)
+        try fileManager.setAttributes([.creationDate: old], ofItemAtPath: resource.path)
+        let root = base.appendingPathComponent("Root", isDirectory: true)
+        let fixture = root.appendingPathComponent("SplitArchive-Running", isDirectory: true)
+        try fileManager.createDirectory(at: fixture, withIntermediateDirectories: true)
+        let copy = fixture.appendingPathComponent("Sample.zip")
+        try fileManager.copyItem(at: resource, to: copy)
+        let values = try copy.resourceValues(forKeys: [.contentModificationDateKey, .creationDateKey])
+        #expect(values.contentModificationDate == old && values.creationDate == old,
+                "The copy keeps the resource's dates, as fixtures copied from the test bundle do")
+
+        let swept = TestContainerCleanup.sweepFiles(olderThan: Date().addingTimeInterval(-TestContainerCleanup.maximumAge), under: root)
+        #expect(swept.files == 0)
+        #expect(exists(copy), "A fixture copied during the run stays")
+        #expect(TestContainerCleanup.sweepFiles(olderThan: cutoff, under: root, changedAt: byModification).files == 1,
+                "By its modification date alone the copy would have been deleted")
     }
 
     @Test("The app's container keeps everything but old fixtures and profiles; a test-only container is swept whole")
@@ -115,7 +140,7 @@ struct TestContainerCleanupTests {
 
             let report = TestContainerCleanup.run(
                 fixtureRoots: [fixtures], isTestOnlyContainer: isTestOnly, launchDate: cutoff,
-                container: container, temporaryDirectory: temporary)
+                container: container, temporaryDirectory: temporary, changedAt: byModification)
             #expect(report.coverageProfiles == 1)
             #expect(!exists(profile))
             #expect(!exists(oldFixture))
@@ -164,6 +189,10 @@ struct TestContainerCleanupTests {
         func modified(_ url: URL) -> Date {
             (try? url.resourceValues(forKeys: [.contentModificationDateKey]))?.contentModificationDate ?? .distantFuture
         }
+        func changed(_ url: URL) -> Date {
+            (try? url.resourceValues(forKeys: [.contentModificationDateKey, .attributeModificationDateKey]))
+                .flatMap(TestContainerCleanup.lastChange) ?? .distantFuture
+        }
         let profileCutoff = TestSuites.processStart.addingTimeInterval(-TestContainerCleanup.coverageCollectionMargin)
         let profiles = try fileManager.contentsOfDirectory(at: container, includingPropertiesForKeys: [.contentModificationDateKey])
             .filter { url in
@@ -176,7 +205,7 @@ struct TestContainerCleanupTests {
         let fixtures = [TestFixtureStorage.root(), TestFixtureStorage.workingCopiesRoot()].flatMap { root in
             (fileManager.enumerator(at: root, includingPropertiesForKeys: [.isDirectoryKey, .contentModificationDateKey])?
                 .compactMap { $0 as? URL } ?? [])
-                .filter { (try? $0.resourceValues(forKeys: [.isDirectoryKey]).isDirectory) != true && modified($0) < fixtureCutoff }
+                .filter { (try? $0.resourceValues(forKeys: [.isDirectoryKey]).isDirectory) != true && changed($0) < fixtureCutoff }
         }
         #expect(fixtures.isEmpty, "Fixture files older than 24 hours remain: \(fixtures.map(\.path))")
     }
