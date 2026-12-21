@@ -24,6 +24,7 @@ Usage:
   Scripts/affected-tests.py --base main     # ...for changes since a ref (plus uncommitted)
   Scripts/affected-tests.py --files A B     # ...for explicit paths
   Scripts/affected-tests.py --run           # run the unit plan, then the selected UI tests
+  Scripts/affected-tests.py --run --all-ui  # full suite: the unit plan, then every UI test (UI-Full)
   Scripts/affected-tests.py --run --no-ui   # run only the unit plan
   Scripts/affected-tests.py --run --ui-mode real   # run every selected UI test real
   Scripts/affected-tests.py --run --lanes 2        # offscreen lanes (default 3)
@@ -112,6 +113,11 @@ def select(files):
     if unmapped:
         selected |= set(smoke_tests())
     return sorted(selected), unmapped
+
+
+def select_all():
+    """Every UI test, the content of the UI-Full plan, as a full-suite selection with nothing unmapped."""
+    return sorted(ui_tests()), []
 
 
 def partition(selected, impact):
@@ -284,6 +290,8 @@ def main():
     parser.add_argument("--files", nargs="+", help="explicit changed paths, relative to the project root")
     parser.add_argument("--run", action="store_true", help="run the unit plan and the selected UI tests")
     parser.add_argument("--no-ui", action="store_true", help="with --run, skip the UI tests")
+    parser.add_argument("--all-ui", action="store_true",
+                        help="select every UI test (the UI-Full plan) instead of the tests mapped to the changes")
     parser.add_argument("--check", action="store_true", help="validate the impact map")
     parser.add_argument("--ui-mode", choices=["auto", "offscreen", "real"], default="auto",
                         help="auto: offscreen through zforge-xcuitest-sim when available, real otherwise")
@@ -293,9 +301,15 @@ def main():
     args = parser.parse_args()
     if args.check:
         return check()
-    files = args.files or changed_files(args.base)
-    selected, unmapped = select(files)
-    print(f"Changed files: {len(files)}")
+    if args.all_ui and (args.files or args.base or args.no_ui):
+        parser.error("--all-ui selects every UI test; it does not combine with --files, --base or --no-ui")
+    if args.all_ui:
+        selected, unmapped = select_all()
+        print("Full suite: every UI test (UI-Full)")
+    else:
+        files = args.files or changed_files(args.base)
+        selected, unmapped = select(files)
+        print(f"Changed files: {len(files)}")
     for path in unmapped:
         print(f"warning: no UI impact rule maps {path}; selecting UI-Smoke. Update TestPlans/ui-impact.json.")
     print("Unit plan: all tests")

@@ -89,6 +89,8 @@ XCUISIM_SIGN_IDENTITY="Apple Development" Scripts/build-tools.sh
 
 Build it again after updating it. Without it, the script says so and runs the UI tests on screen. Tests that leave the app, such as those using Finder or drag and drop, always do.
 
+To run the whole suite, add `--all-ui`: it runs every UI test the same way, offscreen when the tool is installed.
+
 ## Use it from an agent
 
 Zforge's executable doubles as an [MCP](https://modelcontextprotocol.io) server. In Settings ▸ Automation, choose **Copy MCP Configuration** and paste the result into your MCP client. The configuration points to the copy of Zforge you are running, so copy it again if you move the app.
