@@ -829,7 +829,10 @@ struct ContentView: View {
         panel.canCreateDirectories = false
         panel.begin { response in
             authorizationPanelPresented = false
-            guard response == .OK, let selectedURL = panel.url else { return }
+            guard response == .OK, let selectedURL = panel.url else {
+                browser.authorizationPanelDidCancel()
+                return
+            }
             Task { await browser.authorize(selectedURL, intendedURL: intendedURL) }
         }
     }

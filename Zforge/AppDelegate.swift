@@ -27,9 +27,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     /// Open-or-extract questions are asked one at a time.
     private var archiveChoice: Task<Void, Never>?
     lazy var archiveOpening = FinderArchiveOpeningEnvironment.live
-    /// Zforge was launched by a request from Finder and has shown no browser window since:
-    /// once the windowless work ends, it quits (ZF-114).
+    /// A request from Finder arrived while Zforge has never shown a browser window: once the
+    /// windowless work ends, it quits (ZF-114).
     private(set) var quitsAfterWindowlessWork = false
+    /// Whether Zforge has shown a browser window since it launched. A launch from the Dock
+    /// always does; a launch by a Finder request does only when the user chooses Open.
+    private var hasShownBrowserWindow = false
     /// Whether any window is on screen or in the Dock; tests replace it.
     var hasVisibleWindow: @MainActor () -> Bool = {
         NSApp.windows.contains { $0.isVisible || $0.isMiniaturized }
@@ -116,9 +119,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         if !routing.ask.isEmpty { askOpenOrExtract(routing.ask) }
     }
 
-    /// A request that arrives while Zforge launches launched it.
+    /// A request that reaches a Zforge that never showed a browser window launched it, even
+    /// when macOS delivers it after launching ends (ZF-114, D-130).
     private func noteExternalRequest() {
-        if !hasFinishedLaunching { quitsAfterWindowlessWork = true }
+        if !hasShownBrowserWindow { quitsAfterWindowlessWork = true }
     }
 
     /// Windowless work ended (or a question ended with nothing to do): Zforge quits when a
@@ -198,6 +202,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     func registerBrowserWindow(_ window: NSWindow) {
         browserWindows.add(window)
         // Zforge now shows a window: it stays open as when launched from the Dock.
+        hasShownBrowserWindow = true
         quitsAfterWindowlessWork = false
     }
 

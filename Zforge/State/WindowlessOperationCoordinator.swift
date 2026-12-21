@@ -120,8 +120,14 @@ protocol WindowlessOperationPresenting: AnyObject, Sendable {
 @MainActor
 final class WindowlessOperationCoordinator {
     static let shared = WindowlessOperationCoordinator(
-        archives: ArchiveSessionClient(engine: .shared), grants: AccessGrantStore(),
+        archives: ArchiveSessionClient(engine: .shared), grants: grantStore(arguments: ProcessInfo.processInfo.arguments),
         presenter: WindowlessOperationPanelPresenter())
+
+    /// The Finder UI fixture's files are in Zforge's own container, which the sandbox always
+    /// opens; its browser windows use the fixture grants, so its windowless actions do too.
+    static func grantStore(arguments: [String]) -> any AccessGrantStoring {
+        arguments.contains("--ui-finder-fixtures") ? UIFixtureAccessGrantStore() : AccessGrantStore()
+    }
 
     private let archives: any ArchiveServing
     private let grants: any AccessGrantStoring

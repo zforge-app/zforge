@@ -14,6 +14,9 @@ final class FileBrowserState {
         case reveal(target: URL)
         case finderRequest(FinderMenuRequest)
         case openInNewTab
+        case extractSelected([BrowserItem], destination: URL)
+        /// An edit that rewrites an archive beside itself; the closure runs it again.
+        case editArchive(@MainActor () async -> Void)
     }
 
     private struct HistoryEntry {
@@ -172,6 +175,8 @@ final class FileBrowserState {
         let sourceURLs: [URL]
         let archiveURL: URL
         let internalPath: String
+        /// The archive on disk that holds `archiveURL` when that is an inner archive's copy.
+        var outermostArchiveURL: URL?
     }
 
     struct ArchiveTransferConfirmation: Equatable {
@@ -181,6 +186,8 @@ final class FileBrowserState {
         let moving: Bool
     }
     @ObservationIgnored var archiveTransferConfirmation: ((ArchiveTransferConfirmation) -> Bool)?
+    /// Whether the sandbox already lets Zforge write in a folder; tests replace it.
+    @ObservationIgnored var canWriteFolder: (URL) -> Bool = { FileManager.default.isWritableFile(atPath: $0.path) }
 
     func archiveTransferAlert(_ request: ArchiveTransferConfirmation) -> NSAlert {
         let locale = preferences.language.locale
@@ -217,6 +224,10 @@ final class FileBrowserState {
             guard case let .archive(address) = item.location else { return false }
             return (address.internalPath as NSString).deletingLastPathComponent == destination.internalPath
         }) { return }
+        guard try await activateEditAccess(toArchiveAt: archives.outermostArchiveURL(for: source), resume: { [weak self] in
+            do { try await self?.reorganizeArchiveItems(items, to: destination, moving: moving) }
+            catch { self?.reportArchiveDragError(error) }
+        }) else { return }
         try await confirmArchiveTransfer(items, destination: destination.internalPath.isEmpty ? "/" : destination.internalPath, moving: moving)
         archiveOperationInProgress = true
         defer { archiveOperationInProgress = false; archiveProgress = nil }
@@ -776,6 +787,10 @@ final class FileBrowserState {
                         isDirectory: true
                     )
                 }
+                guard try await activateFolderAccess(
+                    for: rootURL.deletingLastPathComponent(),
+                    purpose: .extractSelected(virtualItems, destination: destination)
+                ) else { return nil }
                 return await executeInternalExtraction(
                     items: virtualItems,
                     destination: destination,
@@ -1153,6 +1168,10 @@ final class FileBrowserState {
                 // The window was opened for this folder or archive: it is the root of the
                 // window's hierarchy (path bar, Columns), with no history behind it.
                 if item.isArchive {
+                    // Finder gives access to the archive file only; extracting and editing
+                    // write beside it, in its folder (D-129).
+                    let folder = initialURL.deletingLastPathComponent()
+                    if await grants.hasGrant(for: folder) { _ = try? await grants.activateGrant(for: folder) }
                     await openArchive(item, asWindowRoot: true)
                 } else if item.isContainer {
                     await navigate(to: .fileSystem(initialURL), named: item.name, resetPath: true, recordsHistory: false)
@@ -1196,11 +1215,19 @@ final class FileBrowserState {
                 await performFinderRequest(request)
             case .openInNewTab:
                 openTabHandler?(intendedURL)
+            case let .extractSelected(items, destination):
+                contextualFeedbackMessage = await executeInternalExtraction(
+                    items: items, destination: destination, password: nil
+                )
+            case let .editArchive(resume):
+                await resume()
             case nil:
                 let name = intendedURL.lastPathComponent
                 await navigate(to: .fileSystem(intendedURL), named: name, resetPath: true)
             }
         } catch {
+            // The chosen folder does not give access: the same question can be asked again.
+            authorizationPanelDidCancel()
             self.error = mapError(error)
         }
     }
@@ -2456,7 +2483,8 @@ final class FileBrowserState {
     func requestArchiveAddition(
         _ sourceURLs: [URL],
         to archiveURL: URL,
-        internalPath: String = ""
+        internalPath: String = "",
+        outermostArchiveURL: URL? = nil
     ) {
         guard !sourceURLs.isEmpty else { return }
         // Refused before the confirmation: spanned ZIP and RAR split archives cannot be
@@ -2475,7 +2503,7 @@ final class FileBrowserState {
         }
         pendingArchiveAddition = ArchiveAdditionRequest(
             sourceURLs: sourceURLs, archiveURL: archiveURL,
-            internalPath: internalPath
+            internalPath: internalPath, outermostArchiveURL: outermostArchiveURL
         )
     }
 
@@ -2496,7 +2524,8 @@ final class FileBrowserState {
         do {
             let url = try await archives.archiveRootURL(for: address)
             requestArchiveAddition(
-                sourceURLs, to: url, internalPath: address.internalPath
+                sourceURLs, to: url, internalPath: address.internalPath,
+                outermostArchiveURL: try await archives.outermostArchiveURL(for: address)
             )
         } catch {
             self.error = mapError(error)
@@ -2508,6 +2537,14 @@ final class FileBrowserState {
         // Use the request captured by the confirmation action instead of that binding.
         guard !archiveOperationInProgress else { return }
         pendingArchiveAddition = nil
+        do {
+            guard try await activateEditAccess(toArchiveAt: request.outermostArchiveURL ?? request.archiveURL, resume: { [weak self] in
+                await self?.confirmArchiveAddition(request)
+            }) else { return }
+        } catch {
+            self.error = mapError(error)
+            return
+        }
         let result = await runArchiveOperation(
             description: AppLocalization.string("Adding to archive…", locale: preferences.language.locale)
         ) {
@@ -3863,6 +3900,14 @@ final class FileBrowserState {
             throw ArchiveEngineError.itemNotFound
         }
         if moving, !canRemoveArchiveItems(items) { throw ArchiveEngineError.updateUnsupported }
+        if moving {
+            guard try await activateEditAccess(toArchiveAt: archives.outermostArchiveURL(for: address), resume: { [weak self] in
+                do {
+                    try await self?.transferArchiveItems(items, to: destinations, moving: moving,
+                        resolveConflicts: resolveConflicts, confirmed: confirmed, promised: promised)
+                } catch { self?.reportArchiveDragError(error) }
+            }) else { return }
+        }
         if moving, !confirmed {
             try await confirmArchiveTransfer(items, destination: destinations.first?.deletingLastPathComponent().path ?? "", moving: true)
         }
@@ -3938,6 +3983,11 @@ final class FileBrowserState {
     func finishPromisedArchiveMove(_ items: [BrowserItem]) async throws {
         guard canRemoveArchiveItems(items), let first = items.first,
               case let .archive(address) = first.location else { throw ArchiveEngineError.updateUnsupported }
+        // The copies are already in place; without access the items also stay in the archive.
+        guard try await activateEditAccess(toArchiveAt: archives.outermostArchiveURL(for: address), resume: { [weak self] in
+            do { try await self?.finishPromisedArchiveMove(items) }
+            catch { self?.reportArchiveDragError(error) }
+        }) else { return }
         archiveOperationInProgress = true
         archiveOperationDescription = AppLocalization.string("Moving out of archive…", locale: preferences.language.locale)
         defer { archiveOperationInProgress = false; archiveProgress = nil }
@@ -3979,6 +4029,14 @@ final class FileBrowserState {
     func deleteArchiveItems(_ items: [BrowserItem]) async {
         guard canRemoveArchiveItems(items), let first = items.first,
               case let .archive(address) = first.location else { return }
+        do {
+            guard try await activateEditAccess(toArchiveAt: archives.outermostArchiveURL(for: address), resume: { [weak self] in
+                await self?.deleteArchiveItems(items)
+            }) else { return }
+        } catch {
+            self.error = mapError(error)
+            return
+        }
         contextualFeedbackMessage = await runArchiveOperation(description: AppLocalization.string("Removing from archive…", locale: preferences.language.locale)) {
             let url = try await self.archives.archiveRootURL(for: address)
             let scoped = url.startAccessingSecurityScopedResource()
@@ -5805,6 +5863,37 @@ final class FileBrowserState {
         if let error = error as? ArchiveEngineError { return .archive(error.localizedDescription) }
         if error is CancellationError { return .cancelled }
         return .unavailable(error.localizedDescription)
+    }
+
+    /// Writing beside an archive needs its folder's grant: a window opened for the archive
+    /// from Finder only holds access to the archive file itself (D-129). Returns `false`
+    /// after asking for the folder; the purpose resumes the operation once access is given.
+    private func activateFolderAccess(for folder: URL, purpose: AuthorizationPurpose) async throws -> Bool {
+        let folder = folder.standardizedFileURL
+        guard await grants.hasGrant(for: folder) else {
+            requestAuthorization(for: folder, purpose: purpose)
+            return false
+        }
+        _ = try await grants.activateGrant(for: folder)
+        return true
+    }
+
+    /// An edit rewrites the archive on disk beside itself, so it needs that archive's folder
+    /// (D-131). A folder Zforge can already write without a stored grant, such as one a
+    /// shortcut gave access to, needs no question. Returns `false` after asking; `resume`
+    /// runs the edit again once access is given.
+    private func activateEditAccess(toArchiveAt archiveURL: URL, resume: @escaping @MainActor () async -> Void) async throws -> Bool {
+        let folder = archiveURL.deletingLastPathComponent()
+        if !(await grants.hasGrant(for: folder.standardizedFileURL)), canWriteFolder(folder) { return true }
+        return try await activateFolderAccess(for: folder, purpose: .editArchive(resume))
+    }
+
+    /// A cancelled folder question leaves nothing pending while the window shows content, so
+    /// the same action can ask again; an empty window keeps its Choose Folder… placeholder.
+    func authorizationPanelDidCancel() {
+        guard !items.isEmpty else { return }
+        pendingAuthorizationURL = nil
+        pendingAuthorizationPurpose = nil
     }
 
     private func requestAuthorization(for url: URL, purpose: AuthorizationPurpose) {

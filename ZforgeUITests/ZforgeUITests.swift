@@ -552,9 +552,10 @@ final class ZforgeUITests: XCTestCase {
     /// whether to open or extract it; Extract with “Don’t ask again” asks for the folder once,
     /// extracts next to the archive and shows no browser window; the next archive is extracted
     /// without asking. Routing, the dialog's contents, passwords and conflicts are covered by
-    /// `FinderArchiveOpeningTests`; only a LaunchServices launch delivers the file as Finder
-    /// does, and the alert, the out-of-process folder panel and the hidden launch window are
-    /// real window-server state.
+    /// `FinderArchiveOpeningTests`; here the files reach Zforge through LaunchServices, and
+    /// the alert, the out-of-process folder panel and the hidden launch window are real
+    /// window-server state. `XCUIApplication.open` delivers each file once launching has ended,
+    /// which Zforge treats as the launching request because it has shown no window (D-130).
     @MainActor
     func testArchiveOpenedFromFinderAsksAndExtractsWithoutWindow() throws {
         let directory = UITestFixtures.root
@@ -596,7 +597,12 @@ final class ZforgeUITests: XCTestCase {
         leftovers.forEach { $0.forceTerminate() }
         let closed = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in leftovers.allSatisfy(\.isTerminated) }, object: nil)
         XCTAssertEqual(XCTWaiter.wait(for: [closed], timeout: 10), .completed, "Zforge is closed before the launch")
-        app.launchArguments = ["--ui-finder-archive-opening", "ask", "-appLanguagePreference", "english",
+        // Every launch goes through XCUIApplication, so its arguments keep Zforge out of the
+        // user's preferences (a LaunchServices launch with a document drops them). A suite of
+        // this test's own carries the saved choice and the folder access to the next launch;
+        // a new suite asks each time. Any `--ui-` argument marks a UI test launch.
+        app.launchEnvironment["ZFORGE_UI_PREFERENCES_SUITE"] = "ZforgeTestSuite.ZforgeFinderOpening-\(UUID().uuidString)"
+        app.launchArguments = ["--ui-window-width", "1100", "-appLanguagePreference", "english",
                                "-ApplePersistenceIgnoreState", "YES", "-NSQuitAlwaysKeepsWindows", "NO"]
         app.open(first)
         defer { app.terminate() }
@@ -616,19 +622,11 @@ final class ZforgeUITests: XCTestCase {
         XCTAssertEqual(try String(contentsOf: firstOutput, encoding: .utf8), "readme")
         XCTAssertEqual(visibleZforgeWindowCount(), 0, "Extracting shows no browser window")
         // The archive launched Zforge and no window is open: it quits once done (ZF-114).
-        let bundleURL = try XCTUnwrap(Self.zforgeProcesses().first?.bundleURL)
         waitForZforgeToQuit()
 
         // The saved choice extracts the next archive without asking; the folder is granted.
-        // LaunchServices launches Zforge for it, as from Finder, and it quits again after it.
-        let configuration = NSWorkspace.OpenConfiguration()
-        configuration.activates = false
-        let handedOver = expectation(description: "LaunchServices hands the archive to Zforge")
-        NSWorkspace.shared.open([second], withApplicationAt: bundleURL, configuration: configuration) { _, error in
-            XCTAssertNil(error)
-            handedOver.fulfill()
-        }
-        wait(for: [handedOver], timeout: 10)
+        // The archive launches Zforge again, and it quits again after it.
+        app.open(second)
         let secondOutput = directory.appendingPathComponent("Second/Readme.txt")
         let extractedAgain = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
             FileManager.default.fileExists(atPath: secondOutput.path) }, object: nil)
@@ -641,12 +639,7 @@ final class ZforgeUITests: XCTestCase {
         // one window of its own, and SwiftUI adds no other.
         let zip = directory.appendingPathComponent("Third.zip")
         try FileManager.default.copyItem(at: first, to: zip)
-        let opened = expectation(description: "LaunchServices hands the ZIP to Zforge")
-        NSWorkspace.shared.open([zip], withApplicationAt: bundleURL, configuration: configuration) { _, error in
-            XCTAssertNil(error)
-            opened.fulfill()
-        }
-        wait(for: [opened], timeout: 10)
+        app.open(zip)
         XCTAssertTrue(app.windows["Third.zip"].firstMatch.waitForExistence(timeout: 10), app.debugDescription)
         XCTAssertTrue(app.windows["Third.zip"].descendants(matching: .any).matching(identifier: "browser-item-Readme.txt")
             .firstMatch.waitForExistence(timeout: 8))
