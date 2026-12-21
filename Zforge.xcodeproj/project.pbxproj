@@ -131,6 +131,7 @@
 				MobileFolderPermissionTests.swift,
 				MobileLaunchSceneTests.swift,
 				MobilePresenterTransitionTests.swift,
+				MobileSelectionActionsTests.swift,
 				NativeSevenZipTests.swift,
 				Support/TestFixtures.swift,
 			);

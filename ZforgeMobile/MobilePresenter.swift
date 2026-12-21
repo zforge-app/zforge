@@ -45,6 +45,12 @@ class MobilePresenter: NSObject {
     let foldState = DuoFoldState()
     /// Zforge's sheets on screen, placed around the fold, with the detents they were given.
     private var foldPlacedSheets: [FoldPlacedSheet] = []
+    /// Settings and the Zforge button's sheet, from the request until they close: a second
+    /// request meanwhile (a quick second tap) shows nothing more.
+    private weak var settingsSheet: UIViewController?
+    private weak var actionsSheet: UIViewController?
+    /// Controllers waiting for their turn to be presented (see `present`).
+    private var queuedPresentations: Set<ObjectIdentifier> = []
 
     private struct FoldPlacedSheet {
         weak var controller: UIViewController?
@@ -241,12 +247,90 @@ class MobilePresenter: NSObject {
         }
     }
 
-    /// Zforge's Settings, as a sheet over whatever the window shows.
+    /// Zforge's Settings, as a sheet over whatever the window shows, unless it is already there
+    /// or on its way.
     func showSettings(model: MobileAppModel) {
-        var controller: UIViewController?
+        guard !isOpenOrOpening(settingsSheet) else { return }
+        // Weak, so that the sheet, which keeps the view and its closure, is freed once closed.
+        weak var controller: UIViewController?
         let view = MobileSettingsView { controller?.dismiss(animated: true) }.environment(model)
         let host = UIHostingController(rootView: view)
         controller = host
+        settingsSheet = host
+        presentSheet(host)
+    }
+
+    /// The navigation controller behind a SwiftUI `NavigationStack` in `controller`.
+    private static func navigationController(in controller: UIViewController) -> UINavigationController? {
+        if let navigation = controller as? UINavigationController { return navigation }
+        return controller.children.lazy.compactMap(navigationController(in:)).first
+    }
+
+    /// Whether `sheet`, asked for earlier, is waiting for its turn or on screen and not closing.
+    private func isOpenOrOpening(_ sheet: UIViewController?) -> Bool {
+        guard let sheet, !sheet.isBeingDismissed else { return false }
+        return queuedPresentations.contains(ObjectIdentifier(sheet)) || sheet.presentingViewController != nil
+    }
+
+    /// The sheet of the Zforge button: the items (none outside Select mode), then Zforge's
+    /// actions for them, then Settings, which opens as a page of the same sheet. The chosen
+    /// action runs once the sheet has closed.
+    func showSelectionActions(for urls: [URL], model: MobileAppModel) {
+        guard !isOpenOrOpening(actionsSheet) else { return }
+        weak var controller: UIViewController?
+        // Settings takes the full height, then the actions get back the height they had. Without
+        // a content-sized detent (iPad) there is nothing to change.
+        var heightBeforePage: UISheetPresentationController.Detent.Identifier?
+        let view = MobileSelectionActionsView(urls: urls, model: model) { push in
+            guard let sheet = controller?.sheetPresentationController, sheet.detents.count > 1,
+                  sheet.selectedDetentIdentifier != .large else { return push() }
+            heightBeforePage = sheet.selectedDetentIdentifier
+            sheet.animateChanges {
+                sheet.selectedDetentIdentifier = .large
+                // Lay the sheet out at full height inside the animation, so the page slides in
+                // already laid out at that height. Without it the page slid in cut to the smaller
+                // height and the rest appeared at once at the end (user's iPhone, 2026-12-21).
+                sheet.containerView?.layoutIfNeeded()
+            }
+            push()
+        } pageDidHide: {
+            guard let sheet = controller?.sheetPresentationController, sheet.detents.count > 1 else { return }
+            let height = heightBeforePage
+            let shrink = { sheet.animateChanges { sheet.selectedDetentIdentifier = height } }
+            // The pop starts on the next turn of the run loop; shrink once it has finished.
+            DispatchQueue.main.async {
+                guard let coordinator = controller.flatMap(Self.navigationController(in:))?.transitionCoordinator else {
+                    return shrink()
+                }
+                coordinator.animate(alongsideTransition: nil) { context in
+                    if !context.isCancelled { shrink() }
+                }
+            }
+        } finish: { action in
+            controller?.dismiss(animated: true) {
+                guard let action else { return }
+                Task { await action.perform(on: urls, model: model) }
+            }
+        }
+        let host = UIHostingController(rootView: view)
+        // The list's background, so that no strip of the hosting view's own shows when the
+        // content ends a point short of the sheet after a height change.
+        host.view.backgroundColor = .systemGroupedBackground
+        let traits = window?.traitCollection ?? host.traitCollection
+        // In a regular-width window (iPad) it is presented like Settings: the same centered sheet,
+        // width and top (user decision, 2026-12-21). Elsewhere it rises only as far as its rows.
+        if traits.horizontalSizeClass != .regular {
+            let groups = MobileSelectionAction.groups(for: urls)
+            let summary = MobileBrowserSelectionSummary.rows(for: urls)
+            let rowCount = summary.count + groups.joined().count
+            let height = MobileBrowserSelectionSummary.estimatedHeight(
+                rowCount: rowCount, sectionCount: groups.count + (summary.isEmpty ? 0 : 1), traits: traits)
+            if let sheet = host.sheetPresentationController {
+                sheet.detents = [.custom { context in min(height, context.maximumDetentValue) }, .large()]
+            }
+        }
+        controller = host
+        actionsSheet = host
         presentSheet(host)
     }
 
@@ -339,7 +423,10 @@ class MobilePresenter: NSObject {
     /// Presents `controller` over whatever the window shows when its turn comes, unless
     /// `isStillWanted` says by then that it is no longer needed.
     private func present(_ controller: UIViewController, if isStillWanted: @escaping () -> Bool = { true }) {
+        let key = ObjectIdentifier(controller)
+        queuedPresentations.insert(key)
         enqueue { [weak self] done in
+            self?.queuedPresentations.remove(key)
             // UIKit presents, and calls back, only over a controller that is on screen.
             guard isStillWanted(), let top = self?.top, top.viewIfLoaded?.window != nil else { return done() }
             top.present(controller, animated: true, completion: done)
