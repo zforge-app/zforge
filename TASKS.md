@@ -649,6 +649,12 @@ Pending: in-app check of the row and the computer level in the four modes (light
 - [x] “Write-back alerts” snapshots (D-89): IconServices placeholder captured; the test waits until the application icon renders. Reference unchanged.
 - [x] Requirements: AGENT-INTEGRATION-PLAN measurement gate; RNF-Q08 rule on clocks in tests.
 
+### ZF-89 — Count the lines of code (2026-11-19, user request)
+
+**Implemented; results in REGRESSION-COVERAGE “Line counter — ZF-89”.** The user asked (in Portuguese) for a script that counts how many lines of code Zforge has.
+- [x] `Scripts/count-lines.py`: working tree (tracked plus untracked, not ignored), by area and group and by language; code, comment and blank lines from a lexer per language; `--vendor`, `--files`, `--json`.
+- [x] Script tests: `Scripts/tests/test_count_lines.py`; requirement in PRODUCT-REQUIREMENTS “Size of the code base”.
+
 ### ZF-87 — Connect to servers inside Zforge and eject shares from Shared (2026-11-18, D-111)
 
 User report (2026-11-18, in Portuguese): connecting to an SMB server opened Finder instead of Zforge, the Remote sheet stayed open, Cancel left the share connected, and Shared had no eject button.
