@@ -229,7 +229,7 @@ private struct ColumnDeletionFixture {
     let defaults: UserDefaults
 
     init(files: [String]) throws {
-        root = FileManager.default.temporaryDirectory
+        root = TestFixtures.root
             .appendingPathComponent("ZforgeColumnDeletion-\(UUID().uuidString)", isDirectory: true)
         try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
         for path in files {

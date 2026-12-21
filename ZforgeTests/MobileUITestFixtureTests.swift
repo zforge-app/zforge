@@ -20,7 +20,7 @@ struct MobileUITestFixtureTests {
     @Test("Each fixture lists the same items; the encrypted one extracts only with its password",
           arguments: MobileUITestFixture.allCases)
     func fixtureContents(_ fixture: MobileUITestFixture) async throws {
-        let documents = FileManager.default.temporaryDirectory
+        let documents = TestFixtures.root
             .appendingPathComponent("MobileUITestFixtureTests-\(UUID().uuidString)", isDirectory: true)
         defer { try? FileManager.default.removeItem(at: documents) }
         let engine = NativeSevenZipArchiveEngine()

@@ -8,7 +8,7 @@ import Testing
 struct ArchiveDiscoveryPerformanceTests {
     @Test("A bounded 10000-child workload discovers 100 archives without recursive traversal")
     func mixedDirectChildren() async throws {
-        let root = FileManager.default.temporaryDirectory.appendingPathComponent("ArchiveDiscovery-" + UUID().uuidString)
+        let root = TestFixtures.root.appendingPathComponent("ArchiveDiscovery-" + UUID().uuidString)
         try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: root) }
         for index in 0..<10_000 {

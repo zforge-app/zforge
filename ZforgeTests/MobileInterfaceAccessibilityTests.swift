@@ -40,7 +40,7 @@ struct MobileInterfaceAccessibilityTests {
 
         init(size: CGSize) async throws {
             try MobileInterfaceAccessibilityTests.enableAccessibility()
-            root = FileManager.default.temporaryDirectory
+            root = TestFixtures.root
                 .appendingPathComponent("MobileInterfaceAccessibility-\(UUID().uuidString)", isDirectory: true)
             let input = root.appendingPathComponent("Input", isDirectory: true)
             let docs = input.appendingPathComponent("Docs", isDirectory: true)

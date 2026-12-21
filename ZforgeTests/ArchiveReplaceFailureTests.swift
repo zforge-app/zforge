@@ -26,7 +26,7 @@ struct ArchiveReplaceFailureTests {
     /// A destination folder holding the user's `Secret.txt`, and an archive whose `Secret.txt`
     /// conflicts with it.
     private final class Fixture: @unchecked Sendable {
-        let root = FileManager.default.temporaryDirectory.appendingPathComponent("ReplaceFailure-\(UUID().uuidString)")
+        let root = TestFixtures.root.appendingPathComponent("ReplaceFailure-\(UUID().uuidString)")
         let destination: URL
         let archive: URL
         let engine = NativeSevenZipArchiveEngine()

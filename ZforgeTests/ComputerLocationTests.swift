@@ -29,7 +29,7 @@ struct ComputerLocationTests {
     }
 
     private func fixture(granted: Bool = true) throws -> Fixture {
-        let root = FileManager.default.temporaryDirectory.appendingPathComponent("ComputerLevel-\(UUID().uuidString)")
+        let root = TestFixtures.root.appendingPathComponent("ComputerLevel-\(UUID().uuidString)")
         let volumeA = root.appendingPathComponent("Volume A", isDirectory: true)
         let volumeB = root.appendingPathComponent("Volume B", isDirectory: true)
         for folder in [volumeA.appendingPathComponent("Inside"), volumeB] {

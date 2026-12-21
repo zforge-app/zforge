@@ -44,7 +44,7 @@ struct SidebarInteractionTests {
 
     @Test("The current directory matches canonical URLs, not ancestors or virtual locations")
     func matchesCurrentDirectory() throws {
-        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        let root = TestFixtures.root.appendingPathComponent(UUID().uuidString)
         try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: root) }
         let folder = root.appendingPathComponent("Folder"), link = root.appendingPathComponent("Link")

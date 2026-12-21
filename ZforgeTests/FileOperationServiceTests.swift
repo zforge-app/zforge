@@ -719,7 +719,7 @@ struct FileOperationServiceTests {
     }
 
     private func makeTemporaryDirectory() throws -> URL {
-        let url = FileManager.default.temporaryDirectory
+        let url = TestFixtures.root
             .appendingPathComponent("ZforgeFileOperations-\(UUID().uuidString)", isDirectory: true)
         try FileManager.default.createDirectory(at: url, withIntermediateDirectories: false)
         return url

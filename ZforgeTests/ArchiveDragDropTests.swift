@@ -370,7 +370,7 @@ struct ArchiveDragDropTests {
     @MainActor
     private func withDragFixture(mode: BrowserViewMode, navigation: Bool = false,
                                  body: (FileBrowserState, URL, URL) async throws -> Void) async throws {
-        let root = FileManager.default.temporaryDirectory.appendingPathComponent("ArchiveDragDrop-\(UUID().uuidString)", isDirectory: true)
+        let root = TestFixtures.root.appendingPathComponent("ArchiveDragDrop-\(UUID().uuidString)", isDirectory: true)
         defer { try? FileManager.default.removeItem(at: root) }
         let staging = root.appendingPathComponent(".staging", isDirectory: true)
         let inside = staging.appendingPathComponent("Inside", isDirectory: true)

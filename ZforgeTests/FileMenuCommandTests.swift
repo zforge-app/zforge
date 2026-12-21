@@ -240,7 +240,7 @@ struct FileMenuCommandTests {
     private func withFixture(
         mode: BrowserViewMode, body: (FileBrowserState, URL) async throws -> Void
     ) async throws {
-        let root = FileManager.default.temporaryDirectory
+        let root = TestFixtures.root
             .appendingPathComponent("FileMenuOpen-\(UUID().uuidString)", isDirectory: true)
         try FileManager.default.createDirectory(at: root, withIntermediateDirectories: false)
         defer { try? FileManager.default.removeItem(at: root) }

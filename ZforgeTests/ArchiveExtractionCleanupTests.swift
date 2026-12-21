@@ -11,7 +11,7 @@ struct ArchiveExtractionCleanupTests {
     private static let password = "cleanup-secret"
 
     private final class Fixture {
-        let root = FileManager.default.temporaryDirectory.appendingPathComponent("ExtractionCleanup-\(UUID().uuidString)")
+        let root = TestFixtures.root.appendingPathComponent("ExtractionCleanup-\(UUID().uuidString)")
         let archive: URL
         let format: ArchiveCompressionFormat
 

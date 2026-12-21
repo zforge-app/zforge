@@ -67,7 +67,7 @@ struct MobileExternalOpeningTests {
         private(set) var documentClosings = 0
 
         init() throws {
-            root = FileManager.default.temporaryDirectory
+            root = TestFixtures.root
                 .appendingPathComponent("MobileExternalOpening-\(UUID().uuidString)", isDirectory: true)
             try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
             first = root.appendingPathComponent("First.7z")

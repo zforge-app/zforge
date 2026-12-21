@@ -13,7 +13,7 @@ import UniformTypeIdentifiers
 struct IconPreviewPerformanceTests {
     @Test("Measure disabled, cold 200-file, and warm 32-file icon workloads")
     func mixedFileWorkload() async throws {
-        let directory = FileManager.default.temporaryDirectory
+        let directory = TestFixtures.root
             .appendingPathComponent("IconPreviewBenchmark-\(UUID().uuidString)", isDirectory: true)
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: directory) }

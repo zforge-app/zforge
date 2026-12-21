@@ -28,7 +28,7 @@ struct ArchiveOutputPathSpellingTests {
         /// it, the sandboxed Mac test host's and the Simulator's are under `/Users`, where the
         /// link stands for it (Foundation treats both the same way).
         static var available: [Spelling] {
-            allCases.filter { $0 != .privatePrefix || privateSpelling(of: FileManager.default.temporaryDirectory) != nil }
+            allCases.filter { $0 != .privatePrefix || privateSpelling(of: TestFixtures.root) != nil }
         }
 
         /// `/private/var/…` for a folder under `/var` or already spelled so.
@@ -47,7 +47,7 @@ struct ArchiveOutputPathSpellingTests {
 
         init(_ spelling: Spelling) throws {
             let fileManager = FileManager.default
-            base = fileManager.temporaryDirectory.appendingPathComponent("ZforgeSpelling-\(UUID().uuidString)", isDirectory: true)
+            base = TestFixtures.root.appendingPathComponent("ZforgeSpelling-\(UUID().uuidString)", isDirectory: true)
             let real = base.appendingPathComponent("Real", isDirectory: true)
             try fileManager.createDirectory(at: real, withIntermediateDirectories: true)
             switch spelling {

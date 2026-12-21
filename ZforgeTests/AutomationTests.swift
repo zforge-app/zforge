@@ -370,7 +370,7 @@ private struct AutomationFixture {
     let root: URL
     let source: URL
     init() throws {
-        root = FileManager.default.temporaryDirectory.appendingPathComponent("Automation-" + UUID().uuidString)
+        root = TestFixtures.root.appendingPathComponent("Automation-" + UUID().uuidString)
         source = root.appendingPathComponent("Input.txt")
         try FileManager.default.createDirectory(at: root, withIntermediateDirectories: false)
         try Data("Automation fixture".utf8).write(to: source)

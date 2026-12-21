@@ -80,7 +80,7 @@ struct MobileSelectedItemsPasswordTests {
         private let defaults: UserDefaults
 
         init() async throws {
-            root = FileManager.default.temporaryDirectory
+            root = TestFixtures.root
                 .appendingPathComponent("MobileSelectedItemsPassword-\(UUID().uuidString)", isDirectory: true)
             folder = root.appendingPathComponent("Archives", isDirectory: true)
             let input = root.appendingPathComponent("Input", isDirectory: true)

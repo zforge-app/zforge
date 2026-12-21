@@ -86,7 +86,7 @@ struct MobileClosedWindowPromptTests {
         }
 
         func ask(_ presenter: MobilePresenter, profiles: MobileCompressionProfiles) async -> String {
-            let folder = FileManager.default.temporaryDirectory
+            let folder = TestFixtures.root
             switch self {
             case .password:
                 return await presenter.askPassword(archiveName: "Secret.7z", isRetry: false) ?? "nil"
@@ -135,7 +135,7 @@ struct MobileClosedWindowPromptTests {
         let model: MobileAppModel
 
         init() async throws {
-            root = FileManager.default.temporaryDirectory
+            root = TestFixtures.root
                 .appendingPathComponent("MobileClosedWindowPrompt-\(UUID().uuidString)", isDirectory: true)
             try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
             let defaults = try #require(UserDefaults(suiteName: MobileClosedWindowPromptTests.suiteName))

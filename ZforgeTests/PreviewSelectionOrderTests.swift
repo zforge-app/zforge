@@ -35,7 +35,7 @@ struct PreviewSelectionOrderTests {
     @Test("Two text previews keep the window constraint layout stable")
     @MainActor
     func multipleTextPreviewsKeepStableConstraints() async throws {
-        let directory = FileManager.default.temporaryDirectory
+        let directory = TestFixtures.root
             .appendingPathComponent(UUID().uuidString, isDirectory: true)
         let swiftURL = directory.appendingPathComponent("Example.swift")
         let markdownURL = directory.appendingPathComponent("README.md")

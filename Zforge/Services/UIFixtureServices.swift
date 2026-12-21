@@ -233,7 +233,8 @@ actor UIFixtureArchiveEngine: ArchiveServing {
     }
 
     func materialize(item: BrowserItem, purpose: ArchiveMaterializationPurpose, automaticLimit: Int64?) async throws -> URL {
-        let url = FileManager.default.temporaryDirectory.appendingPathComponent(item.name)
+        let directory = try TestFixtureStorage.uniqueDirectory("Materialized")
+        let url = directory.appendingPathComponent(item.name)
         try Data("Fixture preview".utf8).write(to: url)
         return url
     }

@@ -139,7 +139,7 @@ extension ColumnBrowserLayoutTests {
     /// columns fit again, and the active column sat under the sidebar.
     @Test("When a folder is opened, the columns never grow wider than they will be once its column shows")
     func openingAFolderDoesNotWidenTheColumns() async throws {
-        let root = FileManager.default.temporaryDirectory.appendingPathComponent("ColumnPending-\(UUID().uuidString)", isDirectory: true)
+        let root = TestFixtures.root.appendingPathComponent("ColumnPending-\(UUID().uuidString)", isDirectory: true)
         try FileManager.default.createDirectory(at: root.appendingPathComponent("Sample/Inside/Deep"), withIntermediateDirectories: true)
         for path in ["Local.txt", "Sample/Target.txt", "Sample/Inside/Payload.txt", "Sample/Inside/Deep/DeepPayload.txt"] {
             try Data("x".utf8).write(to: root.appendingPathComponent(path))
@@ -176,7 +176,7 @@ extension ColumnBrowserLayoutTests {
     /// columns also scrolled sideways.
     @Test("While an archive file's preview loads, the columns keep the layout it will have")
     func loadingArchivePreviewKeepsTheLayout() async throws {
-        let root = FileManager.default.temporaryDirectory.appendingPathComponent("ColumnPreviewLoad-\(UUID().uuidString)", isDirectory: true)
+        let root = TestFixtures.root.appendingPathComponent("ColumnPreviewLoad-\(UUID().uuidString)", isDirectory: true)
         let payload = root.appendingPathComponent("Payload", isDirectory: true)
         let shown = root.appendingPathComponent("Shown", isDirectory: true)
         try FileManager.default.createDirectory(at: payload.appendingPathComponent("Folder"), withIntermediateDirectories: true)

@@ -9,7 +9,7 @@ struct HTMLPreviewTests {
     @Test("Local HTML renders with adjacent CSS and changes with the selected file")
     @MainActor
     func rendersLocalDocumentAndReplacesSelection() async throws {
-        let directory = FileManager.default.temporaryDirectory
+        let directory = TestFixtures.root
             .appendingPathComponent(UUID().uuidString, isDirectory: true)
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: directory) }
@@ -56,7 +56,7 @@ struct HTMLPreviewTests {
     @Test("HTML receives a visible frame in the real selection preview layout")
     @MainActor
     func rendersInsideSelectionOverview() async throws {
-        let directory = FileManager.default.temporaryDirectory
+        let directory = TestFixtures.root
             .appendingPathComponent(UUID().uuidString, isDirectory: true)
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: directory) }

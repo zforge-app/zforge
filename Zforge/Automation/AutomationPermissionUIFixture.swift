@@ -37,7 +37,7 @@ final class AutomationPermissionUIFixture: NSObject {
         window.center()
         window.makeKeyAndOrderFront(nil)
         Task {
-            let root = FileManager.default.temporaryDirectory.appendingPathComponent("ContextualPermissionUI-" + UUID().uuidString)
+            let root = TestFixtureStorage.root().appendingPathComponent("ContextualPermissionUI-" + UUID().uuidString)
             let suite = "ZforgeTestSuite.ContextualPermissionUI-" + UUID().uuidString
             defer {
                 try? FileManager.default.removeItem(at: root)

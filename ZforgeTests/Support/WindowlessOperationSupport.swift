@@ -108,7 +108,7 @@ struct WindowlessFixture {
     let presenter = WindowlessRecordingPresenter()
 
     init() throws {
-        container = FileManager.default.temporaryDirectory
+        container = TestFixtures.root
             .appendingPathComponent("FinderArchiveExtraction-\(UUID().uuidString)", isDirectory: true)
         root = container.appendingPathComponent("Downloads", isDirectory: true)
         input = container.appendingPathComponent("Input", isDirectory: true)

@@ -326,7 +326,7 @@ struct FolderWithSelectionTests {
     }
 
     private func makeDirectory() throws -> URL {
-        let result = FileManager.default.temporaryDirectory.appendingPathComponent("FolderSelection-\(UUID().uuidString)", isDirectory: true)
+        let result = TestFixtures.root.appendingPathComponent("FolderSelection-\(UUID().uuidString)", isDirectory: true)
         try FileManager.default.createDirectory(at: result, withIntermediateDirectories: false)
         return result
     }

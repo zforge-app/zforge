@@ -12,7 +12,7 @@ struct ArchiveFailureReasonTests {
     // MARK: Real archives through the statically linked 7-Zip
 
     private final class Folder {
-        let url = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        let url = TestFixtures.root.appendingPathComponent(UUID().uuidString)
         init() throws { try FileManager.default.createDirectory(at: url, withIntermediateDirectories: true) }
         deinit { try? FileManager.default.removeItem(at: url) }
         func file(_ name: String, _ data: Data) throws -> URL {

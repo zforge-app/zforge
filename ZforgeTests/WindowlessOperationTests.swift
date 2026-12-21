@@ -473,7 +473,7 @@ private final class QuitHarness {
     var visible = false
 
     init(launched: Bool) throws {
-        inbox = FinderRequestInbox(directory: FileManager.default.temporaryDirectory
+        inbox = FinderRequestInbox(directory: TestFixtures.root
             .appendingPathComponent("ZforgeWindowlessQuit-\(UUID().uuidString)", isDirectory: true))
         if launched { delegate.launchDidFinish() }
         delegate.archiveOpening = FinderArchiveOpeningEnvironment(

@@ -97,7 +97,7 @@ struct MobileFolderPermissionTests {
         /// - Parameter extractTo: Settings › Extract To for this model alone; the process's
         ///   setting is never changed, since suites running alongside read it.
         init(isWritable: ((URL) -> Bool)? = nil, extractTo: MobileSettings.ExtractTo = .nextToArchive) throws {
-            let root = FileManager.default.temporaryDirectory
+            let root = TestFixtures.root
                 .appendingPathComponent("MobileFolderPermission-\(UUID().uuidString)", isDirectory: true)
             let downloads = root.appendingPathComponent("Downloads", isDirectory: true)
             try FileManager.default.createDirectory(at: downloads, withIntermediateDirectories: true)

@@ -224,7 +224,7 @@ private final class BatchFixture {
     private let defaults: UserDefaults
 
     init(names: [String]) throws {
-        let root = FileManager.default.temporaryDirectory
+        let root = TestFixtures.root
             .appendingPathComponent("ZforgeArchiveBatch-\(UUID().uuidString)", isDirectory: true)
         self.root = root
         try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)

@@ -60,7 +60,7 @@ struct FileIconViewTests {
         #expect(try pixels(FileIconCache.shared.icon(for: root)) == systemVolumeIcon)
         #expect(try pixels(FileIconCache.shared.openFolderIcon(for: root)) == systemVolumeIcon)
 
-        let folder = FileManager.default.temporaryDirectory
+        let folder = TestFixtures.root
             .appendingPathComponent("ZforgeVolumeIcon-\(UUID().uuidString)", isDirectory: true)
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: folder) }
@@ -70,7 +70,7 @@ struct FileIconViewTests {
     @Test("Open drop-target folders reflect their actual contents state")
     @MainActor
     func openDropTargetFolderReflectsContentsState() throws {
-        let root = FileManager.default.temporaryDirectory
+        let root = TestFixtures.root
             .appendingPathComponent("ZforgeOpenFolderIcon-\(UUID().uuidString)", isDirectory: true)
         let empty = root.appendingPathComponent("Empty", isDirectory: true)
         let nonEmpty = root.appendingPathComponent("NonEmpty", isDirectory: true)
@@ -91,7 +91,7 @@ struct FileIconViewTests {
     @Test("Local folders share archive material and contents geometry without the compression seal")
     @MainActor
     func localFoldersHaveConsistentUnstampedStates() async throws {
-        let root = FileManager.default.temporaryDirectory.appendingPathComponent("LocalFolderStates-\(UUID().uuidString)")
+        let root = TestFixtures.root.appendingPathComponent("LocalFolderStates-\(UUID().uuidString)")
         defer { try? FileManager.default.removeItem(at: root) }
         func bitmap(_ image: NSImage) throws -> NSBitmapImageRep {
             var bounds = NSRect(origin: .zero, size: image.size)

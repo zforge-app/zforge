@@ -210,7 +210,7 @@ struct MobileDuoLayoutTests {
         let items: [BrowserItem]
 
         init(windowSize: CGSize = CGSize(width: 951, height: 669)) async throws {
-            folder = FileManager.default.temporaryDirectory
+            folder = TestFixtures.root
                 .appendingPathComponent("MobileDuoLayout-\(UUID().uuidString)", isDirectory: true)
             try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
             let archive = folder.appendingPathComponent("sample.zip")

@@ -132,7 +132,7 @@ private struct GrantFixture: Sendable {
     var defaults: UserDefaults { UserDefaults(suiteName: suite)! }
 
     init() throws {
-        container = FileManager.default.temporaryDirectory.appendingPathComponent("GrantConsolidation-" + UUID().uuidString)
+        container = TestFixtures.root.appendingPathComponent("GrantConsolidation-" + UUID().uuidString)
         root = container.appendingPathComponent("Parent")
         child = root.appendingPathComponent("Child")
         file = child.appendingPathComponent("Input.txt")

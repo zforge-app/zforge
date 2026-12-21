@@ -76,6 +76,8 @@
         "Zforge/Services/PinnedFolderStore.swift",
         "Zforge/Services/UITestLaunchIsolation.swift",
         "Zforge/Services/ZforgeDefaults.swift",
+        "Zforge/Services/TestFixtureStorage.swift",
+        "TestCleanup/*",
         "Zforge/Models/ArchivePreviewPolicy.swift"
       ],
       "tests": [
@@ -484,6 +486,7 @@
     "ignore": [
       "ZforgeMobile/Info.plist",
       "ZforgeMobile/Settings.bundle/*",
+      "ZforgeMobile/PrivacyInfo.xcprivacy",
       "ZforgeMobile/MobileAssets.xcassets/*",
       "Zforge/Assets.xcassets/*",
       "Zforge/zforge_icon.icon/*",
@@ -492,7 +495,7 @@
     "smoke": [
       "ZforgeMobileUITests/ZforgeMobileUITests/testEditModeChecksRowsByTouchAndExtractsThem",
       "ZforgeMobileUITests/ZforgeMobileUITests/testPasswordAlertTakesTypingAndAsksAgainAfterAWrongPassword",
-      "ZforgeMobileUITests/ZforgeMobileUITests/testSettingsGearInTheSystemBrowserOpensZforgeSettings"
+      "ZforgeMobileUITests/ZforgeMobileUITests/testZforgeButtonInTheSystemBrowserOpensZforgeSettings"
     ],
     "rules": [
       {
@@ -522,18 +525,19 @@
         ]
       },
       {
-        "name": "Launch scene and Settings: the gear Zforge adds to the system browser's bar opens Zforge's Settings sheet",
+        "name": "Launch scene, the Zforge button and Settings: the Zforge button Zforge adds to the system browser's bar opens its actions sheet, whose Settings row opens Zforge's Settings",
         "paths": [
           "ZforgeMobile/ArchiveDocumentViewController.swift",
           "ZforgeMobile/ZforgeMobileApp.swift",
           "ZforgeMobile/MobileSettings.swift",
           "ZforgeMobile/MobileSettingsView.swift",
+        "ZforgeMobile/MobileSelectionActions.swift",
           "ZforgeMobile/MobileCompressionProfiles.swift",
           "ZforgeMobile/MobileCompressionMemory.swift",
           "Zforge/Models/CompressionOptions.swift"
         ],
         "tests": [
-          "ZforgeMobileUITests/ZforgeMobileUITests/testSettingsGearInTheSystemBrowserOpensZforgeSettings"
+          "ZforgeMobileUITests/ZforgeMobileUITests/testZforgeButtonInTheSystemBrowserOpensZforgeSettings"
         ]
       },
       {
@@ -554,7 +558,7 @@
         "tests": [
           "ZforgeMobileUITests/ZforgeMobileUITests/testEditModeChecksRowsByTouchAndExtractsThem",
           "ZforgeMobileUITests/ZforgeMobileUITests/testPasswordAlertTakesTypingAndAsksAgainAfterAWrongPassword",
-          "ZforgeMobileUITests/ZforgeMobileUITests/testSettingsGearInTheSystemBrowserOpensZforgeSettings"
+          "ZforgeMobileUITests/ZforgeMobileUITests/testZforgeButtonInTheSystemBrowserOpensZforgeSettings"
         ]
       }
     ]

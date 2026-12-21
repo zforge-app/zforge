@@ -10,7 +10,7 @@ struct NativeSevenZipTests {
 
     @Test("Archive folder paper reflects files, including zero-byte nested files, not empty directories")
     func archiveDirectoryContentsState() async throws {
-        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        let root = TestFixtures.root.appendingPathComponent(UUID().uuidString)
         let input = root.appendingPathComponent("Input")
         defer { try? FileManager.default.removeItem(at: root) }
         for path in ["Empty", "OnlyEmpty/Nested", "Full/Nested", "FullSibling"] {
@@ -42,7 +42,7 @@ struct NativeSevenZipTests {
 
     @Test("Native extraction remains anchored to the authorized output root")
     func outputRootBoundary() async throws {
-        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        let root = TestFixtures.root.appendingPathComponent(UUID().uuidString)
         let destination = root.appendingPathComponent("Output")
         try FileManager.default.createDirectory(at: destination, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: root) }
@@ -56,7 +56,7 @@ struct NativeSevenZipTests {
 
     @Test("Advanced properties work through the actual native handlers")
     func advancedProperties() async throws {
-        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        let root = TestFixtures.root.appendingPathComponent(UUID().uuidString)
         try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: root) }
         let source = root.appendingPathComponent("Input.txt")
@@ -99,7 +99,7 @@ struct NativeSevenZipTests {
 
     @Test("Symlink sources remain links and do not recurse into targets")
     func symlinkRoundTrip() async throws {
-        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        let root = TestFixtures.root.appendingPathComponent(UUID().uuidString)
         try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: root) }
         let target = root.appendingPathComponent("Target.txt")
@@ -136,8 +136,8 @@ struct NativeSevenZipTests {
 
     @Test("Existing destination symlinks cannot redirect extraction")
     func symlinkDestination() async throws {
-        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
-        let outside = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        let root = TestFixtures.root.appendingPathComponent(UUID().uuidString)
+        let outside = TestFixtures.root.appendingPathComponent(UUID().uuidString)
         try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
         try FileManager.default.createDirectory(at: outside, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: root); try? FileManager.default.removeItem(at: outside) }
@@ -150,7 +150,7 @@ struct NativeSevenZipTests {
 
     @Test("Native names preserve Unicode, delimiters and line breaks")
     func structuredNames() async throws {
-        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        let root = TestFixtures.root.appendingPathComponent(UUID().uuidString)
         try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: root) }
         let name = "ação 🗜️ = value\nsecond line.txt"
@@ -169,7 +169,7 @@ struct NativeSevenZipTests {
 
     @Test("Native output stream enforces actual byte limit")
     func outputLimit() async throws {
-        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        let root = TestFixtures.root.appendingPathComponent(UUID().uuidString)
         try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: root) }
         await #expect(throws: ArchiveEngineError.sizeLimitExceeded) {
@@ -200,7 +200,7 @@ struct NativeSevenZipTests {
     @Test("Partial extraction maps every selected entry to its own destination",
           arguments: [ArchiveCompressionFormat.zip, .sevenZip])
     func partialSelectionMapping(format: ArchiveCompressionFormat) async throws {
-        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        let root = TestFixtures.root.appendingPathComponent(UUID().uuidString)
         let input = root.appendingPathComponent("Input")
         defer { try? FileManager.default.removeItem(at: root) }
         // Enough entries that a wrong index-to-destination association is observable, with
@@ -248,7 +248,7 @@ struct NativeSevenZipTests {
     @Test("Extraction conflicts of a selection ask only about selected items and honor keep, replace and cancel",
           arguments: ["keep", "replace", "cancel"])
     func selectedExtractionConflicts(decision: String) async throws {
-        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        let root = TestFixtures.root.appendingPathComponent(UUID().uuidString)
         let input = root.appendingPathComponent("Input")
         let destination = root.appendingPathComponent("Output")
         defer { try? FileManager.default.removeItem(at: root) }
@@ -289,7 +289,7 @@ struct NativeSevenZipTests {
 
     @Test("Existing destination file links are resolved before extraction writes")
     func symlinkLeafDestination() async throws {
-        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        let root = TestFixtures.root.appendingPathComponent(UUID().uuidString)
         let outside = root.appendingPathComponent("Outside")
         let destination = root.appendingPathComponent("Output")
         try FileManager.default.createDirectory(at: outside, withIntermediateDirectories: true)

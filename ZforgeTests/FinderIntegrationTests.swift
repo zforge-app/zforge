@@ -240,7 +240,7 @@ struct FinderIntegrationTests {
 
     @Test("A missing inbox directory yields no requests")
     func missingInbox() {
-        let inbox = FinderRequestInbox(directory: FileManager.default.temporaryDirectory
+        let inbox = FinderRequestInbox(directory: TestFixtures.root
             .appendingPathComponent("ZforgeFinderMissing-\(UUID().uuidString)", isDirectory: true))
         #expect(inbox.drain().isEmpty)
     }
@@ -448,7 +448,7 @@ struct FinderIntegrationTests {
     }
 
     private func temporaryFolder(_ prefix: String) throws -> URL {
-        let url = FileManager.default.temporaryDirectory.appendingPathComponent("\(prefix)-\(UUID().uuidString)", isDirectory: true)
+        let url = TestFixtures.root.appendingPathComponent("\(prefix)-\(UUID().uuidString)", isDirectory: true)
         try FileManager.default.createDirectory(at: url, withIntermediateDirectories: true)
         return url
     }

@@ -88,20 +88,30 @@ final class ZforgeMobileUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["Items extracted successfully."].waitForExistence(timeout: 30))
     }
 
-    /// The gear Zforge adds to the system browser's bar opens Zforge's Settings, and Close
-    /// returns to the browser.
+    /// The Zforge button Zforge adds to the system browser's bar opens its actions sheet; the
+    /// sheet's Settings row pushes Zforge's Settings as a page of the same sheet, Back returns to
+    /// the sheet, and Close returns to the browser (user decision, 2026-12-21: the gear left the
+    /// bar and Settings became the sheet's last row).
     @MainActor
-    func testSettingsGearInTheSystemBrowserOpensZforgeSettings() {
+    func testZforgeButtonInTheSystemBrowserOpensZforgeSettings() {
         let app = launch(["--ui-launch-scene"])
-        let gear = app.navigationBars.buttons["Settings"].firstMatch
-        XCTAssertTrue(gear.waitForExistence(timeout: 30))
-        gear.tap()
+        let zforge = app.navigationBars.buttons["Zforge"].firstMatch
+        XCTAssertTrue(zforge.waitForExistence(timeout: 30))
+        zforge.tap()
 
+        let settingsRow = app.buttons["Settings"].firstMatch
+        XCTAssertTrue(settingsRow.waitForExistence(timeout: 10), "the sheet lists Settings")
+        settingsRow.tap()
         let settings = app.navigationBars["Settings"]
         XCTAssertTrue(settings.waitForExistence(timeout: 10))
         XCTAssertTrue(app.staticTexts["Extract To"].exists || app.staticTexts["EXTRACT TO"].exists)
-        settings.buttons["Close"].tap()
+        XCTAssertFalse(settings.buttons["Close"].exists, "the page has Back, not Close")
+
+        settings.buttons.firstMatch.tap()
         XCTAssertTrue(waitUntil(settings, "exists == false"))
-        XCTAssertTrue(gear.waitForExistence(timeout: 10))
+        XCTAssertTrue(settingsRow.waitForExistence(timeout: 10), "Back returns to the sheet")
+        app.buttons["Close"].firstMatch.tap()
+        XCTAssertTrue(waitUntil(settingsRow, "exists == false"))
+        XCTAssertTrue(zforge.waitForExistence(timeout: 10))
     }
 }

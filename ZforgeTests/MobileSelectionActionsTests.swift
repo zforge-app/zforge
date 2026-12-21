@@ -17,7 +17,7 @@ struct MobileSelectionActionsTests {
 
     /// A folder of its own with the named items; a name ending in "/" is a folder.
     private static func makeItems(_ names: [String]) throws -> (root: URL, items: [URL]) {
-        let root = FileManager.default.temporaryDirectory
+        let root = TestFixtures.root
             .appendingPathComponent("MobileSelectionActionsTests-\(UUID().uuidString)", isDirectory: true)
         try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
         let items = try names.map { name -> URL in
